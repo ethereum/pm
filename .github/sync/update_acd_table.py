@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """
-Fetch ACD call data from nixorokish/eth-protocol-transcripts and update the README, append-only.
+Fetch ACD call data from nixorokish/eth-protocol-transcripts and sync the README table.
 """
 
 import re
 import urllib.request
 from pathlib import Path
+
+FORKCAST_LINK_RE = re.compile(
+    r'\[forkcast\]\(https://forkcast\.org/calls/([^/\s)]+)/([^/\s)]+)/?\)'
+)
 
 
 def fetch_readme(url):
@@ -37,6 +41,16 @@ def get_row_key(row):
     return None
 
 
+def enrich_summary_links(row):
+    """Add EIPsInsight sibling link alongside Forkcast when a Forkcast call URL is present."""
+    if 'eipsinsight.com/calls/' in row:
+        return row
+    return FORKCAST_LINK_RE.sub(
+        r'[forkcast](https://forkcast.org/calls/\1/\2) · [EIPsInsight](https://eipsinsight.com/calls/\1/\2)',
+        row,
+    )
+
+
 def extract_table_from_readme(readme_content, section_header):
     """Extract table from a README section."""
     # Pattern to find table after section header
@@ -47,8 +61,8 @@ def extract_table_from_readme(readme_content, section_header):
     return None
 
 
-def update_pm_readme(new_rows_to_add):
-    """Add new rows to the pm README table."""
+def update_pm_readme(updated_rows):
+    """Replace the pm README table rows with synced rows."""
     readme_path = Path('README.md')
     
     if not readme_path.exists():
@@ -58,22 +72,22 @@ def update_pm_readme(new_rows_to_add):
     with open(readme_path, 'r', encoding='utf-8') as f:
         content = f.read()
     
-    if not new_rows_to_add:
-        print("No new rows to add")
+    if not updated_rows:
+        print("No rows to write")
         return False
     
-    # Pattern: Find the table header and separator, then insert new rows after
+    # Pattern: Find the table header, separator, and all existing data rows
     pattern = (
         r'(## Previous AllCoreDevs Meetings\s*\n\n'
         r'\| Date[^\n]+\|\n'
         r'\| ---[^\n]+\|\n)'
+        r'(?:\|[^\n]+\|\n)*'
     )
     
-    # Insert new rows right after the header
-    new_rows_text = '\n'.join(new_rows_to_add) + '\n'
+    rows_text = '\n'.join(updated_rows) + '\n'
     
     def replacer(match):
-        return match.group(1) + new_rows_text
+        return match.group(1) + rows_text
     
     updated_content = re.sub(pattern, replacer, content)
     
@@ -126,24 +140,38 @@ def main():
     pm_rows = extract_table_rows(pm_table)
     print(f"Found {len(pm_rows)} existing rows in pm README")
     
-    # Find existing row keys
+    source_by_key = {}
+    for row in source_rows:
+        key = get_row_key(row)
+        if key:
+            source_by_key[key] = row
+
     existing_keys = set()
+    synced_existing_rows = []
+    updated_count = 0
     for row in pm_rows:
         key = get_row_key(row)
         if key:
             existing_keys.add(key)
-    
+            candidate = source_by_key.get(key, row)
+        else:
+            candidate = row
+        enriched = enrich_summary_links(candidate)
+        if enriched != row:
+            updated_count += 1
+        synced_existing_rows.append(enriched)
+
     # Find new rows (in source but not in pm)
     new_rows = []
     for row in source_rows:
         key = get_row_key(row)
         if key and key not in existing_keys:
-            new_rows.append(row)
+            new_rows.append(enrich_summary_links(row))
             print(f"  New row: {key}")
     
-    print(f"Found {len(new_rows)} new rows to add")
+    print(f"Found {len(new_rows)} new rows to add, {updated_count} existing rows to update")
     
-    if new_rows and update_pm_readme(new_rows):
+    if (new_rows or updated_count > 0) and update_pm_readme(new_rows + synced_existing_rows):
         print("Done!")
     else:
         print("No updates made")
