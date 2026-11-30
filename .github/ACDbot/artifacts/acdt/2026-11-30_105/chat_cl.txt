@@ -1,0 +1,59 @@
+00:21:40	Potuz:	how can I be on both breakouts at the same time without two accounts?
+00:21:48	Mikhail Kalinin:	Reacted to "how can I be on both breakouts at the same time without two accounts?" with 😂
+00:21:54	Potuz:	probably a question for Claude
+00:22:04	Barnabé Monnot:	Replying to "how can I be on both..."
+
+quantum computers
+00:22:04	Barnabas:	Reacted to "how can I be on both breakouts at the same time without two accounts?" with 😂
+00:22:08	Potuz:	Reacted to "quantum computers" with 😁
+00:22:10	LambdaClass Comunidad:	Reacted to "quantum computers" with 😁
+00:22:11	Justin Traglia:	https://github.com/NethermindEth/nethermind/pull/16476
+00:22:13	Enrico Del Fante:	Using mobile?
+00:22:50	Potuz:	Ohhh nice Justin!
+00:23:02	Justin Traglia:	https://github.com/ethereum/consensus-specs/pull/5808
+00:24:05	Barnabas:	we had a full block at the fork tho ?
+00:24:07	Potuz:	why would this break Sepolia genesis sync?
+00:24:07	Justin Traglia:	https://github.com/ethereum-bounty/consensus-specs/issues/26
+00:24:10	Potuz:	if the block was full
+00:27:24	Dustin:	what a botch
+00:27:33	Justin Traglia:	Replying to "what a botch"
+
+How?
+00:27:33	Dustin:	after weeks debating the builder ordering thing
+00:27:36	Dustin:	it never mattered anyway
+00:28:48	Justin Traglia:	https://github.com/NethermindEth/nethermind/pull/16476
+00:28:49	Etan (Nimbus):	https://github.com/NethermindEth/nethermind/pull/16476
+00:29:16	Potuz:	actually there's no problem
+00:29:17	Potuz:	at all
+00:29:20	Potuz:	even forward syncing
+00:29:25	Barnabas:	Reacted to "actually there's no problem" with 😂
+00:29:32	Potuz:	the PR unsets it and then processing the first block sets it back
+00:29:36	Potuz:	so there's no issue at all
+00:29:40	Potuz:	and we're wasting time :)
+00:29:46	Etan (Nimbus):	https://github.com/status-im/nimbus-eth2/pull/9481/changes#r4731254635
+00:29:47	Enrico Del Fante:	We could just try if we have a state from before the fork, right?
+00:29:53	pk910:	I think it's still a breaking change.  Right now, all availability bits are set for the first slot,   even if one bit differs, the state root differs.
+we had a 76% real availability on the first gloas slot,  not 100%
+00:30:02	Dustin:	Yeah, empirically is it on sepolia? i.e. are beta4/beta5 clients actually interoperable in this way?
+00:30:42	Etan (Nimbus):	# [New in Gloas:EIP7732]
+  # Unset the fork slot's payload availability, which `process_slot` would
+  # have done at the previous slot had it been processed with Gloas rules
+  post.execution_payload_availability[post.slot mod SLOTS_PER_HISTORICAL_ROOT] = false
+00:30:48	Barnabas:	pk you are muted
+00:31:08	Nico Flaig:	execution_payload_availability=ExecutionPayloadAvailability(
+data=[0b1 for _ in range(SLOTS_PER_HISTORICAL_ROOT)]
+),
+
+set's all to 1, but now we set `post.execution_payload_availability[post.slot % SLOTS_PER_HISTORICAL_ROOT]` to 0, so no way this is backward compatible
+00:31:43	Etan (Nimbus):	Reacted to "execution_payload_availability=ExecutionPayloadAvailability(
+data=[0b1 for _ in range(SLOTS_PER_HISTORICAL_ROOT)]
+),
+
+set's all to 1, but now we set `post.execution_payload_availability[post.slot % SLOTS_PER_HISTORICAL_ROOT]` to 0, so no way this is backward compatible" with 👍
+00:31:46	pk910:	Reacted to "execution_payload_av..." with 👍
+00:33:08	Potuz:	go back to frames
+00:33:20	Nico Flaig:	we have our release out, but nobody sync from genesis on sepolia
+00:33:30	Potuz:	anyone has the link for the EL breakout?
+00:33:38	Enrico Del Fante:	We will release in few hours
+00:33:44	Chris Berry:	https://ethereumfoundation.zoom.us/j/88479308162?pwd=9XvtF4kjIfZ42rQrvySQLJPu9bLz7u.1
+00:33:49	Potuz:	Thanks Chris!

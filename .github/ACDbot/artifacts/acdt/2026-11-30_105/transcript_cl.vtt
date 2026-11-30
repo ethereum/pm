@@ -1,0 +1,490 @@
+WEBVTT
+
+1
+00:21:14.740 --> 00:21:17.520
+Justin Traglia: Hello, hello. Just one minute.
+
+2
+00:21:21.680 --> 00:21:22.850
+Justin Traglia: Then we'll get started.
+
+3
+00:21:52.320 --> 00:21:56.060
+Justin Traglia: Okay, hey everyone, this is the CL breakout.
+
+4
+00:21:57.590 --> 00:22:02.329
+Justin Traglia: I guess we should first talk about the thing that Etan broke up, or sorry, brought up.
+
+5
+00:22:02.900 --> 00:22:07.149
+Justin Traglia: And I'll share a link to the thing you shared.
+
+6
+00:22:17.700 --> 00:22:24.159
+Justin Traglia: Potis, what are you asking? Can you bring the same breakout at the same time? Or the, two different breakouts at the same time?
+
+7
+00:22:25.530 --> 00:22:27.089
+Potuz: Never mind me.
+
+8
+00:22:28.310 --> 00:22:30.930
+Barnabas: He's more interested in the EL breakout, but…
+
+9
+00:22:31.280 --> 00:22:34.379
+Barnabas: He knows that everybody knows who Potus is, so he has to be here.
+
+10
+00:22:35.290 --> 00:22:39.069
+Justin Traglia: If you join from the web browser, you can attend to both at the same time.
+
+11
+00:22:41.600 --> 00:22:43.170
+Justin Traglia: Like, outside of the Zoom app.
+
+12
+00:22:46.050 --> 00:22:51.539
+Justin Traglia: Anyway, the thing about the, like, onboarding builder changes, I don't think that'll impact
+
+13
+00:22:51.660 --> 00:22:58.780
+Justin Traglia: Sepolia, like, at all, but the other one, where we changed the payload availability bit, Like, the…
+
+14
+00:23:00.110 --> 00:23:01.390
+Justin Traglia: this PR.
+
+15
+00:23:01.640 --> 00:23:05.670
+Justin Traglia: I guess, yeah, it would break Genesis Sync for Sepolia.
+
+16
+00:23:06.430 --> 00:23:12.219
+Justin Traglia: I wish Etan were here, actually.
+
+17
+00:23:12.330 --> 00:23:14.920
+Justin Traglia: He's not…
+
+18
+00:23:16.160 --> 00:23:24.019
+Justin Traglia: Yeah, so if there is a missed block, like, at the fork, it would affect, attested rewards, if I recall correctly.
+
+19
+00:23:24.760 --> 00:23:34.139
+Justin Traglia: We had… this was, like, a reported issue from a couple different places, publicly on the Consensus spec repo, and also by the,
+
+20
+00:23:34.720 --> 00:23:37.199
+Justin Traglia: OSS Scanner by Anthropic.
+
+21
+00:23:37.890 --> 00:23:41.550
+Justin Traglia: Be careful.
+
+22
+00:23:42.850 --> 00:23:48.789
+Justin Traglia: Pretty much, Let me try to remember.
+
+23
+00:23:51.150 --> 00:23:54.110
+Justin Traglia: Like, if you voted for,
+
+24
+00:23:54.340 --> 00:23:56.470
+Justin Traglia: Sorry, after the fork if you voted full.
+
+25
+00:23:57.220 --> 00:24:01.880
+Justin Traglia: You would receive a reward, even if the block were empty, or something like that.
+
+26
+00:24:02.680 --> 00:24:06.439
+Justin Traglia: It was this issue on the bounty. For more details.
+
+27
+00:24:06.980 --> 00:24:09.660
+Justin Traglia: For Sepolia, we did have,
+
+28
+00:24:10.200 --> 00:24:12.660
+Justin Traglia: Yeah, there was a payload revealed.
+
+29
+00:24:12.770 --> 00:24:18.279
+Justin Traglia: At the fork for Sepolia, so we wouldn't have noticed it, but had that block been missed, it would have been a bit weird.
+
+30
+00:24:20.320 --> 00:24:22.730
+Barnabas: Yeah, but, like, why is this a question, then?
+
+31
+00:24:23.230 --> 00:24:26.119
+Barnabas: Oh. Or why do we care about it?
+
+32
+00:24:29.210 --> 00:24:31.890
+Justin Traglia: Great point. I don't recall. I haven't looked into this.
+
+33
+00:24:32.870 --> 00:24:41.010
+Potuz: So, for what it was, when I read that VR, the only thing that mattered to me was the fact that… whether or not that blobs was full or not.
+
+34
+00:24:41.180 --> 00:24:44.700
+Potuz: I don't see why it would be a breaking change.
+
+35
+00:24:48.260 --> 00:24:49.609
+Justin Traglia: Oh, maybe I was wrong then.
+
+36
+00:24:50.630 --> 00:24:52.219
+Justin Traglia: Maybe it's not a breaking change.
+
+37
+00:25:02.970 --> 00:25:07.540
+Justin Traglia: Let me ping Etan.
+
+38
+00:25:08.310 --> 00:25:19.979
+Potuz: So it's the statement that the… that if a client decides to sync from Genesis, getting blocks, and then it would reach a different state route at the fork? That's…
+
+39
+00:25:20.850 --> 00:25:22.509
+Potuz: That is actually true.
+
+40
+00:25:31.010 --> 00:25:39.689
+Nico Flaig: Yeah, I think it has to do with the state transition at the fork, so it's irrelevant what the first gloss block, whether that is revealed or not.
+
+41
+00:25:39.690 --> 00:25:51.809
+Potuz: Yeah, so the rewards will be the same. So you… if you start syncing from Genesis and go executing block by block, then definitely at the fork, you're gonna see a different state route than the one that is committed.
+
+42
+00:26:03.860 --> 00:26:11.489
+Nico Flaig: Yes, anybody… I mean, all our nodes are synced, I guess, so I'm not sure there's any use case to sync from Genesis.
+
+43
+00:26:13.560 --> 00:26:19.099
+Barnabas: Yeah, that's… that's my real question, like, who is actually syncing from Genesis? What, like…
+
+44
+00:26:19.480 --> 00:26:21.199
+Barnabas: Why do we care about this?
+
+45
+00:26:22.120 --> 00:26:34.019
+Potuz: Well, so… so RPC providers… archive nodes typically do the following. You backfill, and then you regenerate the states on the CL side, forward syncing.
+
+46
+00:26:34.230 --> 00:26:39.649
+Potuz: So if you do this… you will find a consensus… I mean, you will find a split.
+
+47
+00:26:45.750 --> 00:26:51.970
+Potuz: I'm not claiming that this is important for Sepolia, though, but I think that's what Etan's pointing, or I don't know.
+
+48
+00:26:59.170 --> 00:27:05.740
+Barnabas: So there's basically two solutions. They could use an older version of the client that was actually compatible with Sepolia fork.
+
+49
+00:27:06.500 --> 00:27:09.610
+Barnabas: If they want to run an archive node, right?
+
+50
+00:27:09.870 --> 00:27:12.199
+Barnabas: Or they would need to basically…
+
+51
+00:27:12.330 --> 00:27:15.920
+Barnabas: Hardcode somewhere, somehow, in their database.
+
+52
+00:27:16.650 --> 00:27:22.220
+Barnabas: Aouad still a specific fork is that, and then… Something else for the others.
+
+53
+00:27:22.480 --> 00:27:26.150
+Barnabas: So, like, I don't think that this is… Such a big deal.
+
+54
+00:27:27.620 --> 00:27:31.210
+Barnabas: Because 99.999% of people will.
+
+55
+00:27:31.610 --> 00:27:34.010
+Barnabas: just… Checkpoint sync, anyway.
+
+56
+00:27:38.860 --> 00:27:44.720
+Potuz: We can also revert this change. We haven't for Hoodi. It's not an important fix.
+
+57
+00:27:47.910 --> 00:27:50.760
+Justin Traglia: Yeah, I mean, we could revert it if we're concerned.
+
+58
+00:27:51.210 --> 00:27:52.100
+Justin Traglia: I agree.
+
+59
+00:27:56.370 --> 00:27:59.000
+Justin Traglia: Etan's gonna switch over in just a second.
+
+60
+00:28:01.060 --> 00:28:04.779
+Justin Traglia: Er, in just a minute. He can probably provide more details.
+
+61
+00:28:12.100 --> 00:28:16.139
+Justin Traglia: Hey, Etan. We were just talking about, that issue you brought up.
+
+62
+00:28:16.760 --> 00:28:28.059
+Justin Traglia: One question was that because the payload wasn't missed at the fork for Sepolia, I mean, does this… would this actually be a breaking change? Or would it actually prevent Genesisc from happening?
+
+63
+00:28:28.530 --> 00:28:36.410
+Etan (Nimbus): Let me check… So this was in the Netherland reporter.
+
+64
+00:28:37.080 --> 00:28:37.790
+Etan (Nimbus): One moment.
+
+65
+00:28:40.030 --> 00:28:41.620
+Etan (Nimbus): Sepolia…
+
+66
+00:28:49.310 --> 00:28:51.309
+Etan (Nimbus): Oh, you've got the link as well.
+
+67
+00:28:58.850 --> 00:29:03.169
+Justin Traglia: I'm sorry, I… I thought you were, like, all up-to-date on this.
+
+68
+00:29:03.440 --> 00:29:07.009
+Justin Traglia: Or were you just raising awareness, or do you fully understand the issue?
+
+69
+00:29:07.600 --> 00:29:14.009
+Etan (Nimbus): I'm, like, I'm not 100% sure if Sepolia has the problem.
+
+70
+00:29:15.110 --> 00:29:27.360
+Etan (Nimbus): But I know, like, that there is this change to… Like, this… this pizza… Where,
+
+71
+00:29:27.570 --> 00:29:29.409
+Etan (Nimbus): It could be a problem, right?
+
+72
+00:29:30.120 --> 00:29:33.479
+Etan (Nimbus): Potu says it's not a problem.
+
+73
+00:29:43.920 --> 00:29:44.870
+Etan (Nimbus): Yeah.
+
+74
+00:29:44.980 --> 00:29:51.339
+Etan (Nimbus): I got the matching Nimbus one here. So it's the fork SLODS payload availability bit.
+
+75
+00:29:51.690 --> 00:29:53.570
+Etan (Nimbus): That's, like, new.
+
+76
+00:29:58.470 --> 00:30:03.499
+Etan (Nimbus): And yeah, Enrico, that's what I'm trying. I'm trying to sync Sepolia, but it's hard to get pierced.
+
+77
+00:30:11.100 --> 00:30:23.919
+Justin Traglia: said, I think it's still a breaking change. Right now, all available bits are set for the first slot. Even if one bit differs, the state route differs. We had a 76% real availability for the first gloss slot, not 100%.
+
+78
+00:30:24.190 --> 00:30:25.850
+Potuz: What does that mean?
+
+79
+00:30:26.660 --> 00:30:34.370
+Potuz: The availability bit is just a really… it's just one bit per slot, so what does it mean to have, like, 76%?
+
+80
+00:30:40.850 --> 00:30:44.129
+Justin Traglia: Yeah, PK, we were just setting that one bit, if I recall.
+
+81
+00:30:46.380 --> 00:30:49.209
+Etan (Nimbus): Yeah, it's like the fork transition function.
+
+82
+00:30:49.570 --> 00:30:50.120
+Etan (Nimbus): Good.
+
+83
+00:30:50.120 --> 00:30:52.840
+pk910: I think I missed the 50 payload for Chrome.
+
+84
+00:30:55.380 --> 00:30:58.719
+Potuz: What? I'm sorry, I'm still not following.
+
+85
+00:31:00.040 --> 00:31:01.829
+pk910: I think I got the wrong thing.
+
+86
+00:31:05.180 --> 00:31:06.489
+Justin Traglia: No worries at all.
+
+87
+00:31:11.960 --> 00:31:13.010
+Potuz: I think it's fine.
+
+88
+00:31:13.720 --> 00:31:29.590
+Potuz: we… you just change it to unset it at the fork, but then it's set immediately on the… on the block after, so the only breaking change would be on an RPC provider that gets the boost state, before… so after the last block.
+
+89
+00:31:29.590 --> 00:31:38.440
+Potuz: but advanced to the fork slot before the block is applied. So this is the only place where a client would get a different answer, I think it's absolutely fine.
+
+90
+00:31:44.320 --> 00:31:46.780
+Justin Traglia: Do execution layers still need to…
+
+91
+00:31:46.940 --> 00:31:50.419
+Justin Traglia: Like, sorry, do execution layer clients still need to handle this?
+
+92
+00:31:50.550 --> 00:31:51.540
+Justin Traglia: Differently.
+
+93
+00:31:51.790 --> 00:31:55.709
+Justin Traglia: Or can they just assume that Beta 5 is the only spec?
+
+94
+00:31:56.000 --> 00:31:58.310
+Justin Traglia: Like what Nethermine did, their PR.
+
+95
+00:31:58.700 --> 00:32:00.030
+Justin Traglia: Is that even necessary?
+
+96
+00:32:00.410 --> 00:32:04.090
+Potuz: Why would this affect the execution layer at all?
+
+97
+00:32:08.020 --> 00:32:09.200
+Etan (Nimbus): I mean, at the moment.
+
+98
+00:32:11.400 --> 00:32:12.589
+Potuz: I'm sorry, Ethan?
+
+99
+00:32:13.980 --> 00:32:18.710
+Etan (Nimbus): It's the Beacon node inside Nethermind. That's where the link is pointing.
+
+100
+00:32:19.160 --> 00:32:22.380
+Potuz: Oh, yeah, that's… yeah.
+
+101
+00:32:24.190 --> 00:32:25.870
+Justin Traglia: Sorry, I misunderstood that, too.
+
+102
+00:32:27.090 --> 00:32:29.990
+Justin Traglia: Okay, so we're wasting time here? Is this fine?
+
+103
+00:32:37.660 --> 00:32:42.259
+Justin Traglia: Okay, Etan or others, if this comes up again, please message us on Discord.
+
+104
+00:32:42.860 --> 00:32:44.170
+Etan (Nimbus): Okay, yeah, and also…
+
+105
+00:32:44.970 --> 00:32:50.900
+Etan (Nimbus): do the sync. I'll do a sync, and if it actually doesn't work, I'll let you know as soon as I know.
+
+106
+00:32:51.630 --> 00:32:52.300
+Etan (Nimbus): Okay.
+
+107
+00:32:52.300 --> 00:32:52.850
+Justin Traglia: That'll be great.
+
+108
+00:32:52.850 --> 00:32:55.329
+Etan (Nimbus): If no one hits this, it's probably okay.
+
+109
+00:32:56.710 --> 00:32:57.830
+Justin Traglia: Okay, awesome.
+
+110
+00:32:58.880 --> 00:33:01.179
+Justin Traglia: Alright, moving on, anything else?
+
+111
+00:33:01.500 --> 00:33:03.600
+Justin Traglia: Like, we don't really have anything on the agenda.
+
+112
+00:33:04.190 --> 00:33:09.400
+Barnabas: Nobody hit it because there's no releases yet, so it's unlikely that
+
+113
+00:33:09.520 --> 00:33:12.620
+Barnabas: Some large operator would be running a new release.
+
+114
+00:33:12.830 --> 00:33:15.010
+Barnabas: Or an unstable branch.
+
+115
+00:33:16.820 --> 00:33:21.940
+Barnabas: Anyway, so… Probably everybody's still in the old stable races.
+
+116
+00:33:23.100 --> 00:33:26.479
+Barnabas: But yeah, nobody will be syncing from Genesis, I think.
+
+117
+00:33:30.520 --> 00:33:32.100
+Justin Traglia: Well, I also agree with that.
+
+118
+00:33:35.440 --> 00:33:41.100
+Justin Traglia: Okay, is there anything else we want to talk about? Otherwise, we can just, jump back to the EL breakout.
+
+119
+00:33:52.340 --> 00:33:54.690
+Justin Traglia: Alright, this was a short one. Bye, everyone.
+
+120
+00:33:54.910 --> 00:33:57.579
+Potuz: Great work, Justin! See you guys!
+
+121
+00:33:57.580 --> 00:33:58.409
+Justin Traglia: Let's see ya.
+
+122
+00:33:59.260 --> 00:33:59.930
+Mikhail Kalinin: See you.
+
