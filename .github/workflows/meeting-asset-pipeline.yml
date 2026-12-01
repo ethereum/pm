@@ -165,6 +165,16 @@ jobs:
             done
           fi
 
+      - name: Post Forkcast links
+        # Runs before the commit step so the forkcast_link_posted flags it sets
+        # in the mapping are committed. A call's page goes live after Forkcast
+        # syncs this run's artifacts, so it is usually linked on the next run.
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          uv run --project "${GITHUB_WORKSPACE}/.github/ACDbot" --locked "${GITHUB_WORKSPACE}/.github/ACDbot/scripts/post_forkcast_links.py"
+
       - name: Generate manifest and commit all changes
         id: commit
         if: always()
