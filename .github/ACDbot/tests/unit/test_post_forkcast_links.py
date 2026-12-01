@@ -24,10 +24,26 @@ def make_occurrence(**overrides) -> dict:
     return occurrence
 
 
-def make_issue(body: str = "", comments: tuple[str, ...] = ()) -> Mock:
+URL = "https://forkcast.org/calls/acdt/105/"
+RESOURCES = "⚡ **Protocol Call Resources:**\n\n✅ **Discourse**: [Discussion Topic](https://ethereum-magicians.org/t/30500)"
+FORKCAST_LINE = f"✅ **Forkcast**: [Recording & Summary]({URL})"
+
+
+def make_comment(body: str, login: str = "someone") -> Mock:
+    comment = Mock()
+    comment.body = body
+    comment.user = SimpleNamespace(login=login)
+    return comment
+
+
+def make_resource_comment(body: str = RESOURCES) -> Mock:
+    return make_comment(body, login="github-actions[bot]")
+
+
+def make_issue(body: str = "", comments: tuple = ()) -> Mock:
     issue = Mock()
     issue.body = body
-    issue.get_comments.return_value = [SimpleNamespace(body=text) for text in comments]
+    issue.get_comments.return_value = list(comments)
     return issue
 
 
@@ -57,7 +73,7 @@ class TestIsCandidate:
         assert not pfl.is_candidate(make_occurrence(start_time="2026-11-27T14:00:00Z"), NOW)
 
     def test_already_posted(self):
-        assert not pfl.is_candidate(make_occurrence(forkcast_link_posted=True), NOW)
+        assert not pfl.is_candidate(make_occurrence(forkcast_url=URL), NOW)
 
     def test_missing_issue_number(self):
         assert not pfl.is_candidate(make_occurrence(issue_number=None), NOW)
@@ -157,24 +173,47 @@ class TestBuildComment:
         assert comment == "- Recording and summary: https://forkcast.org/calls/acdt/105/"
 
 
+class TestIsResourceComment:
+    def test_bot_resources_comment(self):
+        assert pfl.is_resource_comment(make_resource_comment())
+
+    def test_bot_username_without_suffix(self):
+        assert pfl.is_resource_comment(make_comment(RESOURCES, login="github-actions"))
+
+    def test_other_bot_comment(self):
+        closing = make_comment("Closing automatically.", login="github-actions[bot]")
+        assert not pfl.is_resource_comment(closing)
+
+    def test_human_quoting_the_resources_comment(self):
+        assert not pfl.is_resource_comment(make_comment(RESOURCES, login="someone"))
+
+
 class TestProcessOccurrence:
     def run(self, issue, occurrence=None, dry_run=False):
         occurrence = occurrence or make_occurrence()
         series = {"occurrences": [occurrence]}
         return pfl.process_occurrence(make_repo(issue), "ethereum/pm", "acdt", series, occurrence, dry_run)
 
-    def test_posts_when_page_is_live(self, summary_exists, monkeypatch):
+    def test_updates_resources_comment_and_posts(self, summary_exists, monkeypatch):
         monkeypatch.setattr(pfl, "page_is_live", lambda url: True)
-        issue = make_issue(body="### Agenda", comments=("Protocol Call Resources",))
-        assert self.run(issue) is True
-        issue.create_comment.assert_called_once_with(
-            "- Recording and summary: https://forkcast.org/calls/acdt/105/"
-        )
+        resources = make_resource_comment()
+        issue = make_issue(body="### Agenda", comments=(resources, make_comment("+1")))
+        assert self.run(issue) == URL
+        resources.edit.assert_called_once_with(f"{RESOURCES}\n{FORKCAST_LINE}")
+        issue.create_comment.assert_called_once_with(f"- Recording and summary: {URL}")
+
+    def test_posts_without_a_resources_comment(self, summary_exists, monkeypatch):
+        monkeypatch.setattr(pfl, "page_is_live", lambda url: True)
+        issue = make_issue()
+        assert self.run(issue) == URL
+        issue.create_comment.assert_called_once_with(f"- Recording and summary: {URL}")
 
     def test_waits_when_page_is_not_live(self, summary_exists, monkeypatch):
         monkeypatch.setattr(pfl, "page_is_live", lambda url: False)
-        issue = make_issue()
-        assert self.run(issue) is False
+        resources = make_resource_comment()
+        issue = make_issue(comments=(resources,))
+        assert self.run(issue) is None
+        resources.edit.assert_not_called()
         issue.create_comment.assert_not_called()
 
     def test_waits_without_summary(self, tmp_path, monkeypatch):
@@ -182,24 +221,37 @@ class TestProcessOccurrence:
         page_is_live = Mock(return_value=True)
         monkeypatch.setattr(pfl, "page_is_live", page_is_live)
         issue = make_issue()
-        assert self.run(issue) is False
+        assert self.run(issue) is None
         page_is_live.assert_not_called()
         issue.create_comment.assert_not_called()
 
-    def test_skips_when_a_comment_already_links(self, summary_exists, monkeypatch):
+    def test_human_comment_link_still_updates_resources_comment(self, summary_exists, monkeypatch):
         monkeypatch.setattr(pfl, "page_is_live", lambda url: True)
-        issue = make_issue(comments=("- Recording and summary: https://forkcast.org/calls/acdt/105/",))
-        assert self.run(issue) is True
+        resources = make_resource_comment()
+        issue = make_issue(comments=(resources, make_comment(f"- Recording and summary: {URL}")))
+        assert self.run(issue) == URL
+        resources.edit.assert_called_once_with(f"{RESOURCES}\n{FORKCAST_LINE}")
         issue.create_comment.assert_not_called()
 
-    def test_skips_when_the_body_already_links(self, summary_exists, monkeypatch):
+    def test_body_link_suppresses_the_new_comment(self, summary_exists, monkeypatch):
         monkeypatch.setattr(pfl, "page_is_live", lambda url: True)
-        issue = make_issue(body="### Recording & Summary\n\n- https://forkcast.org/calls/acdt/105/")
-        assert self.run(issue) is True
+        issue = make_issue(body=f"### Recording & Summary\n\n- {URL}")
+        assert self.run(issue) == URL
         issue.create_comment.assert_not_called()
 
-    def test_dry_run_does_not_post_or_settle(self, summary_exists, monkeypatch):
+    def test_resources_comment_link_alone_does_not_suppress_the_new_comment(self, summary_exists, monkeypatch):
+        """A retry after the edit succeeded but the comment failed still posts."""
         monkeypatch.setattr(pfl, "page_is_live", lambda url: True)
-        issue = make_issue()
-        assert self.run(issue, dry_run=True) is False
+        resources = make_resource_comment(f"{RESOURCES}\n{FORKCAST_LINE}")
+        issue = make_issue(comments=(resources,))
+        assert self.run(issue) == URL
+        resources.edit.assert_not_called()
+        issue.create_comment.assert_called_once()
+
+    def test_dry_run_changes_nothing(self, summary_exists, monkeypatch):
+        monkeypatch.setattr(pfl, "page_is_live", lambda url: True)
+        resources = make_resource_comment()
+        issue = make_issue(comments=(resources,))
+        assert self.run(issue, dry_run=True) is None
+        resources.edit.assert_not_called()
         issue.create_comment.assert_not_called()

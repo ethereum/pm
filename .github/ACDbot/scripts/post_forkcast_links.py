@@ -1,20 +1,28 @@
 #!/usr/bin/env python3
 """
-Comment on recently held call issues with a link to the call's Forkcast page.
+Link recently held call issues to the call's Forkcast page.
 
 Forkcast (https://forkcast.org) publishes a page with the recording, transcript
 and summary of a call some time after the asset pipeline commits the call's
 artifacts. This script runs on every pipeline run and, for each call held in
-the last few days, posts a single comment linking to that page once it is live.
+the last few days, links the issue to that page once it is live:
+
+  - it adds a Forkcast line to the bot's "Protocol Call Resources" comment
+  - it posts a new comment with the link (and the next call's issue, if any),
+    since editing a comment notifies nobody; this is skipped when the issue
+    body or another comment already links to the page
 
 A call is linked when all of these hold:
   - the meeting has ended, no more than MAX_AGE_DAYS ago
   - the pipeline has produced a summary (tldr.json) for it
   - the Forkcast page responds with HTTP 200
-  - the issue does not link to the page yet (body or comments)
+
+The page URL is then stored on the occurrence as "forkcast_url" in the mapping,
+which stops further checks and lets handle_protocol_call.py keep the line if it
+regenerates the resources comment.
 
 If the page never appears, nothing is posted and the issue is closed as usual
-by close_stale_meetings.py. Closed issues still receive the comment.
+by close_stale_meetings.py. Closed issues are still linked.
 """
 
 import argparse
@@ -33,14 +41,15 @@ sys.path.insert(0, str(ACDBOT_DIR / "scripts" / "asset_pipeline"))
 
 from meeting_identity import get_occurrence_call_number  # noqa: E402
 from modules.call_series_config import get_forkcast_type  # noqa: E402
+from modules.forkcast import forkcast_call_url, render_resource_comment_line  # noqa: E402
 from modules.mapping_manager import MappingManager  # noqa: E402
 
-FORKCAST_CALLS_URL = "https://forkcast.org/calls"
 ARTIFACTS_DIR = ACDBOT_DIR / "artifacts"
 MAX_AGE_DAYS = 3
 DEFAULT_DURATION_MINUTES = 60
 REQUEST_TIMEOUT_SECONDS = 15
-POSTED_FLAG = "forkcast_link_posted"
+FORKCAST_URL_KEY = "forkcast_url"
+RESOURCE_COMMENT_MARKER = "**Protocol Call Resources"
 
 
 def parse_start_time(value) -> datetime | None:
@@ -70,7 +79,7 @@ def get_end_time(occurrence: dict) -> datetime | None:
 
 def is_candidate(occurrence: dict, now: datetime, max_age_days: int = MAX_AGE_DAYS) -> bool:
     """Whether the occurrence ended recently and has not been linked yet."""
-    if occurrence.get(POSTED_FLAG) or not occurrence.get("issue_number"):
+    if occurrence.get(FORKCAST_URL_KEY) or not occurrence.get("issue_number"):
         return False
     end_time = get_end_time(occurrence)
     if not end_time:
@@ -91,11 +100,6 @@ def has_summary(call_series: str, occurrence: dict, number: int) -> bool:
     return False
 
 
-def forkcast_call_url(call_series: str, number: int) -> str:
-    """Build the Forkcast page URL; Forkcast zero-pads call numbers to 3 digits."""
-    return f"{FORKCAST_CALLS_URL}/{get_forkcast_type(call_series)}/{number:03d}/"
-
-
 def forkcast_link_pattern(call_series: str, number: int) -> re.Pattern:
     """Match a link to this call's Forkcast page, padded or not."""
     forkcast_type = re.escape(get_forkcast_type(call_series))
@@ -112,11 +116,21 @@ def page_is_live(url: str) -> bool:
     return response.status_code == 200
 
 
-def already_linked(issue, pattern: re.Pattern) -> bool:
-    """Whether the issue body or any comment already links to the page."""
+def is_resource_comment(comment) -> bool:
+    """Whether this is the bot's "Protocol Call Resources" comment."""
+    bot_username = os.getenv("GITHUB_BOT_USERNAME", "github-actions")
+    login = (getattr(getattr(comment, "user", None), "login", "") or "").lower()
+    return (
+        login in (bot_username.lower(), "github-actions[bot]")
+        and RESOURCE_COMMENT_MARKER in (comment.body or "")
+    )
+
+
+def already_linked(issue, comments: list, pattern: re.Pattern) -> bool:
+    """Whether the issue body or any of the given comments links to the page."""
     if pattern.search(issue.body or ""):
         return True
-    return any(pattern.search(comment.body or "") for comment in issue.get_comments())
+    return any(pattern.search(comment.body or "") for comment in comments)
 
 
 def find_next_occurrence(series_data: dict, occurrence: dict) -> dict | None:
@@ -144,42 +158,60 @@ def build_comment(url: str, repo_name: str, next_occurrence: dict | None) -> str
 
 
 def process_occurrence(repo, repo_name: str, call_series: str, series_data: dict, occurrence: dict,
-                       dry_run: bool = False) -> bool:
+                       dry_run: bool = False) -> str | None:
     """
-    Post the Forkcast link for one occurrence if its page is live.
+    Link one occurrence's issue to its Forkcast page if the page is live.
 
-    Returns True when the occurrence is settled (linked by us or by someone
-    else) and should not be checked again.
+    Returns the page URL once the issue is linked and should not be checked
+    again, otherwise None.
     """
     issue_number = occurrence["issue_number"]
     number = get_occurrence_call_number(occurrence)
     if number is None:
-        return False
+        return None
     if not has_summary(call_series, occurrence, number):
         print(f"[INFO] #{issue_number} ({call_series} {number}): no summary yet")
-        return False
+        return None
 
     url = forkcast_call_url(call_series, number)
     if not page_is_live(url):
         print(f"[INFO] #{issue_number} ({call_series} {number}): {url} is not live yet")
-        return False
+        return None
 
     issue = repo.get_issue(issue_number)
-    if already_linked(issue, forkcast_link_pattern(call_series, number)):
-        print(f"[INFO] #{issue_number} ({call_series} {number}): already links to Forkcast")
-        return True
+    pattern = forkcast_link_pattern(call_series, number)
+    comments = list(issue.get_comments())
+    label = f"#{issue_number} ({call_series} {number})"
 
-    comment = build_comment(url, repo_name, find_next_occurrence(series_data, occurrence))
-    if dry_run:
-        print(f"[DRY RUN] Would comment on #{issue_number}:\n{comment}")
-        return False
-    issue.create_comment(comment)
-    print(f"[INFO] #{issue_number} ({call_series} {number}): posted {url}")
-    return True
+    # Add the link to the bot's resources comment
+    resource_comment = next((c for c in comments if is_resource_comment(c)), None)
+    if resource_comment is None:
+        print(f"[INFO] {label}: no resources comment to update")
+    elif pattern.search(resource_comment.body or ""):
+        print(f"[INFO] {label}: resources comment already links to Forkcast")
+    elif dry_run:
+        print(f"[DRY RUN] {label}: would add to the resources comment: {render_resource_comment_line(url)}")
+    else:
+        resource_comment.edit(f"{resource_comment.body.rstrip()}\n{render_resource_comment_line(url)}")
+        print(f"[INFO] {label}: added {url} to the resources comment")
+
+    # Post a new comment, unless the issue links to the page somewhere else
+    other_comments = [c for c in comments if c is not resource_comment]
+    if already_linked(issue, other_comments, pattern):
+        print(f"[INFO] {label}: body or another comment already links to Forkcast")
+    else:
+        comment = build_comment(url, repo_name, find_next_occurrence(series_data, occurrence))
+        if dry_run:
+            print(f"[DRY RUN] {label}: would comment:\n{comment}")
+        else:
+            issue.create_comment(comment)
+            print(f"[INFO] {label}: posted {url}")
+
+    return None if dry_run else url
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Post Forkcast links on recently held call issues")
+    parser = argparse.ArgumentParser(description="Link recently held call issues to their Forkcast page")
     parser.add_argument("--dry-run", action="store_true", help="Print what would be posted without posting")
     parser.add_argument("--max-age-days", type=int, default=MAX_AGE_DAYS,
                         help=f"Stop retrying this many days after the call (default: {MAX_AGE_DAYS})")
@@ -203,12 +235,12 @@ def main():
             if not is_candidate(occurrence, now, args.max_age_days):
                 continue
             try:
-                settled = process_occurrence(repo, repo_name, call_series, series_data, occurrence, args.dry_run)
+                url = process_occurrence(repo, repo_name, call_series, series_data, occurrence, args.dry_run)
             except Exception as e:
                 print(f"[ERROR] Failed to process issue #{occurrence.get('issue_number')}: {e}")
                 continue
-            if settled and not args.dry_run:
-                occurrence[POSTED_FLAG] = True
+            if url:
+                occurrence[FORKCAST_URL_KEY] = url
                 changed = True
 
     if changed:
