@@ -1,0 +1,1898 @@
+WEBVTT
+
+1
+00:06:18.490 --> 00:06:19.789
+Jihoon: Hello, everyone!
+
+2
+00:06:20.580 --> 00:06:23.220
+Jihoon: Here we can get started.
+
+3
+00:06:23.440 --> 00:06:26.219
+Jihoon: Welcome to FOCIL Breakout 48.
+
+4
+00:06:27.210 --> 00:06:34.550
+Jihoon: We have several agenda items today. We can start with the issue with 7934.
+
+5
+00:06:34.830 --> 00:06:39.490
+Jihoon: We already have a PR to 7805 that addresses this.
+
+6
+00:06:45.150 --> 00:06:50.899
+Jihoon: We can quickly touch on that issue, and then move on to the next item. Tomar, do you want to give us an intro?
+
+7
+00:06:53.680 --> 00:06:58.369
+soispoke: Wait, I think you broke up for me. What did you… what did you mean?
+
+8
+00:06:58.370 --> 00:07:06.499
+Jihoon: Yeah, it's about… 78… sorry, 7934, the size check thing.
+
+9
+00:07:07.820 --> 00:07:08.680
+soispoke: Yes.
+
+10
+00:07:08.940 --> 00:07:16.660
+soispoke: I mean, yeah, I think we discussed this quite a bit over Discord, and it seems like there is a fix.
+
+11
+00:07:17.120 --> 00:07:22.530
+soispoke: I think everyone agrees that it will be…
+
+12
+00:07:22.760 --> 00:07:27.189
+soispoke: I guess, made more elegant, or better with the…
+
+13
+00:07:27.670 --> 00:07:32.059
+soispoke: with, the other EIP that I forget the name now?
+
+14
+00:07:32.630 --> 00:07:34.770
+soispoke: Which is it? Sorry.
+
+15
+00:07:37.400 --> 00:07:40.770
+soispoke: Mmm… Yeah, 8279.
+
+16
+00:07:41.110 --> 00:07:44.470
+soispoke: But in any case, I feel like,
+
+17
+00:07:46.030 --> 00:07:52.479
+soispoke: It was, you know, about, sort of, like, the, fixing the issue where you have,
+
+18
+00:07:52.720 --> 00:08:04.930
+soispoke: a size discrepancy, and you basically need… I mean, the fix is basically to need what you… to add what you do with gas to the… the transaction, like the IL,
+
+19
+00:08:05.250 --> 00:08:06.070
+soispoke: dies.
+
+20
+00:08:06.630 --> 00:08:12.729
+soispoke: And, yeah, I don't know. Like, we made a push for it. I think we discussed it a bit with Tony.
+
+21
+00:08:13.260 --> 00:08:16.709
+soispoke: I don't know what Pawel… Pawel thinks,
+
+22
+00:08:17.380 --> 00:08:19.869
+soispoke: I think the consensus is that the fix works.
+
+23
+00:08:19.980 --> 00:08:21.789
+soispoke: It's not like…
+
+24
+00:08:22.050 --> 00:08:26.490
+soispoke: the most elegant one, but also, like, I don't… I don't know if we could find, like, a…
+
+25
+00:08:27.330 --> 00:08:30.999
+soispoke: a better or more elegant solution to it, to be honest.
+
+26
+00:08:31.130 --> 00:08:37.310
+soispoke: And… until we… have decided what we do with that, other EIP.
+
+27
+00:08:37.690 --> 00:08:42.729
+soispoke: I think we should include that fix, because I also think…
+
+28
+00:08:42.870 --> 00:09:01.300
+soispoke: even if we had, like, 8279 as another EIP, we would still need something like this. So, yeah, to me, those are, like, complementary, and if we could get, like, some more eyes on it, before we merge, because I think, so far, only Tony.
+
+29
+00:09:01.510 --> 00:09:07.039
+soispoke: Joshim… Joram, Jihoon…
+
+30
+00:09:07.190 --> 00:09:11.869
+soispoke: And I have looked at it, it would be nice.
+
+31
+00:09:12.300 --> 00:09:17.860
+soispoke: But if it, you know, looks good to everyone, we can maybe go ahead and… And Miljitsu.
+
+32
+00:09:21.350 --> 00:09:29.720
+Jihoon: Yep, SFTLDR, the changes… it doesn't change on the CL, but the EL, we're gonna have a…
+
+33
+00:09:30.160 --> 00:09:37.200
+Jihoon: additional check for any missing IL transaction to see if if…
+
+34
+00:09:37.540 --> 00:09:43.920
+Jihoon: adding that missing IL transaction doesn't make the payload go over the size limit.
+
+35
+00:09:44.170 --> 00:09:45.749
+Jihoon: on EL NCL.
+
+36
+00:09:46.710 --> 00:09:58.849
+Jihoon: So, yeah, that was the gist. TLDR, I believe. And please review this EIP, that I linked in the chat. It's a PR number…
+
+37
+00:09:59.770 --> 00:10:05.360
+Jihoon: 127… 23… Yeah.
+
+38
+00:10:05.980 --> 00:10:08.840
+Jihoon: Before we move to the next item.
+
+39
+00:10:09.030 --> 00:10:09.390
+soispoke: I'm.
+
+40
+00:10:09.390 --> 00:10:09.840
+Jihoon: have any…
+
+41
+00:10:09.840 --> 00:10:18.090
+soispoke: So just what, I think, I think he's in the call. You have, have you looked at the PR level, and do you think that makes sense?
+
+42
+00:10:18.330 --> 00:10:22.560
+Paweł Bylica: I… I… I didn't check the details, but I'm…
+
+43
+00:10:22.870 --> 00:10:30.679
+Paweł Bylica: To my understanding, it tries to, like, Estimate the… the size,
+
+44
+00:10:32.540 --> 00:10:37.390
+Paweł Bylica: So it estimates lower… lower limits that actually it's possible, right? That's…
+
+45
+00:10:38.090 --> 00:10:38.600
+soispoke: Yeah.
+
+46
+00:10:38.600 --> 00:10:41.520
+Paweł Bylica: Or… or it tries to, like, guess it's perfect.
+
+47
+00:10:43.740 --> 00:10:49.200
+soispoke: No, you have, like, a tiny… it's a… it's a tiny bit conservative, but it estimates.
+
+48
+00:10:49.200 --> 00:10:51.489
+Paweł Bylica: Yeah, yeah, yeah, that's… that's what I…
+
+49
+00:10:52.290 --> 00:10:55.940
+Paweł Bylica: I think it's fine, I… I'm not happy about all of this.
+
+50
+00:10:57.620 --> 00:11:06.739
+Paweł Bylica: interconnections between different things yeah, because, like, I think…
+
+51
+00:11:07.020 --> 00:11:13.689
+Paweł Bylica: the main problem is not in phospholates in this, like, block size limit EIP.
+
+52
+00:11:13.690 --> 00:11:14.250
+soispoke: Yeah.
+
+53
+00:11:14.810 --> 00:11:23.430
+Paweł Bylica: Which is kind of… It was placed on… in the wrong… yeah, the check is kind of… Strange, and…
+
+54
+00:11:23.960 --> 00:11:34.639
+Paweł Bylica: it looks like, like, in isolation, it looks nice, but, but, like, then it hits you with anything like mempool and other stuff.
+
+55
+00:11:34.740 --> 00:11:36.850
+Paweł Bylica: I would prefer to fix this one.
+
+56
+00:11:37.110 --> 00:11:42.540
+Paweł Bylica: I know that Tony is working on, like, even more than just fixing this, but
+
+57
+00:11:43.570 --> 00:11:47.179
+Paweł Bylica: I think, for now, I… I think it's fine.
+
+58
+00:11:49.290 --> 00:11:55.100
+soispoke: Right, yeah, thanks. I agree, we should work on a better, sort of, like, cleaner fix overall.
+
+59
+00:11:58.820 --> 00:12:00.850
+Jihoon: Is it correct to understand that
+
+60
+00:12:01.240 --> 00:12:11.030
+Jihoon: We would… we want to have this kind of, you know, a stopgas solution for the time being, but once we have a proper fix, we would remove it from a 7805.
+
+61
+00:12:13.230 --> 00:12:19.410
+soispoke: Not entirely. I think you still need some of the checks, in place.
+
+62
+00:12:19.750 --> 00:12:21.719
+soispoke: It's more than…
+
+63
+00:12:21.920 --> 00:12:30.090
+soispoke: Well, it depends on what the fix is, I guess, but, like, if the fix is what was proposed for, 8279, then you…
+
+64
+00:12:30.490 --> 00:12:37.159
+soispoke: It makes the whole thing way cleaner, and, like, the check is actually just, like, way easier to do.
+
+65
+00:12:37.290 --> 00:12:40.599
+soispoke: But you still need to add the check.
+
+66
+00:12:43.080 --> 00:12:44.379
+Jihoon: I see.
+
+67
+00:12:44.850 --> 00:12:48.930
+Paweł Bylica: But this will be the transaction validation track, right? So it's…
+
+68
+00:12:49.910 --> 00:12:59.510
+Paweł Bylica: So you basically… you will inherit the check from the other part of the system. It's not like… it won't be FOCIL-specific, it would be…
+
+69
+00:13:00.460 --> 00:13:04.010
+Paweł Bylica: The part of transaction validation procedure.
+
+70
+00:13:04.010 --> 00:13:14.879
+soispoke: Exactly. And so it's… basically, it's made cleaner on the sort of, like, transaction validation validation side, and so FOCIL can just reuse it, to… to…
+
+71
+00:13:15.310 --> 00:13:19.670
+soispoke: Yeah, so it's way cleaner, but but basically it's, you're still.
+
+72
+00:13:19.670 --> 00:13:20.479
+Paweł Bylica: Yeah, to have Nexus.
+
+73
+00:13:20.480 --> 00:13:21.500
+soispoke: Break and Postal, basically.
+
+74
+00:13:22.540 --> 00:13:31.400
+Paweł Bylica: Yeah, that's one of my other complaints about FOCIL, is that it tries to define what the valid transaction is. I would rather try to
+
+75
+00:13:31.600 --> 00:13:36.810
+Paweł Bylica: Like, reference the proper validation, which is… exists somewhere else.
+
+76
+00:13:37.200 --> 00:13:41.989
+Paweł Bylica: But that's, like, that's only, like, the spec stylistic issue.
+
+77
+00:13:43.220 --> 00:13:44.260
+soispoke: Right, yeah.
+
+78
+00:13:48.700 --> 00:13:54.449
+soispoke: I think the… yeah. I mean, you can do most of it, it's more that…
+
+79
+00:13:55.290 --> 00:14:02.290
+soispoke: you add a different kind of check for Full Soul, which is, like…
+
+80
+00:14:02.790 --> 00:14:16.059
+soispoke: Yeah, I mean, I think we need to… I mean, it's still separate, like, the sort of, like, validation of a transaction is mostly reused, I would say. It's more than for, you know, whether you vote for the block or not.
+
+81
+00:14:16.280 --> 00:14:20.679
+soispoke: Does it satisfy some checks, which is completely different, but
+
+82
+00:14:20.880 --> 00:14:26.619
+soispoke: But I think, for the most part, FOCIL tries to reuse, like, what we mean by transaction validity, because…
+
+83
+00:14:26.740 --> 00:14:30.680
+soispoke: Especially when it includes, like, transactions in inclusion lists, like…
+
+84
+00:14:31.140 --> 00:14:42.399
+soispoke: FOCIL doesn't make the check themselves, like, those transactions are already sort of, like, accepted in the mempool because they are considered valid, and then they can sort of, like, go in IELTS, but
+
+85
+00:14:43.140 --> 00:14:48.410
+soispoke: But you need to add some more conditions, just because…
+
+86
+00:14:48.630 --> 00:14:53.289
+soispoke: Yeah, the IL has a certain size, and you can't just, like, include anything, but…
+
+87
+00:15:01.560 --> 00:15:10.420
+Jihoon: But this 80 to 79 is currently CFI for Hegota, so if this gets in in Agora, then…
+
+88
+00:15:10.900 --> 00:15:16.439
+Jihoon: Can we just, you know, use this transaction validation check instead of this size check?
+
+89
+00:15:18.620 --> 00:15:21.250
+soispoke: Yeah, the whole thing is made simpler, basically.
+
+90
+00:15:21.570 --> 00:15:23.400
+Jihoon: Hmm. I see. Thank you.
+
+91
+00:15:27.960 --> 00:15:30.220
+Jihoon: Does anyone have any questions or comments?
+
+92
+00:15:47.230 --> 00:15:49.789
+Jihoon: Seems like we're good with this issue.
+
+93
+00:15:49.950 --> 00:15:56.719
+Jihoon: Nonetheless, please review the EIP if you have some time. The next item is FOCIL and Frame StepNet.
+
+94
+00:15:57.000 --> 00:16:00.869
+Jihoon: Since we have a tight deadline for this effort.
+
+95
+00:16:00.990 --> 00:16:09.270
+Jihoon: I think we can use this meeting to sync up on a rough timeline for DevNets and align on the expected outcome.
+
+96
+00:16:12.650 --> 00:16:17.740
+Jihoon: As far as I know, we are using these PRs for our DevNets.
+
+97
+00:16:18.250 --> 00:16:25.479
+Jihoon: And we already have some client teams working on this, so does anyone want to give us any updates?
+
+98
+00:16:27.710 --> 00:16:33.730
+soispoke: Maybe, can I frame what we… maybe where we want to get to, and what we…
+
+99
+00:16:34.300 --> 00:16:41.169
+soispoke: are trying to achieve. I think, for me at least, I'll just share, like, personally what I think would be nice.
+
+100
+00:16:41.420 --> 00:16:48.079
+soispoke: As people are, like, trying to make decisions on… on FOCIL and… And what to do,
+
+101
+00:16:48.240 --> 00:16:52.550
+soispoke: I think there are, like, a couple of things we can try and show.
+
+102
+00:16:52.860 --> 00:17:05.130
+soispoke: I think one of the first things we can try to do is, like, show that we can work in parallel, and that, you know, Ethereum is not bottlenecked by just a few people, and we can have, like, different efforts going on.
+
+103
+00:17:05.280 --> 00:17:14.700
+soispoke: So, so far, I don't think, for example, like, the effort we've been working on, with, like, the, the sort of, like, people working on EIP-7701 frames, like, has been sort of, like.
+
+104
+00:17:15.050 --> 00:17:24.530
+soispoke: a huge burden on PQ, at all. Like, a lot of people working on PQ, like, don't even really know about, the effort on FOCIL and frames, so…
+
+105
+00:17:24.839 --> 00:17:33.980
+soispoke: I think trying to show that we can work in parallel is an important part of what we want to do. And then, on the technical side, I think
+
+106
+00:17:34.370 --> 00:17:40.860
+soispoke: you know, I really like the idea of Daniil, which basically says, you know, we ship
+
+107
+00:17:41.120 --> 00:17:59.140
+soispoke: for, like, you know, in my presentation during ACD, I had, like, minimal, like, V0 FOCIL, which was, FOCIL just for, like, regular legacy transactions, but not frames, and then for stolen frames. And I think, like, a really nice middle ground is basically for stolen frames, but just for self-paid frames, because
+
+108
+00:17:59.350 --> 00:18:18.100
+soispoke: what you get, like, there are tons of invalidation attacks you have to deal with, and they are, like, they're fine, they can be dealt with, but there are… there is a lot of complexity in dealing with, like, you know, shared paymasters and, like, the builders actually invalidating a bunch of transactions and stuff like that, and so…
+
+109
+00:18:18.390 --> 00:18:24.259
+soispoke: If you, you know, only allow self-pilled frames to get into FOCIL, you get rid of it.
+
+110
+00:18:24.380 --> 00:18:27.220
+soispoke: You get rid of a ton of…
+
+111
+00:18:27.490 --> 00:18:45.440
+soispoke: of different scenarios that introduce a bit of complexity, so I think, like, a very nice milestone and objective will be to have FOCIL and self-paid frames, and that's… for those who haven't been, like, following too closely, that's basically what we've been working on so far.
+
+112
+00:18:45.710 --> 00:19:00.940
+soispoke: And I think one of the goals should be to have a DevNet with, quite a lot of clients, I guess as much as… as many as possible, with self-paid frames, so we can get confidence that the complexity is,
+
+113
+00:19:01.060 --> 00:19:16.149
+soispoke: is relatively limited and contained, and, you know, we can get it to somewhere stable, and I think that will give me, at least, and hopefully, like, other people, a lot of confidence in the fact that FOCIL can be, sort of, like, stabilized and made,
+
+114
+00:19:16.400 --> 00:19:24.789
+soispoke: and not sort of, like, delay, shipping frames, too much, which I think plays an important part in
+
+115
+00:19:24.940 --> 00:19:32.060
+soispoke: Whether people will want to go ahead and still support FOCIL, or decide to get rid of it.
+
+116
+00:19:35.670 --> 00:19:46.710
+Jihoon: Awesome. Do we already have, like, working EIP on this effort? I just linked two EIP PRs, it's one of these, it's…
+
+117
+00:19:47.650 --> 00:19:49.980
+Jihoon: About the self-paid frames?
+
+118
+00:19:50.150 --> 00:19:53.979
+Jihoon: Or… Is it still work in progress?
+
+119
+00:19:56.940 --> 00:20:02.260
+soispoke: So I think the idea… is to take what Marc
+
+120
+00:20:02.560 --> 00:20:08.449
+soispoke: did, and tried to, like, introduce, you know, Profile 2 in FOCIL, but…
+
+121
+00:20:09.190 --> 00:20:17.660
+soispoke: Ideally, we could try and make it part of 7805, if we can reduce it by a ton.
+
+122
+00:20:18.070 --> 00:20:34.219
+soispoke: in terms of just, like, pure length. I think if we can manage to, you know, in one, you know, section that can be a bit big, but, like, seal one section of the EIP, like, actually specify what, we need, and what we mean exactly by four swollen frames, and how they should interact, and…
+
+123
+00:20:34.220 --> 00:20:39.400
+soispoke: you know, starting with FOCIL and self-played frames, I think it would be very nice.
+
+124
+00:20:39.420 --> 00:20:43.540
+soispoke: If we can't do it, because it's just, like, there are, like, just, like, too many…
+
+125
+00:20:43.610 --> 00:20:53.319
+soispoke: things, or, like, there is just, like, too many stuff to put in, and it doesn't fit, like, a section in the EIP, then we can consider, like, adding, like, another EIP, or…
+
+126
+00:20:54.540 --> 00:21:04.040
+soispoke: or something else, but, like, I really think we should hopefully try to make it fit into a section, and that way they would all be sort of, like, cleaner and contained.
+
+127
+00:21:07.370 --> 00:21:24.580
+Jihoon: Awesome. I have a dumb question. How do we go about finding the minimal rules for profile to be included in 7805? Do we iterate by running DevNets and trying to find, like, what are the proper rules?
+
+128
+00:21:27.350 --> 00:21:33.719
+soispoke: But I think you can start with the more complex stuff, that were written in,
+
+129
+00:21:33.880 --> 00:21:39.839
+soispoke: in my original EIP, and then in Marc's PR, and you can basically…
+
+130
+00:21:40.180 --> 00:21:43.159
+soispoke: Take out all the stuff that's not needed.
+
+131
+00:21:44.470 --> 00:21:57.610
+soispoke: And see where it gets us. I feel like in the EIP I was written, like, which was, like, a new writing, like, which was an informational EIP, you know, I took my time, and sometimes had, like, long sections, and…
+
+132
+00:21:57.770 --> 00:22:00.809
+soispoke: to, like, really explain what I meant, and it was, like, a bit of a…
+
+133
+00:22:01.480 --> 00:22:04.010
+soispoke: It was a bit too long, basically.
+
+134
+00:22:04.230 --> 00:22:06.119
+soispoke: So I think it's…
+
+135
+00:22:06.290 --> 00:22:17.269
+soispoke: Trying to start from there and reduce it so we really get to the core of what we need for FOCIL end frames, and for FOCIL insert bed frames, so…
+
+136
+00:22:18.620 --> 00:22:20.859
+soispoke: So hopefully we can just, like, do it like this.
+
+137
+00:22:23.360 --> 00:22:29.680
+Jihoon: I see. Yeah, it makes sense. Do we have, like, test cases for this?
+
+138
+00:22:30.020 --> 00:22:32.820
+Jihoon: Puzzle and frames interaction, or let's say that we've…
+
+139
+00:22:34.250 --> 00:22:37.689
+Jihoon: Let's say that we find some…
+
+140
+00:22:37.810 --> 00:22:41.750
+Jihoon: core part of this, self-paid frame, and…
+
+141
+00:22:41.890 --> 00:22:57.469
+Jihoon: profile tool or whatever. How do we know that this is correct? Like, can we run, like, some test cases against this, so that once it passes all, then we can say that, oh, this is the right core of the interaction?
+
+142
+00:22:58.230 --> 00:23:07.310
+soispoke: Yeah, so I think one nice thing is, like, the… sort of, like, if you just allow self-paid frames, then, you know, most of the…
+
+143
+00:23:08.350 --> 00:23:12.890
+soispoke: There is an argument for… for not even…
+
+144
+00:23:13.080 --> 00:23:21.289
+soispoke: Like, for the checks being extremely close to what we used to have for regular transactions. Because since you get rid of, like, all the sort of, like, invalidation.
+
+145
+00:23:21.600 --> 00:23:28.759
+soispoke: mass invalidation attacks and, like, all the sort of, like, complexity that is basically due to shared paymasters, you can…
+
+146
+00:23:30.940 --> 00:23:46.500
+soispoke: almost, reduce it to just, like, you know, validly, like, the sort of, like, checks you will do for a regular transaction, I think. So… except for, like, some cases where you… you still want to have, like, for example.
+
+147
+00:23:46.640 --> 00:23:53.129
+soispoke: You know, a given… Account, send multiple frames that are all self-paid.
+
+148
+00:23:53.240 --> 00:23:58.509
+soispoke: And that can invalidate each other, but, like, those are, like, way simpler.
+
+149
+00:23:58.700 --> 00:24:04.289
+soispoke: Then, sort of, like, trying to figure out how a builder could, like, invalidate a bunch of frames and…
+
+150
+00:24:04.400 --> 00:24:07.540
+soispoke: And sort of, like, play, play, play games, so…
+
+151
+00:24:07.710 --> 00:24:18.739
+soispoke: I think, yeah, we should add test cases and test for it, of course, but, like, I think just, like, the sheer complexity goes down by a ton if we start there.
+
+152
+00:24:21.520 --> 00:24:23.770
+Jihoon: I see. Yeah, thanks for explaining.
+
+153
+00:24:29.130 --> 00:24:33.030
+soispoke: So I think, yeah, I mean, again, like, if we can get to a very…
+
+154
+00:24:33.170 --> 00:24:43.310
+soispoke: clean section in the EIP, and a stable DevNet that wouldn't really change even if frames actually had to change.
+
+155
+00:24:43.600 --> 00:24:58.370
+soispoke: and that would have, like, the sort of, like, minimal complexity we could get while still sort of, like, allowing, some frames, which are, like, self-paid frames, to be included in FOCIL, then I think that would be, like, a great step towards…
+
+156
+00:24:58.480 --> 00:24:59.920
+soispoke: more confidence.
+
+157
+00:25:00.260 --> 00:25:19.369
+soispoke: But I think, like, the… it's very valuable anyways to go through that process, see that we can work in parallel to the PQ effort, and see whether the complexity is completely manageable once we do make some compromises, like only accepting self-paid frames.
+
+158
+00:25:19.530 --> 00:25:22.319
+soispoke: So yeah, that's the reason.
+
+159
+00:25:22.940 --> 00:25:28.830
+soispoke: I would like to see, sort of, like, a sprint towards it, to… to really… you know.
+
+160
+00:25:29.090 --> 00:25:33.660
+soispoke: Evaluate how, how feasible, all of this is.
+
+161
+00:25:33.770 --> 00:25:42.820
+soispoke: see where we get, and then, I think, hopefully just, like, share our results and inform, like, the decision we can make on ACD,
+
+162
+00:25:42.940 --> 00:25:47.329
+soispoke: Unlike… I mean, by we, I mean, like, everyone and all callers.
+
+163
+00:25:48.810 --> 00:25:58.640
+Jihoon: I see. But we still… need to execute these self-paid frame transactions for validation, right?
+
+164
+00:25:59.910 --> 00:26:01.269
+Jihoon: And you're me singer.
+
+165
+00:26:02.180 --> 00:26:10.530
+Jihoon: Do we have to still execute this missing… Self-paid frame transactions in IELTS.
+
+166
+00:26:16.660 --> 00:26:17.570
+soispoke: Yes, yes.
+
+167
+00:26:17.970 --> 00:26:19.060
+soispoke: I mean…
+
+168
+00:26:19.390 --> 00:26:31.819
+soispoke: Yeah, it's… what it… what it really simplifies is, like, you know, like, FOCIL attacks, where… where, like, a builder will take advantage of, like, another, like, those are gone, and…
+
+169
+00:26:32.030 --> 00:26:41.440
+soispoke: a bunch of, like, different, I mean, I had a… I had a write-up, when I was writing about, like, hidden uncons and all the sort of, like, invalidation attacks you could…
+
+170
+00:26:41.700 --> 00:26:45.170
+soispoke: go through, when I was also writing Matcha.
+
+171
+00:26:45.430 --> 00:26:51.140
+soispoke: I think, like, all these things are basically completely resolved by the fact that
+
+172
+00:26:51.470 --> 00:26:56.240
+soispoke: You don't allow, like, a shared paymaster that could be a builder, that could be anything else.
+
+173
+00:26:56.380 --> 00:27:06.299
+soispoke: To invalidate a bunch of transactions. But the rest, like, it's still a frame, so you still have to, like, execute the… the verify frame before you
+
+174
+00:27:06.500 --> 00:27:10.710
+soispoke: You know, you make sure, like, to evaluate whether the transaction is valid or not.
+
+175
+00:27:11.790 --> 00:27:14.750
+Jihoon: I said, then maybe we also need to benchmark some.
+
+176
+00:27:15.390 --> 00:27:16.270
+Jihoon: you know.
+
+177
+00:27:16.710 --> 00:27:25.110
+Jihoon: How long does it take to, you know, validate this all missing IL frame transactions? At the end of this effort.
+
+178
+00:27:25.560 --> 00:27:32.560
+Jihoon: I guess this is not a super urgent question to answer, but, I wonder…
+
+179
+00:27:33.490 --> 00:27:42.459
+Jihoon: Let's say we ship these self-paid frame transactions, in ILs, in Hegota, then…
+
+180
+00:27:43.280 --> 00:27:46.199
+Jihoon: Do we have any rough plan for…
+
+181
+00:27:46.770 --> 00:27:51.740
+Jihoon: enlarging the scope of frame transactions in IELT in the future?
+
+182
+00:27:53.490 --> 00:27:55.340
+soispoke: Yeah, I think we should, but…
+
+183
+00:27:55.740 --> 00:28:00.530
+soispoke: it's… again, I think the trade-offs are more, like, what is the priority right now.
+
+184
+00:28:00.830 --> 00:28:04.880
+soispoke: I think a very good first step for FOL will be to allow
+
+185
+00:28:05.370 --> 00:28:22.040
+soispoke: PQ transactions to get, to take advantage of the FOCIL guarantees, and that's… that works for… that works for self-paid frames, right? Like, as long as you pay for your own transaction, then it's a… if it's a PQ one, you can actually get into FOCIL.
+
+186
+00:28:22.230 --> 00:28:27.560
+soispoke: So I think… that's, in a lot of ways, sort of, like, prioritizing PQ transactions, in a way.
+
+187
+00:28:27.700 --> 00:28:32.200
+soispoke: Whereas, like, other use cases that are also very important but not PQ,
+
+188
+00:28:32.370 --> 00:28:41.830
+soispoke: Including, you know, some of the IDs we had for privacy pools, those would,
+
+189
+00:28:42.210 --> 00:28:49.270
+soispoke: Since, like, in those cases, like, the… you basically use the pool as the sender of your transaction, of your frame.
+
+190
+00:28:49.400 --> 00:28:52.290
+soispoke: Those would not…
+
+191
+00:28:52.500 --> 00:29:00.309
+soispoke: have the full sold guarantees if we just go for self-fade frames. So, it's a bunch of trade-offs, but, like, ultimately, I think
+
+192
+00:29:00.680 --> 00:29:06.299
+soispoke: You know, the goal is to extend, like, FOCIL guarantees to more frames in the future.
+
+193
+00:29:06.790 --> 00:29:12.290
+soispoke: My… my feeling is, like, people will be a lot more comfortable if we went with, like, the…
+
+194
+00:29:12.530 --> 00:29:17.149
+soispoke: minimal, sort of, like, cleaner design that also allows PQ transactions to get in.
+
+195
+00:29:17.400 --> 00:29:23.219
+soispoke: As a start, and then expand when we are, like, more comfortable, sort of, like, making…
+
+196
+00:29:23.420 --> 00:29:25.920
+soispoke: We have made progress towards PQ,
+
+197
+00:29:26.110 --> 00:29:29.949
+soispoke: And it's less of an emergency to sort of, like, transition.
+
+198
+00:29:30.160 --> 00:29:35.769
+soispoke: But of course, like, the plan will be in the future, I think generally to just
+
+199
+00:29:36.080 --> 00:29:39.089
+soispoke: Allow FOCIL guarantees for more transactions.
+
+200
+00:29:40.840 --> 00:29:45.510
+soispoke: As long as we can sort of, like, benchmark and make sure it doesn't sort of, like, affect the network.
+
+201
+00:29:47.800 --> 00:29:52.429
+Jihoon: I see. Yeah, in terms of FOCIL, it's, primitive.
+
+202
+00:29:52.550 --> 00:29:56.259
+Jihoon: It… it makes it natural for…
+
+203
+00:29:56.680 --> 00:30:01.919
+Jihoon: an IL to get involved in the future, as we have more PQ features.
+
+204
+00:30:03.690 --> 00:30:11.590
+Jihoon: So, yeah, that's all from me. Does anyone have any questions or thoughts on this?
+
+205
+00:30:15.910 --> 00:30:20.720
+Daniil Ankushin | Nethermind: Yeah, I would like to add maybe that, I started some work
+
+206
+00:30:20.900 --> 00:30:30.690
+Daniil Ankushin | Nethermind: Trying to resolve, trying to add, sponsored transactions into inclusion lists, by setting the…
+
+207
+00:30:31.990 --> 00:30:40.780
+Daniil Ankushin | Nethermind: optional, payment tickets for the Canonical Paymaster. Let me actually share the… Pr, so…
+
+208
+00:30:41.160 --> 00:30:48.050
+Daniil Ankushin | Nethermind: This simple idea should allow us to, use sponsored transactions in inclusion lists.
+
+209
+00:30:48.440 --> 00:30:51.229
+Daniil Ankushin | Nethermind: But yeah, it's, again, for future.
+
+210
+00:30:51.580 --> 00:30:55.649
+Daniil Ankushin | Nethermind: But yeah, feel free to put some feedback on it.
+
+211
+00:31:00.060 --> 00:31:05.849
+soispoke: Thanks, thanks. Yeah, I will look at the PR, I haven't really looked at it, but I feel like the natural…
+
+212
+00:31:06.590 --> 00:31:22.270
+soispoke: evolution for stolen frames will be to start for self… like, start very easy, very simple, just, like, but also restricted with self-paid frames. Then, allow sponsor transactions with canonical Paymasters, because we know, you know, what they do, and…
+
+213
+00:31:22.450 --> 00:31:27.999
+soispoke: Those are, like, by definition, canonical, and then transition to potentially allowing, you know.
+
+214
+00:31:28.130 --> 00:31:47.419
+soispoke: sponsor transactions by any sort of, like, third party, which will be a lot less enshrined, in a way, than… than canonical Paymasters, but, and more flexible, but also comes with, like, a lot of, like, yeah, a lot of these sort of, like, invalidation attacks we need to deal with, and designs like… like Matcha.
+
+215
+00:31:47.510 --> 00:31:51.690
+soispoke: So, yeah, I feel like Canonical Paymasters are definitely the…
+
+216
+00:31:51.850 --> 00:31:55.740
+soispoke: Sort of, like, natural next step, after self-pay frames.
+
+217
+00:32:11.500 --> 00:32:17.050
+Jihoon: Awesome. Do we have any other updates from… Different client names.
+
+218
+00:32:31.760 --> 00:32:34.860
+soispoke: There was quite a bit of updates, right?
+
+219
+00:32:34.860 --> 00:32:41.730
+Mehdi Aouadi: I can give a quick update for Teku. Actually, I created a FOCIL Frame DevNet Zero branch.
+
+220
+00:32:42.110 --> 00:32:56.180
+Mehdi Aouadi: And, just before the call, I started running some local cryptosys interops with Nethermind. I still need to have a look, a deeper look at it. It looks pretty stable.
+
+221
+00:32:57.270 --> 00:33:04.800
+Mehdi Aouadi: But I need to have a deeper look, and I approached to publish a Docker image so other people can…
+
+222
+00:33:05.440 --> 00:33:06.589
+Mehdi Aouadi: Run tests, too.
+
+223
+00:33:07.300 --> 00:33:11.440
+Mehdi Aouadi: So yeah, it's, it's basically on, on, on top of,
+
+224
+00:33:11.590 --> 00:33:14.610
+Mehdi Aouadi: Spec version Beta 5, the latest one.
+
+225
+00:33:14.920 --> 00:33:26.020
+Mehdi Aouadi: And, for the execution engine, it's using the, the execution EIPIP are,
+
+226
+00:33:26.450 --> 00:33:31.060
+Mehdi Aouadi: 960, if I'm… yeah, it's 960, so, yeah.
+
+227
+00:33:38.940 --> 00:33:40.250
+Jihoon: Awesome. Thank you.
+
+228
+00:33:42.610 --> 00:34:01.620
+Marc: Yeah, on my side, I'm just having a look at some of Tom R's feedback on the spec PRs, and trying to get that addressed. But yeah, generally, I agree with the direction of trying to keep to minimal FOCIL and frames as maybe the best way to get it accepted, but still kind of deliver something, which is…
+
+229
+00:34:01.860 --> 00:34:05.049
+Marc: Still useful and getting…
+
+230
+00:34:05.590 --> 00:34:10.220
+Marc: at least some of FOCIL into the protocol, and we can, like, work from there.
+
+231
+00:34:10.340 --> 00:34:16.439
+Marc: But yeah, that's it for me. I know Daniil's also done some work on our implementation.
+
+232
+00:34:21.469 --> 00:34:23.479
+Jihoon: Cool, thanks for sharing. Fabio?
+
+233
+00:34:24.570 --> 00:34:32.399
+Fabio Di Fabio: Yeah, on Beacon's side, yesterday, we merged our frame and the FOCIL work.
+
+234
+00:34:32.730 --> 00:34:43.729
+Fabio Di Fabio: And today, we basically, should have implemented Everything required, and we…
+
+235
+00:34:43.880 --> 00:34:52.229
+Fabio Di Fabio: But we still need to start testing, so… next step in the today and next day is…
+
+236
+00:34:52.510 --> 00:34:54.579
+Fabio Di Fabio: To integrate with other clients.
+
+237
+00:35:07.520 --> 00:35:08.789
+Jihoon: Awesome, thank you.
+
+238
+00:35:09.660 --> 00:35:15.579
+Jihoon: In the chat, and she shared that Lodestar tried to interrupt with Nethermind, and it worked.
+
+239
+00:35:15.950 --> 00:35:18.470
+Jihoon: And I was trying to interrupt with Teku.
+
+240
+00:35:22.110 --> 00:35:22.870
+Jihoon: Alright.
+
+241
+00:35:27.030 --> 00:35:31.490
+Nico Flaig: What do we wanna showcase on the PQ side?
+
+242
+00:35:31.660 --> 00:35:41.099
+Nico Flaig: Do we just want to show FOCIL with VQ, or, like, the CL part, or do we want to integrate something with the EL already?
+
+243
+00:35:42.080 --> 00:35:43.710
+Jihoon: Good question,
+
+244
+00:35:44.230 --> 00:35:52.760
+Jihoon: So, putting the side aside, I think what we can demonstrate is PQ… sorry, IELTs can include PQ transactions.
+
+245
+00:35:53.020 --> 00:35:54.800
+Jihoon: So…
+
+246
+00:35:55.060 --> 00:36:05.309
+Jihoon: if we can have, transactions with lint signatures, and then if we have them in a CL, and then we can also
+
+247
+00:36:07.730 --> 00:36:19.919
+Jihoon: validate whether… if there is any validly missing IL transactions, so on and so forth. This kind of stuff that I think, this is what we want to achieve down the road.
+
+248
+00:36:20.070 --> 00:36:28.309
+Jihoon: And on the CL side, as we don't know how to build PQ-DC at the moment, if we have
+
+249
+00:36:29.400 --> 00:36:37.830
+Jihoon: If you can run… FOCIL DevNet on top of PQGasper, which is PQ DevNet 1.
+
+250
+00:36:37.840 --> 00:36:56.139
+Jihoon: then, yeah, we can also run some benchmarks to see whether the bandwidth consumption by IELTS is acceptable, or, like, how much is it? We have some back-off napkin math, but yeah, it is always good to run it over Debit and then see how it goes.
+
+251
+00:36:57.660 --> 00:36:58.969
+Jihoon: Yeah, Donna?
+
+252
+00:37:00.660 --> 00:37:04.010
+soispoke: Yeah, I agree with what you say, I just want to…
+
+253
+00:37:04.140 --> 00:37:09.349
+soispoke: Basically, for me, the sort of, like, FOCIL plus self-paid frames is, like.
+
+254
+00:37:09.840 --> 00:37:18.710
+soispoke: you know, one use case that we should definitely include is, like, one transaction with the links signature being
+
+255
+00:37:19.340 --> 00:37:22.280
+soispoke: being included in an IL.
+
+256
+00:37:23.000 --> 00:37:29.049
+soispoke: So that's, for me, that would be the, sort of, like, the most natural path for the EL side.
+
+257
+00:37:29.280 --> 00:37:35.789
+soispoke: Of course, that is, like, if the EL side decides to go with no aggregation for HeGata, but I think at this point, like.
+
+258
+00:37:36.340 --> 00:37:40.769
+soispoke: Yeah, I would be extremely, extremely surprised if, like, people decided to go.
+
+259
+00:37:40.970 --> 00:37:50.280
+soispoke: with aggregation and LINVM on the EL side for Hagota, I just don't really think it's realistic at this point, but let's see.
+
+260
+00:37:50.530 --> 00:38:05.870
+soispoke: But if, you know, if there is no aggregation, then it's pretty straightforward. It's more like, yeah, we take a transaction, it's signed with a zinc signature, and, like, can it go through an IL? I think the answer is, like, you know, as long as the size fits.
+
+261
+00:38:06.910 --> 00:38:14.080
+soispoke: It's gonna be… a very similar case than including any other…
+
+262
+00:38:14.280 --> 00:38:19.060
+soispoke: transaction in it, so I'm not super worried about this, but we should definitely, like, test for it.
+
+263
+00:38:19.260 --> 00:38:22.730
+soispoke: And then… Yeah, on the CL side, I feel like…
+
+264
+00:38:22.860 --> 00:38:26.009
+soispoke: I don't even know what we should do, because…
+
+265
+00:38:26.860 --> 00:38:33.569
+soispoke: I don't actually see… but I'm definitely very curious to see if there are, like, other opinions, but…
+
+266
+00:38:33.890 --> 00:38:36.950
+soispoke: as of right now, I don't see, like, huge interactions.
+
+267
+00:38:37.750 --> 00:38:45.870
+soispoke: between the, like, PQ Gasper or PQ-DC and FOCIL. For me, FOCIL is more about, like.
+
+268
+00:38:46.030 --> 00:38:49.690
+soispoke: Can we pseudo-randomly select some…
+
+269
+00:38:50.190 --> 00:39:01.170
+soispoke: includeers, and I mean, like, the answer is obviously yes. Whatever… yeah, whatever we use to do that, we can definitely do that. And then, can we allocate some bandwidth?
+
+270
+00:39:01.290 --> 00:39:05.939
+soispoke: for IELTS for them to be propagated on the CL.
+
+271
+00:39:06.100 --> 00:39:11.309
+soispoke: And… And, you know, let's say it's like a blob worth of IELTS.
+
+272
+00:39:11.640 --> 00:39:15.130
+soispoke: And if both answers are, like, yes, I think…
+
+273
+00:39:15.740 --> 00:39:23.590
+soispoke: It works, basically, independently of the design we end up choosing for for PQCL.
+
+274
+00:39:24.260 --> 00:39:27.810
+soispoke: Like, I haven't rea- I've been thinking about it a bit, and I haven't really…
+
+275
+00:39:28.570 --> 00:39:31.470
+soispoke: I found, like, more interactions than this, like…
+
+276
+00:39:32.960 --> 00:39:37.470
+soispoke: But I'm curious to know if other people have, like, different opinions.
+
+277
+00:39:53.370 --> 00:39:59.530
+soispoke: Yeah, if there are, like, no other opinions, I can also answer a Barnabas question.
+
+278
+00:40:00.180 --> 00:40:04.779
+soispoke: --
+
+279
+00:40:09.140 --> 00:40:11.939
+soispoke: Yeah, so… Go ahead.
+
+280
+00:40:14.940 --> 00:40:21.349
+Jihoon: Now, you can go ahead, I just wanted to ask a more, like, clarifying questions to Barnabas, but it's not important, so you can go ahead.
+
+281
+00:40:22.380 --> 00:40:28.029
+soispoke: Yeah, I also want to clarify what you mean by aggregation. You can still do aggregation and…
+
+282
+00:40:28.260 --> 00:40:33.880
+soispoke: have FOCIL include one PQ transaction per IL.
+
+283
+00:40:34.470 --> 00:40:37.189
+soispoke: What you need to…
+
+284
+00:40:37.420 --> 00:40:44.270
+soispoke: do for FOCIL, and, like, to change in FOCIL, if you actually want to include, like, a ton of…
+
+285
+00:40:44.450 --> 00:40:50.229
+soispoke: PQ transactions in an IL, because that means you're gonna have to include a proof
+
+286
+00:40:50.690 --> 00:41:00.779
+soispoke: in an IL, but if you just want to stick with, like, you know, you can get up to, like, 16 transaction… like, 16 PQ transactions in FOL per slot,
+
+287
+00:41:01.670 --> 00:41:08.889
+soispoke: like, one per IL, basically, and you're fine with this, like, you… you can just, like, keep going, and whether there is aggregation or not.
+
+288
+00:41:09.680 --> 00:41:11.800
+soispoke: you can get that. I think the…
+
+289
+00:41:12.690 --> 00:41:17.390
+soispoke: The missing piece will need to happen after 8288 and after…
+
+290
+00:41:17.570 --> 00:41:22.059
+soispoke: PQC at least figured out, because then you'll have, like, the networking
+
+291
+00:41:22.330 --> 00:41:29.770
+soispoke: that is ready to handle proofs, generally, and then you can start including proofs in IELTS as well.
+
+292
+00:41:29.990 --> 00:41:33.089
+soispoke: But, but until then, I think, just like…
+
+293
+00:41:33.710 --> 00:41:36.610
+soispoke: having, like, sort of, like, single PQ transactions.
+
+294
+00:41:38.410 --> 00:41:42.779
+soispoke: self-contained, I guess, PQ transactions, including in IELTS, will work anyways.
+
+295
+00:41:52.100 --> 00:41:53.259
+soispoke: Does that make sense?
+
+296
+00:41:54.930 --> 00:41:58.619
+Barnabas: Yeah, I'm mostly worried about the bandwidth usage of the model.
+
+297
+00:41:59.840 --> 00:42:01.570
+Barnabas: All the records are proofs.
+
+298
+00:42:05.050 --> 00:42:06.330
+soispoke: Right.
+
+299
+00:42:06.440 --> 00:42:10.709
+soispoke: But… Yeah, I think my point there is, like.
+
+300
+00:42:11.140 --> 00:42:14.680
+soispoke: You know, if we want recursive proofs and sort of, like, 8288,
+
+301
+00:42:15.160 --> 00:42:19.000
+soispoke: If you just look at the… And the EL…
+
+302
+00:42:19.440 --> 00:42:31.210
+soispoke: You're gonna have to really, like, do a lot on the networking side to handle, like, all these proofs being recursively aggregated, and that's gonna take up a lot of bandwidth.
+
+303
+00:42:32.390 --> 00:42:35.000
+soispoke: Like, at that point, like, he's adding…
+
+304
+00:42:35.180 --> 00:42:39.710
+soispoke: 16 proofs per slot, like, a big deal.
+
+305
+00:42:40.200 --> 00:42:41.330
+soispoke: I don't know.
+
+306
+00:42:41.660 --> 00:42:50.320
+soispoke: You can also, like, reduce the amount of committee members if that ends up being, like, a huge issue, and you want, like, I don't know, 8 committee members,
+
+307
+00:42:50.600 --> 00:43:06.669
+soispoke: But I think, like, the… you know, like, if we agree that FOCIL is, like, an important primitive for consensorship resistance, then there should be some bandwidth allocated to it, and then we can decide philosophically how much that bandwidth should take.
+
+308
+00:43:06.830 --> 00:43:10.350
+soispoke: Across, like, say, like, EL and CL and DL, like, everything.
+
+309
+00:43:10.540 --> 00:43:24.139
+soispoke: And if people are, like, ready to allocate, like, 1% or 10% or whatever, and then we can just, like, adjust the size of the… the size of the ILs, or, like, the number of committee members, or, like, all these parameters to make it…
+
+310
+00:43:24.600 --> 00:43:32.589
+soispoke: work, basically. But yeah, of course, like, some bandwidth will need to be allocated with it, with, with 4.
+
+311
+00:43:36.340 --> 00:43:38.319
+Jihoon: Yeah, I think it is hard to say
+
+312
+00:43:39.840 --> 00:43:47.319
+Jihoon: I'm hard to pinpoint which solution is the right one for this issue, because we don't even know whether we want to go
+
+313
+00:43:47.510 --> 00:43:59.479
+Jihoon: PQ-Gasper or PQ-DC, but if you want to go PQ-Gasper, then… I also want to point out that the bandwidth consumption by attestations and aggregations
+
+314
+00:43:59.660 --> 00:44:03.789
+Jihoon: I mean, aggregates are actually a bit bigger than
+
+315
+00:44:04.220 --> 00:44:09.069
+Jihoon: The one they consumed by ILs, and…
+
+316
+00:44:09.510 --> 00:44:22.239
+Jihoon: If that's an issue, we can also cut down the size of IL committee, or we can delay the IL enforcement by one slot, which will give us 12 more seconds to propagate. It all…
+
+317
+00:44:22.750 --> 00:44:34.020
+Jihoon: it all comes down to, like, what kind of trade-off we want to make, but still, like, if you calculate it, then I think it is manageable. And by the time where we're gonna have this aggregation.
+
+318
+00:44:34.370 --> 00:44:44.269
+Jihoon: we should expect that our P2P layer will be much stronger than what we have today. If we go with P2DC, then things get…
+
+319
+00:44:44.810 --> 00:44:52.150
+Jihoon: better, because we can… the, the finality gadget can spread the bandwidth consumption.
+
+320
+00:44:52.270 --> 00:45:01.239
+Jihoon: Over time, so that so much… because it is… the attestation and the aggregates are not in the critical path. So, yeah.
+
+321
+00:45:11.730 --> 00:45:20.619
+Jihoon: I don't think it is not like we can have either attestation or IELTs, but yeah.
+
+322
+00:45:21.720 --> 00:45:24.230
+soispoke: No, I think that's also the wrong framing.
+
+323
+00:45:24.690 --> 00:45:25.010
+Jihoon: Yeah.
+
+324
+00:45:25.240 --> 00:45:27.139
+soispoke: In today's world, like…
+
+325
+00:45:27.480 --> 00:45:33.730
+soispoke: literally, it's not like having attestation or IELTS, it's like having one blob more or IELTS.
+
+326
+00:45:35.410 --> 00:45:51.039
+soispoke: it's, like, in terms of, like, bandwidth consumption on the CL, because, like, the 16 ILs times 8 kilobytes are actually worth 1 blob. So I don't think, like, it's a good framing to say, it's either attestations or ILs, and, like, of course, attestation are…
+
+327
+00:45:51.210 --> 00:46:10.889
+soispoke: are more important. Like, we have, like, other, like, objects that are, like, going through the P2P network on the CL, and including blobs, and, like, if we're not worth… like, if you… if people don't think it's worth, you know, spending one blob worth of bandwidth for ILs, then, yeah, I mean, then let's not do FOCIL.
+
+328
+00:46:11.110 --> 00:46:15.359
+soispoke: Because, like, you need some bandwidth to propagate ILs, but…
+
+329
+00:46:15.470 --> 00:46:19.949
+soispoke: But the framing of, like, oh no, like, FOCIL is actually gonna get us completely over the line.
+
+330
+00:46:20.300 --> 00:46:27.800
+soispoke: And that's what makes the big difference, and, like, it's either attestations or ELs is, I think, the wrong framing.
+
+331
+00:46:28.710 --> 00:46:38.739
+Jihoon: Yeah, I also agree that the frame, that is either attestation for IELTS, it's just the wrong frame. I think the point here is there are other objects that
+
+332
+00:46:38.910 --> 00:46:44.460
+Jihoon: use the bandwidth as much as… or more than what IELTS consume.
+
+333
+00:46:45.030 --> 00:46:45.930
+Jihoon: So…
+
+334
+00:46:46.440 --> 00:46:57.010
+Jihoon: Yeah. I think we also need to… when we say IELTS, we're gonna consume this much bandwidth in the future, we also need to consider what other
+
+335
+00:46:57.360 --> 00:47:00.600
+Jihoon: larger PPP objects consume.
+
+336
+00:47:00.850 --> 00:47:12.409
+Jihoon: At the same point of time. Of course, we're gonna propagate objects in a different time frame, in… in the same schedule, but still, it is worth pointing out that
+
+337
+00:47:13.430 --> 00:47:19.520
+Jihoon: Even on Beacon Gasper, our PRP…
+
+338
+00:47:19.720 --> 00:47:28.030
+Jihoon: should handle that much of bandwidth in a different time window in the, you know, in a slot. So…
+
+339
+00:47:28.860 --> 00:47:29.660
+Jihoon: Yeah.
+
+340
+00:47:30.110 --> 00:47:34.699
+Jihoon: I think this bandwidth concern is important, but I don't think…
+
+341
+00:47:35.010 --> 00:47:40.239
+Jihoon: Maybe it's a bit more, overestimated than actually it is.
+
+342
+00:47:55.600 --> 00:48:06.239
+Barnabas: Is the idea to have every single ILT carry its own recursive proof, or the idea is that all the ILTs would be merged into a single ILT aggregator?
+
+343
+00:48:06.570 --> 00:48:08.470
+Barnabas: And then push it out that way.
+
+344
+00:48:09.710 --> 00:48:13.919
+Barnabas: I'm strictly talking about the time when we're gonna have,
+
+345
+00:48:14.290 --> 00:48:18.119
+Barnabas: recursive proofs, so I'm not really worried about, you know…
+
+346
+00:48:18.480 --> 00:48:22.099
+Barnabas: Today's problems, but maybe something down the line, like.
+
+347
+00:48:22.290 --> 00:48:24.669
+Barnabas: Two or three years from now.
+
+348
+00:48:25.040 --> 00:48:32.749
+Jihoon: Yeah, in… in principle, I mean, nighthly speaking, each EL can carry its own recursive proof.
+
+349
+00:48:32.910 --> 00:48:36.400
+Jihoon: We… And Marc also had worked.
+
+350
+00:48:36.400 --> 00:48:38.100
+Barnabas: Very, very heavy, so…
+
+351
+00:48:38.640 --> 00:48:57.530
+Jihoon: And we are talking about things that we might gonna have in, like, 2-3 years out. It's not fair to say that we… what we discussed today will happen in 2 to 3 years. I'm just talking about the most naive approach here. Of course, we were gonna…
+
+352
+00:48:57.530 --> 00:49:07.029
+Jihoon: explore what… what are other possible solutions, because there might be better ideas to handle this IELTS with recursive proofs.
+
+353
+00:49:07.700 --> 00:49:14.319
+Jihoon: And even if… Each EL carries its own aggregate, I mean, its own recursive proof.
+
+354
+00:49:15.350 --> 00:49:30.039
+Jihoon: it is not like we cannot handle it at all. Like, we can reduce it, or we can delay the enforcement by one slot, then we can… we can smooth the bandwidth consumption over time to… down to the manageable level.
+
+355
+00:49:32.660 --> 00:49:34.160
+soispoke: Yeah, I think they're all…
+
+356
+00:49:34.410 --> 00:49:40.810
+soispoke: many answers to that. I think the naive approach will be to have one proof per IL.
+
+357
+00:49:40.950 --> 00:49:49.609
+soispoke: And it will be the most… I guess it's, like, the worst case, like, you can't… you can't really do much worse than having, like, one proof per IL, and each proof is big, so…
+
+358
+00:49:50.900 --> 00:49:58.080
+soispoke: I think, you know, people have yet, because all of this is relatively new, people have yet to…
+
+359
+00:49:58.450 --> 00:50:05.970
+soispoke: Try hard to come up with solutions that will optimize bandwidth on the… on the, sort of, like, in the post-aggregation world.
+
+360
+00:50:06.200 --> 00:50:09.140
+soispoke: But it's also, you know…
+
+361
+00:50:09.300 --> 00:50:15.339
+soispoke: it can be figured out, I guess, like, people can work on it, and I think the other interesting thing is also to…
+
+362
+00:50:15.840 --> 00:50:21.349
+soispoke: Have an idea of how many proofs generally will sort of, like, go through the network.
+
+363
+00:50:22.900 --> 00:50:28.790
+soispoke: post-aggregation on both the CL and the EL. My guess is, like, a ton.
+
+364
+00:50:29.900 --> 00:50:38.489
+soispoke: you know, on the… on the CL, you can sort of, like, limit it, somehow, because you have, like, dedicated aggregators,
+
+365
+00:50:38.920 --> 00:50:50.070
+soispoke: But you're gonna have proofs on the DL for blobs, that's for 4, that are also gonna probably, you know, use that sort of, like, recursive proving thing.
+
+366
+00:50:51.550 --> 00:50:57.460
+soispoke: and in VM, and then you're gonna have a ton of proofs on the… on the EL, because…
+
+367
+00:50:57.660 --> 00:51:11.420
+soispoke: Basically, especially in the scenario in which, you know, every mempool node actually is a recursive prover, and it's to generate its own proof to sort of, like, send it to… send it to the next hop.
+
+368
+00:51:11.870 --> 00:51:12.970
+soispoke: So…
+
+369
+00:51:13.820 --> 00:51:20.590
+soispoke: So I think it's all relative, in a way, like, you can be like, hey, that's actually a lot of proofs.
+
+370
+00:51:21.400 --> 00:51:23.709
+soispoke: I think the answer is, like.
+
+371
+00:51:24.400 --> 00:51:37.470
+soispoke: threefold. I think the first point is, yes, it is, but it's also in the worst case, and there are, like, probably some designs that can sort of, like, make it less bandwidth, like, less worth… less bad than sort of, like, having one proof per IL.
+
+372
+00:51:37.570 --> 00:51:39.220
+soispoke: the second ID is, like.
+
+373
+00:51:39.420 --> 00:51:55.199
+soispoke: how much bandwidth consumption would that be relative to, like, all the other sort of, like, data that is propagated across all layers when we have aggregation across every layer? And then the third idea is,
+
+374
+00:51:55.540 --> 00:51:59.110
+soispoke: Is, yeah, bounding the…
+
+375
+00:51:59.400 --> 00:52:02.919
+soispoke: Or, like, Jihoon… basically what Jihoon said, like, you can sort of, like.
+
+376
+00:52:02.980 --> 00:52:20.460
+soispoke: make enforcement one slot later, smooth out, like, the bandwidth consumption over, like, many slots, or reduce the number of committee members, which will just, like, half the bandwidth, if you have one proof per IL. Like, you can do a bunch of stuff, and… and I think that's,
+
+377
+00:52:21.050 --> 00:52:26.410
+soispoke: Those three answers make me… Pretty confident that…
+
+378
+00:52:26.910 --> 00:52:33.429
+soispoke: we should be able to, sort of, like, handle it. But it's… it's, of course, like, not super…
+
+379
+00:52:33.660 --> 00:52:40.340
+soispoke: Easy to answer these questions, because, like, there are very… there are tons of unknowns just on the…
+
+380
+00:52:40.980 --> 00:52:44.630
+soispoke: Pure aggregation side of it, regardless of FOCIL, so…
+
+381
+00:52:45.160 --> 00:52:48.890
+soispoke: So all these questions are, like, trying to be figured out right now.
+
+382
+00:53:01.180 --> 00:53:07.780
+Jihoon: But I also want to point out that it is important and valuable to, you know, voice out these kind of concerns.
+
+383
+00:53:07.900 --> 00:53:15.329
+Jihoon: now, and then, try to think about solutions. So, yeah, I also appreciate it.
+
+384
+00:53:19.320 --> 00:53:22.940
+soispoke: Yeah, yeah, me too. I think it's very important. I think we should…
+
+385
+00:53:23.100 --> 00:53:27.450
+soispoke: I think, like, I wish that we could… just, like, right now there's a lot of,
+
+386
+00:53:28.170 --> 00:53:36.360
+soispoke: I think… personally, I think there is a lot of time, sort of, like, wasted into, sort of, like, now going into scoping again, but…
+
+387
+00:53:36.700 --> 00:53:44.180
+soispoke: But I think, you know, once… well, once we have a position, either we'll… we stop working on it, and then it's… it's pretty much a…
+
+388
+00:53:44.520 --> 00:53:46.670
+soispoke: The decision has been made.
+
+389
+00:53:46.870 --> 00:53:58.870
+soispoke: Or we should definitely sort of, like, start working on some designs that are, like, more bandwidth efficient, in… for a future in which, we never want IELTS to sort of, like, be…
+
+390
+00:53:59.230 --> 00:54:02.510
+soispoke: The reason that the network is overloaded.
+
+391
+00:54:02.850 --> 00:54:04.860
+soispoke: For any of the resources, because…
+
+392
+00:54:05.070 --> 00:54:11.850
+soispoke: You know, to be fair, like, there is… there is the bandwidth that is, like, basically the most obvious, but of course, like, there is the…
+
+393
+00:54:12.110 --> 00:54:18.819
+soispoke: There is the verify frames that are, like, you need to sort of, like, execute the verify part of the frame.
+
+394
+00:54:19.400 --> 00:54:25.149
+soispoke: And there is access to state, so you can limit, like, access to state by a lot.
+
+395
+00:54:26.220 --> 00:54:35.890
+soispoke: And you can do things like just allowing self-paid frames, so you can, like, really sort of, like, bound the complexity, but still, like, all of this needs to be…
+
+396
+00:54:36.450 --> 00:54:42.100
+soispoke: considered in a post, I guess, 8288 and PQCL…
+
+397
+00:54:46.160 --> 00:54:50.259
+Jihoon: Absolutely. Speaking of which, do we have any more concerns?
+
+398
+00:54:52.020 --> 00:54:57.739
+Jihoon: We still have some time, so it'd be nice if we can… Here are more concerns.
+
+399
+00:54:58.300 --> 00:55:02.540
+Jihoon: And if there is more concerns, we can also discuss in async in Discord.
+
+400
+00:55:11.240 --> 00:55:14.119
+soispoke: It's not a concern, but I do have a question for Mark.
+
+401
+00:55:15.350 --> 00:55:22.290
+soispoke: I was wondering, since, like, you were the one that opened the PR for, like, Profile 2,
+
+402
+00:55:22.820 --> 00:55:26.930
+soispoke: based on, like, the… the VOPS profile ZIP,
+
+403
+00:55:29.260 --> 00:55:35.819
+soispoke: I… do you agree with the idea of, like, trying to make that a section in 7805, and…
+
+404
+00:55:36.260 --> 00:55:50.029
+soispoke: do you want to collab on this? Like, I can give it a shot, and… or you can, and I can review. Like, I don't have a strong preference at all, but I just want to know if you agree, of, like, basically transforming your big PR into…
+
+405
+00:55:50.280 --> 00:55:55.210
+soispoke: like, trying to transform it into, like, a smaller section that will go into the API.
+
+406
+00:55:56.650 --> 00:56:03.640
+Marc: Yeah, that sounds good. So, to be clear, are you talking about… so drop 8369 altogether, and just make…
+
+407
+00:56:03.980 --> 00:56:18.460
+Marc: like, the FOCIL EIP just self-reliant, right? Or do you think it makes sense? Okay, yeah, yeah, I'm down to do that. So I can close the A369PR then, and we can just focus on the other one.
+
+408
+00:56:21.060 --> 00:56:25.400
+soispoke: Yeah, exactly. So, closing it, and then maybe…
+
+409
+00:56:25.730 --> 00:56:31.249
+soispoke: Trying to start from this one, and, like, really, sort of, like.
+
+410
+00:56:32.260 --> 00:56:36.139
+soispoke: make it fit in one EL section or something.
+
+411
+00:56:37.920 --> 00:56:42.130
+soispoke: One, sort of, sorry, FOCIL section in, like, the main EIP.
+
+412
+00:56:42.620 --> 00:56:46.380
+Marc: Yeah, yeah, for sure. Yeah, I think we can definitely tidy up a bit more.
+
+413
+00:56:46.900 --> 00:56:48.500
+soispoke: Okay, awesome. Thanks.
+
+414
+00:56:57.810 --> 00:57:00.250
+soispoke: And then, yeah, generally, I think…
+
+415
+00:57:00.380 --> 00:57:06.330
+soispoke: So, first of all, thanks for, like, all the progress that's been made in, like, a few days, I think it's been really cool.
+
+416
+00:57:06.600 --> 00:57:14.670
+soispoke: I think, you know, if we can get to, like, very stable specs, very soon.
+
+417
+00:57:14.960 --> 00:57:21.640
+soispoke: Like, in the next couple of days. And then, like, start having more and more clients joining to see if, you know.
+
+418
+00:57:22.140 --> 00:57:28.530
+soispoke: Things break, or… or if, like, it's actually stable because we've removed a lot of complexity, then…
+
+419
+00:57:28.800 --> 00:57:31.729
+soispoke: I think it would be very valuable.
+
+420
+00:57:40.000 --> 00:57:41.490
+Jihoon: Yeah, maybe we can…
+
+421
+00:57:42.670 --> 00:57:50.850
+Jihoon: aim to have this, EIP PR ready in a week, so that we can discuss over it in the next breakout in a week.
+
+422
+00:57:51.930 --> 00:58:00.139
+soispoke: I can… yeah, I mean, I will… I'm happy to also contribute to it a lot and everything, but hopefully we can have it much sooner.
+
+423
+00:58:01.300 --> 00:58:07.540
+Jihoon: I mean, yeah, I mean… getting it ready before… I mean, either week is also fine, like…
+
+424
+00:58:15.610 --> 00:58:16.860
+soispoke: Yeah.
+
+425
+00:58:17.180 --> 00:58:26.160
+soispoke: I mean, yeah. I mean, I really would want to, like, to push for it, and I can also do a big push on this, but I feel like…
+
+426
+00:58:26.400 --> 00:58:31.170
+soispoke: If it's just about, like, dumbing, like, sort of, like, compressing the…
+
+427
+00:58:31.560 --> 00:58:39.849
+soispoke: the PER and the EIP we already worked on into, like, a smaller section that is, like, more to the point. I feel like it's… it's not, like, gonna take,
+
+428
+00:58:40.050 --> 00:58:41.319
+soispoke: A huge amount of time.
+
+429
+00:58:43.740 --> 00:58:45.300
+Jihoon: Yeah, I see. Cool.
+
+430
+00:58:50.250 --> 00:58:52.880
+Jihoon: Just, housekeeping stuff, do we wanna…
+
+431
+00:58:53.120 --> 00:58:56.219
+Jihoon: I think we wanna have another breakout in a week.
+
+432
+00:58:59.120 --> 00:59:07.459
+Jihoon: Is it still… is it still only to, you know, talk about, like, what we were going to discuss in the next breakout, or do we already know?
+
+433
+00:59:07.790 --> 00:59:09.050
+Jihoon: What to discuss?
+
+434
+00:59:12.160 --> 00:59:15.189
+soispoke: I mean, hopefully by the next breakout, we have,
+
+435
+00:59:15.630 --> 00:59:23.050
+soispoke: a bunch of clients that I've joined, and that are, like, interoping, and on the sort of, like, FOCIL and self-paid frames, DevNet, and…
+
+436
+00:59:23.880 --> 00:59:29.140
+soispoke: And we can already, sort of, like, see if that holds up, or, like.
+
+437
+00:59:29.740 --> 00:59:32.320
+soispoke: And how people feel about the complexity of it.
+
+438
+00:59:32.450 --> 00:59:40.160
+soispoke: I… Yeah. I want to find out for myself, honestly. I also want to, like, see…
+
+439
+00:59:40.440 --> 00:59:42.010
+soispoke: How, you know…
+
+440
+00:59:42.160 --> 00:59:55.629
+soispoke: basically, my feeling is now that I really want to see if we could have something that is actually stable, and that now people can sort of, like, iterate on frames almost independently of FOCIL, because that is…
+
+441
+00:59:55.860 --> 00:59:59.240
+soispoke: Pretty stable, and doesn't… wouldn't really change,
+
+442
+00:59:59.800 --> 01:00:03.249
+soispoke: Even after, like, all the frame stuff is figured out, which is…
+
+443
+01:00:03.390 --> 01:00:11.049
+soispoke: you know, we are still adding new stuff for, like, those who haven't followed, like, super closely, but, like, a bunch of people are working on Ninth things.
+
+444
+01:00:11.470 --> 01:00:18.480
+soispoke: And proof frames, and those are, like, all new, so we'll need a bit of time to figure that out.
+
+445
+01:00:18.760 --> 01:00:21.449
+soispoke: I feel like there are also some…
+
+446
+01:00:21.730 --> 01:00:27.409
+soispoke: You know, frame add-ons, like transaction assertions, and these ones that are all gonna be…
+
+447
+01:00:27.620 --> 01:00:32.040
+soispoke: Maybe a bit trickier than people think to… to get right.
+
+448
+01:00:32.600 --> 01:00:36.200
+soispoke: I think, like, in the best-case scenario, basically, we can really…
+
+449
+01:00:36.800 --> 01:00:44.420
+soispoke: Have a stable FOCIL version before any of the frame stuff is… is, final, so…
+
+450
+01:00:44.720 --> 01:00:47.830
+soispoke: For me, that would be, like, the best way to give confidence.
+
+451
+01:00:48.280 --> 01:00:53.919
+soispoke: In… FOCIL not being a blocker to ship, the first
+
+452
+01:00:54.290 --> 01:01:02.190
+soispoke: version of, of, you know, to ship Hagota with frames, basically. So yeah, that's basically what I would want to do.
+
+453
+01:01:04.400 --> 01:01:06.560
+Jihoon: Awesome, sounds like a plan for the EL.
+
+454
+01:01:06.880 --> 01:01:12.769
+Jihoon: Speaking of which, do we… does anyone have any, like, ideas?
+
+455
+01:01:13.010 --> 01:01:14.960
+Jihoon: On what to do on the sales side.
+
+456
+01:01:27.630 --> 01:01:29.379
+soispoke: Hmm, do you have ideas?
+
+457
+01:01:33.180 --> 01:01:40.930
+Jihoon: I don't know, maybe we can dive code FOCIL on top of Beacon, but I'm not sure what it actually means.
+
+458
+01:01:42.720 --> 01:01:51.739
+Jihoon: Yeah, we don't have PQ-DC specs, so I'm not sure what to spec out PQ-DC with FOCIL, so I'm just, you know, waiting to brainstorm this a bit.
+
+459
+01:01:54.590 --> 01:01:56.949
+soispoke: Yeah, those feel, like, overkills.
+
+460
+01:01:57.250 --> 01:02:00.900
+soispoke: I think just hardening and maybe focusing on the…
+
+461
+01:02:01.290 --> 01:02:06.290
+soispoke: It's just sort of, like, full swollen frame thing is probably better than trying to…
+
+462
+01:02:06.520 --> 01:02:11.990
+soispoke: get, too deep into trying to get FOCIL to work with, like, the current
+
+463
+01:02:12.190 --> 01:02:15.910
+soispoke: version of PQ-Gasper, I just feel like it's gonna change so much.
+
+464
+01:02:16.970 --> 01:02:22.419
+soispoke: In the next, even, couple of days or weeks, that… I wouldn't…
+
+465
+01:02:22.420 --> 01:02:25.400
+Jihoon: changes in, like, in PQ-Gasper, right?
+
+466
+01:02:25.400 --> 01:02:26.599
+soispoke: Yeah, yeah, yeah, there you go.
+
+467
+01:02:26.600 --> 01:02:28.150
+Jihoon: Yeah. Okay.
+
+468
+01:02:35.610 --> 01:02:39.900
+Jihoon: Okay, we have one minute left, any last comment?
+
+469
+01:02:52.270 --> 01:02:57.439
+Jihoon: Cool. Thanks for joining and sharing your opinions, guys. I think we can…
+
+470
+01:02:58.270 --> 01:03:02.279
+Jihoon: Work in async and then convene in a week.
+
+471
+01:03:03.240 --> 01:03:05.379
+Jihoon: So, yeah, thank you all.
+
+472
+01:03:06.400 --> 01:03:07.140
+soispoke: Thank you.
+
+473
+01:03:07.140 --> 01:03:08.009
+Mehdi Aouadi: Thank you, Brian.
+
+474
+01:03:08.010 --> 01:03:09.140
+Marc: It was, but…
+
