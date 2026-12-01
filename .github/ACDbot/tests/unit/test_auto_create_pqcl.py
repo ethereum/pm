@@ -21,8 +21,11 @@ Two properties are load-bearing:
    issue opened early would retitle the meeting out from under a call that
    hasn't happened yet.
 
-The series currently meets weekly on Tuesdays (14:00 UTC). next_call_date is
-also exercised with a multi-day weekday set, which the script still supports.
+The script reads its cadence from call_series_config.yml at import time. So
+that these tests don't change meaning whenever that config is edited, the
+`script` fixture pins the rate to plain "weekly" (Tuesdays, 14:00 UTC); the
+multi-day cadence is exercised explicitly in TestTuesdayFriday, and
+TestConfigReading checks that the real config is what the script picks up.
 
 3. THE RECORD IS READ FROM TITLES, OR NOT AT ALL. Both properties above are
    derived from the list of existing issue titles, so a title the script cannot
@@ -68,7 +71,10 @@ def _load_script():
 
 @pytest.fixture(scope="module")
 def script():
-    return _load_script()
+    """The script, with its cadence pinned to weekly Tuesdays (see module doc)."""
+    module = _load_script()
+    module.OCCURRENCE_RATE = "weekly"
+    return module
 
 
 def utc(y, m, d, hh=9, mm=0):
@@ -117,11 +123,11 @@ class _FakeGitHub:
             return self.script.process(now=now, **kwargs)
 
 
-class TestConfigAgreement:
-    """The script hardcodes what call_series_config.yml declares; pin them together.
+class TestConfigReading:
+    """The cadence and duration come from call_series_config.yml, not the script.
 
-    A silent drift here is the nastiest failure available: issues would keep being
-    created, just on the wrong days or with a rate the handler no longer accepts.
+    The handler applies the same autopilot_defaults when it schedules Zoom and
+    the calendar, so reading them here keeps the two from drifting apart.
     """
 
     @pytest.fixture(scope="class")
@@ -129,32 +135,32 @@ class TestConfigAgreement:
         config = yaml.safe_load(CONFIG_PATH.read_text())
         return config["call_series"]["pqcl"]
 
+    @pytest.fixture(scope="class")
+    def unpinned(self):
+        return _load_script()
+
     def test_display_name_matches(self, script, pqcl_config):
         assert script.DISPLAY_NAME == pqcl_config["display_name"]
 
-    def test_occurrence_rate_matches(self, script, pqcl_config):
-        assert script.OCCURRENCE_RATE == pqcl_config["autopilot_defaults"]["occurrence_rate"]
+    def test_occurrence_rate_is_read_from_config(self, unpinned, pqcl_config):
+        assert unpinned.OCCURRENCE_RATE == pqcl_config["autopilot_defaults"]["occurrence_rate"]
 
-    def test_duration_matches(self, script, pqcl_config):
-        """DURATION_MINUTES also decides when a call counts as finished, which is
-        what releases the next issue, so it has to be the real meeting length."""
-        assert script.DURATION_MINUTES == pqcl_config["autopilot_defaults"]["duration"]
-        assert script.DURATION == f"{pqcl_config['autopilot_defaults']['duration']} minutes"
+    def test_duration_is_read_from_config(self, unpinned, pqcl_config):
+        assert unpinned.DURATION_MINUTES == pqcl_config["autopilot_defaults"]["duration"]
+        assert unpinned.DURATION == f"{pqcl_config['autopilot_defaults']['duration']} minutes"
+
+    def test_the_configured_rate_is_one_the_script_can_schedule(self, unpinned):
+        """Guards a config edit: bi-weekly or monthly would fail every run."""
+        assert unpinned.scheduled_weekdays(unpinned.OCCURRENCE_RATE)
 
     def test_series_key_exists_in_config(self, script):
         config = yaml.safe_load(CONFIG_PATH.read_text())
         assert script.SERIES_KEY in config["call_series"]
 
-    def test_occurrence_rate_is_a_dropdown_option(self, script):
-        """An autopilot-off issue picking a rate the form doesn't offer can't happen,
-        but the rate the script writes into the body must still be selectable."""
-        form = yaml.safe_load(
-            (REPO_ROOT / ".github" / "ISSUE_TEMPLATE" / "protocol-call-form.yml").read_text()
-        )
-        options = next(
-            b["attributes"]["options"] for b in form["body"] if b.get("id") == "occurrence-rate"
-        )
-        assert script.OCCURRENCE_RATE in options
+    def test_missing_defaults_raise(self, script):
+        with patch.object(script, "get_call_series_config", return_value={"display_name": "x"}):
+            with pytest.raises(RuntimeError, match="missing"):
+                script.load_autopilot_defaults()
 
     def test_display_name_is_a_call_series_option(self, script):
         form = yaml.safe_load(
@@ -357,6 +363,41 @@ class TestUnattendedTimeline:
         gh = _FakeGitHub(script, ["PQ-CL Breakout #40, November 3, 2026"])
         gh.run(utc(2026, 11, 14, 19))
         assert gh.created == ["PQ-CL Breakout #41, November 17, 2026"]
+
+
+class TestTuesdayFriday:
+    """A multi-day rate in the config is followed without any script change."""
+
+    @pytest.fixture
+    def tue_fri(self, script):
+        with patch.object(script, "OCCURRENCE_RATE", "weekly:tu,fr"):
+            yield script
+
+    def test_a_fortnight_on_tuesdays_and_fridays(self, tue_fri):
+        gh = _FakeGitHub(tue_fri)
+        for offset in range(14):
+            for hour in (7, 19):
+                gh.run(utc(2026, 11, 14, 0) + timedelta(days=offset, hours=hour))
+        assert gh.created == [
+            "PQ-CL Breakout #1, November 17, 2026",
+            "PQ-CL Breakout #2, November 20, 2026",
+            "PQ-CL Breakout #3, November 24, 2026",
+            "PQ-CL Breakout #4, November 27, 2026",
+            "PQ-CL Breakout #5, December 1, 2026",
+        ]
+
+    def test_the_extra_friday_follows_a_weekly_tuesday(self, tue_fri):
+        """The real switch: Tuesday's call was filed under "weekly", then the
+        config gained Friday -- that evening's run opens Friday's issue."""
+        gh = _FakeGitHub(tue_fri, ["PQ-CL Breakout #6, December 1, 2026"])
+        gh.run(utc(2026, 12, 1, 19, 23))
+        assert gh.created == ["PQ-CL Breakout #7, December 4, 2026"]
+
+    def test_the_body_carries_the_configured_rate(self, tue_fri):
+        from modules.form_parser import FormParser
+
+        body = tue_fri.build_issue_body(date(2026, 12, 4))
+        assert FormParser().parse_occurrence_rate(body) == "weekly:tu,fr"
 
 
 class TestPendingGate:

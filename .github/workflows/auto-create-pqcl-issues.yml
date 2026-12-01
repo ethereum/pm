@@ -73,7 +73,10 @@ jobs:
           if [ -n "$START_DATE" ]; then
             ARGS+=(--start-date "$START_DATE")
           fi
-          python3 .github/scripts/auto-create-pqcl-issue.py "${ARGS[@]}"
+          # ACDbot's environment, for the PyYAML the script needs to read the
+          # series' cadence out of call_series_config.yml.
+          uv run --project "${GITHUB_WORKSPACE}/.github/ACDbot" --locked \
+            python3 .github/scripts/auto-create-pqcl-issue.py "${ARGS[@]}"
 
       # At most one issue is ever created per run, but the loop and the
       # comma-separated output are kept so this step stays identical to the

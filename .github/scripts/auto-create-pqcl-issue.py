@@ -1,17 +1,32 @@
 #!/usr/bin/env python3
 """Auto-create the next PQ-CL Breakout issue.
 
-The PQ-CL Breakout meets weekly on Tuesdays. (It met Tue/Wed/Fri until late
-November 2026, which is why this script exists: that was too often to ask a
-facilitator to open issues by hand.) This script opens them instead -- one at a
-time, and with no human action required at any point.
+The PQ-CL Breakout meets on a weekly schedule -- Tuesdays, or several weekdays
+at once (it met Tue/Wed/Fri until late November 2026, which was too often to ask
+a facilitator to open issues by hand). This script opens them instead -- one at
+a time, and with no human action required at any point.
 
 THE SCHEDULE
 
-  OCCURRENCE_RATE must match the pqcl entry in call_series_config.yml. A plain
-  "weekly" names no weekday, so the day comes from WEEKLY_CALL_DAY; a multi-day
-  rate such as "weekly:tu,we,fr" carries its own days and is still supported,
-  so switching back is a one-line change here plus the config.
+  The cadence and duration are read from the pqcl entry's autopilot_defaults in
+  .github/ACDbot/call_series_config.yml at run time -- the same values ACDbot's
+  handler applies -- so which days get ISSUES is a config-only change.
+
+    occurrence_rate: "weekly"           -> every WEEKLY_CALL_DAY (Tuesday)
+    occurrence_rate: "weekly:tu,fr"     -> every Tuesday and Friday
+
+  Any other rate (bi-weekly, monthly, ...) fails the run: the next-matching-
+  weekday scan would silently turn it into weekly. Moving a single-day series
+  off Tuesday means changing WEEKLY_CALL_DAY too (or using "weekly:<day>").
+
+  What follows the config and what doesn't:
+    - Google Calendar follows: the handler re-cadences the series to the new
+      rate when it handles the next issue.
+    - Zoom's recurrence days do NOT. ACDbot only sets weekly_days when it
+      creates the meeting, so an added weekday has no Zoom occurrence. The join
+      link still works that day and recordings are matched by date, so this is
+      cosmetic (the day is missing from Zoom's own schedule); fix it in Zoom by
+      hand.
 
 WHAT RELEASES THE NEXT ISSUE
 
@@ -52,10 +67,10 @@ Auth:
   The created issue number is written to $GITHUB_OUTPUT as `created_issues`
   (comma-separated, for symmetry with the ACD workflow) for that follow-up step.
 
-Usage:
-  python3 auto-create-pqcl-issue.py                          # create the next issue if due
-  python3 auto-create-pqcl-issue.py --dry-run                # print what would be created
-  python3 auto-create-pqcl-issue.py --start-date 2027-01-05  # don't schedule anything earlier
+Usage (needs PyYAML, so run it in ACDbot's environment):
+  uv run --project .github/ACDbot python3 .github/scripts/auto-create-pqcl-issue.py
+      [--dry-run]                  # print what would be created
+      [--start-date 2027-01-05]    # don't schedule anything earlier
 """
 
 import argparse
@@ -68,24 +83,47 @@ import urllib.request
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 
-# Reuse ACDbot's tested weekday parser rather than writing a second one. It is
-# pure stdlib, so this works under plain `python3` with no project install.
+# Reuse ACDbot's weekday parser and config loader rather than writing second
+# copies. The config loader needs PyYAML, hence running under ACDbot's uv env.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ACDbot"))
+from modules.call_series_config import get_call_series_config  # noqa: E402
 from modules.datetime_utils import parse_multi_day_weekly  # noqa: E402
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "ethereum/pm")
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN", "")
 
-# Must match the pqcl entry in .github/ACDbot/call_series_config.yml.
-# tests/unit/test_auto_create_pqcl.py asserts they stay in step.
 SERIES_KEY = "pqcl"
+# Must match the pqcl display_name in call_series_config.yml (the title regex is
+# built from it); tests/unit/test_auto_create_pqcl.py asserts they agree.
 DISPLAY_NAME = "PQ-CL Breakout"
-OCCURRENCE_RATE = "weekly"
-# The weekday (Mon=0..Sun=6) a plain "weekly" rate meets on. Ignored for a
-# multi-day rate like "weekly:tu,we,fr", which names its own days.
-WEEKLY_CALL_DAY = 1  # Tuesday
-DURATION_MINUTES = 120
+
+
+def load_autopilot_defaults(series_key=SERIES_KEY):
+    """The series' autopilot_defaults from call_series_config.yml.
+
+    Raises rather than falling back to a guess: a run on the wrong cadence opens
+    issues for calls that won't happen.
+    """
+    config = get_call_series_config(series_key)
+    defaults = (config or {}).get("autopilot_defaults") or {}
+    missing = [k for k in ("occurrence_rate", "duration") if k not in defaults]
+    if missing:
+        raise RuntimeError(
+            f"call_series_config.yml: {series_key}.autopilot_defaults is missing {missing}"
+        )
+    return defaults
+
+
+_DEFAULTS = load_autopilot_defaults()
+OCCURRENCE_RATE = str(_DEFAULTS["occurrence_rate"]).strip().lower()
+# DURATION_MINUTES also decides when a call counts as finished, which is what
+# releases the next issue, so it must be the real meeting length.
+DURATION_MINUTES = int(_DEFAULTS["duration"])
 DURATION = f"{DURATION_MINUTES} minutes"
+
+# The weekday (Mon=0..Sun=6) a plain "weekly" rate meets on. The config has no
+# field for it. Ignored for a multi-day rate, which names its own days.
+WEEKLY_CALL_DAY = 1  # Tuesday
 
 # Shared across the PQ series, so the title regex below does the real narrowing.
 LABELS = ["PostQuantum", "protocol-call"]
