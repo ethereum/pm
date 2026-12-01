@@ -1,0 +1,3198 @@
+WEBVTT
+
+1
+00:03:11.360 --> 00:03:12.510
+Justin Traglia: Hey, y'all.
+
+2
+00:03:14.720 --> 00:03:15.240
+Oisin Kyne: Nope.
+
+3
+00:03:19.110 --> 00:03:21.369
+Justin Traglia: Just another few minutes, and then we'll get started.
+
+4
+00:04:29.520 --> 00:04:32.329
+Justin Traglia: Hey everyone, just a minute, and then we'll get started.
+
+5
+00:05:27.900 --> 00:05:35.430
+Justin Traglia: Alrighty. Hey everyone, welcome to PQCL Breakout Number 6. Today is December 1st, 2026.
+
+6
+00:05:36.280 --> 00:05:41.360
+Justin Traglia: I'd like to start with some definite updates. Barnabas, are you here to give us,
+
+7
+00:05:41.830 --> 00:05:44.080
+Justin Traglia: What's the status of PQ DevNet1?
+
+8
+00:05:45.180 --> 00:05:56.689
+Barnabas: PQ with DevNet1 has been very stable. A lot of clients have fixed the keyloading issues compared to DevNet1, and they even have onboarded some
+
+9
+00:05:59.510 --> 00:06:08.649
+Barnabas: We onboarded some validators that we don't control, and basically some new white-coated client decided to drain the faucet and make some deposits.
+
+10
+00:06:09.070 --> 00:06:14.099
+Barnabas: So if you see some latest stations with an unknown tag, that is them.
+
+11
+00:06:14.320 --> 00:06:20.789
+Barnabas: And the following DevNets, we are likely to be going with the permissioned,
+
+12
+00:06:21.370 --> 00:06:27.939
+Barnabas: Deposit contract, so that, all the timing issues,
+
+13
+00:06:28.890 --> 00:06:37.900
+Barnabas: will be obvious, basically, if it's one of our nodes, or… like, we want to have a control set as much as possible in such an early DevNets.
+
+14
+00:06:39.070 --> 00:06:50.900
+Barnabas: But yeah, other than that, all the controlled nodes seems to be doing just fine. We are spamming the network as well. We have a stable load of, like, 200 transactions, and
+
+15
+00:06:51.230 --> 00:06:54.429
+Barnabas: 6 to 10 blobs on average.
+
+16
+00:06:56.130 --> 00:07:02.039
+Barnabas: But all these blobs are still using GetCG proofs, not the hash-based proofs, so…
+
+17
+00:07:03.260 --> 00:07:05.970
+Justin Traglia: Could you remind me how many validators are in this dev net?
+
+18
+00:07:06.350 --> 00:07:13.880
+Barnabas: 10,000, same as last… so… well, 10,465 now, that we had some onboarding.
+
+19
+00:07:14.760 --> 00:07:16.299
+Justin Traglia: Cool. Mikhail.
+
+20
+00:07:19.490 --> 00:07:26.269
+Mikhail Kalinin: Yeah, I wanted to ask if we, did, any… sort of mark.
+
+21
+00:07:30.490 --> 00:07:35.169
+ethDreamer (Mark): Sorry, I just… I saw a notification that Potus needs a link, but I don't know where you… oh, there it is.
+
+22
+00:07:36.110 --> 00:07:37.149
+ethDreamer (Mark): He's joining us.
+
+23
+00:07:37.640 --> 00:07:47.489
+Mikhail Kalinin: Okay, so, yeah, my question is that, we have, staggered aggregator propagation in this, network.
+
+24
+00:07:48.100 --> 00:07:49.679
+Mikhail Kalinin: In this DevNet, right?
+
+25
+00:07:51.100 --> 00:07:51.650
+Justin Traglia: Yes, we do.
+
+26
+00:07:51.650 --> 00:07:52.270
+Mikhail Kalinin: So…
+
+27
+00:07:52.460 --> 00:08:02.279
+Mikhail Kalinin: Did we get any measurements of how is that performing? And also, did we… do we have any measurements on the aggregation?
+
+28
+00:08:02.870 --> 00:08:09.849
+Mikhail Kalinin: like… any of these kind of information that we got already from this DevNet.
+
+29
+00:08:14.590 --> 00:08:15.720
+Justin Traglia: So we…
+
+30
+00:08:15.720 --> 00:08:18.679
+ethDreamer (Mark): We… We have some.
+
+31
+00:08:19.240 --> 00:08:25.670
+ethDreamer (Mark): But, like… not the level that I think we need.
+
+32
+00:08:26.350 --> 00:08:28.290
+ethDreamer (Mark): I mean, this is kind of the whole…
+
+33
+00:08:29.320 --> 00:08:32.400
+ethDreamer (Mark): thing I kind of wanted to discuss.
+
+34
+00:08:33.360 --> 00:08:35.719
+ethDreamer (Mark): because I've been… I've been working with Sam…
+
+35
+00:08:36.130 --> 00:08:42.470
+ethDreamer (Mark): To, like, improve our measurement strategy, and even just quantify our measurement strategy.
+
+36
+00:08:42.640 --> 00:08:46.580
+ethDreamer (Mark): I've been… like…
+
+37
+00:08:46.770 --> 00:09:02.540
+ethDreamer (Mark): looking at all the… all the data that we have so far, we have a lot from, like, ZATU already, but, like, there's holes, that are being addressed. I have a proposal out. I put it on the, like, agenda for this call for the things that I think clients should be measuring.
+
+38
+00:09:03.100 --> 00:09:11.079
+ethDreamer (Mark): And, like, it's a spec that, like, anyone can just point their agent at and get all the…
+
+39
+00:09:11.430 --> 00:09:17.600
+ethDreamer (Mark): you know, get all your nodes to measure things. My understanding is there should be…
+
+40
+00:09:18.500 --> 00:09:32.039
+ethDreamer (Mark): like, we should have the capacity to ingest… to actually, like, instrument every client. And once we do that, we can measure things like, like, actual propagation time of messages, because normally…
+
+41
+00:09:32.460 --> 00:09:36.040
+ethDreamer (Mark): like, ZATU's instrumented so that you just…
+
+42
+00:09:36.150 --> 00:09:42.239
+ethDreamer (Mark): have, I don't know, a subset of nodes on the network that is…
+
+43
+00:09:42.750 --> 00:10:00.260
+ethDreamer (Mark): Observing messages, and you can tell between maybe the first node to see something, and the last node to see something, you can get a rough measurement of latency, but we can actually, like, instrument every node on the network, and we know exactly when nodes published a message, and we know when nodes saw it, so we can get much more accurate measurements.
+
+44
+00:10:00.640 --> 00:10:06.680
+ethDreamer (Mark): We can trace, like,
+
+45
+00:10:07.330 --> 00:10:15.460
+ethDreamer (Mark): participation, basically, through the network with these changes. And…
+
+46
+00:10:15.690 --> 00:10:18.450
+ethDreamer (Mark): Oh, good person has it now,
+
+47
+00:10:18.750 --> 00:10:23.850
+ethDreamer (Mark): Yeah, I… I think, ideally, every client should do this. I think I… one thing I…
+
+48
+00:10:23.900 --> 00:10:41.799
+ethDreamer (Mark): I do want to say is, like, we should remember what we're doing here. The whole point of all of these DevNets is to get accurate measurements and try to project to mainnet as best we can. We're essentially doing, like, more accurate versions of these simulation studies.
+
+49
+00:10:42.110 --> 00:10:49.530
+ethDreamer (Mark): That, other networking teams and stuff are trying to do, but the problem with those simulation studies is they're not real clients.
+
+50
+00:10:49.530 --> 00:11:02.150
+ethDreamer (Mark): And we talk a lot about how we can accelerate Ethereum development with AI, and, like, this is a very clear-cut example. Running these governments, getting these measurements is exactly where, like, we can just
+
+51
+00:11:02.690 --> 00:11:13.149
+ethDreamer (Mark): like, throw things in clients, get measurements, get much more accurate results, and we never could do that before. So, like, I think we should really adopt this strategy of, like.
+
+52
+00:11:13.610 --> 00:11:15.440
+ethDreamer (Mark): like,
+
+53
+00:11:15.620 --> 00:11:27.269
+ethDreamer (Mark): adding these measurements in, and there's… there's… and just… and just running the DevNets and getting… getting the results, and then analyzing the results. Another thing…
+
+54
+00:11:27.690 --> 00:11:33.510
+ethDreamer (Mark): That's on the list is… There's…
+
+55
+00:11:33.850 --> 00:11:45.770
+ethDreamer (Mark): Committee geometry changes, like, basically the number of, like, signers per committee and the number of committees per slot, all of that is dependent usually on the number of validators in a network.
+
+56
+00:11:45.940 --> 00:11:47.960
+ethDreamer (Mark): And…
+
+57
+00:11:48.140 --> 00:11:56.759
+ethDreamer (Mark): we don't really want to run, like, a mainnet-sized DevNet, just given how expensive that is. So, we can…
+
+58
+00:11:57.160 --> 00:11:59.899
+ethDreamer (Mark): Force manipulate these geometries.
+
+59
+00:12:00.320 --> 00:12:04.380
+ethDreamer (Mark): Locally, and that will do things like, for example, if we do…
+
+60
+00:12:04.700 --> 00:12:11.129
+ethDreamer (Mark): Like, a low number of signage per committee, but high committees per slot, then we're gonna be stressing bandwidth, and, like, just…
+
+61
+00:12:11.410 --> 00:12:24.399
+ethDreamer (Mark): like, message validation. If we do high numbers of signers, but low committees per slot, then we're stressing, proving times. So…
+
+62
+00:12:25.100 --> 00:12:36.050
+ethDreamer (Mark): the other proposal that I have in here is to just set an array of these geometries, so that we can have a single dev net, and we could get, like, say, 4 measurements out of that.
+
+63
+00:12:36.490 --> 00:12:56.040
+ethDreamer (Mark): And the network will just cycle through these geometries while we continuously get measurements. The reason to do that is, like, you can have a single DevNet, and now you've run, like, 4 different geometry experiments, and you can see exactly not just the extremes, but how things change and scale between the extremes, and it just makes getting the measurements much easier.
+
+64
+00:12:56.230 --> 00:13:00.479
+ethDreamer (Mark): And then, let's say we do…
+
+65
+00:13:01.200 --> 00:13:03.500
+ethDreamer (Mark): Let's say, like, there's a lot of,
+
+66
+00:13:03.870 --> 00:13:14.360
+ethDreamer (Mark): there's, like, a lot of proposals to do networking changes here. I think the first, the very first thing that we need to do on the next DevNet is actually just get a baseline measurement with Gossip Sub.
+
+67
+00:13:14.850 --> 00:13:21.690
+ethDreamer (Mark): And then… with these, like, geometry experiments running, because we'll have 4 data points with Gossip Sub.
+
+68
+00:13:21.710 --> 00:13:34.110
+ethDreamer (Mark): then we can change something, say we add waggle or whatever, we'll do it again, we'll get another 4 measurements with waggle, then say we add CCAS, we'll do it again, and, like, we just keep getting…
+
+69
+00:13:34.110 --> 00:13:44.129
+ethDreamer (Mark): all of these, and we could see exactly what the… what these changes, actually… how they improve the network. And we can tell if, like, the juice is worth the squeeze, because
+
+70
+00:13:44.390 --> 00:13:48.579
+ethDreamer (Mark): It's really hard to go off just simulation measurements, and it, like.
+
+71
+00:13:49.080 --> 00:13:56.020
+ethDreamer (Mark): in my opinion, this is the whole point of the DevNet, so… That's my spiel.
+
+72
+00:13:57.420 --> 00:14:09.739
+ethDreamer (Mark): you know, it just doesn't… it doesn't take a lot of work to put these in, because you could just have your AI agent do it, and not stress too much, because none of this is going to be production code. This is all for instrumentation and measurement.
+
+73
+00:14:11.380 --> 00:14:13.769
+Justin Traglia: Yep. Thank you, Mark. Mikhail?
+
+74
+00:14:15.650 --> 00:14:21.979
+Mikhail Kalinin: My question, one of my questions is, will we be able to reliably,
+
+75
+00:14:23.620 --> 00:14:31.070
+Mikhail Kalinin: scale the result that we get from this 23-node DevNet onto the mainnet scale, in terms of bandwidths.
+
+76
+00:14:31.070 --> 00:14:40.959
+ethDreamer (Mark): I think we need at least, 6 times the size DevNet. Like, we need a 65,000 validated DevNet in order to even measure the…
+
+77
+00:14:41.140 --> 00:14:43.200
+ethDreamer (Mark): The 2,048 slots.
+
+78
+00:14:43.370 --> 00:14:47.290
+ethDreamer (Mark): signage per committee that we have on Mainnet.
+
+79
+00:14:47.600 --> 00:14:51.470
+ethDreamer (Mark): And then we can take the…
+
+80
+00:14:51.770 --> 00:14:55.540
+ethDreamer (Mark): Like, we have… we'll have an experiment with 16…
+
+81
+00:14:56.170 --> 00:15:10.609
+ethDreamer (Mark): committees per slot, and we'll have an experiment with the signers, same number of signers per slot, but we won't have both at the same time like Mainnet will. But measuring those two lets us see those two extremes.
+
+82
+00:15:10.820 --> 00:15:16.369
+ethDreamer (Mark): And, we can run, like, nodes that, for example, like.
+
+83
+00:15:16.780 --> 00:15:27.840
+ethDreamer (Mark): they will merge… like, we can kind of simulate the mainnet-style merging by merging multiple slots. Like, we could take 16 slots and try to measure the merge time.
+
+84
+00:15:28.160 --> 00:15:31.620
+ethDreamer (Mark): Of merging all of those in a row, like.
+
+85
+00:15:32.410 --> 00:15:46.929
+ethDreamer (Mark): But that… I think that's, like, our best strategy to try to… to measure those stresses. Can we simulate mainnet exactly? No, but I think this, like, we need to do the experiment that we're talking about to get as close as we can.
+
+86
+00:15:48.540 --> 00:15:50.930
+Mikhail Kalinin: yeah, thanks for that.
+
+87
+00:15:51.060 --> 00:15:56.150
+Mikhail Kalinin: Another question is whether we can… I was just wondering whether we can do…
+
+88
+00:15:56.530 --> 00:16:01.780
+Mikhail Kalinin: the computation measurements, without the DevNet.
+
+89
+00:16:01.920 --> 00:16:03.960
+Mikhail Kalinin: And at a larger scale.
+
+90
+00:16:04.370 --> 00:16:07.960
+Mikhail Kalinin: like, I don't know, having, like, tons of attestations.
+
+91
+00:16:08.570 --> 00:16:13.239
+Mikhail Kalinin: Running locally on the node, on the local node, adding to this local node.
+
+92
+00:16:13.450 --> 00:16:16.889
+Mikhail Kalinin: To measure the computation needed for aggregation.
+
+93
+00:16:17.870 --> 00:16:19.179
+Mikhail Kalinin: Something like that.
+
+94
+00:16:20.300 --> 00:16:21.270
+Mikhail Kalinin: I mean, like…
+
+95
+00:16:21.270 --> 00:16:23.670
+ethDreamer (Mark): Our benchmark, we have benchmarks for that.
+
+96
+00:16:23.670 --> 00:16:24.010
+Mikhail Kalinin: Yep.
+
+97
+00:16:24.010 --> 00:16:31.280
+ethDreamer (Mark): Kind of thing. I have measured that, but, like, Not… not, like…
+
+98
+00:16:31.750 --> 00:16:34.759
+ethDreamer (Mark): I mean, it's kind of linear, like, I can show… I mean, that…
+
+99
+00:16:35.140 --> 00:16:43.059
+ethDreamer (Mark): the linear question will be shown in the data if we run these geometry experiments, because we're changing it in a linear way. But…
+
+100
+00:16:43.910 --> 00:16:49.970
+ethDreamer (Mark): Yeah, the PQ benchmark that I had… Published earlier, like.
+
+101
+00:16:50.450 --> 00:17:00.560
+ethDreamer (Mark): tries to just run the… in terms of… when you say computation, it at least runs the prover, load. You know, not the rest of the load with all of the
+
+102
+00:17:00.790 --> 00:17:08.739
+ethDreamer (Mark): the networking… And just, like, regular Beacon chain load, but, at least it runs the prover node and…
+
+103
+00:17:08.859 --> 00:17:15.990
+ethDreamer (Mark): the questions is, like, how… how tight those timings are. And from the benchmarks I saw, like.
+
+104
+00:17:16.780 --> 00:17:18.499
+ethDreamer (Mark): I think we have enough time.
+
+105
+00:17:19.660 --> 00:17:26.369
+Mikhail Kalinin: Yeah, you mean, so the main challenge for doing this as a benchmark, as a standalone benchmark, would be to…
+
+106
+00:17:26.480 --> 00:17:33.230
+Mikhail Kalinin: Actually, emulate all the other computation That is usually happening.
+
+107
+00:17:33.540 --> 00:17:33.950
+ethDreamer (Mark): Yeah.
+
+108
+00:17:33.950 --> 00:17:35.770
+Mikhail Kalinin: Or a live node in the network.
+
+109
+00:17:35.770 --> 00:17:41.849
+ethDreamer (Mark): I did… I did run the benchmark while my node was running a Beacon execution node on…
+
+110
+00:17:42.600 --> 00:17:46.660
+ethDreamer (Mark): the network right now. So, like, I publish the same numbers.
+
+111
+00:17:46.800 --> 00:17:56.580
+ethDreamer (Mark): And… while my… node at home doesn't meet the minimum spec from EIPs… I forgot that, 7, whatever.
+
+112
+00:17:56.680 --> 00:18:03.509
+ethDreamer (Mark): I mean, in principle, I think we could actually still adjust timings so that…
+
+113
+00:18:04.080 --> 00:18:12.639
+ethDreamer (Mark): Yeah, I can share those. I mean, I could share the whole repo so that we can run them, but I mean, we were sharing them earlier in the chat. If we just scroll up…
+
+114
+00:18:12.870 --> 00:18:15.949
+ethDreamer (Mark): back, I don't know, last week, but,
+
+115
+00:18:16.690 --> 00:18:29.119
+ethDreamer (Mark): Yeah. I mean, I've done different benchmarks, including, like, the committee proving, and the merging, and recursive merging, where you, like, merge multiple proofs together, and then even one where you try to
+
+116
+00:18:29.250 --> 00:18:31.129
+ethDreamer (Mark): Remove something from a proof.
+
+117
+00:18:31.680 --> 00:18:35.540
+ethDreamer (Mark): I don't know that any clients implemented that, but it was worth checking.
+
+118
+00:18:35.660 --> 00:18:39.419
+ethDreamer (Mark): And then I tried to check…
+
+119
+00:18:39.680 --> 00:18:46.300
+ethDreamer (Mark): like that experiment that I talked about, where if you have, like…
+
+120
+00:18:47.320 --> 00:18:59.380
+ethDreamer (Mark): you know, it's a slightly different merge when you have 16 committees to merge in the same slot versus 16 slots to merge. It's the same amount of proofs that are going in the final proof.
+
+121
+00:18:59.540 --> 00:19:02.089
+ethDreamer (Mark): But they're kind of different.
+
+122
+00:19:02.590 --> 00:19:07.719
+ethDreamer (Mark): But I benchmark both of those, and they just end up being really close to the same time, so…
+
+123
+00:19:08.560 --> 00:19:19.739
+ethDreamer (Mark): that question was just about settling whether we can, like, approximate these timings by doing this second experiment of merging multiple slots, because we simply don't have enough validators on the DevNet, and the answer seemed to be yes.
+
+124
+00:19:27.470 --> 00:19:32.280
+ethDreamer (Mark): But yeah, someone else's.
+
+125
+00:19:42.360 --> 00:19:44.090
+Justin Traglia: You're muted if you're talking.
+
+126
+00:19:45.870 --> 00:19:52.660
+Csaba: Yeah, so the… I really like this kind of experiment console and observability,
+
+127
+00:19:53.210 --> 00:20:00.390
+Csaba: I just want to emphasize that it's not going against the simulations. They still complement each other.
+
+128
+00:20:01.340 --> 00:20:19.179
+Csaba: it's just different phases of observation, so… But yeah, let's, I'm also, as I said, I'm working on a document, to kind of more of a methodology, which will start the way I like it, or I see it, but obviously, ideally, it will be something shared.
+
+129
+00:20:19.260 --> 00:20:26.049
+Csaba: And not just my view, so I hope we can merge views, at one point. I'm just a bit delayed with that.
+
+130
+00:20:26.220 --> 00:20:28.109
+Csaba: So, yeah, fully.
+
+131
+00:20:28.370 --> 00:20:29.409
+Csaba: is favorable.
+
+132
+00:20:36.870 --> 00:20:39.510
+Justin Traglia: Okay, I'd be curious to hear…
+
+133
+00:20:39.630 --> 00:20:43.519
+Justin Traglia: from other clients, if we should do what Mark's proposal is.
+
+134
+00:20:43.770 --> 00:20:48.519
+Justin Traglia: So the rotating committee geometries and the common client measurements.
+
+135
+00:20:49.650 --> 00:20:52.009
+Justin Traglia: It seems like there's pretty strong support for this.
+
+136
+00:20:52.510 --> 00:20:59.869
+Justin Traglia: We could, probably get this in within a few days, and have PQ DevNet2 on Thursday or Friday.
+
+137
+00:21:00.510 --> 00:21:02.290
+Justin Traglia: And start getting this information.
+
+138
+00:21:08.750 --> 00:21:15.330
+ethDreamer (Mark): Yeah, like, I've been working with Sam to, like, kind of update the ZATUS,
+
+139
+00:21:15.430 --> 00:21:20.979
+ethDreamer (Mark): infrastructure so that we can expose these measurements. He… this morning, he…
+
+140
+00:21:21.280 --> 00:21:24.900
+ethDreamer (Mark): said that ZATU is updated and ready,
+
+141
+00:21:25.400 --> 00:21:34.090
+ethDreamer (Mark): for at least those changes, there's a couple of other changes that, like, are just gonna make joins easier,
+
+142
+00:21:34.290 --> 00:21:36.189
+ethDreamer (Mark): with other ZA2 data?
+
+143
+00:21:36.650 --> 00:21:40.540
+ethDreamer (Mark): But… So…
+
+144
+00:21:40.890 --> 00:21:51.000
+ethDreamer (Mark): it's like, yeah, what I'm trying to do is get all of the measurement infrastructure in place on DevNet 1, and ideally the clients would implement the two PRs.
+
+145
+00:21:51.230 --> 00:21:52.750
+ethDreamer (Mark): And then we could just…
+
+146
+00:21:52.910 --> 00:22:04.549
+ethDreamer (Mark): we can verify that all the measurement infrastructure is working, and we can get all of the data that we want, and then the next, ideally, the next DevNet, we start rotating committees with all the infrastructure in place, and we just grab the data.
+
+147
+00:22:10.160 --> 00:22:10.770
+Justin Traglia: Probably.
+
+148
+00:22:14.050 --> 00:22:16.160
+Csaba: Yeah, I just wanted to say that this is still…
+
+149
+00:22:17.230 --> 00:22:25.510
+Csaba: quite an expansive way of exploring strategies, so… Yeah, just in general.
+
+150
+00:22:25.620 --> 00:22:30.090
+Csaba: I've seen the question from… who was it, Mikhail, I think?
+
+151
+00:22:30.240 --> 00:22:33.040
+Csaba: I just don't think…
+
+152
+00:22:33.900 --> 00:22:40.550
+Csaba: until there's many things moving, I think, so we should, we should use this to… to…
+
+153
+00:22:42.080 --> 00:22:51.770
+Csaba: I don't know, client implementation incompatibilities, and, and, and inefficiencies, and… And validate.
+
+154
+00:22:52.790 --> 00:22:57.219
+Csaba: Our understanding of how these things work.
+
+155
+00:22:57.350 --> 00:23:04.570
+Csaba: But usually this kind of tooling is not really good to just, like, explore bigger…
+
+156
+00:23:05.390 --> 00:23:11.779
+Csaba: strategy questions, like optimal aggregation strategy, and so on and so forth, because they easily
+
+157
+00:23:12.530 --> 00:23:17.129
+Csaba: Explored into a place where you have to do lots and lots of lots of things.
+
+158
+00:23:17.350 --> 00:23:21.810
+Csaba: That's on the, on the simulation side. There is also the, the,
+
+159
+00:23:22.120 --> 00:23:27.589
+Csaba: The curative side of things, I still think,
+
+160
+00:23:28.400 --> 00:23:39.959
+Csaba: DevNets are sometimes used for things which could be used, tested in local on a single machine, where you just do interlock testing with a few notes, and that would be good.
+
+161
+00:23:40.310 --> 00:23:45.729
+Csaba: If our clients would do that and not try to do that on the bigger networks.
+
+162
+00:23:46.950 --> 00:24:06.370
+Csaba: I think that's more for the WIP quoted clients, that they should do it. The established ones, I think, are doing it. But it's important to have these kind of small setups which you can run on your own. You can run the other notes as well, and just iron out those things, which then make things fall on larger tests.
+
+163
+00:24:18.470 --> 00:24:23.309
+Justin Traglia: Okay, I really would like to come to a decision on if we should do these for the next DevNet.
+
+164
+00:24:23.510 --> 00:24:25.919
+Justin Traglia: And the measurements for the current DevNet.
+
+165
+00:24:27.930 --> 00:24:29.760
+Justin Traglia: Is there anyone that's against this?
+
+166
+00:24:31.700 --> 00:24:50.900
+Csaba: I'm just against over, like, depending on the number of nodes, how much you can extrapolate from it is always a question. So, if you are speaking of a few nodes, you can have as many validators as you want, it's still just a few nodes, and the network is pretty much, determined by that.
+
+167
+00:24:50.900 --> 00:24:55.580
+Csaba: The home nodes, the whole network composition is… It's quite complex, so…
+
+168
+00:24:55.670 --> 00:25:03.499
+Csaba: I'm not sure we are capturing all the details, but that doesn't mean make it irrelevant or not important to do, it's just we should be careful with the interpretation.
+
+169
+00:25:06.880 --> 00:25:09.429
+ethDreamer (Mark): I will say one of the other…
+
+170
+00:25:10.030 --> 00:25:21.730
+ethDreamer (Mark): things, I'm pretty sure it's in the measurements, I'll have to check, but since we can kind of trace participation as it propagates, like, the staggered… we'll have a much better visibility into the staggered,
+
+171
+00:25:21.920 --> 00:25:25.390
+ethDreamer (Mark): attestation strategy, and, like, how much…
+
+172
+00:25:26.310 --> 00:25:29.260
+ethDreamer (Mark): Like, extra participation you get by waiting.
+
+173
+00:25:29.700 --> 00:25:37.250
+ethDreamer (Mark): I just want to point that out, because I saw Potus was talking about it, and…
+
+174
+00:25:38.030 --> 00:25:41.410
+ethDreamer (Mark): I guess… This is the other thing, is, like.
+
+175
+00:25:41.800 --> 00:25:48.080
+ethDreamer (Mark): I… the… the DevNets we've run so far, like, 22 nodes, 10,000 validators. If, like…
+
+176
+00:25:48.580 --> 00:25:53.300
+ethDreamer (Mark): the next DevNet, I think, at least has to be 16,000 validators.
+
+177
+00:25:53.520 --> 00:26:01.330
+ethDreamer (Mark): The very least, but I don't think that's actually kind of enough. I would…
+
+178
+00:26:01.430 --> 00:26:06.449
+ethDreamer (Mark): I would opt for, like, if you really want to get a measurement that
+
+179
+00:26:07.270 --> 00:26:15.969
+ethDreamer (Mark): Like, if you really want to test main net size proving times, we need at least 65,000 validators, so that's, like, 6 times the size of the current DevNet.
+
+180
+00:26:17.800 --> 00:26:19.129
+ethDreamer (Mark): I don't know how.
+
+181
+00:26:19.920 --> 00:26:25.180
+Justin Traglia: is feasible? Like, could we have a 64,000 Validator dead net with, like.
+
+182
+00:26:25.180 --> 00:26:26.530
+Barnabas: Yeah.
+
+183
+00:26:27.070 --> 00:26:30.089
+Barnabas: We could… we could do that, but, for that…
+
+184
+00:26:30.260 --> 00:26:36.629
+Barnabas: like, it would be very good to agree on whether we want to do Mark's test for that.
+
+185
+00:26:36.970 --> 00:26:41.929
+Barnabas: Because it's gonna be more expensive to run, we're gonna need to have, like, over 100 nodes.
+
+186
+00:26:42.130 --> 00:26:45.990
+Barnabas: It's gonna take, maybe a day to just generate all the keys.
+
+187
+00:26:46.680 --> 00:26:50.740
+Barnabas: If not more, so it's quite some preparation.
+
+188
+00:26:51.620 --> 00:26:56.870
+Barnabas: So it would be good to test everything, on DevNet1 already, because…
+
+189
+00:26:56.870 --> 00:26:59.709
+ethDreamer (Mark): But yeah, that's what Sam and I are trying to do, is just, like.
+
+190
+00:26:59.710 --> 00:27:00.310
+Barnabas: No.
+
+191
+00:27:00.310 --> 00:27:06.920
+ethDreamer (Mark): get that all working on DevNet1 so that it's all ready when DevNet 2. But clients need to implement the measurement spec.
+
+192
+00:27:07.120 --> 00:27:13.979
+ethDreamer (Mark): Like, whenever they can, so that we can… and so we can replace the images on DevNet1 and verify everything's working.
+
+193
+00:27:14.170 --> 00:27:20.230
+ethDreamer (Mark): And then we need to imp… the clients to implement the rotating committees, so that… for definite 2, basically.
+
+194
+00:27:20.950 --> 00:27:28.269
+Barnabas: Yeah, and then we can test rotating committees on kurtosis, and then if that's verified, then we can launch the net.
+
+195
+00:27:30.150 --> 00:27:33.879
+Justin Traglia: Mark, have you prototyped rotating committee geometries in the.
+
+196
+00:27:33.880 --> 00:27:43.259
+ethDreamer (Mark): I have with Lighthouse, and it works fine, but I haven't, like, done a cross… I mean, I don't know that anyone else is…
+
+197
+00:27:43.510 --> 00:27:46.069
+ethDreamer (Mark): has implemented it, so I haven't done multi-client.
+
+198
+00:27:46.750 --> 00:27:47.540
+Justin Traglia: That's fine.
+
+199
+00:27:47.680 --> 00:27:48.720
+Justin Traglia: Great, thanks.
+
+200
+00:27:49.430 --> 00:27:50.900
+Justin Traglia: Shauba?
+
+201
+00:27:51.790 --> 00:27:54.200
+Csaba: Just one more point I forgot to add,
+
+202
+00:27:54.310 --> 00:28:05.799
+Csaba: because for the large-scale steel simulation is the best what you have, I think. But there is this technique, which you usually do, is that you run this small DevNet,
+
+203
+00:28:05.980 --> 00:28:13.510
+Csaba: And then you make sure your simulation is match… simulating the same scenario in small is matching the small DevNet results, which are the Consult results.
+
+204
+00:28:13.650 --> 00:28:30.519
+Csaba: And it's kind of a much more proof of the two being matching than trying to match simulation numbers on mainnet. Or, in other words, the simulation… how much are the simulations telling about mainnet is… will be the same
+
+205
+00:28:30.930 --> 00:28:32.340
+Csaba: as how much…
+
+206
+00:28:32.810 --> 00:28:40.380
+Csaba: the DevNet setup scaled to large would tell about mainnet, but we just cannot scale the DevNet setup too large.
+
+207
+00:28:40.950 --> 00:28:48.419
+Csaba: So… so it's just, yeah, how these things come together is… in that it's a… it's a good place to… to have this.
+
+208
+00:28:48.930 --> 00:28:52.229
+Csaba: these consort experiments on DevNet automated.
+
+209
+00:28:59.790 --> 00:29:05.369
+ethDreamer (Mark): what was I gonna say? The other thing is, like…
+
+210
+00:29:05.520 --> 00:29:17.190
+ethDreamer (Mark): I had designed some of the measurements so that, like, if we end up doing… like, I know a lot of the networking guys want to do a lot of those changes, like, whether it's Waggle or CCAST or whatever.
+
+211
+00:29:17.390 --> 00:29:23.500
+ethDreamer (Mark): I don't know… Like… like…
+
+212
+00:29:23.850 --> 00:29:29.680
+ethDreamer (Mark): this… this is designed to be a good baseline of Gossip Sub as well.
+
+213
+00:29:30.230 --> 00:29:42.900
+ethDreamer (Mark): and then to get multiple data points with Gossip Sub, with the rotating committees, the idea, I thought, was, if we then do things like Waggle, we get the same multiple data points, but…
+
+214
+00:29:43.060 --> 00:29:53.500
+ethDreamer (Mark): The… like, would there be reservations about running another 64,000, you know, K… sized.
+
+215
+00:29:53.800 --> 00:29:56.199
+ethDreamer (Mark): DevNet with those things.
+
+216
+00:29:57.450 --> 00:30:03.920
+ethDreamer (Mark): To try to have the measurements be the same, basically.
+
+217
+00:30:04.950 --> 00:30:06.360
+ethDreamer (Mark): Like, or…
+
+218
+00:30:07.350 --> 00:30:14.100
+ethDreamer (Mark): Like, if we run 65,000 validators, is that, like, kind of something we only want to do once because it's expensive?
+
+219
+00:30:20.260 --> 00:30:23.559
+Justin Traglia: Barnabas, how expensive is it? Or, like, does it…
+
+220
+00:30:25.270 --> 00:30:27.409
+Justin Traglia: How much… how limiting is it?
+
+221
+00:30:27.920 --> 00:30:34.589
+Barnabas: So, like, depends on, like, what kind of network setup we want to do, right? Like, 65,000 validators.
+
+222
+00:30:34.860 --> 00:30:41.729
+Barnabas: like, 80% of them super nodes, each of them running 500 keys. The rest of them would probably run, like, 8 keys.
+
+223
+00:30:45.740 --> 00:30:48.529
+Barnabas: And Potus is a math genius.
+
+224
+00:30:52.000 --> 00:30:54.950
+Barnabas: So it's 100, 105 super nodes.
+
+225
+00:30:55.480 --> 00:31:04.780
+Barnabas: Maybe another 100, plain notes, so it's, like, 200 bucks, or 200 nodes.
+
+226
+00:31:04.980 --> 00:31:11.010
+Barnabas: Yeah, if it's gonna run for, like, a month, or… I don't know how long, how long did you want to run this?
+
+227
+00:31:11.010 --> 00:31:13.699
+ethDreamer (Mark): Yeah, the measurements… I mean, I would…
+
+228
+00:31:14.230 --> 00:31:18.710
+ethDreamer (Mark): I think they'd take a day or two, max.
+
+229
+00:31:18.890 --> 00:31:20.280
+ethDreamer (Mark): I don't think we need.
+
+230
+00:31:20.920 --> 00:31:25.810
+ethDreamer (Mark): Especially if we instrument all the nodes, I don't think we need to run these super long.
+
+231
+00:31:28.890 --> 00:31:30.869
+ethDreamer (Mark): So, that's one advantage.
+
+232
+00:31:31.340 --> 00:31:34.480
+Barnabas: Based on my napkin math, it's about $40,000 a month.
+
+233
+00:31:38.050 --> 00:31:42.810
+Justin Traglia: Okay, I mean, yeah, okay. We should do this for a couple days then, not a couple months, or a month.
+
+234
+00:31:42.810 --> 00:31:44.690
+Barnabas: Yeah. Yeah, ideally.
+
+235
+00:31:52.940 --> 00:31:54.480
+Kamil Salakhiev: It's how many nodes?
+
+236
+00:31:55.150 --> 00:31:56.369
+Kamil Salakhiev: Sorry, if I missed…
+
+237
+00:31:56.370 --> 00:32:02.320
+ethDreamer (Mark): If we took the same density of what we have on the current network, it's 130.
+
+238
+00:32:02.940 --> 00:32:06.940
+ethDreamer (Mark): If we just, like.
+
+239
+00:32:06.940 --> 00:32:13.180
+Barnabas: No, no, no, we would want to do some, home node style nodes, also.
+
+240
+00:32:13.300 --> 00:32:20.540
+Barnabas: So I'm thinking about 80% of the stake would be with super nodes, 20% of the stake would be with the home node types.
+
+241
+00:32:20.980 --> 00:32:21.440
+ethDreamer (Mark): Well, the…
+
+242
+00:32:21.440 --> 00:32:22.259
+Barnabas: runner.
+
+243
+00:32:22.260 --> 00:32:27.210
+ethDreamer (Mark): fine, but can we instrument the home notes as well? Like… Yeah, yeah. The environment?
+
+244
+00:32:27.510 --> 00:32:34.980
+Barnabas: Yeah, we do. So they are… they have fewer cores, they have fewer RAM, they will have a bandwidth limit as well.
+
+245
+00:32:35.430 --> 00:32:38.690
+Barnabas: We already do this on all the EVM nets.
+
+246
+00:32:41.120 --> 00:32:46.680
+ethDreamer (Mark): And then… What was the question?
+
+247
+00:32:49.160 --> 00:32:50.580
+ethDreamer (Mark): No, that sounds good.
+
+248
+00:32:54.090 --> 00:32:55.090
+ethDreamer (Mark): Yeah.
+
+249
+00:32:59.560 --> 00:33:01.540
+ethDreamer (Mark): Yeah, I can't remember what I was gonna ask.
+
+250
+00:33:06.260 --> 00:33:10.100
+Justin Traglia: Logistically, this might happen, like, next week, correct?
+
+251
+00:33:10.200 --> 00:33:14.440
+Justin Traglia: We should try to get everything working on DevNet1 first this week. That's the plan.
+
+252
+00:33:15.380 --> 00:33:18.109
+Barnabas: I think we could aim to do it by Friday.
+
+253
+00:33:20.960 --> 00:33:27.899
+Barnabas: But then again, Friday is not very good, because then nobody's looking at the data, and if you want to just run for, like, 2 days, then…
+
+254
+00:33:28.700 --> 00:33:29.190
+Barnabas: Fair enough.
+
+255
+00:33:29.190 --> 00:33:29.660
+Justin Traglia: It might be better.
+
+256
+00:33:29.660 --> 00:33:30.110
+Barnabas: Triple News.
+
+257
+00:33:30.940 --> 00:33:34.500
+Justin Traglia: Monday and Tuesday, or Tuesday and Wednesday of next week.
+
+258
+00:33:35.010 --> 00:33:35.620
+Barnabas: Yeah.
+
+259
+00:33:38.740 --> 00:33:41.370
+Barnabas: off next Monday, so maybe we can do it Tuesday or Wednesday.
+
+260
+00:33:42.860 --> 00:33:43.940
+Justin Traglia: Yeah, that would be fine.
+
+261
+00:33:45.750 --> 00:33:52.460
+Kamil Salakhiev: And we can do, like, one DevNet with just gossip sub, and then another, the same scale, with something else, right?
+
+262
+00:33:55.420 --> 00:33:58.509
+Kamil Salakhiev: So, say, yeah. Okay, good.
+
+263
+00:33:58.510 --> 00:34:08.619
+ethDreamer (Mark): Yeah, I mean, that's also why I wanted the rotating committees, because it changes things like bandwidth and stuff, so that, like, you get actually a better comparison of the two networking stacks.
+
+264
+00:34:21.040 --> 00:34:29.279
+Justin Traglia: Okay, I think we're all on the same page here. Any last questions on this topic? I would like to move on to some more networking things.
+
+265
+00:34:36.469 --> 00:34:37.300
+Justin Traglia: Oh, okay.
+
+266
+00:34:37.620 --> 00:34:40.150
+Justin Traglia: Could anyone here give us an update on that?
+
+267
+00:34:40.159 --> 00:34:42.549
+ethDreamer (Mark): I finally remembered my question. Sorry.
+
+268
+00:34:42.550 --> 00:34:43.069
+Justin Traglia: Go for it.
+
+269
+00:34:43.070 --> 00:34:51.659
+ethDreamer (Mark): There is… in terms of rotating committees, I had just set the default number of epochs to, like, 8 in my proposal.
+
+270
+00:34:51.940 --> 00:35:00.930
+ethDreamer (Mark): before, you know, rotating to another geometry. In principle, like, we could modify that to be configurable, though I don't, off the top of my head, like.
+
+271
+00:35:01.990 --> 00:35:03.120
+ethDreamer (Mark): no…
+
+272
+00:35:04.040 --> 00:35:10.549
+ethDreamer (Mark): why we would modify that. Like, it's just literally the number of epochs for which we go… we have the same geometry before rotating to another one.
+
+273
+00:35:12.930 --> 00:35:19.039
+ethDreamer (Mark): And right now, like, in the proposal, it's hard-coded to 8, but I guess that could be configurable if…
+
+274
+00:35:20.380 --> 00:35:23.309
+ethDreamer (Mark): But… I don't know.
+
+275
+00:35:23.630 --> 00:35:25.139
+ethDreamer (Mark): That's what we're doing. Yeah, yeah.
+
+276
+00:35:25.140 --> 00:35:29.300
+Justin Traglia: It's about an hour. Like, it gives us a good chunk of time to… Mike.
+
+277
+00:35:29.970 --> 00:35:32.390
+Justin Traglia: Differentiate geometries.
+
+278
+00:35:32.760 --> 00:35:37.009
+ethDreamer (Mark): Right. Yeah, and then that gives us about 3 rounds per day.
+
+279
+00:35:38.190 --> 00:35:41.859
+ethDreamer (Mark): If we have, like, 8… well, I guess I don't know that we'd have that many.
+
+280
+00:35:42.400 --> 00:35:43.470
+ethDreamer (Mark): But yeah, okay.
+
+281
+00:35:46.720 --> 00:35:48.060
+Justin Traglia: Okay, thanks.
+
+282
+00:35:48.760 --> 00:35:58.709
+Justin Traglia: Moving on, is there someone from the networking team that could give us an update on, like, Waggle, CCAST, and that whole debate, and if we even need this?
+
+283
+00:36:03.090 --> 00:36:04.559
+Csaba: Can you repeat the question?
+
+284
+00:36:06.960 --> 00:36:10.090
+Justin Traglia: Is there any update on Waggle on CCAST?
+
+285
+00:36:10.640 --> 00:36:11.520
+Justin Traglia: I have more numbers.
+
+286
+00:36:12.880 --> 00:36:13.400
+Kamil Salakhiev: Yeah.
+
+287
+00:36:13.400 --> 00:36:14.139
+Csaba: That's so cool.
+
+288
+00:36:14.370 --> 00:36:21.649
+Csaba: That is now the two implementations of, of z cast over Waggle,
+
+289
+00:36:22.170 --> 00:36:27.080
+Csaba: in, placement in silver. The…
+
+290
+00:36:28.160 --> 00:36:31.709
+Csaba: Those are running on DevNets. There are also simulation numbers.
+
+291
+00:36:32.150 --> 00:36:38.120
+Csaba: If… if the zinc list seems to work well, I can publish the… the results.
+
+292
+00:36:43.930 --> 00:36:58.919
+Kamil Salakhiev: Yeah, we're also running the simulations, I think, yeah, on our side, so I think it's me, Anton, and some, maybe other people. Yeah, honestly, it seems, at least for me, for now, like, with staggering approach, when we do simulations, even announce and pull works good enough.
+
+293
+00:36:59.220 --> 00:37:02.750
+Kamil Salakhiev: And, performance of, WAGO.
+
+294
+00:37:03.090 --> 00:37:09.509
+Kamil Salakhiev: is almost the same, so… And obviously, like, from bandwidth consumption perspective, yeah, Oisin pool was the best.
+
+295
+00:37:09.940 --> 00:37:23.360
+Kamil Salakhiev: Yeah, honestly, I still think, like, for now, yeah, I tentatively said that, like, announced pool might be actually even the best approach, but yeah, maybe I would just confirm for…
+
+296
+00:37:23.950 --> 00:37:27.630
+Kamil Salakhiev: Yeah, work a bit more for another day to get precise.
+
+297
+00:37:27.630 --> 00:37:28.120
+Csaba: So…
+
+298
+00:37:28.370 --> 00:37:29.000
+Kamil Salakhiev: Numbers.
+
+299
+00:37:32.250 --> 00:37:33.200
+Justin Traglia: vlad?
+
+300
+00:37:35.870 --> 00:37:40.370
+vlad: Oh, hi, yeah, so just on the announce and pull, I was… I mean.
+
+301
+00:37:41.450 --> 00:37:45.049
+vlad: I've been doing some local testing, so a big caveat is just local testing.
+
+302
+00:37:45.460 --> 00:37:49.239
+vlad: But it's… I think announce and pull the latency is…
+
+303
+00:37:49.420 --> 00:37:52.909
+vlad: It's a lot worse, and it gets worse the more hops you have.
+
+304
+00:37:53.240 --> 00:37:59.920
+vlad: I don't know, I think there's definitely a trade-off. I mean, it definitely reduces bandwidth use dramatically compared to gossip.
+
+305
+00:38:00.210 --> 00:38:07.080
+vlad: like, you know, 50% to 80% less, in my tests, but I think the latency cost is…
+
+306
+00:38:07.210 --> 00:38:09.360
+vlad: Shouldn't be just ignored, I don't think.
+
+307
+00:38:10.060 --> 00:38:13.809
+Kamil Salakhiev: Yeah, latency was the same as EF with Waggle, that's what I'm saying.
+
+308
+00:38:14.570 --> 00:38:33.929
+Kamil Salakhiev: So, if we run, like, large-scale simulations, at least, okay, we can… I don't want to, like, debate how exactly we measure things, but yeah, in my setup, with 4K nodes, like, with calls to main distribution of validators per node, and, like, basically… But before.
+
+309
+00:38:33.930 --> 00:38:38.010
+Csaba: Before going into this, what do you mean is the same? Do you have a CCAST implementation?
+
+310
+00:38:39.240 --> 00:38:47.969
+Kamil Salakhiev: Oh, I did see cast, it was slower, but yeah, we… but yeah, I don't wanna, like… don't quote me on that, like, yeah, I will let you or someone else to implement.
+
+311
+00:38:47.970 --> 00:38:50.630
+Csaba: But I don't want to, but if you're saying,
+
+312
+00:38:51.220 --> 00:38:55.730
+Kamil Salakhiev: Yeah, yeah, I was not… let's say I dropped a comparison with Seacast, like, no proper…
+
+313
+00:38:55.730 --> 00:38:57.900
+Potuz: Is the diameter about 3?
+
+314
+00:38:58.570 --> 00:39:01.529
+Kamil Salakhiev: Diameter? No, it's not 3. No, it's not 3.
+
+315
+00:39:01.530 --> 00:39:02.080
+Potuz: Well…
+
+316
+00:39:02.080 --> 00:39:20.550
+Kamil Salakhiev: So, actually, like, how do we measure the enter? Because, like, with announcement pool, yeah, we basically announce to every peer, to every connection. It's, like, not… not like we have mesh or something. It's, yeah, we say we have 50 peers in… connected to us, and, with, like, 4K nodes, how big is the enter? I don't know, do the math.
+
+317
+00:39:20.850 --> 00:39:29.480
+Potuz: So, you're doing 50 nodes, so each node of the fork, and it's 50 nodes, like, uniformly random?
+
+318
+00:39:31.070 --> 00:39:35.130
+Kamil Salakhiev: I think so, yes, uniformly random, yeah.
+
+319
+00:39:35.630 --> 00:39:38.089
+Kamil Salakhiev: So, it's 4K notes, and yeah.
+
+320
+00:39:39.810 --> 00:39:47.650
+Potuz: I would… I'm a bit surprised. I would have agreed with Vlad. I mean, the TTL is about, like, 200 milliseconds per hop.
+
+321
+00:39:48.230 --> 00:39:53.230
+Potuz: And you're getting a diameter that I would suspect that is larger than what Maynet has.
+
+322
+00:39:55.540 --> 00:39:56.410
+Potuz: Think about this.
+
+323
+00:39:57.320 --> 00:40:16.040
+Kamil Salakhiev: Yeah, well, the thing is, like, yeah, we have lots of these large objects, and yeah, it seems like with congestion, congestion really plays a role here, because once we enable staggering, we start receiving the very first proof much sooner than, like, when we received the first proof per committee.
+
+324
+00:40:16.180 --> 00:40:18.880
+Kamil Salakhiev: When we did not have that, and…
+
+325
+00:40:19.080 --> 00:40:34.239
+Kamil Salakhiev: Yeah, it's also, like, a bit of, like, a question, what exactly do we want to optimize for? Because, like, yeah, we had these discussions before, but, like, if we really, really want to, like, optimize for every peer to have at least one proof peer committee.
+
+326
+00:40:34.350 --> 00:40:35.800
+Kamil Salakhiev: Yeah, then…
+
+327
+00:40:36.110 --> 00:40:41.999
+Kamil Salakhiev: Doing something like, chunking and everything, yeah, makes a lot of sense, with some tweaks, like,
+
+328
+00:40:42.400 --> 00:40:46.749
+Kamil Salakhiev: Yeah, then we can get results better than a nonsense pool.
+
+329
+00:40:46.940 --> 00:40:56.779
+Kamil Salakhiev: But yeah, otherwise, the difference between announcement pool and just simple segmentation with Wago, it's not big.
+
+330
+00:40:57.200 --> 00:41:00.710
+Kamil Salakhiev: Like, if we just wait for all four peers to be arrived.
+
+331
+00:41:01.670 --> 00:41:02.400
+Kamil Salakhiev: Yep.
+
+332
+00:41:04.600 --> 00:41:05.340
+Justin Traglia: October.
+
+333
+00:41:05.340 --> 00:41:12.220
+Kamil Salakhiev: August, more concrete results, yeah, because I'm still… it's still just, yeah, I have, like, my local results, yeah.
+
+334
+00:41:13.070 --> 00:41:14.320
+Kamil Salakhiev: Oblating them a bit.
+
+335
+00:41:15.690 --> 00:41:21.590
+Csaba: So, yeah, I think we just don't have the simulations which are con… Confronting the two.
+
+336
+00:41:21.730 --> 00:41:25.550
+Csaba: One thing I just wanted to highlight is that,
+
+337
+00:41:25.770 --> 00:41:33.879
+Csaba: In ZCCAS, we do have a parameter which is telling you how much you push and pull, so… and there are also tunings on that, so, it's… it's…
+
+338
+00:41:34.840 --> 00:41:41.819
+Csaba: Just… doesn't mean that you have simulated one something that, Is… it's…
+
+339
+00:41:43.900 --> 00:41:48.540
+Csaba: how to say it, that it's relevant. But, but let's see.
+
+340
+00:41:51.510 --> 00:41:52.859
+Justin Traglia: Do you have your hand raised?
+
+341
+00:41:54.290 --> 00:42:06.379
+Kevaundray Wedderburn: Yeah, so I just want to confirm that we're testing 3 different protocols, Announce and pull, a Woolf, which is over Waggle for proofs, and then zcast over Waggle.
+
+342
+00:42:07.220 --> 00:42:11.760
+Kevaundray Wedderburn: And then, Kamil you're testing announce and pull.
+
+343
+00:42:12.740 --> 00:42:17.639
+Kevaundray Wedderburn: And Woolf and Caba and Vlad, you're testing zcast, over Waggle.
+
+344
+00:42:20.690 --> 00:42:22.150
+Kamil Salakhiev: Yeah, from my side, it's right.
+
+345
+00:42:22.630 --> 00:42:23.460
+Kamil Salakhiev: Yeah.
+
+346
+00:42:24.310 --> 00:42:31.220
+Kevaundray Wedderburn: And are we doing simulations for announce and pull, or are we testing those in DevNets?
+
+347
+00:42:32.030 --> 00:42:33.659
+Kamil Salakhiev: No, we're just doing simulations now.
+
+348
+00:42:34.560 --> 00:42:41.090
+Kamil Salakhiev: Yeah, we have to finish with simulations, then have a spec, and yeah, once we have clients, we can start doing it.
+
+349
+00:42:42.150 --> 00:42:46.649
+Kevaundray Wedderburn: And for Woolf, we're doing simulations, and for CCAST, we're also doing simulations.
+
+350
+00:42:48.370 --> 00:42:53.610
+Csaba: So for z cast, we have a spec, which have parameters we can obviously tune, but we…
+
+351
+00:42:54.680 --> 00:43:11.430
+Csaba: We run it with one parameterization, and we can run it with different parameters, and we can run it in… I mean, the push-pull thing is not something that we just invented, that it can be done. It's one of the parameters that we can tune. It is…
+
+352
+00:43:11.950 --> 00:43:15.099
+Csaba: specified, and we have implementations. That's kind of a…
+
+353
+00:43:15.290 --> 00:43:26.010
+Csaba: a small difference, that we are not trying to invent one new way of doing it, because it was invented already to do this. So, yeah, but, it's…
+
+354
+00:43:26.010 --> 00:43:34.279
+Kevaundray Wedderburn: And when are these simulations gonna be done? Just thinking about when we're gonna have enough information to start making some decisions?
+
+355
+00:43:35.190 --> 00:43:36.459
+Csaba: Yeah, I think on… on…
+
+356
+00:43:36.690 --> 00:43:52.679
+Csaba: last Thursday or Friday, I said one week, there are also partial results already. I just don't like publishing partial results, because they tend to be non-relevant in many cases, and that just makes things discussion.
+
+357
+00:43:53.810 --> 00:44:04.420
+Csaba: harder if you… if you compare, but you're not compelling to the other thing, and then you're sure, but it's not… not… not right. It's just not, like, it's just not a good way of progressing.
+
+358
+00:44:05.620 --> 00:44:20.229
+Kevaundray Wedderburn: Okay, so CCAST over Waggle, we're still expecting, let's say, Friday or by the next, call to have, results. And then Woolf, which is also over Waggle, Kamil, I guess we're expecting results…
+
+359
+00:44:20.710 --> 00:44:22.390
+Kevaundray Wedderburn: Soon, TM?
+
+360
+00:44:23.470 --> 00:44:34.410
+Kamil Salakhiev: I mean, we have measurements and everything. Yeah, I think, what I don't have is, like, proper write-up about announcement pool. That's the only thing missing. And then, yeah, we have to, like, have…
+
+361
+00:44:34.920 --> 00:44:39.779
+Kamil Salakhiev: Proper comparison of all three in some single document, maybe to have a decision, that would be good.
+
+362
+00:44:40.420 --> 00:44:47.549
+Kamil Salakhiev: Would be great to collaborate with Caba, maybe, and Vlad, to kind of agree on, like, what exactly they set up, where we're testing things.
+
+363
+00:44:48.220 --> 00:44:48.970
+Kamil Salakhiev: Yeah.
+
+364
+00:44:50.140 --> 00:44:54.359
+Kevaundray Wedderburn: Okay, so does that mean Chaba needs to, also test Woolf?
+
+365
+00:44:54.550 --> 00:44:56.719
+Kevaundray Wedderburn: To cross-check your… your work?
+
+366
+00:44:57.080 --> 00:45:02.970
+Kamil Salakhiev: I don't know, I'm… Yeah, we can do this, I don't mind.
+
+367
+00:45:03.620 --> 00:45:18.879
+Csaba: Yeah, I think it would be good if we manage to cost-check each other's, because that just gives more confidence, because there's the implementation, there's so many moving pieces, which, one would say on a DevNet you don't have those, but you do have those, because you have 10 implementations, each one with.
+
+368
+00:45:18.880 --> 00:45:19.220
+Kamil Salakhiev: Perfect.
+
+369
+00:45:19.550 --> 00:45:23.810
+Csaba: adults and resources. We have all these things to add on out.
+
+370
+00:45:24.060 --> 00:45:24.820
+Csaba: Yeah, let's…
+
+371
+00:45:24.820 --> 00:45:39.019
+Kamil Salakhiev: Maybe I agree on, yeah, we all, like, we share a spec for all three things in some single place, and then, yeah, maybe in some PQCL or PQ networking channel on Discord, and then, yeah, that's kind of, like, the thing that we…
+
+372
+00:45:39.130 --> 00:45:40.179
+Kamil Salakhiev: be testing.
+
+373
+00:45:41.090 --> 00:45:48.299
+Csaba: I also have set a scenario document, which I… which is based on Anton's, things, so, I wanted to share that.
+
+374
+00:45:48.580 --> 00:46:01.380
+Csaba: managed to do it because our course was running low late, but then we can also think on the scenarios, and then we just try to simulate the whole… the same thing, and…
+
+375
+00:46:01.590 --> 00:46:03.990
+Csaba: See if… if they are not matching.
+
+376
+00:46:03.990 --> 00:46:06.580
+Kevaundray Wedderburn: Right, and when do we think we can have this?
+
+377
+00:46:06.860 --> 00:46:07.550
+Kevaundray Wedderburn: M…
+
+378
+00:46:08.720 --> 00:46:18.940
+Kamil Salakhiev: I think we can have spec at least… well, we have spec for Woolf, we need spec for announce and pull, I would project early morning tomorrow,
+
+379
+00:46:19.610 --> 00:46:20.320
+Kamil Salakhiev: Yep.
+
+380
+00:46:20.680 --> 00:46:28.409
+Kevaundray Wedderburn: Do we need the specs first before you guys cross-check your, sort of, simulations, or do we do the cross-checking first and write the specs after?
+
+381
+00:46:28.410 --> 00:46:34.850
+Csaba: It's hard to… and implement without a spec. That's… that is that little detail that…
+
+382
+00:46:35.570 --> 00:46:36.100
+Kamil Salakhiev: here.
+
+383
+00:46:36.480 --> 00:46:44.150
+Csaba: That's why… We can compare names before, but not protocols, and that's why we prefer to have specs.
+
+384
+00:46:44.700 --> 00:46:48.079
+Kevaundray Wedderburn: Okay, so can we get the cross-checking…
+
+385
+00:46:48.600 --> 00:46:53.750
+Kevaundray Wedderburn: And confidence in the results by next call, or do we need more time?
+
+386
+00:46:54.420 --> 00:46:56.010
+Kevaundray Wedderburn: Including the specs.
+
+387
+00:46:56.410 --> 00:46:58.280
+Csaba: I think first,
+
+388
+00:46:59.060 --> 00:47:06.810
+Csaba: Things we can have, by next call, and then confidence will be come… will come in the call after that.
+
+389
+00:47:07.780 --> 00:47:08.460
+Kevaundray Wedderburn: Okay.
+
+390
+00:47:08.460 --> 00:47:10.489
+Csaba: That's how I would expect things.
+
+391
+00:47:11.690 --> 00:47:21.489
+Kevaundray Wedderburn: Okay, makes sense. Right, so I guess we can't make any sort of decisions now, but we should also have the network methodology doc.
+
+392
+00:47:21.690 --> 00:47:25.509
+Kevaundray Wedderburn: By the end of this week, or maybe the next call as well.
+
+393
+00:47:27.890 --> 00:47:30.299
+Csaba: I'd say, I'd say for the next call,
+
+394
+00:47:30.650 --> 00:47:35.750
+Csaba: End of week is absolutely possible. Next call is… should be… I hope.
+
+395
+00:47:36.950 --> 00:47:37.890
+Kevaundray Wedderburn: Okay, thanks.
+
+396
+00:47:40.570 --> 00:47:41.170
+Justin Traglia: Boma?
+
+397
+00:47:42.620 --> 00:47:47.339
+Boma: Yeah, sorry, I wanted to ask if there's, like, a client implementation on Woolf?
+
+398
+00:47:47.580 --> 00:47:48.909
+Boma: to interact with.
+
+399
+00:47:51.140 --> 00:47:52.909
+Kamil Salakhiev: Yeah, there is Lighthouse.
+
+400
+00:47:53.310 --> 00:47:55.390
+Kamil Salakhiev: Range, I can show…
+
+401
+00:47:56.520 --> 00:48:00.789
+Boma: It's still on PQ DevNet 0, so I'm talking about, DevNet 1.
+
+402
+00:48:01.140 --> 00:48:02.630
+Kamil Salakhiev: Yeah, it's on Definite One.
+
+403
+00:48:10.610 --> 00:48:13.670
+Kamil Salakhiev: Yeah, I'll just share it. Yeah, I'll share it in the meantime.
+
+404
+00:48:21.220 --> 00:48:21.940
+Justin Traglia: photos.
+
+405
+00:48:23.650 --> 00:48:39.780
+Potuz: Yeah, so what are the three things that we need to compare on the networking stack? One is Announce and pool, the other one is, zkast, then, each one of them, well, zkast, I guess, is over something else, but Announce and pool can be both gossip-sub or Woggle.
+
+406
+00:48:40.200 --> 00:48:48.979
+Kamil Salakhiev: It would better be waggle, because with, gossip… well, no, no, we cannot do this with gossip-sub. Well, we can, but, you know, it would be ugly.
+
+407
+00:48:49.540 --> 00:48:51.140
+Potuz: I understand that you guys…
+
+408
+00:48:51.380 --> 00:48:58.320
+Potuz: You guys want to have wobble, and that it's… everything is very ugly because what's up.
+
+409
+00:48:59.170 --> 00:49:01.240
+Potuz: And we have the simulations with both.
+
+410
+00:49:01.910 --> 00:49:12.290
+Kamil Salakhiev: No, we cannot have with gossip… I mean, I think we had a consensus on the last call that we are not doing gossip sub, if I'm not mistaken, because, like, everyone agrees that it fits very poorly here.
+
+411
+00:49:12.610 --> 00:49:15.810
+Kamil Salakhiev: We cannot really do… well, correct me, but yeah, it would be very…
+
+412
+00:49:15.810 --> 00:49:20.180
+Potuz: But, so, are we agreeing that it fits very poorly without having the simulations, with and without?
+
+413
+00:49:20.180 --> 00:49:24.740
+Kamil Salakhiev: gossip-sub is very poorly suited for the announcement pool.
+
+414
+00:49:24.980 --> 00:49:40.609
+Kamil Salakhiev: we should rather just do request-response protocol on top of EIP2P if we want to do announcement pool, but there we have, like, the redundant multi-strip select step, which gives, like, one ERCT. With Waggle, we do not have this, and that gives…
+
+415
+00:49:40.900 --> 00:49:41.790
+Kamil Salakhiev: Some benefits.
+
+416
+00:49:41.790 --> 00:49:43.880
+Potuz: I, I, I, I understand that…
+
+417
+00:49:44.360 --> 00:49:48.800
+Potuz: But still, I mean, if there's only 3 hubs, then…
+
+418
+00:49:49.040 --> 00:49:58.720
+Potuz: paying one RTT and keeping the stack that is already on clients is something that we might want to go with, so that's why I'm asking whether we can have the simulations with and without.
+
+419
+00:49:59.200 --> 00:50:05.939
+Kamil Salakhiev: We can just, yeah, we can, I would just say, maybe not with, like, gossip-sub, but just request-response protocol.
+
+420
+00:50:06.230 --> 00:50:09.790
+Kamil Salakhiev: If everyone is fine with additional RTT.
+
+421
+00:50:09.950 --> 00:50:12.359
+Kamil Salakhiev: Then we can do without Waggle as well, yeah.
+
+422
+00:50:12.500 --> 00:50:14.950
+Potuz: I actually think that it's better to have
+
+423
+00:50:15.110 --> 00:50:33.180
+Potuz: like, what are the actual trade-offs? It's… we gain something on networking, but on the other side, we can gain of, like, testing time and deploying time on clients. Changing this networking stack is something that it takes a very long time to test, and…
+
+424
+00:50:33.300 --> 00:50:38.490
+Potuz: It's even hard to test without an actual dev net. Well, an actual testnet.
+
+425
+00:50:43.160 --> 00:50:45.750
+Csaba: Just one collection on what you said,
+
+426
+00:50:45.920 --> 00:50:51.249
+Csaba: So zkast has… has bindings, to… to work on top of Waggle.
+
+427
+00:50:52.020 --> 00:51:01.229
+Csaba: to work on top of the P2P streams, but also to work on top of gossip sub. The gossip sub binding has compromises, that's, mapped out.
+
+428
+00:51:01.590 --> 00:51:02.480
+Csaba: the…
+
+429
+00:51:02.550 --> 00:51:16.369
+Csaba: one of the compromises, to do a good binding is that DAS gosip-sub as the protocol, the gossip-sub implantation center is the gossip sub APIs, and we need, things added in the API and underlying…
+
+430
+00:51:16.370 --> 00:51:23.879
+Csaba: changing interpretation to have a good binding. But, otherwise, it is still on top of gossip sub.
+
+431
+00:51:25.240 --> 00:51:26.819
+Csaba: these compromises.
+
+432
+00:51:27.220 --> 00:51:32.009
+Csaba: it comes with that. So, I mean, the best binding we have on top of natively on Quick.
+
+433
+00:51:32.130 --> 00:51:33.679
+Csaba: than does,
+
+434
+00:51:34.050 --> 00:51:39.629
+Csaba: a level where we are on top of Google, our EP2P streams, and then there's a level where we are on top of gossip Cub.
+
+435
+00:51:41.210 --> 00:51:59.029
+Potuz: I guess the only point I'm making is that TECU took several years to change their networking stack. They haven't still deployed. Things that we had agreed to deprecate several years ago haven't been deprecated yet.
+
+436
+00:52:00.660 --> 00:52:10.910
+Potuz: we had something similar with Nimbus over Quick, and, I don't know, Yannux, for how long we wanted to get rid of. These things take time.
+
+437
+00:52:11.210 --> 00:52:16.860
+Potuz: And I'm pretty sure that if we're going to change the networking stack, it's going to be probably the
+
+438
+00:52:16.970 --> 00:52:21.279
+Potuz: On the engineering part, it's going to be the worst part to test and to deploy.
+
+439
+00:52:21.560 --> 00:52:22.630
+Potuz: So if…
+
+440
+00:52:22.780 --> 00:52:30.139
+Potuz: If… if we are going to do this, then it would be good to have the actual numbers as to justifying why we're going to do this.
+
+441
+00:52:35.220 --> 00:52:36.820
+Justin Traglia: Yep, I totally agree.
+
+442
+00:52:37.380 --> 00:52:42.139
+Justin Traglia: I feel like we should try to come to a decision on this as soon as possible as well. I feel like the networking
+
+443
+00:52:42.320 --> 00:52:43.350
+Justin Traglia: component.
+
+444
+00:52:43.460 --> 00:52:45.280
+Justin Traglia: It's critical to almost everything.
+
+445
+00:52:47.540 --> 00:52:50.679
+Justin Traglia: Any other discussions on this before we're moving on?
+
+446
+00:52:59.590 --> 00:53:04.089
+Barnabas: Did we have any simulations whether the current gossip sub could handle this?
+
+447
+00:53:05.850 --> 00:53:06.360
+Csaba: Yeah, and.
+
+448
+00:53:06.360 --> 00:53:07.110
+Barnabas: Not good.
+
+449
+00:53:07.850 --> 00:53:08.770
+Barnabas: I mean…
+
+450
+00:53:08.900 --> 00:53:11.629
+Csaba: In my simulations, it's not really handling it,
+
+451
+00:53:15.890 --> 00:53:20.830
+Barnabas: Well, that's not really… I mean, like, if you would remove… if you would remove this account…
+
+452
+00:53:21.660 --> 00:53:33.280
+Csaba: It means that without changes to the protocol, the, the lower tile, notes, which are sitting on, on weak links, are, are suffering. So, home notes and, and those, gossip-sub is just not
+
+453
+00:53:34.350 --> 00:53:40.150
+Csaba: Too friendly to those. So, then we could introduce gossip subchanges.
+
+454
+00:53:41.040 --> 00:53:43.879
+Csaba: And we could, we could go that way,
+
+455
+00:53:44.540 --> 00:53:52.280
+Csaba: We can insert bigger changes, but gosIP as it is defined today, in my simulations, is not making it,
+
+456
+00:53:52.400 --> 00:54:02.029
+Csaba: And then it, once you have problems in a slot, it is overflowing into the next slot, and then it makes the next slot even worse, so it's not making it and not recovered link.
+
+457
+00:54:03.720 --> 00:54:04.810
+Csaba: There's the…
+
+458
+00:54:04.810 --> 00:54:07.680
+Barnabas: How many validators are you testing this with, by the way?
+
+459
+00:54:07.920 --> 00:54:09.280
+Csaba: Can you repeat this?
+
+460
+00:54:09.500 --> 00:54:11.819
+Barnabas: How many validators are you testing it with?
+
+461
+00:54:12.860 --> 00:54:20.019
+Csaba: It was, Anton Sinadio, it… I have to check the numbers, I think 800,000 or something.
+
+462
+00:54:21.980 --> 00:54:23.980
+Barnabas: Right, because I think we can…
+
+463
+00:54:24.440 --> 00:54:29.789
+Barnabas: We can really push now to, like, have a big reduction in the Validator count on mainnet.
+
+464
+00:54:32.250 --> 00:54:40.740
+Barnabas: I know that we can probably not calculate with, like, 100K, but, I would aim to actually push me nut towards 100K.
+
+465
+00:54:40.930 --> 00:54:42.700
+Barnabas: By, like, end of next year.
+
+466
+00:54:45.350 --> 00:54:48.120
+Csaba: Yeah, it depends a bit on timelines.
+
+467
+00:54:48.680 --> 00:54:55.469
+Csaba: We can define the… once we have the simulations, we can… changing that permit at $100,000 won't be the… the difficult part.
+
+468
+00:55:01.440 --> 00:55:09.490
+Justin Traglia: Will, PQ DevNet2 provide more information on whether or not gossip is feasible? Yes.
+
+469
+00:55:09.490 --> 00:55:22.999
+ethDreamer (Mark): That's the whole point of PQ-digit, too. That's why, like, this is… I felt exactly the same way, and I was just like, we need to get measurements well before we just start changing everything, because we'll have no idea, like, if it's necessary, if we don't get the measurements first.
+
+470
+00:55:24.130 --> 00:55:24.690
+Justin Traglia: Yep.
+
+471
+00:55:26.120 --> 00:55:27.249
+Justin Traglia: I would… yeah.
+
+472
+00:55:27.450 --> 00:55:30.949
+Justin Traglia: like Cotus and Mark are saying, like, only change.
+
+473
+00:55:31.920 --> 00:55:35.370
+Justin Traglia: Like, drastic changes to networking, if they're necessary.
+
+474
+00:55:36.160 --> 00:55:38.500
+Justin Traglia: Yeah, let's do PQ.2 as soon as possible.
+
+475
+00:55:42.710 --> 00:55:43.960
+Justin Traglia: Vlad?
+
+476
+00:55:45.000 --> 00:55:47.929
+vlad: Sorry, I missed the beginning of the meeting, so I don't know if…
+
+477
+00:55:48.170 --> 00:55:51.689
+vlad: this was already covered, but for PQ DevNet 2,
+
+478
+00:55:52.280 --> 00:55:55.950
+vlad: What exactly would be measured? And…
+
+479
+00:55:56.570 --> 00:56:02.610
+vlad: It seems that if you have all the nodes, like, in data centers with excellent bandwidth, then perhaps you don't.
+
+480
+00:56:02.820 --> 00:56:04.020
+vlad: Get the results.
+
+481
+00:56:04.680 --> 00:56:05.780
+vlad: we might need.
+
+482
+00:56:06.000 --> 00:56:07.429
+vlad: I was just wondering if there's a…
+
+483
+00:56:07.690 --> 00:56:12.930
+vlad: Anyone had any idea how to test, like, the… Homestaken nodes in that environment.
+
+484
+00:56:15.380 --> 00:56:20.909
+ethDreamer (Mark): there's… I mean, there's a spec out for, like, the measurements that are being added,
+
+485
+00:56:21.440 --> 00:56:41.330
+ethDreamer (Mark): For this, a lot of them have to do with, like, more robust measurements around attestations. We're gonna be measuring proving times and merging times and that stuff, but then there's just, like, there's already a whole suite of measurements that ZATU measures as is, and so, like, a lot of them are just kind of filling the gaps between what we
+
+486
+00:56:41.940 --> 00:57:01.320
+ethDreamer (Mark): like, already have, and… and, like, there's still changes to the infrastructure that needs to happen over the coming days so that we can properly join things from different sources, and, like, kind of derive some data. And so, like, yeah, I'm… that… that's… that's kind of what I'm working on, but there's a whole lot of,
+
+487
+00:57:02.320 --> 00:57:07.030
+ethDreamer (Mark): Whole lot of them. Yeah.
+
+488
+00:57:07.030 --> 00:57:07.930
+vlad: Okay, cool.
+
+489
+00:57:16.140 --> 00:57:16.940
+Justin Traglia: Okay.
+
+490
+00:57:17.320 --> 00:57:29.149
+Justin Traglia: Let's move on to another topic. Barnabas, on Discord, you suggested talking about single versus multiple layer XMSS keys for, like, dbt?
+
+491
+00:57:30.350 --> 00:57:33.100
+Justin Traglia: What would you like to talk about there?
+
+492
+00:57:34.660 --> 00:57:36.630
+Barnabas: Which one do we want to go with?
+
+493
+00:57:37.530 --> 00:57:39.070
+Barnabas: Which design?
+
+494
+00:57:41.050 --> 00:57:41.569
+Justin Traglia: I, I mean.
+
+495
+00:57:41.570 --> 00:57:42.360
+Barnabas: Maybe Tom?
+
+496
+00:57:42.930 --> 00:57:46.120
+Justin Traglia: My preference would be to go with the DVT-friendly.
+
+497
+00:57:46.450 --> 00:57:48.070
+Justin Traglia: One.
+
+498
+00:57:49.670 --> 00:57:52.190
+Justin Traglia: otis?
+
+499
+00:57:52.670 --> 00:58:12.340
+Potuz: I was the one that was adamant against it, and I was convinced that, they were right on both ends. First of all, the crypto… the crypto experts are saying that it's a no-brainer, we should go with the DVT-friendly one. And also, the neuropoditors, like, even if no one is actually using a DVT,
+
+500
+00:58:12.450 --> 00:58:21.459
+Potuz: In an honest way, in the sense that different entities are sharing the key, even just large operators are using this as a security measure.
+
+501
+00:58:21.580 --> 00:58:35.999
+Potuz: And it seems that it's quite dangerous for them to lose this ability of breaking the key, just for a single entity breaking it. So I think we should really go with the multiple layer ones. The trade-off is not so bad.
+
+502
+00:58:49.170 --> 00:58:49.770
+Justin Traglia: Yep.
+
+503
+00:58:54.580 --> 00:59:05.440
+Kevaundray Wedderburn: Yeah, I was just gonna say that I think this makes DVT… it's DVT-friendly, but it doesn't mean that it sort of enables secure DVT, which I think is,
+
+504
+00:59:06.580 --> 00:59:08.500
+Kevaundray Wedderburn: A distinction we should make.
+
+505
+00:59:08.690 --> 00:59:10.489
+Kevaundray Wedderburn: BLS was kind of…
+
+506
+00:59:10.870 --> 00:59:21.909
+Kevaundray Wedderburn: easy to be DVT-friendly because of the structure, but with these hash-based schemes, you sort of need this general MPC, or in some cases, general MPC algorithms, which are not
+
+507
+00:59:22.070 --> 00:59:23.920
+Kevaundray Wedderburn: Sort of easy to get working.
+
+508
+00:59:31.960 --> 00:59:32.740
+Justin Traglia: Barnabas.
+
+509
+00:59:34.980 --> 00:59:38.829
+Barnabé Monnot: Yeah, we were just having a conversation on the dbt.
+
+510
+00:59:39.110 --> 00:59:41.959
+Barnabé Monnot: question in Discord, I'll put the link here.
+
+511
+00:59:42.070 --> 00:59:45.989
+Barnabé Monnot: I think it doesn't sound like single layer is necessarily…
+
+512
+00:59:46.240 --> 00:59:58.100
+Barnabé Monnot: impossible to work with for dbt operators, so… yeah, I would just want to have more eyes on the points that were raised in the last couple of hours, if possible.
+
+513
+01:00:19.470 --> 01:00:21.580
+Justin Traglia: Any other opinions on this?
+
+514
+01:00:22.530 --> 01:00:30.560
+Tom Wambsgans: I think, single layer DVT is possible with the trusted dealer, like…
+
+515
+01:00:30.670 --> 01:00:38.300
+Tom Wambsgans: And if you are fine storing a few dozen of gigs of data, If you want…
+
+516
+01:00:38.680 --> 01:00:55.569
+Tom Wambsgans: distributed key generation with one layer, you have to pay a very big price in bandwidth at Kitchen, which may still be possible, but, like, we'll have to spend, I don't know, one week or so, but I don't know, maybe it's
+
+517
+01:00:55.670 --> 01:00:58.750
+Tom Wambsgans: Yeah, it's… it's less friendly.
+
+518
+01:01:01.160 --> 01:01:06.829
+Barnabas: I mean, that would just push into consolidation a bunch of operators, so that could actually be a win.
+
+519
+01:01:07.760 --> 01:01:09.100
+Barnabas: Long key generation.
+
+520
+01:01:20.080 --> 01:01:25.130
+Oisin Kyne: Hey guys, I might weigh in a little bit on the key gen aspect.
+
+521
+01:01:25.650 --> 01:01:31.019
+Oisin Kyne: one layer is plausibly possible. There's obviously…
+
+522
+01:01:31.400 --> 01:01:36.849
+Oisin Kyne: pretty big overhead. Two layers makes it a lot more doable, but in both cases.
+
+523
+01:01:36.990 --> 01:01:52.219
+Oisin Kyne: I don't know, to give people, like, some rough numbers, I dropped a link in the chat, but it's looking something in the region of, like, 5 megabits per second continuous bandwidth to do the MPC hashing for one single key, so…
+
+524
+01:01:52.590 --> 01:02:07.759
+Oisin Kyne: assuming we're in a world where we're, like, looking at PQ gasper and, like, changing as little as possible, if you want to do a reasonably decent-sized deployment of, you know, 100-plus keys, that could be something towards 500 megabits of continual bandwidth, just, like, hashing away.
+
+525
+01:02:07.840 --> 01:02:08.920
+Oisin Kyne: M…
+
+526
+01:02:08.980 --> 01:02:23.310
+Oisin Kyne: at least with the two-layer one, getting to, like, 2 to the 16, leaves isn't too bad. I… off the top of my head, I think it's in the order of hours to days, depending on your bandwidth. But doing it, like, one layer.
+
+527
+01:02:23.310 --> 01:02:36.620
+Oisin Kyne: And especially if it's, like, 2 to the 32, and we don't do something where we, like, pack them tightly and signatures go to waste for all of the slots you're not in, which is, you know, a very PQ Gaspar thing, you could definitely end up towards…
+
+528
+01:02:36.640 --> 01:02:40.489
+Oisin Kyne: Weeks or longer for every single key, and it gets, like, very…
+
+529
+01:02:40.540 --> 01:03:00.429
+Oisin Kyne: punitive, and I would say that trusted dealers and, like, single point of failure kind of defeats a lot of the purpose. I really would encourage us to, you know, be supportive of, you know, single point of failure, especially with the kind of AI threats we're worrying about while we're trying to kind of balance on the PQ side, but obviously I'm pretty biased, as you might imagine.
+
+530
+01:03:02.510 --> 01:03:04.429
+Barnabé Monnot: One question, you just said that…
+
+531
+01:03:04.750 --> 01:03:14.239
+Barnabé Monnot: It would be 500 megabits per second for 100 keys, and you said 100 keys is, like, a normal deployment, but…
+
+532
+01:03:14.920 --> 01:03:19.130
+Barnabé Monnot: It sounded like most clusters were not 100 operators.
+
+533
+01:03:19.530 --> 01:03:20.120
+Oisin Kyne: Not privilege.
+
+534
+01:03:20.120 --> 01:03:21.150
+Barnabé Monnot: A number of 100.
+
+535
+01:03:21.310 --> 01:03:31.970
+Oisin Kyne: I mean, like, BLS pub keys. I don't think it changes hugely by, like, whether it's a 304 or a 5 or a 7 or something, I'm sure it does a little, but that's just,
+
+536
+01:03:32.090 --> 01:03:38.540
+Oisin Kyne: for each BLS pub key, it's something in the region of 3 to 8 megabits per second, last time I ran the numbers.
+
+537
+01:03:39.570 --> 01:03:42.890
+Barnabé Monnot: Yeah, then I agree that I think consolidation should just be…
+
+538
+01:03:43.400 --> 01:03:46.380
+Barnabé Monnot: Table stakes, and if you are going to have
+
+539
+01:03:46.520 --> 01:03:52.959
+Barnabé Monnot: 500 distinct validators on your own node, that just seems… Like, your problem, not reading.
+
+540
+01:03:53.200 --> 01:03:54.519
+Barnabé Monnot: Anyone else's.
+
+541
+01:03:56.730 --> 01:04:01.420
+Oisin Kyne: I don't quite get the 500 comment, but I would say that, like, this is definitely…
+
+542
+01:04:01.760 --> 01:04:16.470
+Oisin Kyne: leaning more towards the big institutional, you know, delegated stake side of things. For the small solo stakers, it's pretty prohibitive, unless you have, you know, a huge amount of stake. But I think what we're worrying about here when we're trying to kind of secure ETH is
+
+543
+01:04:16.480 --> 01:04:26.329
+Oisin Kyne: Considering the fact that the Nakamoto is somewhere around 7 or 8, and kind of getting lower, and it's really, like, what can we do to mitigate the risks of a very centralized
+
+544
+01:04:26.490 --> 01:04:44.789
+Oisin Kyne: Validator set, and I think, obviously, DVT is one of the options. In a perfect world, we, you know, improve things and we get the Nakamoto going the right direction, but, yeah, I do think, like, from a opsec perspective, having more of our stake, not with single points of failures, would be net good for the network.
+
+545
+01:04:55.180 --> 01:04:56.950
+Barnabas: Can you guys consolidate?
+
+546
+01:04:57.980 --> 01:05:01.660
+Oisin Kyne: That is consolidated numbers. I mean, like, for…
+
+547
+01:05:01.770 --> 01:05:05.149
+Oisin Kyne: 32 ETH keys, it'd be huge,
+
+548
+01:05:05.530 --> 01:05:09.670
+Oisin Kyne: That's, yeah, that's me taking kind of an average Lido type of setup.
+
+549
+01:05:11.530 --> 01:05:16.360
+Barnabas: Lido mentioned that, oh, I mentioned that.
+
+550
+01:05:16.750 --> 01:05:27.210
+Barnabas: not sure if I'm supposed to share, but, like, at most, they would be running, 500 keys, so I expect that nobody's gonna be running more than 500 keys, consolidated.
+
+551
+01:05:27.650 --> 01:05:31.819
+Oisin Kyne: Yeah, correct. I'm working off, kind of, 100, 130 is what they're at at the moment.
+
+552
+01:05:55.540 --> 01:05:57.389
+Justin Traglia: When should we come to it?
+
+553
+01:05:57.730 --> 01:05:58.250
+Justin Traglia: on this.
+
+554
+01:05:58.250 --> 01:06:06.849
+Tom Wambsgans: just to give some numbers, sorry, I shared the links, the size of Han in the chat, and,
+
+555
+01:06:07.000 --> 01:06:07.980
+Tom Wambsgans: Fuck.
+
+556
+01:06:08.160 --> 01:06:17.780
+Tom Wambsgans: to MPC generate, so meaning, with threshold, one layer of 2 to the 16,
+
+557
+01:06:18.620 --> 01:06:27.280
+Tom Wambsgans: It's, sorry, in DKG. It's on the order of 100 gigabytes of bandwidth.
+
+558
+01:06:27.590 --> 01:06:37.440
+Tom Wambsgans: And this will last you approximately one year, if you assume you sign once per e-book.
+
+559
+01:06:37.590 --> 01:06:45.200
+Tom Wambsgans: And so, it means that if you want, like, assuming we… we do single layer.
+
+560
+01:06:45.200 --> 01:07:02.869
+Tom Wambsgans: It's approximately on the order of 100GB of bandwidth for every year that you intend to attest to validate ethereum. So it's big, but it's not totally impractical, like, it's not friendly at all, but it's… yeah.
+
+561
+01:07:03.070 --> 01:07:04.380
+Tom Wambsgans: That's Nimbus.
+
+562
+01:07:09.170 --> 01:07:15.639
+Han Jian: sorry, the number in the slide, doesn't account for the additional duties yet, so I think
+
+563
+01:07:16.050 --> 01:07:22.749
+Han Jian: The number might get a bit worse if we need a SLAD index-based.
+
+564
+01:07:23.070 --> 01:07:25.270
+Han Jian: yep.
+
+565
+01:07:34.030 --> 01:07:35.830
+Justin Traglia: What is our deadline for…
+
+566
+01:07:36.010 --> 01:07:40.000
+Justin Traglia: coming to a decision on this. Like, is this urgent, or, like…
+
+567
+01:07:40.230 --> 01:07:45.449
+Justin Traglia: Later down the line, if we… if there's, like, networking issues with the larger signatures.
+
+568
+01:07:45.980 --> 01:07:49.270
+Justin Traglia: We would then decide to do the non-DVT-friendly one.
+
+569
+01:07:49.740 --> 01:07:50.440
+Justin Traglia: Ert.
+
+570
+01:07:51.090 --> 01:07:52.990
+Justin Traglia: I'm just curious if there's a deadline.
+
+571
+01:07:54.890 --> 01:08:06.440
+Kevaundray Wedderburn: I think it's whenever we decide to freeze the preregistrations, then we can sort of count back from there. So if it's, like, 4 to 5 months, then ideally, in our 2-3 months, we…
+
+572
+01:08:06.780 --> 01:08:09.900
+Kevaundray Wedderburn: finalize the approach.
+
+573
+01:08:11.420 --> 01:08:12.910
+Justin Traglia: Yes, good point.
+
+574
+01:08:13.340 --> 01:08:18.329
+Justin Traglia: And I'm guessing that would probably be, like, a month or two from now?
+
+575
+01:08:18.640 --> 01:08:23.229
+Justin Traglia: It is when we had launched the, PQ registration system contract.
+
+576
+01:08:28.870 --> 01:08:33.660
+Kevaundray Wedderburn: In the last call, I think we said 4 to 5 months,
+
+577
+01:08:36.069 --> 01:08:38.269
+Kevaundray Wedderburn: So yeah, I think it's, like, it's… yeah.
+
+578
+01:08:38.720 --> 01:08:41.270
+Justin Traglia: Okay, that's fine. Yeah, more time, the better.
+
+579
+01:08:41.620 --> 01:08:43.890
+Justin Traglia: I didn't listen to the last call, sorry.
+
+580
+01:08:49.529 --> 01:08:54.450
+Justin Traglia: Okay. Any other discussions on… Keys.
+
+581
+01:09:04.850 --> 01:09:08.560
+Barnabas: So we have a new, either vision.
+
+582
+01:09:09.560 --> 01:09:12.189
+Barnabas: Proposed by Monum, that was merged.
+
+583
+01:09:12.649 --> 01:09:15.640
+Barnabas: I would like to bring that to the next Edmund as well.
+
+584
+01:09:15.770 --> 01:09:19.199
+Barnabas: Especially if we're gonna be regenerating the keys anyway.
+
+585
+01:09:19.300 --> 01:09:22.159
+Barnabas: pretty… Culture Validator set.
+
+586
+01:09:23.680 --> 01:09:31.070
+Justin Traglia: Awesome. I didn't know about this. Could you share a link? It was merged into the EIP's repo as an ERC?
+
+587
+01:09:31.890 --> 01:09:33.860
+Barnabas: It's in the ERC repo.
+
+588
+01:09:34.880 --> 01:09:35.609
+Justin Traglia: Sorry.
+
+589
+01:09:38.880 --> 01:09:40.389
+Justin Traglia: Okay, well, cool. That's great.
+
+590
+01:09:40.390 --> 01:09:43.470
+Barnabas: 2214. I will get canceled.
+
+591
+01:09:44.290 --> 01:09:44.850
+Justin Traglia: Okay.
+
+592
+01:09:46.929 --> 01:09:56.129
+Barnabas: So just, make sure that you add support for this, because previously we've been using the BNSK as the… PBS as the seed for the…
+
+593
+01:09:56.329 --> 01:09:58.339
+Barnabas: VRF keys and the eczema seeds.
+
+594
+01:10:01.019 --> 01:10:04.679
+Barnabas: So this is just a… A new way to derive the key.
+
+595
+01:10:06.010 --> 01:10:06.530
+Justin Traglia: Very nice.
+
+596
+01:10:06.530 --> 01:10:12.579
+Barnabas: I'm not sure if we should audit this, by the way, or have some kind of audit running for this.
+
+597
+01:10:18.990 --> 01:10:25.020
+Barnabas: I know that the security people or the cryptographers looked at the PR, maybe they can chime in.
+
+598
+01:10:33.470 --> 01:10:35.580
+Justin Traglia: I suspect they left.
+
+599
+01:10:36.020 --> 01:10:38.410
+Justin Traglia: There's a… an EF meeting right now.
+
+600
+01:10:44.240 --> 01:10:49.250
+Justin Traglia: And sorry, just to be… just to double check, you said we should do this for DevNet 1, or DevNet 2, sorry.
+
+601
+01:10:49.250 --> 01:10:53.510
+Barnabas: Definitely, yeah. It's a time change on the client side.
+
+602
+01:10:53.770 --> 01:10:57.609
+Barnabas: I would just have to change the, key generation side.
+
+603
+01:10:57.920 --> 01:11:00.750
+Barnabas: But it should be fine. I already have the PRZ.
+
+604
+01:11:02.130 --> 01:11:02.740
+Justin Traglia: Okay.
+
+605
+01:11:03.210 --> 01:11:04.280
+Justin Traglia: Sounds good to me.
+
+606
+01:11:10.990 --> 01:11:14.500
+Justin Traglia: Merlini, would you like to speak up about that?
+
+607
+01:11:15.100 --> 01:11:16.470
+Justin Traglia: Your comment.
+
+608
+01:11:19.300 --> 01:11:24.080
+Justin Traglia: Or just the… Okay.
+
+609
+01:11:24.660 --> 01:11:29.319
+Justin Traglia: Yeah, we can talk… no worries, we can talk about it, on Discord async.
+
+610
+01:11:34.320 --> 01:11:39.000
+Justin Traglia: Okay, that's all that I had on the… agenda.
+
+611
+01:11:39.220 --> 01:11:43.069
+Justin Traglia: Or, and on Discord. Are there any other topics we would like to discuss?
+
+612
+01:11:44.370 --> 01:11:45.550
+Justin Traglia: On today's call.
+
+613
+01:11:50.850 --> 01:11:51.720
+Justin Traglia: Kev?
+
+614
+01:11:54.500 --> 01:11:59.920
+Kevaundray Wedderburn: Maybe not a… maybe more of a holistic question, as in…
+
+615
+01:12:00.030 --> 01:12:08.490
+Kevaundray Wedderburn: when do we think we want to make a decision on PQ Gaspar and PQ-DC, or do you think we should still just hold off until…
+
+616
+01:12:08.660 --> 01:12:11.100
+Kevaundray Wedderburn: We have more networking information.
+
+617
+01:12:12.320 --> 01:12:13.589
+Justin Traglia: Great question.
+
+618
+01:12:13.590 --> 01:12:14.279
+ethDreamer (Mark): I mean, I…
+
+619
+01:12:14.280 --> 01:12:14.900
+Justin Traglia: Aye.
+
+620
+01:12:14.900 --> 01:12:17.130
+ethDreamer (Mark): We need the data from DevNet, too, to…
+
+621
+01:12:18.220 --> 01:12:20.050
+ethDreamer (Mark): really understand that. That's why I, like.
+
+622
+01:12:21.770 --> 01:12:24.950
+ethDreamer (Mark): I mean, that's the goal of that. That is the whole goal.
+
+623
+01:12:25.920 --> 01:12:26.559
+ethDreamer (Mark): It's like…
+
+624
+01:12:26.560 --> 01:12:34.290
+Justin Traglia: I mean, we're not gonna make a decision next week. I think our deadline should be end of January, and if we come to a decision before that, that would be great.
+
+625
+01:12:35.570 --> 01:12:36.090
+Justin Traglia: like…
+
+626
+01:12:36.860 --> 01:12:42.199
+Barnabas: what we could also do is, if we already have that large DevNet setup.
+
+627
+01:12:42.620 --> 01:12:55.030
+Barnabas: It would be nice to have a few more implementations, for all the three networking changes, and then we could basically just relaunch the network on the same set of nodes.
+
+628
+01:12:55.390 --> 01:13:03.320
+Barnabas: With the same validator set, with the same structures, and, run through, all the geometries.
+
+629
+01:13:03.680 --> 01:13:04.910
+Barnabas: Again.
+
+630
+01:13:05.260 --> 01:13:11.720
+Barnabas: And then we can be able to basically see how, different network architectures scale.
+
+631
+01:13:12.160 --> 01:13:17.639
+Barnabas: But that would basically require everyone to implement all of that, all of the different networking stacks.
+
+632
+01:13:17.920 --> 01:13:21.279
+Barnabas: I'm just not sure if that's something we wanna do,
+
+633
+01:13:21.830 --> 01:13:26.469
+Barnabas: Hopefully, by tomorrow, we can dial that down to maybe…
+
+634
+01:13:26.630 --> 01:13:31.959
+Barnabas: one or two possible changes, instead of doing all three for everyone.
+
+635
+01:13:33.140 --> 01:13:36.230
+Barnabas: Not sure if that's reasonable from the networking guys.
+
+636
+01:13:44.090 --> 01:13:44.750
+Kamil Salakhiev: For movement.
+
+637
+01:13:44.750 --> 01:13:47.030
+Justin Traglia: Other points… oh, sorry, sorry.
+
+638
+01:13:47.590 --> 01:14:01.330
+Kamil Salakhiev: I just want to say that for Woolf, in theory, we can make it in a way that, just by simple configuration change, we turn it from segmented broadcast into a nonsense pool. So it might, like, announcement pool and Woolf can share the same codebase, basically.
+
+639
+01:14:02.800 --> 01:14:04.410
+Barnabas: Yeah, that would be great.
+
+640
+01:14:06.370 --> 01:14:07.000
+Kamil Salakhiev: Okay.
+
+641
+01:14:07.870 --> 01:14:11.789
+Justin Traglia: I just want to say, if things with PQ Caspar do look bad.
+
+642
+01:14:12.200 --> 01:14:18.109
+Justin Traglia: I would like to see a PQDC DevNet before making a final decision to go with that.
+
+643
+01:14:19.190 --> 01:14:21.630
+Justin Traglia: If that's at all possible, it would be great.
+
+644
+01:14:24.340 --> 01:14:27.560
+Barnabas: Yeah, but I don't think that's reasonable this year, to be honest.
+
+645
+01:14:29.030 --> 01:14:32.979
+Justin Traglia: Oh, yeah, probably not this year, but maybe January, or early February.
+
+646
+01:14:33.850 --> 01:14:40.599
+Barnabas: I think this year we should really focus on trying to make PC Caspar look as good as it possibly can.
+
+647
+01:14:41.330 --> 01:14:47.940
+Barnabas: And then, then look into whether we even need to consider, DC.
+
+648
+01:14:50.120 --> 01:14:52.050
+ethDreamer (Mark): The thing is that, like.
+
+649
+01:14:52.410 --> 01:15:00.990
+ethDreamer (Mark): Those two are kind of different questions, like, PQ Gasper is all about whether or not we can really, like, fit.
+
+650
+01:15:01.590 --> 01:15:13.509
+ethDreamer (Mark): within the deadlines, like, the aggregation work that we need to do. Pqdc, like, that's no longer a question, and it's just a matter of, like, how long it takes to implement.
+
+651
+01:15:13.700 --> 01:15:21.090
+ethDreamer (Mark): Right, so, like… Like, if PQDC is only, say.
+
+652
+01:15:21.350 --> 01:15:26.090
+ethDreamer (Mark): Like, because we already know everything will fit, that's the whole… that's the whole reason that we…
+
+653
+01:15:26.230 --> 01:15:33.929
+ethDreamer (Mark): I mean, it's not the whole reason a PQDC is just a better architecture, but, like, we don't have the same timing constraints
+
+654
+01:15:34.320 --> 01:15:39.089
+ethDreamer (Mark): And, like, if we… like, if the answer was, like.
+
+655
+01:15:39.470 --> 01:15:41.410
+ethDreamer (Mark): The answer is something between, like.
+
+656
+01:15:42.010 --> 01:15:45.940
+ethDreamer (Mark): It's possible, or it's kind of not possible without hardware upgrades.
+
+657
+01:15:46.950 --> 01:15:49.479
+ethDreamer (Mark): for, PQ Gasper.
+
+658
+01:15:51.800 --> 01:15:59.950
+ethDreamer (Mark): And then PQDC is just a matter of, like, how long would it realistically take us to do this, because it's a better architecture anyway.
+
+659
+01:16:00.730 --> 01:16:03.860
+ethDreamer (Mark): I mean, that's another thing that's not really been discussed.
+
+660
+01:16:04.040 --> 01:16:05.150
+ethDreamer (Mark): is like…
+
+661
+01:16:05.570 --> 01:16:16.090
+ethDreamer (Mark): based on my assumptions, like, from what I've already measured and benchmarked, like, I think that PQ Gasper is likely to be possible.
+
+662
+01:16:16.580 --> 01:16:24.270
+ethDreamer (Mark): But… And it's definitely likely, if we enforce the minimum hardware requirements of that EIP,
+
+663
+01:16:24.800 --> 01:16:29.840
+ethDreamer (Mark): Whose number I can never remember. But…
+
+664
+01:16:30.760 --> 01:16:45.500
+ethDreamer (Mark): But the 7870, yeah. Like, I think it's definitely possible if we do that, but, like, I think… it's like, we could do PQDC without enforce… without forcing everybody to upgrade. I think we could do PQDC on existing hardware. So, like…
+
+665
+01:16:47.120 --> 01:16:49.690
+ethDreamer (Mark): That's a little bit political, right?
+
+666
+01:16:49.820 --> 01:16:52.590
+ethDreamer (Mark): That constraint.
+
+667
+01:16:53.450 --> 01:16:58.770
+Justin Traglia: For me, the question is time and complexity. Like, it depends on how urgent this is.
+
+668
+01:16:59.210 --> 01:17:03.150
+Justin Traglia: Like, if we want to get this done in 2020, Southern, I… I…
+
+669
+01:17:03.880 --> 01:17:08.220
+Justin Traglia: I feel like we kind of have to do PQ Gasper, because… I don't know.
+
+670
+01:17:14.630 --> 01:17:15.950
+Justin Traglia: That's all I'll say on that.
+
+671
+01:17:18.570 --> 01:17:23.360
+Kevaundray Wedderburn: Yeah, to me, it seems that we want to figure out, Feasibility first.
+
+672
+01:17:23.850 --> 01:17:26.290
+Kevaundray Wedderburn: Like, can we even, like, do it?
+
+673
+01:17:26.410 --> 01:17:33.250
+Kevaundray Wedderburn: And then look at, sort of, the changes that need… need to happen for us to do it, and then I think from there, we can probably decide
+
+674
+01:17:34.090 --> 01:17:40.040
+Kevaundray Wedderburn: Because you can probably do a lot of changes to make Caspar work, but then it's, like, at some point, you might want to switch to DC.
+
+675
+01:17:44.170 --> 01:17:45.810
+Justin Traglia: Yep, totally agree.
+
+676
+01:17:58.340 --> 01:18:01.789
+Justin Traglia: Before I forget to talk about it, I would like to talk about,
+
+677
+01:18:03.250 --> 01:18:08.639
+Justin Traglia: scheduling for the next calls. Would we like to have a call tomorrow, or would we like to have a call Friday?
+
+678
+01:18:09.840 --> 01:18:11.749
+Justin Traglia: Maybe just again on Friday?
+
+679
+01:18:13.430 --> 01:18:14.230
+Justin Traglia: Okay.
+
+680
+01:18:14.370 --> 01:18:16.429
+Justin Traglia: One vote for Friday from Kamil.
+
+681
+01:18:21.650 --> 01:18:25.820
+Barnabas: Could you still get, like, a follow-up on the networking decision, tomorrow?
+
+682
+01:18:26.320 --> 01:18:29.819
+Barnabas: So that, client teams can take a look at what to include.
+
+683
+01:18:30.520 --> 01:18:33.109
+Justin Traglia: You know, tomorrow, or just as early as possible.
+
+684
+01:18:37.250 --> 01:18:40.809
+Kamil Salakhiev: I think we'll discuss this extensively tomorrow on ETP call.
+
+685
+01:18:41.170 --> 01:18:41.850
+Kamil Salakhiev: as well.
+
+686
+01:18:43.750 --> 01:18:46.369
+Kamil Salakhiev: So it would be good to see more clients there.
+
+687
+01:18:49.890 --> 01:18:55.009
+Justin Traglia: Okay, if there was a call tomorrow, let's cancel it. We'll just have a call again on Friday.
+
+688
+01:18:57.090 --> 01:19:03.209
+Kevaundray Wedderburn: Okay, I think currently there's only one call a week at the moment, so you have to pencil in the Friday one again.
+
+689
+01:19:03.720 --> 01:19:08.440
+Barnabas: Yeah, Kev just canceled all the hour calls. I made last 3 calls 1 hour long.
+
+690
+01:19:09.850 --> 01:19:13.259
+Justin Traglia: To be fair, Kev has a ton of calls, so I get that.
+
+691
+01:19:15.810 --> 01:19:16.690
+Justin Traglia: Okay.
+
+692
+01:19:17.060 --> 01:19:19.289
+Justin Traglia: Any other topics we'd like to discuss?
+
+693
+01:19:20.350 --> 01:19:23.740
+Justin Traglia: Yeah, maybe, like, other spec changes, like,
+
+694
+01:19:24.340 --> 01:19:33.969
+Justin Traglia: NC brought up a good change with the Validator and builder preregistrations, so we pushed some changes yesterday on that.
+
+695
+01:19:34.120 --> 01:19:35.389
+Justin Traglia: Just simplified it.
+
+696
+01:19:38.050 --> 01:19:42.860
+Justin Traglia: Is there anything else that clients have noticed while implementing that they think is…
+
+697
+01:19:43.010 --> 01:19:44.869
+Justin Traglia: Designed poorly or could be better.
+
+698
+01:19:58.300 --> 01:20:01.319
+Barnabas: We should try to keep, the PQ…
+
+699
+01:20:01.550 --> 01:20:03.849
+Barnabas: It's back up to date with, Beta 5.
+
+700
+01:20:04.570 --> 01:20:07.449
+Barnabas: Beta 6 or whatever is gonna be the next one, so…
+
+701
+01:20:07.450 --> 01:20:07.890
+Justin Traglia: Yeah, secure.
+
+702
+01:20:07.890 --> 01:20:08.320
+Barnabas: never mind.
+
+703
+01:20:08.320 --> 01:20:11.789
+Justin Traglia: I'll be sure to merge everything into…
+
+704
+01:20:12.590 --> 01:20:18.029
+Justin Traglia: from master into the PQ branch, and,
+
+705
+01:20:19.050 --> 01:20:25.459
+Justin Traglia: Yeah, before deciding, or, like, before selecting a commit for DevNet 2, and I'll also generate tests.
+
+706
+01:20:25.770 --> 01:20:27.409
+Justin Traglia: And provide those to clients.
+
+707
+01:20:29.780 --> 01:20:36.540
+Tom Wambsgans: And just a question, the EIP to derive the keys for XMSS, will it be in the spec, or it's not enshrined?
+
+708
+01:20:40.720 --> 01:20:42.330
+Justin Traglia: You're talking about the ERC?
+
+709
+01:20:42.920 --> 01:20:43.560
+Tom Wambsgans: Yes.
+
+710
+01:20:45.460 --> 01:20:47.759
+Justin Traglia: It will not be in the Consensus spec.
+
+711
+01:20:48.660 --> 01:20:49.360
+Tom Wambsgans: Okay.
+
+712
+01:20:54.890 --> 01:20:56.459
+Justin Traglia: But, yeah, we won't be doing it.
+
+713
+01:20:58.160 --> 01:21:03.880
+Justin Traglia: Any other questions about spec, or DevNet2, or anything else?
+
+714
+01:21:04.770 --> 01:21:17.840
+Oisin Kyne: Maybe a small one. Apologies, I haven't read the key derivation one, but is it binding that we derive keys from the original mnemonic, or can we, you know, create fresh mnemonics to pre-register?
+
+715
+01:21:25.290 --> 01:21:27.419
+Barnabas: Both of them should be working.
+
+716
+01:21:27.420 --> 01:21:30.810
+Potuz: You can register any 32 bytes, you can do whatever you want.
+
+717
+01:21:30.810 --> 01:21:32.720
+Oisin Kyne: Perfect, just making sure. Sounds good.
+
+718
+01:21:33.860 --> 01:21:39.939
+Barnabas: No, like, Potuz, last week, we had a discussion, the original ERC was basically
+
+719
+01:21:40.050 --> 01:21:45.870
+Barnabas: Using the derivation… the original mnemonic was the only way, to get it working.
+
+720
+01:21:45.870 --> 01:21:53.859
+Potuz: That doesn't make any sense. You cannot enforce this, right? I can just… I am just registering a public key, and I can write that public key however I want.
+
+721
+01:21:54.760 --> 01:21:58.160
+Tom Wambsgans: Yeah, I just… I want to share something,
+
+722
+01:21:58.210 --> 01:22:15.279
+Tom Wambsgans: it's… I think it's critical that we respect… that everyone respects the key derivation for the part… for the following reason. If, assuming, I don't know, in 10 years or in 20 years, 128 bits of security is no longer considered enough.
+
+723
+01:22:15.660 --> 01:22:27.500
+Tom Wambsgans: we can turn our XMSS scheme into, proof of seed, like, the same as ACDSL. You use a ZK start, zK proof to proof.
+
+724
+01:22:27.770 --> 01:22:34.379
+Tom Wambsgans: the… that you know the secret key, so that the hash of the public key is the address, blah blah blah. If you have
+
+725
+01:22:34.470 --> 01:22:49.680
+Tom Wambsgans: a standardized key derivation scheme based on 32 bytes. Using proof of seed, using ZK proofs, you can turn in your signature into a 256-bit secure signature.
+
+726
+01:22:49.810 --> 01:23:05.409
+Tom Wambsgans: Meaning, we would be extremely future-proof. Like, it's very long-term thinking, but I think it's valuable. Because, like, on Twitter, some people are speaking that 128 bits is not enough, and we need a bit more. I think it's enough.
+
+727
+01:23:05.460 --> 01:23:12.179
+Tom Wambsgans: As long as we have this proof of seeds to transition to more secure cryptography in 20 years if we need to.
+
+728
+01:23:12.510 --> 01:23:13.230
+Tom Wambsgans: Yep.
+
+729
+01:23:42.720 --> 01:23:43.430
+Justin Traglia: Okay.
+
+730
+01:23:43.550 --> 01:23:44.869
+Justin Traglia: Anything else?
+
+731
+01:23:56.680 --> 01:24:01.190
+Justin Traglia: Just to double check, there's no reason to test the execution layer requests.
+
+732
+01:24:01.580 --> 01:24:03.280
+Justin Traglia: on .NET2, correct?
+
+733
+01:24:04.330 --> 01:24:05.030
+Barnabas: Watch it.
+
+734
+01:24:05.030 --> 01:24:05.580
+Justin Traglia: Mike.
+
+735
+01:24:05.740 --> 01:24:06.420
+Justin Traglia: Yep.
+
+736
+01:24:06.540 --> 01:24:07.320
+Justin Traglia: Perfect.
+
+737
+01:24:09.250 --> 01:24:13.040
+Barnabas: I think, maybe in the following level, maybe.
+
+738
+01:24:15.250 --> 01:24:15.950
+Justin Traglia: Notice.
+
+739
+01:24:16.220 --> 01:24:30.369
+Potuz: I just wanted to zc on… because I hear people being confused about, like, when PQ comes, or what is the fork, so I've been calling PQ in Hagota,
+
+740
+01:24:30.650 --> 01:24:50.130
+Potuz: just because I consider the bundle to be Hagota. But I think we do agree that on the CL side, the next fork will have the consumption of pre-registrations, is that correct? Whatever the next fork is called, on the CL side, we will consume the preregistrations.
+
+741
+01:24:50.720 --> 01:24:52.559
+Barnabas: It is Hagota, the next one.
+
+742
+01:24:52.560 --> 01:24:56.870
+Potuz: whatever that thing is called. Okay.
+
+743
+01:24:56.870 --> 01:24:57.780
+Justin Traglia: Russian, yes.
+
+744
+01:24:58.030 --> 01:25:10.009
+Potuz: And do we expect to shift the full PQ transition shortly after, or are we counting on having a very large time
+
+745
+01:25:10.270 --> 01:25:22.519
+Potuz: and then potentially this… the EL fork in Hagota with their main changes, like frames, and we only with the small changes, like, consuming the registrations.
+
+746
+01:25:23.190 --> 01:25:24.250
+ethDreamer (Mark): I think…
+
+747
+01:25:24.970 --> 01:25:34.469
+ethDreamer (Mark): you know, like, the next thing, shipping preregistrations is obvious, and then what comes after that is, like, is it PQDC? Is it PQ-Gasper?
+
+748
+01:25:34.620 --> 01:25:38.190
+ethDreamer (Mark): And how long that takes, but… But I think it's…
+
+749
+01:25:38.330 --> 01:25:43.570
+ethDreamer (Mark): Infinitely simpler to ship the preregistrations and have them in the state Ahead of time.
+
+750
+01:25:43.830 --> 01:25:50.259
+Potuz: I completely agree, and this we can do in a week, so that's… that I am already dismissing as part of whatever
+
+751
+01:25:50.430 --> 01:25:58.959
+Potuz: strategy we are. But the question is, are we still aiming to ship PQ Shortly after.
+
+752
+01:25:59.120 --> 01:26:07.499
+Potuz: that trivial fork on the CL side. I don't know if I want to call it H or I, or whatever it is. It's definitely a second fork.
+
+753
+01:26:07.810 --> 01:26:12.629
+Potuz: But the question for me is timing, is are we aiming to ship this
+
+754
+01:26:13.410 --> 01:26:21.119
+Potuz: Now, are this… is this what we're working, or we are going to have another fork, which we're also going to coordinate with EL,
+
+755
+01:26:22.110 --> 01:26:24.339
+Potuz: Properly called the iFork.
+
+756
+01:26:26.720 --> 01:26:39.470
+Kevaundray Wedderburn: Yeah, I'd say the latter, given we want to get frames out as quickly as possible, so it's likely that if Frames goes out quickly, let's say June or something, we're not gonna have, like, Caspar or DC, like, ready for them.
+
+757
+01:26:39.470 --> 01:26:56.319
+Potuz: I completely agree, it's just that my set of mind was exactly that, like, as soon as Frames is ready, we just ship that fork, we consume registration, but at the same time, we're also rushing on the EL to ship Gasper, if possible, and we do it, like, just a few months after, as soon as that is ready.
+
+758
+01:26:56.940 --> 01:27:02.450
+Potuz: Instead of having the regular cadences of fork that would put the iFork in the end 28.
+
+759
+01:27:03.100 --> 01:27:07.729
+ethDreamer (Mark): Yeah, I agree, and if it were up to me, honestly, I would just…
+
+760
+01:27:08.210 --> 01:27:20.710
+ethDreamer (Mark): free is what we already have in H-star, put in the pre-registration, ship that as fast as possible, and then just get to work on just making this decision, and whenever that's ready, then the EL ship that as fast as possible, like, but…
+
+761
+01:27:21.120 --> 01:27:27.449
+ethDreamer (Mark): I mean, from where we're sitting right now, we don't even know the strategy. It's like, I feel like we could ship the preregistration fork at least
+
+762
+01:27:27.590 --> 01:27:30.889
+ethDreamer (Mark): Quite a bit faster than we can ship the remainder.
+
+763
+01:27:40.740 --> 01:27:42.740
+ethDreamer (Mark): Oh, and I don't… I don't know…
+
+764
+01:27:45.360 --> 01:27:47.759
+ethDreamer (Mark): Yeah, I'm not… I'm not exactly…
+
+765
+01:27:48.470 --> 01:27:51.690
+ethDreamer (Mark): up-to-date on where we are with Fossil, like…
+
+766
+01:28:01.050 --> 01:28:02.130
+ethDreamer (Mark): Yeah.
+
+767
+01:28:03.150 --> 01:28:07.000
+Justin Traglia: Yeah, let's not discuss this. We can… we can talk about this more in ACDC.
+
+768
+01:28:09.130 --> 01:28:13.070
+Justin Traglia: Okay, otis.
+
+769
+01:28:13.380 --> 01:28:14.800
+Justin Traglia: Or, like, are there any other…
+
+770
+01:28:15.910 --> 01:28:17.759
+Justin Traglia: Points on this you'd like to talk about?
+
+771
+01:28:17.990 --> 01:28:19.389
+Justin Traglia: Sorry, I don't want to, like, end.
+
+772
+01:28:20.250 --> 01:28:21.050
+Justin Traglia: Into.
+
+773
+01:28:40.520 --> 01:28:45.059
+Justin Traglia: Okay, are we, I'm sure I said.
+
+774
+01:28:45.880 --> 01:28:50.620
+Justin Traglia: Do we have enough information to go forward with, like, PQ DevNet2 and everything?
+
+775
+01:28:50.850 --> 01:28:54.909
+Justin Traglia: Is there anything that's blocking us?
+
+776
+01:28:57.790 --> 01:29:00.239
+Barnabas: Yeah, let's try to aim to ship it next Tuesday, then.
+
+777
+01:29:03.300 --> 01:29:04.489
+Justin Traglia: Yep, that's the plan.
+
+778
+01:29:07.030 --> 01:29:11.000
+Justin Traglia: Okay, if anything comes up, please ping me on Discord.
+
+779
+01:29:16.690 --> 01:29:20.910
+Justin Traglia: Yep, we'll make sure to get those PR… or that PR from Mark merged.
+
+780
+01:29:21.150 --> 01:29:22.660
+Justin Traglia: And then we can start working on it.
+
+781
+01:29:27.490 --> 01:29:29.740
+ethDreamer (Mark): One thing, I guess.
+
+782
+01:29:30.170 --> 01:29:36.790
+ethDreamer (Mark): If you're talking about the rotating committees, like, we… we can merge that, it's just that…
+
+783
+01:29:37.270 --> 01:29:42.170
+ethDreamer (Mark): like, I don't know, the PQ Gasper spec as it exists is a…
+
+784
+01:29:42.710 --> 01:29:46.209
+ethDreamer (Mark): spec that I think we would actually build for…
+
+785
+01:29:46.490 --> 01:29:54.139
+ethDreamer (Mark): like, mainnet when it… or maybe I'm wrong, because it… I guess it is… I am kind of wrong, because it does target, like, Glamsterdam.
+
+786
+01:29:54.950 --> 01:30:01.179
+ethDreamer (Mark): But I was just thinking, like, that PR that I'm proposing is measurement.
+
+787
+01:30:01.360 --> 01:30:07.350
+ethDreamer (Mark): you know, feature that I don't think would be in the final spec. I don't know whether that matters.
+
+788
+01:30:07.560 --> 01:30:10.150
+ethDreamer (Mark): In terms of whether or not we merge it, but…
+
+789
+01:30:11.130 --> 01:30:18.770
+Justin Traglia: No, it's fine. For this… for this branch, we can just merge temporary stuff, and I can remove it if we planned on…
+
+790
+01:30:19.320 --> 01:30:20.190
+Justin Traglia: Ugh.
+
+791
+01:30:20.400 --> 01:30:23.180
+Justin Traglia: Making a proper pull request and putting it in master.
+
+792
+01:30:38.170 --> 01:30:41.999
+Justin Traglia: Okay. It feels like we've run out of topics to discuss, so…
+
+793
+01:30:42.510 --> 01:30:44.260
+Justin Traglia: I think we should end the call.
+
+794
+01:30:48.760 --> 01:30:50.709
+Justin Traglia: I will talk with you guys on Friday.
+
+795
+01:30:51.420 --> 01:30:52.230
+Justin Traglia: Thanks, Justin.
+
+796
+01:30:52.750 --> 01:30:53.670
+Kevaundray Wedderburn: See you.
+
+797
+01:30:54.270 --> 01:30:55.080
+Tom Wambsgans: Bye-bye.
+
+798
+01:30:55.080 --> 01:30:55.810
+Potuz: Bye-bye.
+
+799
+01:30:55.810 --> 01:30:57.000
+Mikhail Kalinin: Thanks. Bye.
+

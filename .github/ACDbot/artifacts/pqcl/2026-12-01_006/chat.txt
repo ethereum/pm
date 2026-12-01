@@ -1,0 +1,502 @@
+00:04:31	Dima Gusakov | Lido:	Gm people
+00:04:44	Justin Traglia:	Gm!
+00:04:57	Oisin Kyne:	Reacted to "Gm people" with 👋🏽
+00:06:15	Eitan:	lol
+00:07:18	Mikhail Kalinin:	node count?
+00:07:44	Barnabas:	23 nodes
+00:08:24	Csaba:	I don’t think that would be relevant datapoint
+00:08:29	terence:	We don’t really have good data, we need mark’s proposal
+00:08:40	Barnabas:	Reacted to "We don’t really have good data, we need mark’s proposal" with 👍
+00:08:45	Justin Traglia:	Reacted to "We don’t really h..." with 👍
+00:09:00	Kamil Salakhiev:	for now it seems blobs produce more bandwidth burst than proofs (this is devnet 1)
+00:09:09	cayman:	Reacted to "We don’t really have..." with 👍
+00:09:20	Barnabas:	want me to stop the blob spamming?
+00:09:26	Barnabas:	we have more blobs than on mainnet
+00:09:34	Kamil Salakhiev:	no, its good to have for comparison
+00:09:42	Justin Traglia:	Reacted to "we have more blobs..." with 😅
+00:09:45	Barnabas:	we have 7.8 blobs/block
+00:09:48	Justin Traglia:	Reacted to "no, its good to ha..." with 👍
+00:10:13	terence:	Prysm has it now btw. We could instrument. Do more clients have this?
+00:10:39	Francesco Risitano (Tau):	Instrumentation standards?
+00:11:10	terence:	Replying to "Instrumentation stan..."
+
+https://github.com/ethDreamer/pq-measurement-spec
+00:11:20	Francesco Risitano (Tau):	Reacted to "https://github.com/ethDreamer/pq-measurement-spec" with ❤️
+00:11:44	Barnabas:	Replying to "Instrumentation stan..."
+
+prysm supports OTLP ?
+00:11:51	Csaba:	Reacted to "https://github.com/ethDreamer/pq-measurement-spec" with 👍
+00:12:41	Csaba:	I think we need this experiment control and observabiltiy
+00:12:58	Justin Traglia:	Agreed with mark about the purpose of these devnets. By the end of January, we should have an answer to PQ-Gasper vs PQ-DC. Preferrably earlier.
+00:12:59	terence:	Replying to "Instrumentation stan..."
+
+Yes. Over OTLP/HTTP. Flags:
+--enable-tracing
+--tracing-endpoint (default http://127.0.0.1:14268/api/traces)
+--tracing-process-name
+--trace-sample-fraction (default 0.20)
+00:12:59	Csaba:	It is still not against simulations (which by the way run real code)
+00:13:55	Barnabas:	Replying to "Instrumentation stan..."
+
+any other client supports it?
+00:14:50	Justin Traglia:	I think 23 nodes is too few.
+00:14:55	Csaba:	It is the node count and diversity that we can’t get through this
+00:15:21	terence:	Replying to "Instrumentation stan..."
+
+To be clear I haven’t tested it yet, but lmk if anyone don’t work
+00:16:29	Barnabas:	its pretty linear?
+00:18:00	Mikhail Kalinin:	could you share all the benches you did?
+00:20:53	Mikhail Kalinin:	do we have understanding of what would be the optimal aggregation strategy?
+00:21:03	Barnabas:	Replying to "do we have understan..."
+
+no
+00:21:08	Barnabas:	Replying to "do we have understan..."
+
+this is the main reason we need mark’s test
+00:21:50	Csaba:	This is not to explore straggles, this is more to validate a few ones or properties we already settled on
+00:21:57	Barnabas:	should be done for lighthouse and prysm
+00:21:59	Csaba:	At least how  Isee it
+00:22:03	Mikhail Kalinin:	Replying to "do we have understan..."
+
+maybe we can do standalone benchmark testing for that? emulating atts arrival from the network
+00:22:18	Barnabas:	Replying to "do we have understan..."
+
+thats a simulation
+00:22:31	Mikhail Kalinin:	Replying to "do we have understan..."
+
+what do you mean?
+00:23:33	Mikhail Kalinin:	Replying to "do we have understan..."
+
+how will the bench differ from a 23 nodes devnet where you receive almost all messages at once? what bandwidth limitation do we have?
+00:23:55	Potuz:	that'll be a big node to be running multiple aggregators locally :)
+00:24:14	Potuz:	which btw I wonder if you guys have checked this on 23 nodes
+00:24:24	Potuz:	it's likely the same node is doing multiple aggregations at the same time
+00:24:43	Francesco Risitano (Tau):	Standardised telemetry is no brainer imo
+00:24:46	Justin Traglia:	Reacted to "Standardised telem..." with 👍
+00:24:49	Potuz:	and then the staggered procedure will be giving bad data cause that node is sure to have received it's own aggregate before
+00:24:52	Kevaundray Wedderburn:	Replying to "which btw I wonder i..."
+
+Whats special about 23?
+00:25:11	Potuz:	Replying to "which btw I wonder i..."
+
+I don't know I am reading that they are using this number, nothing special, just too low
+00:25:18	Kevaundray Wedderburn:	Reacted to "I don't know I am reading that they are using this number, nothing special, just too low" with 👍
+00:25:33	Mikhail Kalinin:	Replying to "which btw I wonder i..."
+
+1) it's a prime number, 2) it's too low, yes
+00:25:42	Kevaundray Wedderburn:	Reacted to "1) it's a prime number, 2) it's too low, yes" with 😁
+00:26:18	Barnabas:	we can do 65k
+00:26:19	Potuz:	Replying to "which btw I wonder i..."
+
+being prime is not so special, AI has already mapped them all out
+00:27:14	Mikhail Kalinin:	Reacted to "being prime is not so special, AI has already mapped them all out" with 😅
+00:27:52	Potuz:	can we crowdsource this instead of having this on datacenters from Panda? there are some measurements that would be better to take on a decentralized chain, doesn't matter how many keys, but it does matter number of nodes. Perhaps we can ask for help from ethstaker or the staker's union?
+00:28:07	Potuz:	although last I asked for help in both places I got zero replies
+00:28:16	Barnabas:	Replying to "can we crowdsource t..."
+
+ethstaker has gone bankrupt
+00:28:24	Barnabas:	Replying to "can we crowdsource t..."
+
+or you mean people on ethstaker discord?
+00:28:29	Potuz:	Replying to "can we crowdsource t..."
+
+their discord still has a lot of people
+00:28:34	Potuz:	Replying to "can we crowdsource t..."
+
+jinx
+00:28:58	Barnabas:	Replying to "can we crowdsource t..."
+
+I don’t know if we gonna get as many replies as you expect
+00:29:12	Barnabas:	Replying to "can we crowdsource t..."
+
+also these pq keys are heavy so they would need to dedicated cores to it
+00:29:17	Barnabas:	Replying to "can we crowdsource t..."
+
+otherwise its kinda useless
+00:29:30	Alexey | Silver:	Also with recent leanVM optimisation key generation improved around 5 times  https://github.com/leanEthereum/leanVM/commit/fef5de5088e6abbe17db7f2f9be663e85d4e4c8c, so it will be easier to genereate for 65k validators
+00:29:43	Justin Traglia:	Replying to "can we crowdsource..."
+
+Could core devs (the people in this call) participate? I'd totally run a pq-devnet-2 node from home.
+00:30:06	Csaba:	I would just make sure we as devs can attach with some home nodes
+00:30:12	Justin Traglia:	Reacted to "Also with recent l..." with ❤️
+00:30:24	Csaba:	Replying to "can we crowdsource t..."
+
+I think it is already the case
+00:30:33	Csaba:	Replying to "can we crowdsource t..."
+
+But not really practiced
+00:31:21	Csaba:	Replying to "can we crowdsource t..."
+
+I did join networks to do measurements, but it is different from having some “realistic” proportions
+00:32:01	Potuz:	Replying to "can we crowdsource t..."
+
+we kinda could, if we get 100 nodes we're good
+00:32:19	Kevaundray Wedderburn:	Could we discuss measurements async and agree whether we want to add telemetry in clients?
+00:32:29	Csaba:	I can add my RPi5 for making it more realistic :-)
+00:32:40	Potuz:	@Barnabas is that distribution more or less mainnet? 80% of nodes are supernodes?
+00:32:48	Potuz:	do we know how many are registering to all subnets?
+00:32:52	Barnabas:	Replying to "@Barnabas is that di..."
+
+I think so
+00:32:59	Potuz:	Replying to "@Barnabas is that di..."
+
+thanks!
+00:33:00	Barnabas:	Replying to "@Barnabas is that di..."
+
+I don’t know current exact split
+00:33:10	Barnabas:	Replying to "@Barnabas is that di..."
+
+WIll ask xatu data lol
+00:33:31	terence:	Replying to "can we crowdsource t..."
+
+New protocol guild requirement
+00:33:32	Potuz:	Replying to "@Barnabas is that di..."
+
+Lol, do you think Xatu can tell me how many nodes are registering to all subnets?
+00:33:51	Barnabas:	Replying to "@Barnabas is that di..."
+
+yeah 😂
+00:33:53	Barnabas:	Replying to "@Barnabas is that di..."
+
+likely
+00:34:00	Csaba:	Replying to "@Barnabas is that di..."
+
+I have that data
+00:34:10	Potuz:	Replying to "@Barnabas is that di..."
+
+ah nice, what's the answer Csaba?
+00:34:20	Csaba:	Replying to "@Barnabas is that di..."
+
+In ChainScope, if you’ve seen my Devcon talk on that
+00:34:36	Barnabas:	Replying to "@Barnabas is that di..."
+
+can you TLDW now?
+00:34:49	Potuz:	Replying to "@Barnabas is that di..."
+
+it's just a number followed by a % symbol
+00:35:03	Barnabas:	Replying to "@Barnabas is that di..."
+
+sorry gotta watch the video first 😂
+00:35:42	Potuz:	nah I don't care about custody
+00:35:49	Potuz:	I want to know about subnets
+00:36:50	Barnabas:	Reacted to "New protocol guild requirement" with 😂
+00:36:50	Potuz:	Replying to "@Barnabas is that di..."
+
+damned my Zoom client is replying in the main thread
+00:40:58	vlad:	low bandwidth proposers get hammered with announce and pull?
+00:42:56	Potuz:	For the record, the diameter with those parameters (4K vertices and each degree 50 uniformly random) still remains 3 which is what I expect in mainnet
+00:43:12	Francesco Risitano (Tau):	Is announce and pull on gossipsub or waggle?
+00:43:13	Potuz:	so @vlad perhaps latency is not that much of an issue
+00:43:20	Kamil Salakhiev:	Replying to "Is announce and pull..."
+
+on waggle
+00:43:20	Potuz:	if you can remove 80% of bandwidth
+00:43:28	Francesco Risitano (Tau):	Reacted to "on waggle" with 👍
+00:43:30	Kamil Salakhiev:	Replying to "Is announce and pull..."
+
+we save 1 rtt if we do it on top of waggle
+00:43:48	vlad:	or you can have low latency AND bandwidth saving ..
+00:43:58	Francesco Risitano (Tau):	Reacted to "we save 1 rtt if we do it on top of waggle" with 👍
+00:44:08	Potuz:	Replying to "Is announce and pull..."
+
+I think if each message just travels for 3 hops max without repetitions then we don't really care about rtt
+00:45:53	vlad:	we have clients impls of seacast /waggle for silver, lighthouse and prysm that I have been testing
+00:47:55	Barnabas:	if we do 75k validators we going to have 18 commitees per slot
+00:48:09	Barnabas:	did we hardcode 16 committees already anywhere for pq?
+00:48:38	Kevaundray Wedderburn:	Announce and pull
+Woof (over waggle)
+Seacast over waggle
+00:49:48	Francesco Risitano (Tau):	I think we should place more focus on robust methodology, simulation audit/validation and instrumentation standardisation.  I don’t think we should rush to decide on the protocol as it will likely evolve over time. Having a robust foundation to compare solutions is the real value add imo.
+00:50:12	vlad:	Reacted to "I think we should ..." with 👍
+00:51:55	Kamil Salakhiev:	they didn’t have AI
+00:52:36	vlad:	can we build libraries? like leanVM?
+00:52:48	ethDreamer (Mark):	This is why I insisted on a baseline measurement for gossipsub
+00:53:00	Kamil Salakhiev:	Reacted to "This is why I insisted on a baseline measurement for gossipsub" with 👍
+00:53:28	Potuz:	exactly! I feel people are just ditching gossipsub and they may well be right, but it would still be worth to have the actual numbers
+00:53:55	Potuz:	whatever monster gossipsub is, it is what we have right now, if we can ship with gossipsub PQ we should
+00:54:03	Barnabas:	Reacted to "whatever monster gossipsub is, it is what we have right now, if we can ship with gossipsub PQ we should" with 👍
+00:54:06	Potuz:	and then change later if it's not a blocker to shipping PQ
+00:54:07	Justin Traglia:	Reacted to "whatever monster g..." with 👍
+00:54:09	ethDreamer (Mark):	Reacted to "whatever monster gossipsub is, it is what we have right now, if we can ship with gossipsub PQ we should" with 💯
+00:54:10	Justin Traglia:	Reacted to "whatever monster g..." with 💯
+00:54:19	Kamil Salakhiev:	I am testing 32k validators / 4k nodes
+00:55:05	Barnabas:	Replying to "I am testing 32k val..."
+
+with pq signatures?
+00:55:10	Barnabas:	Replying to "I am testing 32k val..."
+
+you should really bump those validators
+00:55:11	Kamil Salakhiev:	Replying to "I am testing 32k val..."
+
+yes
+00:55:41	Satyajit:	Reacted to "and then change la..." with 👍
+00:55:46	Kamil Salakhiev:	Replying to "I am testing 32k val..."
+
+its not real clients, only networking part
+00:55:59	Potuz:	Do you have a sleeping baby in the room Justin?
+00:56:00	Francesco Risitano (Tau):	Replying to "I am testing 32k val..."
+
+What sim stack do you use?
+00:56:10	ethDreamer (Mark):	Reacted to "Do you have a sleeping baby in the room Justin?" with 😂
+00:56:10	Kevaundray Wedderburn:	Reacted to "Do you have a sleeping baby in the room Justin?" with 😁
+00:56:25	Kamil Salakhiev:	Replying to "I am testing 32k val..."
+
+shadow
+00:56:28	Barnabas:	Replying to "Screenshot 2026-12-01 at 15.52.37.png"
+
+this is what I’ll propose for devnet 2
+00:56:35	Eitan:	Reacted to "Do you have a slee..." with 😂
+00:56:53	Barnabas:	Replying to "Screenshot 2026-12-01 at 15.52.37.png"
+
+diff bandwidth caps for each group
+00:56:54	Potuz:	Replying to "Barnabas has sent yo..."
+
+PG could pay for that
+00:57:02	Francesco Risitano (Tau):	With sims you can simulate uplink and downlink between peers
+00:57:10	Francesco Risitano (Tau):	Replying to "I am testing 32k val..."
+
+Does it support quic?
+00:58:26	Justin Traglia:	Replying to "Do you have a slee..."
+
+Oh something wrong with my mic?
+00:58:30	Dima Gusakov | Lido:	Operators are using it
+00:58:32	Dima Gusakov | Lido:	A lot
+00:58:33	Oisin Kyne:	Reacted to "Operators are using it" with ❤️
+00:58:37	Oisin Kyne:	Reacted to "A lot" with 🎉
+00:58:37	Kalo | Obol:	Reacted to "Operators are using ..." with ❤️
+00:58:38	Justin Traglia:	Replying to "Do you have a slee..."
+
+Ohh just how I sound. I'm sick lol.
+00:58:42	Kalo | Obol:	Reacted to "A lot" with 🎉
+00:58:53	Potuz:	Replying to "Do you have a sleepi..."
+
+nah you're just too chill :)
+00:58:53	Dima Gusakov | Lido:	In multi operator as well
+00:59:07	Justin Traglia:	Reacted to "nah you're just to..." with 😂
+00:59:09	Potuz:	Replying to "In multi operator as..."
+
+I call bullshit on that
+00:59:21	Csaba:	I think many EFers will have to jump call soon. Should we close early?
+00:59:29	Justin Traglia:	Replying to "I think many EFers..."
+
+I'm going to stick around
+00:59:42	Barnabé Monnot:	https://discord.com/channels/595666850260713488/1575903565405491441
+00:59:43	Barnabas:	Replying to "I think many EFers w..."
+
+me too
+00:59:56	Oisin Kyne:	Replying to "In multi operator as..."
+
+Lido have ~5 clusters in multi-operator setups and plans for significantly more https://launchpad.obol.org/explore/clusters/
+00:59:57	Barnabas:	Replying to "I think many EFers w..."
+
+this is def a more interesting call than the other one 😂
+01:00:09	Oisin Kyne:	Reacted to "https://discord.com/channels/595666850260713488/1575903565405491441" with 👀
+01:00:18	Kalo | Obol:	Reacted to "https://discord.com/..." with 👀
+01:00:27	Barnabas:	@ethDreamer (Mark) did you propose your geometries already?
+01:00:31	Barnabas:	that you wanna test
+01:00:32	Francesco D'Amato:	Is the “in protocol DVT” option out of the question?
+01:00:43	Oisin Kyne:	No point in trusted dvt imho
+01:00:43	Potuz:	That proposal is what we discussed in Mumbai and required an offprotocol arrangement
+01:01:06	Justin Traglia:	Replying to "@ethDreamer (Mark)..."
+
+Yes https://github.com/ethereum/consensus-specs/pull/5879
+01:01:13	Oisin Kyne:	https://github.com/ObolNetwork/pqdv  here is some math on key gen times
+01:01:18	Potuz:	Replying to "Is the “in protocol ..."
+
+I thought we had agreed to ship the in-protocol option, so obviously I'm out of the loop lol
+01:02:34	Francesco D'Amato:	Replying to "Is the “in protocol ..."
+
+I meant as in in protocol multisig basically, not DVT-friendly XMSS
+01:03:03	Dima Gusakov | Lido:	Reacted to "I call bullshit on that" with 😂
+01:03:08	Potuz:	Wait, the issue with leaves, DVTs could just use a counter and doesn't need to be specified in the CL specs which leaves you use right?
+01:03:24	Barnabas:	lmao just consolidate people
+01:03:26	Potuz:	validating keys
+01:03:39	Kevaundray Wedderburn:	Replying to "Wait, the issue with..."
+
+Yeah if we don’t do the slot index approach, then I think single layer works
+01:03:41	Luca | Vero:	Replying to "Is the “in protocol DVT” option out of the question?"
+
+https://ethresear.ch/t/native-dvt-for-ethereum-staking/23894 related link
+01:03:53	Potuz:	Replying to "Wait, the issue with..."
+
+DVTs should just use a counter
+01:04:14	Barnabas:	100 nodes consolidated is $300M
+01:04:18	Kevaundray Wedderburn:	Replying to "Wait, the issue with..."
+
+We currently enforce slot index IIRC
+01:04:21	Barnabas:	do we really worry about this ?
+01:04:27	Francesco Risitano (Tau):	Is that 500 MiB/s of bandwidth? Seems reasonable for sophisticated operators in DC envs?
+01:04:36	Potuz:	Replying to "Wait, the issue with..."
+
+we do some by epochs and some in a different subtree
+01:04:51	Potuz:	Replying to "Wait, the issue with..."
+
+but if you run a DVT I think you want to just use a counter and not waste any leaf
+01:05:06	Kevaundray Wedderburn:	Replying to "Wait, the issue with..."
+
+The attestations were by epoch and other duties with counter
+01:05:16	Tom Wambsgans:	https://github.com/han0110/threshold-lean-xmss/blob/main/doc/slide/slide.pdf
+01:05:41	Potuz:	Replying to "Wait, the issue with..."
+
+oh did we already change that lol? we were doing something different, and I missed only one of these calls
+01:05:44	Barnabé Monnot:	Reacted to "Is that 500 MiB/s of bandwidth? Seems reasonable for sophisticated operators in DC envs?" with 👍
+01:06:02	Oisin Kyne:	Replying to "do we really worry a..."
+
+the economics of staking makes it non-viable for small deployments anyways (https://validatorcosts.kyne.eu)
+01:06:53	Kevaundray Wedderburn:	Replying to "Wait, the issue with..."
+
+The rationale was that if you double sign with the same index, then you are only vulnerable for that slot.
+
+Tbh I don’t mind not enforcing it in the protocol because trees can also be smaller
+01:07:04	Oisin Kyne:	Replying to "https://github.com/h..."
+
+is this counting the lower layer key gen too? (each day?)
+01:07:38	Francesco Risitano (Tau):	Seems fine as an order of magnitude
+01:07:48	ethDreamer (Mark):	Reacted to "nah you're just too chill :)" with 😂
+01:07:57	Oisin Kyne:	was there any major oppostion to the 8450 / two layer approach?
+01:08:26	Han Jian:	Replying to "https://github.com/h..."
+
+Yes it counts per bottom tree cost
+01:08:34	Oisin Kyne:	Reacted to "Yes it counts per bottom tree cost" with 👍🏽
+01:08:44	Barnabas:	I wouldn’t rush the deployment
+01:08:54	Barnabas:	we should freeze the spec first
+01:09:14	Potuz:	Reacted to "The rationale was th..." with 👍
+01:09:22	Barnabé Monnot:	Replying to "was there any major ..."
+
+two layer as in with or without bottom trees, or as in XMSS + VRF commitments?
+01:09:27	Tom Wambsgans:	Replying to "https://github.com/h..."
+
+it's counting one sub tree of 2^16 WOTS. i.e. generating 2^16 WOTS in MPC is on the order of 100 GiB. And 2^16 is roughly the number of epoch / year
+01:09:32	Tom Wambsgans:	Reacted to "Yes it counts per bottom tree cost" with 👍🏽
+01:09:45	Barnabas:	https://github.com/ethereum/ERCs/pull/2214
+01:10:09	Oisin Kyne:	i think there are two MPC PQ schemes that produce normal leanXMSS sigs at the end, so the protocol doesn’t need to take on any extra overhead for dvt (which i believe is preferred for simplicity)
+
+(PRAWNS and project eleven’s work)
+01:10:12	Merlini:	On the key-migration side: we've been working on binding a hash-based PQ key to an existing Ethereum identity at the application layer (SLH-DSA, testnet anchor). Happy to share notes if it's useful for the validator key-transition design
+01:10:56	Oisin Kyne:	Reacted to "it's counting one sub tree of 2^16 WOTS. i.e. generating 2^16 WOTS in MPC is on the order of 100 GiB. And 2^16 is roughly the number of epoch / year" with 👍🏽
+01:11:06	Kevaundray Wedderburn:	Replying to "On the key-migration..."
+
+Maybe open a thread on pq-cl discord?
+01:11:08	Mikhail Kalinin:	Replying to "Is the “in protocol ..."
+
+that sounds great
+01:11:25	Merlini:	dont have mic on this mini mac
+01:11:27	Oisin Kyne:	Replying to "https://github.com/h..."
+
+yeah this is what we’re working off too, not super pretty but doable. 2^32 in one layer is pretty punitive to the point of being unlikely to be justifiable
+01:11:29	Merlini:	happy to share after
+01:11:42	Oisin Kyne:	Reacted to "that sounds great" with 👍🏽
+01:12:15	Mikhail Kalinin:	Replying to "Is the “in protocol ..."
+
+do i understand correctly that it will be 1Kb XMSS signatures in protocol?
+01:12:35	Mikhail Kalinin:	Replying to "Is the “in protocol ..."
+
+i mean no overhead == 1KiB sigs?
+01:12:58	Potuz:	Replying to "Is the “in protocol ..."
+
+oh no please not this
+01:13:35	vlad:	took an agent 40m to impl seacast/waggle in lighthouse
+01:13:40	Kevaundray Wedderburn:	Reacted to "took an agent 40m to impl seacast/waggle in lighto" with 🔥
+01:13:44	Han Jian:	Reacted to "yeah this is what we..." with 👍
+01:14:00	Oisin Kyne:	Replying to "Is the “in protocol ..."
+
+i think they’ll be the same as the normal lean sigs? and that the plan is to leanVM aggregate everything before they make it to the chain? (though i know some pq-gasper threads are eyeing skipping the sig agg aspect for speed)
+01:14:35	Francesco Risitano (Tau):	Reacted to "took an agent 40m to impl seacast/waggle in lighthouse" with 🔥
+01:14:50	Mikhail Kalinin:	Replying to "Is the “in protocol ..."
+
+Having 2KiB vs 1KiB XMSS sigs has difference because attestations will be propagated before the aggregation
+01:14:51	Potuz:	Replying to "Is the “in protocol ..."
+
+nah I meant to do the in-protocol DVT... if the MCP does produce an XMSS that would definitely be preferrable
+01:15:10	Oisin Kyne:	Reacted to "nah I meant to do the in-protocol DVT... if the MCP does produce an XMSS that would definitely be preferrable" with 🤝
+01:15:14	Barnabé Monnot:	isn’t there reasons to consider dc beyond whether gasper works?
+01:15:18	Oisin Kyne:	Reacted to "nah I meant to do the in-protocol DVT... if the MCP does produce an XMSS that would definitely be preferrable" with 👍🏽
+01:15:28	Barnabas:	we should also maybe get some leanSPHINCS txs on devnet 2 btw
+01:15:40	Potuz:	Replying to "Is the “in protocol ..."
+
+@Mikhail Kalinin in Mumbai it was said that the difference between 1 or 2KB for single attestations wasn't that bad due to the size of the TCP packets
+01:15:43	Barnabas:	so we have some pq tx load too
+01:16:28	Kevaundray Wedderburn:	Replying to "we should also maybe..."
+
+Seems better to have it working in the happy case first, then for execution payload perhaps 8411 will be needed
+01:16:31	Kevaundray Wedderburn:	7870
+01:17:02	Potuz:	If Gasper is viable without deeper changes it would definitely be faster and safer than DC
+01:17:10	Mikhail Kalinin:	Replying to "Is the “in protocol ..."
+
+I thought due to caching of the top layer. 2KiB doesn't fit into an MTU while 1KiB does
+01:17:19	Potuz:	without really affecting DC's viabliity nor timelines for the next fork
+01:17:22	Kamil Salakhiev:	smallest complexity is bump 7870 and assume 50/100mbit nodes
+01:17:32	ethDreamer (Mark):	Reacted to "Screenshot2026_12_01_161343.jpg" with 😂
+01:17:35	Justin Traglia:	Reacted to "If Gasper is viabl..." with 👍
+01:17:40	Potuz:	Reacted to "Barnabas has sent yo..." with 😂
+01:17:57	Oisin Kyne:	two layer as in with bottom trees. as for the xmss + vrf, the vrf is currenlty spec’d as one layer, but two things are mitigants for it. 1) we may just skip secret sharing the vrf, it means operators in the DV can see early that they’ll propose, not the end of the world imo. and 2) maybe you can use one vrf across all pubkeys a cluster operates, rather than fresh ones for every single key. Don’t think i’d push too hard for a 2-layer vrf unless its cleaner for symettry with the sig side. (cc @Potuz )
+01:18:13	Kamil Salakhiev:	Friday
+01:18:20	Anton Nashatyrev:	Reacted to "Friday" with 👍
+01:19:02	ethDreamer (Mark):	Reacted to "If Gasper is viable without deeper changes it would definitely be faster and safer than DC" with 👍
+01:19:14	Potuz:	Replying to "was there any major ..."
+
+> was there any major oppostion to the 8450 / two layer approach?
+
+At least in Mumbai I was the only one against it publicly and I was shown to be wrong
+01:19:26	Barnabé Monnot:	Replying to "was there any major ..."
+
+right, then the main opportunity for single layer vs double layer is signature sizes afaict
+01:19:26	Oisin Kyne:	Reacted to "> was there any major oppostion to the 8450 / two layer approach?
+
+At least in Mumbai I was the only one against it publicly and I was shown to be wrong" with 👍🏽
+01:19:27	Mikhail Kalinin:	Replying to "was there any major ..."
+
+I think VRF is quite separate from XMSS, no need for symmetry, the smaller VRF is, the better. there shouldn't be a
+01:19:52	Oisin Kyne:	Reacted to "I think VRF is quite separate from XMSS, no need for symmetry, the smaller VRF is, the better. there shouldn't be a" with 👍🏽
+01:20:51	Potuz:	Replying to "was there any major ..."
+
+@Barnabé Monnot there's the option to caching part of the signature though... not sure if it's viable, the cache was large, but if that's viable, then attestations become actually smaller
+01:21:22	Kevaundray Wedderburn:	You can use fresh ones
+01:21:26	Oisin Kyne:	Reacted to "You can use fresh ones" with 👍🏽
+01:21:56	Kevaundray Wedderburn:	Replying to "was there any major ..."
+
+I’m not a fan of this caching mechanism, where signature verification is somewhat of a two step process
+01:22:03	Justin Traglia:	Just to share again, the key derivation erc: https://github.com/ethereum/ERCs/pull/2214
+01:23:03	Potuz:	I think this is going too far ahead for no reason, we can always exit before, or rotate validators
+01:23:15	Potuz:	there's no need nor reason to do any of this
+01:23:37	Mikhail Kalinin:	Reacted to "I think this is going too far ahead for no reason, we can always exit before, or rotate validators" with 👍
+01:23:48	Potuz:	Replying to "was there any major ..."
+
+the verification is a single step onchain right? it's only a cache on clients
+01:24:07	Barnabé Monnot:	Replying to "was there any major ..."
+
+yeah the caching seems contentious afaict
+01:25:10	Barnabas:	I*
+01:25:23	Barnabas:	frames in hegota
+01:27:26	Justin Traglia:	Even with FOCIL?
+01:27:41	Barnabas:	Replying to "Even with FOCIL?"
+
+I don’t think we are shipping focil
+01:27:49	Enrico Del Fante:	Replying to "Even with FOCIL?"
+
+Yeah.. that’s the question 🙂
+01:27:53	Potuz:	Replying to "Even with FOCIL?"
+
+nah, I'm already discounting FOCIL, if FOCIL stays in then it's just impossible to think of shipping this fast
+01:27:58	Mikhail Kalinin:	sorry, but i don't think we are on the right call to discuss this
+01:28:01	Barnabas:	Reacted to "nah, I'm already discounting FOCIL, if FOCIL stays in then it's just impossible to think of shipping this fast" with 💯
+01:28:01	Kalo | Obol:	Reacted to "nah, I'm already dis..." with 👍
+01:28:03	Caspar Schwarz-Schilling:	Reacted to "nah, I'm already discounting FOCIL, if FOCIL stays in then it's just impossible to think of shipping this fast" with 👍
+01:28:15	Potuz:	Replying to "sorry, but i don't t..."
+
+we're not making any decisions
+01:28:30	Mikhail Kalinin:	Replying to "sorry, but i don't t..."
+
+sure
+01:28:33	Reza Sabernia | Coinbase:	Reacted to "nah, I'm already d..." with 👍
+01:29:08	Potuz:	we don't need anything, we need measurements from that devnet to decide on Gasper's viability
+01:29:13	Mikhail Kalinin:	Replying to "sorry, but i don't t..."
+
+and i did want to stop us before we start decision making
+01:29:31	Mikhail Kalinin:	Replying to "we don't need anythi..."
+
+i am not 100% sure, sorry for scepticism
+01:30:41	Oisin Kyne:	Replying to "was there any major ..."
+
+my understanding is its a compute vs bandwidth tradeoff and we’re not sure yet which is the bottleneck. no cache, full two layers in the message means longer payloads (~15%?), but easier verification. Caching means smaller payloads but more lookups/less statelessness?
+01:30:51	Reza Sabernia | Coinbase:	thnaks
