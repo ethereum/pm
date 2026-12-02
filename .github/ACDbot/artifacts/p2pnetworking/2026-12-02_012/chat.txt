@@ -1,0 +1,159 @@
+00:01:20	Barnabé Monnot:	gm
+00:01:26	Daniel Knopik:	gm
+00:02:08	Lucas Saldanha:	Hey folks! o/
+00:02:13	Ladislaus:	Reacted to "Hey folks! o/" with 👋
+00:02:30	Daniel Knopik:	Reacted to "Hey folks! o/" with 👋
+00:02:58	andrei:	Hello!
+00:03:55	jxs:	vlad is here
+00:04:44	vlad:	https://github.com/gattaca-com/silver/blob/main/docs/p2p-gossip.md
+00:06:21	jxs:	but you use quinn right?
+00:08:24	andrei:	Reacted to "https://github.com/gattaca-com/silver/blob/main/docs/p2p-gossip.md" with 👍
+00:11:31	Csaba:	As I undestand it correctly it is not the “outermost” API
+00:11:38	Sukun Tarachandani:	Do you serialise on a different thread?
+00:12:10	Sukun Tarachandani:	Thanks!
+00:19:00	Sukun Tarachandani:	Does the outbound stream copy from the send queue?
+00:20:01	Csaba:	Zero-copy networking all the way :-)
+00:20:41	Sukun Tarachandani:	They have gso / gro, no?
+00:20:53	jxs:	Replying to "They have gso / gr..."
+
+yeah
+00:21:36	Lucas Saldanha:	I was gonna ask if you had plans to publish those crates etc. Great to hear 👍🏼
+00:23:29	vlad:	Replying to "Does the outbound ..."
+
+outbound stream gets passed a pointer to a buffer, that buffer is read to create the tls encrpyted udp packett in quic
+00:23:42	Sukun Tarachandani:	Reacted to "outbound stream gets passed a pointer to a buffer, that buffer is read to create the tls encrpyted udp packett in quic" with 👍
+00:25:15	vlad:	we get ~25k attestation per slot on mainnet atm
+00:30:50	vlad:	staggering is on pq-devnet-1!
+00:31:41	vlad:	you may but on all 16 subnets at once will be super rare
+00:31:56	Kevaundray Wedderburn:	Reacted to "staggering is on pq-devnet-1!" with 👍
+00:34:34	Kevaundray Wedderburn:	4 was chosen so that we could do a 4 to 1 in the inner committee
+00:36:01	Sukun Tarachandani:	Replying to "4 was chosen so that..."
+
+Within a single committee?
+00:36:08	vlad:	isn't 80% of stake on data centre nodes?
+00:36:12	Barnabé Monnot:	we might be looking for a weaker property than “every bucket needs at least one aggregate”, if we’re ok with “with high probability, we have sufficient attestations to move on”
+00:36:59	Kevaundray Wedderburn:	Replying to "4 was chosen so that we could do a 4 to 1 in the inner committee"
+
+Yeah, 4 -> 1 was quick enough such that we could aggregate all of the redundant aggregations within a committee
+00:37:44	Kevaundray Wedderburn:	3 -> 1 also works yep
+00:38:24	Ladislaus:	Reacted to "isn't 80% of stake on data centre nodes?" with 👍
+00:38:36	Kevaundray Wedderburn:	But right now I think the selection algorithm is still probabilistic, so 3 -> 1 would not be great
+00:40:19	Csaba:	Replying to "But right now I thin..."
+
+I’m not pushiing for 3, to be clear, just wanted to understand the origins of 4
+00:40:32	Kevaundray Wedderburn:	Reacted to "I’m not pushiing for 3, to be clear, just wanted to understand the origins of 4" with 👍
+00:40:50	Sukun Tarachandani:	Replying to "we might be looking ..."
+
+What would sufficient be here? 90%?
+00:41:24	Kevaundray Wedderburn:	Just to clarify, you’re saying that there is one slot delay to including aggregations?
+00:43:01	Csaba:	We had a description of 8411 with Seacast even before we decided to include waggle as a lower layer.
+00:44:21	Sukun Tarachandani:	Doing over gs might have lots of duplicate fetches via iwants
+00:44:31	jxs:	Reacted to "Doing over gs migh..." with 💯
+00:45:15	vlad:	isn't this the same as seacast? push to 2 and announce?
+00:47:21	Barnabé Monnot:	Replying to "we might be looking ..."
+
+ultimately we assume that up to 1/3 validators are byzantine, so the problem is to ensure the non-byzantine ones are represented to the consensus with very high probability.
+
+setting up the problem this way feels more productive to me than having strict constraints on every subcomponent. then you can deduce number of aggregators needed to ensure fault tolerance is high enough given some assumptions on validator distribution (which you can do robustness analysis on)
+00:47:40	Daniel Knopik:	Reacted to "We had a descripti..." with 👏
+00:47:54	Sukun Tarachandani:	Reacted to "ultimately we assume that up to 1/3 validators are byzantine, so the problem is to ensure the non-byzantine ones are represented to the consensus with very high probability.
+
+setting up the problem this way feels more productive to me than having strict constraints on every subcomponent. then you can deduce number of aggregators needed to ensure fault tolerance is high enough given some assumptions on validator distribution (which you can do robustness analysis on)" with 👍
+00:48:09	Sukun Tarachandani:	Why is woof more wasteful?
+00:51:38	Sukun Tarachandani:	IME it’s nice to stop pushing when someone shares metadata suggesting that they have the piece.
+00:51:47	Csaba:	Seacast is already designed that way
+00:52:02	Sukun Tarachandani:	Replying to "Seacast is already d..."
+
+To stop pushing when peers have it?
+00:52:04	Csaba:	Designing it paramertizable does add compelxity
+00:52:11	Sukun Tarachandani:	Reacted to "Designing it paramertizable does add compelxity" with 🎉
+00:53:05	Daniel Knopik:	Replying to "Designing it param..."
+
+you are saying seacast is less complex than woof?
+00:53:19	Csaba:	Replying to "Designing it paramer..."
+
+No
+00:54:25	Mikhail Kalinin:	Announce and pull fits DC well where we really can trade latency for low bandwidth consumption. I am curious how it would work for attestations, i.e. for much larger number of much smaller messages comparing to aggregates
+00:55:43	Sukun Tarachandani:	Reacted to "Announce and pull fits DC well where we really can trade latency for low bandwidth consumption. I am curious how it would work for attestations, i.e. for much larger number of much smaller messages comparing to aggregates" with 👍
+00:57:16	Yann Vonlanthen:	Replying to "we might be looking ..."
+
+I think the set of properties depends quite a bit on the underlying protocol - for Gasper I don’t think we can think of it in that way, any missing subnet could break FCR I think.
+
+For DC I would agree though, I think we can consider both
+
+ Finality progress (> 2/3 attestations collected in a round / slot)
+Fairness (as long as one aggregator is honest, all attestations that were on time are included)
+
+And for both I think we can think in probabilities that it holds - and how many nodes have to be DoSed for them to hold
+00:57:39	Barnabé Monnot:	Reacted to "I think the set of properties depends quite a bit on the underlying protocol - for Gasper I don’t think we can think of it in that way, any missing subnet could break FCR I think.
+
+For DC I would agree though, I think we can consider both
+
+ Finality progress (> 2/3 attestations collected in a round / slot)
+Fairness (as long as one aggregator is honest, all attestations that were on time are included)
+
+And for both I think we can think in probabilities that it holds - and how many nodes have to be DoSed for them to hold" with 👍
+00:58:04	Mikhail Kalinin:	Replying to "Announce and pull fi..."
+
+To be more specific. it seems a good candidate for FG part, for AC part we need low latency
+00:58:19	Daniel Knopik:	Replying to "Designing it param..."
+
+then i am not sure what you were pointing out with that message, but maybe i related it to the wrong part of the conversation
+00:59:45	Sukun Tarachandani:	Replying to "we might be looking ..."
+
+>any missing subnet could break FCR I think.
+
+It can? Is it because you can reveal votes later?
+01:01:25	Barnabé Monnot:	if we can finalise quickly since most of the stake (> 2/3) has high bandwidth, why trade bandwidth for latency? in the unhappy case there might be some sort of backoff that would allow low-bandwidth nodes to catch up if they were pivotal to finalising. maybe i’m thinking of it wrong
+01:02:00	Sukun Tarachandani:	We need to consider other messages in the slot for simulation because 22MB in 4s is pretty much full bw utilisation of that node which will interfere with other messages.
+01:05:12	Yann Vonlanthen:	Replying to "we might be looking ..."
+
+Probably one subnet is not enough in practice, but generally yes - I think it would break the synchrony assumption made. Or differently put, it would make the adversary budget smaller I think
+01:06:16	Barnabé Monnot:	Reacted to "Probably one subnet is not enough in practice, but generally yes - I think it would break the synchrony assumption made. Or differently put, it would make the adversary budget smaller I think" with 👍
+01:06:41	Mikhail Kalinin:	Replying to "Announce and pull fi..."
+
+say we have X MiB of data to disseminate, with gossip and D=8 it becomes 8*X MiB -- very naively. If 8*X fits bandwidth requirements then we are fine, no need to trade anything. But that doesn't seem to be the case for PQ aggregates and attestations. 
+
+And we prefer the previous slot attestations and aggregate not to leak into the next slot. As this might start affecting AC, for instance
+01:07:14	Barnabé Monnot:	Reacted to "say we have X MiB of data to disseminate, with gossip and D=8 it becomes 8*X MiB -- very naively. If 8*X fits bandwidth requirements then we are fine, no need to trade anything. But that doesn't seem to be the case for PQ aggregates and attestations. 
+
+And we prefer the previous slot attestations and aggregate not to leak into the next slot. As this might start affecting AC, for instance" with 👍
+01:07:30	Daniel Knopik:	Joao
+01:09:12	FLCL (Nethermind):	imho we need benchmarks and don't depend on the details of  the specific stack
+01:09:51	Sukun Tarachandani:	Replying to "imho we need benchma..."
+
+We need to make a tradeoff with complexity of the protocol too.
+01:10:16	Daniel Knopik:	Reacted to "We need to make a ..." with ➕
+01:11:08	FLCL (Nethermind):	Replying to "imho we need bench..."
+
+Sure, if two protocols are comparable in terms of performance, we can choose simpler one
+01:11:52	Daniel Knopik:	Replying to "imho we need bench..."
+
+the hard part will be agreeing on what is "comparable", and what is "complexity" :)
+01:11:56	Sukun Tarachandani:	Reacted to "the hard part will be agreeing on what is "comparable", and what is "complexity" :)" with 👍
+01:16:25	vlad:	chunking: plain or erasure coding. 
+push + pull and combinations of them (at one extreme, only push at the other only pull)
+01:18:23	Sukun Tarachandani:	This requires editing gossipsub
+01:18:36	Kamil Salakhiev:	Replying to "This requires editin..."
+
+which we want to avoid
+01:18:54	Sukun Tarachandani:	Reacted to "which we want to avoid" with 🩹
+01:19:13	Kamil Salakhiev:	btw, its 12mins left on the call but I am happy to stay as long as its needed to resolve all confusions
+01:21:18	Lucas Saldanha:	I’ll need to drop but will catch-up the end on the recording. Thanks everyone!
+01:22:44	Kamil Salakhiev:	happy to organize more frequent networking breakouts if there is an agenda
+01:24:06	Yann Vonlanthen:	I think it could be nice to think of higher level properties for each abstraction (e.g., latency, bandwidth usage, fault tolerance under Sybils, tolerance to DoS, tolerance to slow nodes, etc) - and be clear which protocol makes what trade-off
+01:24:14	Kevaundray Wedderburn:	Can just benchmark it?
+01:24:23	Mikhail Kalinin:	Reacted to "I think it could be nice to think of higher level properties for each abstraction (e.g., latency, bandwidth usage, fault tolerance under Sybils, tolerance to DoS, tolerance to slow nodes, etc) - and be clear which protocol makes what trade-off" with 👍
+01:25:26	vlad:	could we have a single spec for the different techniques? and then decide which to use when?
+01:27:21	Yann Vonlanthen:	Replying to "I think it could be ..."
+
+Could be done in parallel to devnets, agreed!
+01:29:20	FLCL (Nethermind):	need a way to clone it and try to attack it
+01:31:30	Daniel Knopik:	meta: it looks like this is a good timeslot btw, we had fantastic attendance compared to earlier calls ;)
+01:31:50	Kamil Salakhiev:	Reacted to "meta: it looks like this is a good timeslot btw, we had fantastic attendance compared to earlier calls ;)" with ❤️
+01:32:46	Sukun Tarachandani:	Reacted to "meta: it looks like this is a good timeslot btw, we had fantastic attendance compared to earlier calls ;)" with ❤️
+01:36:19	andrei ivasko:	Thank u!
+01:36:43	Ladislaus:	🐶 :)
+01:36:44	jxs:	thanks for driving this Kamil
+01:36:47	Mikhail Kalinin:	thanks all
+01:36:49	Daniel Knopik:	thank you all
