@@ -1,0 +1,602 @@
+00:04:37	Manu:	GM!
+00:05:42	Justin Traglia:	Gm
+00:05:53	terence:	Gm
+00:06:02	Oisin Kyne:	Reacted to "Gm" with 👋🏽
+00:06:07	Justin Traglia:	Reacted to "Gm" with 👋🏽
+00:08:44	Kalo | Obol:	Reacted to "Gm" with 👋🏽
+00:11:18	Manu:	Metrics are merged in pq-devnet-1 (and 2) on prysm
+00:11:48	Pablo | Lambda:	We are also fixing the latest things that Mark pointed to us
+00:11:54	terence:	Prysm should be up to date
+00:12:03	terence:	At least passing Mark’s agent test
+00:12:35	Kamil Salakhiev:	Lucas could not join, but he said Teku should have waggle support “early next week”
+00:16:56	Sukun Tarachandani:	There’s a vibe coded woof here: https://github.com/sukunrt/go-waggle/tree/woof
+00:17:02	Kamil Salakhiev:	Reacted to "There’s a vibe coded woof here: https://github.com/sukunrt/go-waggle/tree/woof" with ❤️
+00:19:04	terence:	I thought H star is just the pre registration
+00:24:04	Oisin Kyne:	Dima’s pr
+00:25:36	Potuz:	I am completely lost lol, why do we even care about this?
+00:25:44	Francesco Risitano (Tau):	Btw I’m going to be looking into this over the coming week
+00:26:17	terence:	Its unclear to me what the smart contract complexity look likes
+00:26:35	Mikhail Kalinin:	Justin, can you please summarize?
+00:27:07	Ignacio:	What is the proposal here? Do pre-registrations in the new upcoming PQ-deposit contract?
+00:27:11	Justin Traglia:	Ugh sorry, I'm probably not explaining it very well. https://ethereum-magicians.org/t/eip-8530-post-quantum-consensus-signatures/30592/2
+00:27:19	Oisin Kyne:	Reacted to "What is the proposal here? Do pre-registrations in the new upcoming PQ-deposit contract?" with 👍🏽
+00:28:03	Mikhail Kalinin:	So, at I* we disable old deposit and preregistration contracts?
+00:28:26	Mikhail Kalinin:	sorry for confusion
+00:32:50	francesco:	+1
+00:33:23	francesco:	Also those validators will anyway stay in the set, so very risky for them to do something like that
+00:36:16	Csaba:	+1 on the idea from @Potuz
+00:37:21	terence:	Should we try it on devnet3
+00:39:41	Potuz:	I hadn’t even thought of that, may be an issue indeed
+00:40:16	luc.eth:	Your mic is rather low volume, might be worth looking into
+00:40:29	Potuz:	Nah Justin is just chill
+00:40:32	Etan (Nimbus):	CompatibleUnion with two members?
+00:40:41	luc.eth:	No worries
+00:40:48	Potuz:	Replying to "CompatibleUnion with..."
+
+Keep pushing for SSZ you!
+00:40:58	terence:	Some cases we also advance to latest slot, its unclear which cases is safe and not safe
+00:42:45	ethDreamer (Mark):	function createValidator(pubkey, credentials, signature) payable {
+    require(!registered[hash(pubkey)]);
+    require(verifyDepositSignature(...));
+
+    registered[hash(pubkey)] = true;
+    emit DepositEvent(...);
+}
+
+function topUp(pubkey) payable {
+    require(registered[hash(pubkey)]);
+
+    emit DepositEvent(...);
+}
+@terence @Potuz  this is all of EIP-8205 if we do it in the PQ deposit contract.. one mapping and two asserts
+00:43:22	Oisin Kyne:	https://github.com/ObolNetwork/pqdv#7-what-we-ask-of-ethereum for people that want to eyeball the throughput of keygen in MPC contexts
+00:43:38	Kamil Salakhiev:	slightly above MTU
+00:43:44	Ignacio:	Two-layer leanXMSS design is mainly guided by wanting DVT support.
+00:43:46	Kamil Salakhiev:	my write up about slightly above/below MTUs signatures
+00:44:11	Oisin Kyne:	Replying to "https://github.com/O..."
+
+tl;dr, 2-layer (with toms’ stateful approach) would be ideal. No wasted leaves/sigs helps a lot. Increasing max eb would help but not likely for pq-gasper to keep diff small
+00:44:12	Barnabé Monnot:	the main question imo that decides single layer or not is whether we think it’s easy to add rekeying in-protocol (swapping the single-layer key periodically, e.g., quarterly)
+00:44:34	Potuz:	Rekeying is kinda trivial by execution requests
+00:44:58	Barnabé Monnot:	Replying to "Rekeying is kinda tr..."
+
+even in pq-gasper? or would we prefer the consolidation path to change the key?
+00:45:04	Oisin Kyne:	Replying to "the main question im..."
+
+if we could get rid of the sacrificed reward for consolidation that would help a bit
+00:45:16	Barnabé Monnot:	Reacted to "if we could get rid of the sacrificed reward for consolidation that would help a bit" with 👍
+00:45:34	francesco:	Replying to "Rekeying is kinda tr..." 
+
+ Changing the key is trivial, but then the protocol needs to handle both keys, e.g. for slashing
+00:45:48	Justin Traglia:	Reacted to "Changing the key i..." with 👍
+00:46:03	Potuz:	Replying to "Rekeying is kinda tr..."
+
+Even in PQ-gasper, as long as we enforce a large enough period we can deal with only one key for slashing as well
+00:46:17	Mikhail Kalinin:	Reacted to "Changing the key is trivial, but then the protocol needs to handle both keys, e.g. for slashing " with 👍
+00:46:21	Barnabé Monnot:	Replying to "Rekeying is kinda tr..."
+
+large enough period of what?
+00:46:41	ethDreamer (Mark):	Okay that formatted terribly.. but 8205 in the deposit contract is insanely simple - see this tiny piece of code
+https://gist.github.com/ethDreamer/303d9a12ea99be5346761909efa631cc
+00:46:46	francesco:	Replying to "Rekeying is kinda tr..." 
+
+ You mean go through churn?
+00:46:52	Potuz:	Replying to "Rekeying is kinda tr..."
+
+To preregister your key change in advance… but yeah, slashings at the boundary will probably be unavoidable
+00:47:05	Barnabé Monnot:	1) single layer
+1a) sub-MTU => 25% faster aggregation
+1b) sup-MTU => 50% faster agg
+2) double layer
+
+right?
+00:47:22	Tom Wambsgans:	correct
+00:47:22	francesco:	Replying to "the main question im..." 
+
+ With consolidations it seems very messy, they are bound by churn, they can be full
+00:47:34	Oisin Kyne:	Reacted to "With consolidations it seems very messy, they are bound by churn, they can be full" with 👍🏽
+00:48:04	Barnabé Monnot:	Replying to "the main question im..."
+
+how difficult is it to create path that isn’t through consolidations?
+00:48:12	Potuz:	Replying to "Rekeying is kinda tr..."
+
+Either we deal with both of them (which doesn’t seem like a hard problem besides adding extra 64 bytes/32bytes) per validator or we can rate them and not care about this (if we only allow a few validators to change per epoch then only a few of them can be slashed at the same time with different keys
+00:48:17	Tom Wambsgans:	Reacted to "1) single layer
+1a) sub-MTU => 25% faster aggregation
+1b) sup-MTU => 50% faster agg
+2) double layer
+
+right?" with 👍
+00:48:47	Csaba:	There was some confusion around how to evaluate ethereum networking changes, so I tried to write up something:
+https://notes.ethereum.org/@cskiraly/evaluating-a-change-to-ethereum-networking 
+
+Things to know:
+I was trying to find a balance between writing to networking experts( you know most of this) and giving enough context for those who have less experience in it. Not sure I got it right
+The biggest missing part is discussing it
+The other huge missing part is the scenario catalog. I plan to release that over the weekend.
+Finally, I was promising Pari to discuss with him, and this slipped. Obviously Pandas are opinionated on these things, and we might not (yet) be aligned :-)
+00:48:50	Potuz:	Replying to "Rekeying is kinda tr..."
+
+The latter is the churn thing… But anyway, handling 2 keys is also not a problem
+00:51:25	Mikhail Kalinin:	Replying to "Rekeying is kinda tr..."
+
+btw, probably dynasties could make key rotation easier
+00:52:40	francesco:	There's no queue again with consolidations
+00:53:08	Mikhail Kalinin:	it can be 1 ETH and then consolidate, at least now
+00:53:11	Oisin Kyne:	Replying to "Rekeying is kinda tr..."
+
+what are dynasties?
+00:53:13	Barnabé Monnot:	things i’m still unclear on:
+benefits of single layer vs double layer. 2x smaller signatures seems huge! but people seem to have different mileage re: how easy/efficient caching might be for double layer keys, which would make them as performant as single layer keys
+difficulty of offering rekeying in-protocol without going through consolidations
+00:53:17	Justin Traglia:	Reacted to "it can be 1 ETH an..." with 👍
+00:53:25	francesco:	27 hours can be removed fwiw
+00:53:46	Kevaundray Wedderburn:	I thought we were still doing that in protocol?
+00:54:14	Yann Vonlanthen:	Reacted to "There was some confusion around how to evaluate ethereum networking changes, so I tried to write up something:
+https://notes.ethereum.org/@cskiraly/evaluating-a-change-to-ethereum-networking 
+
+Things to know:
+I was trying to find a balance between writing to networking experts( you know most of this) and giving enough context for those who have less experience in it. Not sure I got it right
+The biggest missing part is discussing it
+The other huge missing part is the scenario catalog. I plan to release that over the weekend.
+Finally, I was promising Pari to discuss with him, and this slipped. Obviously Pandas are opinionated on these things, and we might not (yet) be aligned :-)" with 👀
+00:54:26	Kevaundray Wedderburn:	This makes sense to me, but is this what the specs are doing?
+00:54:34	Oisin Kyne:	Reacted to "27 hours can be removed fwiw" with 🎉
+00:55:04	francesco:	How much of the set would we expect to be rekeying frequently, and how frequently?
+00:55:17	Potuz:	Replying to "How much of the set ..."
+
+Yes this is the question
+00:55:20	Oisin Kyne:	Replying to "How much of the set ..."
+
+currently ~17% of the set are in DVs
+00:55:35	Barnabé Monnot:	Replying to "How much of the set ..."
+
+it’s kind of a parameter you can choose, how often you re-key
+00:55:36	Potuz:	Replying to "How much of the set ..."
+
+If this whole discussion is about when the slot time is 4 seconds then I say we don’t worry about this now
+00:55:38	Mikhail Kalinin:	Replying to "Rekeying is kinda tr..."
+
+it's a way to manage validator set changes, not sure if dynasties will be introduced into the protocol tho, was just thinking out loud
+00:55:40	Han Jian:	1 day of DKG under 50 Mbps uplink gives:
+3 sigs per 384s (attestation, aggregate-and-proof and PTC vote)
+3-of-5 - 2.25 years
+5-of-9 - 1.75 years
+1 sig per 12s
+3-of-5 - 2.5 months
+5-of-9 - 2 months
+1 sig per 3s
+3-of-5 - 19.3 days
+5-of-9 - 15.1 days
+00:56:11	Barnabé Monnot:	Replying to "How much of the set ..."
+
+you can rekey more often, that means shorter keygen. but past the first keygen, you can keygen in the background at lower bandwidth requirements
+00:56:21	francesco:	Well the revenue scales with keys too
+00:56:21	Potuz:	Reacted to "you can rekey more often, that means shorter keygen. but past the first keygen, you can keygen in the background at lower bandwidth requirements" with 👍
+00:56:25	Mikhail Kalinin:	Replying to "How much of the set ..."
+
+with today's slot time and slots per epoch, how often rekeying would be needed?
+00:56:37	Potuz:	Replying to "How much of the set ..."
+
+Emile’s saying 3 years
+00:56:40	Potuz:	Replying to "How much of the set ..."
+
+Current numbers
+00:56:52	Mikhail Kalinin:	Reacted to "Emile’s saying 3 years" with 👍
+00:57:34	francesco:	If you have 100 keys, why can't you just run them on different nodes and connections?
+00:57:59	Potuz:	Replying to "Rekeying is kinda tr..."
+
+Even with dynasties you’d need 2 keys per validator @Mikhail Kalinin
+00:58:07	Potuz:	Replying to "Rekeying is kinda tr..."
+
+Not a problem honestly
+00:58:14	Mikhail Kalinin:	Replying to "How much of the set ..."
+
+3 years sounds good enough, the problem can start when we will be about reducing number of slots per epoch or seconds per slot as you wrote
+00:58:18	Potuz:	Replying to "Rekeying is kinda tr..."
+
+We’re already changing the validator structure
+00:58:23	Potuz:	Replying to "Rekeying is kinda tr..."
+
+Already paid the price
+00:58:24	Csaba:	Can we avoid designing a protocol that considers the existence of 10gbit uplinks?
+00:58:31	Potuz:	Reacted to "Can we avoid designing a protocol that considers the existence of 10gbit uplinks?" with 😂
+00:58:32	Oisin Kyne:	Reacted to "Can we avoid designing a protocol that considers the existence of 10gbit uplinks?" with 👍🏽
+00:59:00	Luca | Vero:	Replying to "If you have 100 keys..."
+
+Yeah if you are literally staking millions of ETH you can spread it across a few deployments with 1Gbit links?
+00:59:16	francesco:	Replying to "Can we avoid designi..." 
+
+ Which part of this did that?
+00:59:23	Mikhail Kalinin:	Reacted to "Even with dynasties you’d need 2 keys per validator @Mikhail Kalinin" with 👍
+00:59:35	Oisin Kyne:	Replying to "If you have 100 keys..."
+
+i’m talking about delegation cases where the operators are splitting 1-2% of rewards between 4+ operators.
+01:00:16	Oisin Kyne:	Replying to "If you have 100 keys..."
+
+My math is you could make as low as 1eth as an operator in a DV servicing 100 keys for a year. (1% divided across 4 operators)
+01:00:53	Potuz:	Can you guys explain why the time to rekey is a problem? Are operators losing revenue during that time?
+01:01:03	Kalo | Obol:	Reacted to "Can we avoid designing a protocol that considers the existence of 10gbit uplinks?" with 👍🏽
+01:01:06	Oisin Kyne:	Replying to "Can you guys explain..."
+
+yes if rekey means consolidation
+01:01:14	Potuz:	Replying to "Can you guys explain..."
+
+No, in protocol
+01:01:22	Oisin Kyne:	Replying to "Can you guys explain..."
+
+you have to put 32 eth through the queue, and lose 27 eth on the other 63*32 eth
+01:01:33	Mikhail Kalinin:	@Tom Wambsgans number here https://leanvm.org/  are with or without DVT-friendly signatures?
+01:01:44	Potuz:	Replying to "Can you guys explain..."
+
+No, I mean allow you to send an execution request to change your key
+01:01:45	owen:	The 2x speed up on aggregation is such a massive uplift. It really solves so many issues for us. The DVT problem seems much more tractacble.
+01:01:58	Tom Wambsgans:	Replying to "@Tom Wambsgans numbe..."
+
+with dvt friendly
+01:01:59	francesco:	Replying to "Can you guys explain..." 
+
+ This was all assuming consolidations
+01:02:03	francesco:	Replying to "Can you guys explain..." 
+
+ I believe
+01:02:11	Tom Wambsgans:	Replying to "The 2x speed up on a..."
+
+agree
+01:02:12	Potuz:	Replying to "Can you guys explain..."
+
+I am completely lost lol
+01:02:27	Potuz:	Replying to "Can you guys explain..."
+
+Emile was giving numbers to generate keys regardless of it
+01:02:31	Ignacio:	Replying to "The 2x speed up on..."
+
+plus 1/2 size
+01:02:42	Mikhail Kalinin:	Reacted to "with dvt friendly" with 😅
+01:02:50	Kevaundray Wedderburn:	Seems like the right choice
+01:03:29	Justin Traglia:	Reacted to "Seems like the rig..." with 👍
+01:04:48	Mikhail Kalinin:	Reacted to "The 2x speed up on aggregation is such a massive uplift. It really solves so many issues for us. The DVT problem seems much more tractacble." with 💯
+01:05:14	francesco:	Reacted to "The 2x speed up on aggregation is such a massive uplift. It really solves so many issues for us. The DVT problem seems much more tractacble." with 💯
+01:05:21	Ignacio:	IMHO, we need incredibly strong arguments to sacrifice 2x aggr performance and half-signature sizes.
+01:05:38	Mikhail Kalinin:	Reacted to "IMHO, we need incredibly strong arguments to sacrifice 2x aggr performance and half-signature sizes." with 👍
+01:05:49	francesco:	Reacted to "IMHO, we need incredibly strong arguments to sacrifice 2x aggr performance and half-signature sizes." with 👍
+01:05:50	Ladislaus:	Reacted to "IMHO, we need incredibly strong arguments to sacrifice 2x aggr performance and half-signature sizes." with 👍
+01:06:16	Luca | Vero:	Reacted to "IMHO, we need incredibly strong arguments to sacrifice 2x aggr performance and half-signature sizes." with 👍
+01:06:16	Barnabé Monnot:	i am very happy and relieved 🙂 thank you oisin
+01:07:04	Potuz:	I’d be freaking out running a 1METH validator
+01:07:25	Luca | Vero:	A significant increase in MAX_EB is only feasible with DC right?
+01:07:26	francesco:	I'd be too with 1 METH
+01:07:29	CPerezz:	Reacted to "IMHO, we need incred..." with 👍
+01:07:50	Justin Traglia:	Maybe a new execution request?
+01:07:53	francesco:	Replying to "A significant increa..." 
+
+ I believe so
+01:08:19	Oisin Kyne:	Reacted to "A significant increase in MAX_EB is only feasible with DC right?" with 👍🏽
+01:08:22	Oisin Kyne:	Reacted to "I believe so" with 👍🏽
+01:08:27	Kevaundray Wedderburn:	If we do key rotation then we can make the tree size smaller. @francesco you was still against it?
+01:08:51	Oisin Kyne:	Replying to "I’d be freaking out ..."
+
+lido operators run ~300k eth, which are the average “large validator”
+01:09:16	francesco:	Replying to "If we do key rotatio..." 
+
+ No I think the last time this came up people were very against changing the validator record but I guess now it's all up for grabs
+01:09:26	francesco:	Replying to "If we do key rotatio..." 
+
+ Sounds good to me
+01:10:10	francesco:	👍👍👍👍
+01:10:20	Oisin Kyne:	i’m working under the assumption that sub MTU is only possible on single layer not double, haven’t read some of the links published in chat today yet.
+01:11:12	Tom Wambsgans:	Reacted to "i’m working under the assumption that sub MTU is only possible on single layer not double, haven’t read some of the links published in chat today yet." with 👍
+01:12:51	Tom Wambsgans:	agree with Potuz
+01:14:00	Potuz:	It doesn’t make sense to me to check this
+01:14:39	Potuz:	@Kamil Salakhiev I didn’t understand your writeup so is it actually possible to be sub MTU on single layer?
+01:14:49	Mikhail Kalinin:	managing two keys makes slasher more complicated, i would not say it sounds trivial but should be doable
+01:15:24	Kamil Salakhiev:	Replying to "@Kamil Salakhiev I d..."
+
+no, it was not about 1 layer or 2 layers. It was mostly about importance of being below or slightly above MTU
+01:15:26	Oisin Kyne:	idk if quick ai is right, but at a re-key via consolidations of 125 0x02 keys sacrifices 22 eth in rewards (one lido operator)
+01:16:08	Kamil Salakhiev:	Replying to "@Kamil Salakhiev I d..."
+
+TLDR its mostly not important if we are slightly above MTU
+01:16:39	Potuz:	Replying to "managing two keys ma..."
+
+Actually for slashers this is not much of an issue: you can keep the slashers exactly as today, they will get slashable offenses over gossip only on single keys, but you can still include slash able offenses that were included in blocks
+01:16:46	Potuz:	Replying to "managing two keys ma..."
+
+So it’s not an issue
+01:18:33	Oisin Kyne:	when polymarket for ETA on PQ-DC shipping 🙂
+01:18:38	Kevaundray Wedderburn:	Reacted to "when polymarket for ETA on PQ-DC shipping 🙂" with 😁
+01:19:15	Potuz:	Replying to "when polymarket for ..."
+
+That polymarket will be quite interesting cause it’ll be bymodal, either 2027 or very late 2028/2029 lol
+01:19:38	Kamil Salakhiev:	we can also do devnet3-waggle devnets with waggle for attestations for comparison with gossipsub
+01:19:39	owen:	Slightly above
+01:19:46	Oisin Kyne:	Replying to "when polymarket for ..."
+
+do you say 27 because you think we might skip shipping pq-gasper to prod and going straight to pqdc?
+01:19:47	Tom Wambsgans:	Reacted to "Slightly above" with 👍
+01:19:59	Francesco D'Amato:	Can you say what the two numbers are?
+01:20:04	Francesco D'Amato:	Replying to "Can you say what the..."
+
+*again
+01:20:09	Potuz:	Replying to "when polymarket for ..."
+
+Yeah, that’s always an option if we can’t ship Gasper, but devnet is suggesting we can ship Gasper
+01:20:28	Kamil Salakhiev:	lets go slightly above mtu?
+01:20:34	Oisin Kyne:	Replying to "Can you say what the..."
+
+versus what?
+01:20:42	Francesco D'Amato:	Replying to "Can you say what the..."
+
+What Emile just said
+01:20:55	Mikhail Kalinin:	Replying to "lets go slightly abo..."
+
+is this still fine for networking?
+01:21:00	Kamil Salakhiev:	I think we have ~300bytes overhead on top of signature
+01:21:15	Kamil Salakhiev:	Replying to "lets go slightly abo..."
+
+IMO its fine
+01:21:19	Oisin Kyne:	Replying to "Can you say what the..."
+
+yeah but 25% and 50% better than what? bls?
+01:21:51	owen:	If we can't guarantee it will be 1 MTU then it's not worth giving up the massive cpu gain.
+01:21:59	Oisin Kyne:	Reacted to "If we can't guarantee it will be 1 MTU then it's not worth giving up the massive cpu gain." with 👍🏽
+01:21:59	Mikhail Kalinin:	Reacted to "If we can't guarantee it will be 1 MTU then it's not worth giving up the massive cpu gain." with 👍
+01:22:15	Oisin Kyne:	Replying to "If we can't guarante..."
+
++1. i figured single layer was so we can make it into 1 mtu
+01:22:16	Kevaundray Wedderburn:	Does MTU make sense with QUIC?
+01:22:37	Csaba:	Replying to "Does MTU make sense ..."
+
+Yes, it makes, but it is limited effect
+01:22:43	Kevaundray Wedderburn:	Reacted to "Yes, it makes, but it is limited effect" with 👍
+01:22:45	Oisin Kyne:	Replying to "Does MTU make sense ..."
+
+reposting kamil’s doc: https://notes.ethereum.org/@kamilsa/r1dqD6wqMg
+01:22:52	Csaba:	Replying to "Does MTU make sense ..."
+
+Being just about it for no reason is  not ideal
+01:23:19	Tom Wambsgans:	TLDR the bigger the sig is, the faster it is to aggregate
+01:23:40	Potuz:	Yes I get it but if then we can’t be under 1MTU then it’s obvious to go with the larger signature
+01:23:47	Oisin Kyne:	Reacted to "TLDR the bigger the sig is, the faster it is to aggregate" with 👍🏽
+01:23:50	Ignacio:	Reacted to "Yes I get it but i..." with 👍
+01:23:51	Tom Wambsgans:	Reacted to "Yes I get it but if then we can’t be under 1MTU then it’s obvious to go with the larger signature" with 👍
+01:23:54	Oisin Kyne:	Reacted to "Yes I get it but if then we can’t be under 1MTU then it’s obvious to go with the larger signature" with 👍
+01:24:52	Ignacio:	Replying to "Yes I get it but i..."
+
+Not sure I got the answer from networking experts on this.
+01:25:29	Francesco D'Amato:	It still costs to increase the size no? It’s not that the only thing that matters is the number of packets?
+01:25:41	Oisin Kyne:	Replying to "when polymarket for ..."
+
+yeah also if we thought q-day was far away but i’m assuming considering the ECC worries we think q-day is asap and pq-gasper is doable-ish so we’ll do that rather than risking we have the luxury to wait for a nice comprehensive pq-dc
+01:25:48	Francesco D'Amato:	Replying to "It still costs to in..."
+
+I mean, it’s not that once we’re at 2 packets we can just increase the size  however much
+01:25:52	soispoke:	A réagi à "It still costs to ..." avec 👍
+01:26:05	Tom Wambsgans:	Reacted to "when polymarket for ETA on PQ-DC shipping 🙂" with 😁
+01:26:28	Potuz:	Replying to "It still costs to in..."
+
+For broadcasting essentially the number of packets is all that matters. Then we are aggregating these attestations and dropping the data, so most of what matters is the individual number of packets
+01:26:34	Oisin Kyne:	very fair point, if we’re encoding this data then maybe it doesn’t matter much if a sig fits in an mtu or not
+01:26:35	Mikhail Kalinin:	Replying to "It still costs to in..."
+
+not to 3 packets, but if we are staying within 2 packets adding e.g. 100KiB should not change much
+01:26:51	Mikhail Kalinin:	Reacted to "For broadcasting essentially the number of packets is all that matters. Then we are aggregating these attestations and dropping the data, so most of what matters is the individual number of packets" with 👍
+01:27:05	Kevaundray Wedderburn:	So we can do larger signature
+01:27:32	Barnabé Monnot:	Replying to "when polymarket for ..."
+
+i think we should fast follow gasper with dc if it comes to that. i don’t see any feature that should take precedence on the CL tbh. both focil and faster slots get nicer
+01:27:43	Oisin Kyne:	@Tom Wambsgans how does your cached two-layer (or even stateless two layer) matter for sig agg? iirc stateful 2 layer was reasonably efficient to prove an aggregation of them?
+01:27:48	Francesco D'Amato:	Replying to "It still costs to in..."
+
+Is this really true? 1600 bytes is the same as e.g. 2400 bytes?
+01:27:55	Oisin Kyne:	Reacted to "i think we should fast follow gasper with dc if it comes to that. i don’t see any feature that should take precedence on the CL tbh. both focil and faster slots get nicer" with 👍🏽
+01:28:07	Ignacio:	1.5MTU?
+01:28:10	Kevaundray Wedderburn:	Replying to "It still costs to in..."
+
+This was my question, its not intuitive tbh
+01:28:10	Oisin Kyne:	Reacted to "i think we should fast follow gasper with dc if it comes to that. i don’t see any feature that should take precedence on the CL tbh. both focil and faster slots get nicer" with ➕
+01:29:08	Yann Vonlanthen:	Reacted to "If we can't guarantee it will be 1 MTU then it's not worth giving up the massive cpu gain." with 👍
+01:29:09	Francesco D'Amato:	Basically asking if “once we’re at 2 MTU we should just go with the biggest possible size" is true
+01:29:19	Barnabé Monnot:	do we expect MTU to remain a stable unit over time? all else equal it should still sound like smaller is better no?
+01:29:39	Yann Vonlanthen:	Reacted to "That polymarket will be quite interesting cause it’ll be bymodal, either 2027 or very late 2028/2029 lol" with 👀
+01:29:42	Tom Wambsgans:	you mean to what extent caching reduces the overhead of aggregation, for the double-layer XMSS ? It should essentially cut it by a factor of 2x, i.e. gives what we can get with a single layer XMSS. But it introduces the complexity of pre-gossingping, and pre-aggregating the top layer etc
+01:29:52	Oisin Kyne:	should we be considering what the pq equivalent of EIP-8243 Batching Attestations at Source would be? imo most stakers run many keys
+
+like how often are raw sigs going to be gossiped as opposed to them being aggregated locally and gossiped? (or even if we encode them and send them as chunks)
+01:30:02	Yann Vonlanthen:	Reacted to "i think we should fast follow gasper with dc if it comes to that. i don’t see any feature that should take precedence on the CL tbh. both focil and faster slots get nicer" with ➕
+01:30:36	Yann Vonlanthen:	Reacted to "This was my question, its not intuitive tbh" with 👍
+01:31:05	Mikhail Kalinin:	so, it sounds like at the scale of 1-2 MTUs number of MTUs matters more than the size of a message in bytes, is that roughly accurate?
+01:31:25	Potuz:	Replying to "should we be conside..."
+
+Having each node send a stark will most likely be brutal anyway
+01:31:35	Yann Vonlanthen:	Replying to "should we be conside..."
+
+Ideally this can happen during pre registration of PQ keys?
+01:32:39	Kamil Salakhiev:	IMO, lets go above 1 MTU
+01:32:41	Oisin Kyne:	Replying to "should we be conside..."
+
+i haven’t been keeping up with the p2p work, but i know ethp2p wanted to do stuff like chunked encoding. If we’re chunking for faster distribution then maybe worrying about if a sig fits in an mtu more or less won’t matter?
+01:32:45	Potuz:	It should be kinda simple to have a graph that plots the aggregation time and broadcast time as a function of signature size?
+01:32:50	Potuz:	And then we can decide
+01:33:21	Potuz:	Aren’t those things second order effects?
+01:33:32	Potuz:	The above curve should be the main thing to have IMO
+01:33:48	Oisin Kyne:	Replying to "@Tom Wambsgans how d..."
+
+pretty much. if we don’t care about MTUs, maybe we want to make things fast to verify and fast to aggregate and prove. I’m not sure we’ll be sending raw xmss sigs over the wire if we change our p2p stack and assuming we ship leanVM
+01:33:54	Mikhail Kalinin:	Replying to "It should be kinda s..."
+
+it's not that easy
+01:33:55	Tom Wambsgans:	Replying to "The above curve shou..."
+
+will do
+01:34:06	Potuz:	Replying to "It should be kinda s..."
+
+Why not?
+01:34:26	Potuz:	Replying to "It should be kinda s..."
+
+One is bytes for broadcast and another is Emile’s benching
+01:34:29	Francesco D'Amato:	Is there no rule of thumb like “if you’re bandwidth constrained, the actual size matters” (not just the number of packets)?
+01:34:59	Francesco D'Amato:	Replying to "Is there no rule of ..."
+
+Sorry if I keep asking questions to dumb it down, I get it’s nuanced, but I guess it seems weird to me that there’s no intuitive way to think about it
+01:35:20	Justin Traglia:	Replying to "Is there no rule o..."
+
+No, these are good questions to have answered explicitly.
+01:35:27	Kevaundray Wedderburn:	So devnet 3 will have:
+
+Single layer XMSS tree with 2^32 lifetime
+WOOF v1 (which implies having waggle v1)
+Remove slot-indexed leaves
+
+?
+01:36:03	Potuz:	+1 I thought that aggregates are the main issue
+01:36:14	Oisin Kyne:	Reacted to "+1 I thought that aggregates are the main issue" with 👀
+01:36:22	Francesco D'Amato:	Replying to "+1 I thought that ag..."
+
+At some point these will probably be overlapping
+01:36:36	Francesco D'Amato:	Replying to "+1 I thought that ag..."
+
+Overall I think we shouldn’t assume too much from today
+01:36:43	Potuz:	Replying to "+1 I thought that ag..."
+
+Yeah the longer the single attestation propagates then the aggregate starts later
+01:36:43	Francesco D'Amato:	Replying to "+1 I thought that ag..."
+
+The goal should be to keep trying to spread out bandwidth over time
+01:37:02	Potuz:	Replying to "+1 I thought that ag..."
+
+But we’re not assuming from today: the issue is that aggregates are 300KB
+01:37:06	Potuz:	Replying to "+1 I thought that ag..."
+
+On a global topic
+01:37:13	Oisin Kyne:	Reacted to "But we’re not assuming from today: the issue is that aggregates are 300KB" with 👀
+01:37:18	Mikhail Kalinin:	Replying to "+1 I thought that ag..."
+
+attestations may leak into aggregates, yes, i think we should see numbers and run simulations to compare and pick the right sig size
+01:37:29	Francesco D'Amato:	Replying to "+1 I thought that ag..."
+
+Yes what I am saying is that at any point in time bandwidth consumption will add up from all activity we’re doing
+01:37:35	Mikhail Kalinin:	Replying to "+1 I thought that ag..."
+
+the problem is that the larger the agg time the less we have to propagate aggregate
+01:37:45	Francesco D'Amato:	Replying to "+1 I thought that ag..."
+
+It’s maybe a feature of today that some parts of the slot are lighter, but it’s not one we want forever
+01:37:50	Justin Traglia:	Replying to "So devnet 3 will h..."
+
+We'll be sure to confirm this before the call ends.
+01:37:50	Mikhail Kalinin:	Reacted to "Yes what I am saying is that at any point in time bandwidth consumption will add up from all activity we’re doing" with 👍
+01:38:00	Francesco D'Amato:	Replying to "+1 I thought that ag..."
+
+So generally anything that reduces bandwidth consumption for any portion of activity is good
+01:38:05	Yann Vonlanthen:	Reacted to "So generally anything that reduces bandwidth consumption for any portion of activity is good" with 👍
+01:38:07	Potuz:	Replying to "+1 I thought that ag..."
+
+Yeah definitely
+01:38:45	Mikhail Kalinin:	Replying to "+1 I thought that ag..."
+
+it's a compromise, the more time to aggregate the more bandwidth reqs we need to broadcast aggreagtes
+01:39:26	Mikhail Kalinin:	Replying to "+1 I thought that ag..."
+
+and we might have more bandwidth on attestation side to save time on aggregation and thus relax the aggregation part
+01:39:59	Mikhail Kalinin:	Replying to "+1 I thought that ag..."
+
+this is for PQ Gasper, in PQ DC we aren't that constraint and there saving on bandwidth matters much more than on compute
+01:40:53	CPerezz:	Compute and Bandwidth (or block/BAL size) should always be inversely proportional no? As it happens with CALLDATA?
+01:40:58	Justin Traglia:	I also think bandwidth will be the limiting factor in the future. It will be easier to purchase a new computer than to get a new internet service provider.
+01:41:06	Barnabé Monnot:	Reacted to "I also think bandwidth will be the limiting factor in the future. It will be easier to purchase a new computer than to get a new internet service provider." with 👍
+01:41:14	Anton Nashatyrev:	My agent says that crossing 1MTU boundary would cost us roughly 7% in terms of throughput efficiency
+01:41:15	Barnabé Monnot:	Replying to "I also think bandwid..."
+
+agree with this heuristic
+01:41:18	Oisin Kyne:	Replying to "I also think bandwid..."
+
+my intuition is we’re moving more towards aggregating early, meaning that cpu might become a bottleneck (stark proving mempools, aggregating sigs locally etc), am i wrong in that?
+01:41:44	Barnabé Monnot:	Replying to "I also think bandwid..."
+
+these starks still need to go on the network
+01:41:47	Oisin Kyne:	Replying to "I also think bandwid..."
+
+especially if we have a chunked p2p protocol and nodes don’t have to handle the full network’s bandwidth anymore
+01:41:53	Kevaundray Wedderburn:	@Csaba Did we share the network methodology doc?
+01:42:09	Ignacio:	Reacted to "@Csaba Did we shar..." with 👀
+01:42:10	Oisin Kyne:	Replying to "I also think bandwid..."
+
+yeah but aren’t they big O wise smaller than sigs? (cause theres so much less of them?)
+01:42:18	Potuz:	Replying to "I also think bandwid..."
+
+Bandwidth has increased in my lifetime from bps to gbps, compute from kHz to several ghz. 
+
+Not clear to me what grows faster but yeah, intuition is that bandwidth is the bottleneck
+01:42:31	Csaba:	Replying to "@Csaba Did we share ..."
+
+Yes, above …. Sharing again ….
+01:42:34	Kamil Salakhiev:	Replying to "My agent says that c..."
+
+what was the prompt?:)
+01:42:41	Kevaundray Wedderburn:	Reacted to "Yes, above …. Sharing again …." with 🙏
+01:42:52	Csaba:	https://notes.ethereum.org/@cskiraly/evaluating-a-change-to-ethereum-networking
+01:43:04	Kevaundray Wedderburn:	Reacted to "https://notes.ethereum.org/K2wLKNteS_--aHzqlFNEAw?view" with ❤️
+01:43:18	Ignacio:	Reacted to "https://notes.ethe..." with ❤️
+01:43:22	Csaba:	Replying to "@Csaba Did we share ..."
+
+Wrong link before :-)
+01:43:53	Francesco D'Amato:	Replying to "I also think bandwid..."
+
+Regardless of what grows faster, in principle we always have the asymmetry of proving and verification as a tool, whereas we don’t really have that for bandwidth (yes, sampling, but it’s much more limited)
+01:43:57	Barnabé Monnot:	Replying to "I also think bandwid..."
+
+@Oisin Kyne true but at any given time computation of a stark only needs to be done once, so work stops, while their broadcast is held by the network or part of the network, so work propagates.
+01:44:04	Barnabé Monnot:	Reacted to "Regardless of what grows faster, in principle we always have the asymmetry of proving and verification as a tool, whereas we don’t really have that for bandwidth (yes, sampling, but it’s much more limited)" with 👍
+01:44:34	Oisin Kyne:	i agree physically, bandwidth will grow slower than compute. but the load that ethereum does will move more compute heavy vs bandwidth heavy? 
+
+i guess this doesn’t address that some nodes will be provers, many will be just verifiers. verifying nodes won’t see compute go up as much. 
+
+so will eth be bottlenecked in future by the cpu overhead of provers, or the bandwidth of verifiers?
+
+with das style stuff idk if it will be the bandwidth of verifiers but idk
+01:44:59	Ladislaus:	Reacted to "https://notes.ethereum.org/@cskiraly/evaluating-a-change-to-ethereum-networking" with ❤️
+01:46:05	Justin Traglia:	Reacted to "https://notes.ethe..." with ❤️
+01:46:14	Barnabé Monnot:	Replying to "I also think bandwid..."
+
+we might be missing a comprehensive answer here but imo still good heuristic for now to save on bw vs compute. good prompt 🙂
+01:46:26	Potuz:	Reacted to "we might be missing a comprehensive answer here but imo still good heuristic for now to save on bw vs compute. good prompt 🙂" with 👍
+01:46:36	Oisin Kyne:	Reacted to "we might be missing a comprehensive answer here but imo still good heuristic for now to save on bw vs compute. good prompt 🙂" with 👍
+01:46:46	Potuz:	Replying to "I also think bandwid..."
+
+Particularly on attestations that we want exactly them to be the bottleneck in the slot usage
+01:47:30	Oisin Kyne:	Replying to "I also think bandwid..."
+
+let the record show i’m reluctant for eth to end up in a world where only a small number of entities have the compute to prove ethereum. i’d love for lots of people to at least be able to execute the chain (if not produce proofs for it). especially without focil 🙂
+01:47:57	Barnabé Monnot:	Replying to "I also think bandwid..."
+
+won’t happen unless we give all the ram to sam altman
+01:48:17	Mikhail Kalinin:	what is the exact size that is above 1 MTU?
+01:48:48	Oisin Kyne:	Replying to "what is the exact si..."
+
+ipv6 defines 1260 bytes as the minimum mtu size. in practice its 1400-1500 bytes, can go up to i think 9kb
+01:48:51	Potuz:	Replying to "what is the exact si..."
+
+I have been asking this question  since Mumbai and could not get a single concrete answer 🙂
+01:49:15	vlad:	0.6 OTEL metrics ?
+01:49:51	Mikhail Kalinin:	Reacted to "I have been asking this question  since Mumbai and could not get a single concrete answer 🙂" with 😅
+01:49:53	Francesco D'Amato:	Reacted to "we might be missing a comprehensive answer here but imo still good heuristic for now to save on bw vs compute. good prompt 🙂" with 👍
+01:49:58	Tom Wambsgans:	1450 bytes
+01:50:02	Mikhail Kalinin:	Reacted to "1450 bytes" with 👍
+01:50:09	Oisin Kyne:	Reacted to "1450 bytes" with 👍
+01:50:58	Kamil Salakhiev:	I will hate MTU word as much as Kev hates GPU
+01:51:03	Kevaundray Wedderburn:	Reacted to "I will hate MTU word as much as Kev hates GPU" with 😂
+01:51:06	Tom Wambsgans:	Reacted to "I will hate MTU word as much as Kev hates GPU" with 😂
+01:51:11	Potuz:	Reacted to "I will hate MTU word as much as Kev hates GPU" with 😂
+01:51:14	Potuz:	lol
+01:51:17	Oisin Kyne:	if we’re optimists we can hope larger than MTUs will become better supported over the years. (its likely hardware like routers and stuff that will hold this back)
+01:51:53	Potuz:	It’s fine if it’s not continuous
+01:51:54	Justin Traglia:	Emile, please post them on discord, not here.
+01:52:02	Tom Wambsgans:	yes will do
+01:52:08	Csaba:	Replying to "@Csaba Did we share ..."
+
+What is the threshold size for the hash change?
+01:52:13	Mikhail Kalinin:	Reacted to "I will hate MTU word as much as Kev hates GPU" with 😂
+01:52:52	Oisin Kyne:	Replying to "I also think bandwid..."
+
+you volunteering to run a 10kw gpu cluster from home to Real time prove 300m blocks in 6s? 🙂
