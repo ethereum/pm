@@ -1,0 +1,63 @@
+00:00:47	Justin Traglia:	Agenda: https://github.com/ethereum/pm/issues/2328
+00:02:32	Luca | Vero:	I think it's too late for hoodi too
+00:02:34	Dustin:	having two "Hoodi"-ready releases which disagree on protocol is drisky
+00:02:48	Francesco D'Amato:	Despite bringing this up, I don’t have a super strong opinion on whether it’s worth trying to make it happen for Glamsterdam fwiw
+00:03:35	Nico Flaig:	the pending consolidation queue is empty almost right now, is there data that suggests this is necessary at all? seems bottleneck is mostly users not consolidating, not the queue? current queue is empty in ~27h
+00:04:12	Justin Traglia:	Reacted to "the pending consol..." with 👍
+00:04:17	cayman:	Reacted to "the pending consolid..." with 👍
+00:04:27	Dustin:	Reacted to "the pending consol..." with 👍
+00:04:33	Justin Traglia:	Replying to "the pending consol..."
+
+Yeah I'd want some level of guarentee that node operators will take advantage of this before doing it.
+00:04:55	Dustin:	Replying to "the pending consol..."
+
+To be blunt, doing this is a way to kill Hoodi
+00:06:14	Dustin:	The only rumours I've seen are in the $10M-$1B range, one of the usual blog posts
+00:06:35	pk910:	I've read the milions range several times on twitter too.    but can'T find a trustfull source right now :D
+00:06:59	Francesco D'Amato:	Imo it doesn’t really make sense to take the risk, removing the attack vector just seems like the responsible thing to do
+00:07:48	Luca | Vero:	I don't get the attack vector, how does a single broken key lead to all validators getting slashed?
+00:08:05	Francesco D'Amato:	Replying to "I don't get the atta..."
+
+Break the “aggregate key of the validator set”
+00:08:09	Justin Traglia:	Reacted to "Break the “aggreg..." with 👍
+00:08:29	Luca | Vero:	Replying to "I don't get the attack vector, how does a single broken key lead to all validators getting slashed?"
+
+ahh ok thanks
+00:08:37	Parithosh Jayanthi:	Dunno if someone is testing a 10M$ key cracking machine
+00:08:44	Parithosh Jayanthi:	Its straight to prod
+00:10:34	Barnabé Monnot:	Replying to "Imo it doesn’t reall..."
+
+do we have a credible path for socially slashing validators who commit a safety fault? it would still be observable right?
+00:13:20	Parithosh Jayanthi:	I can re-post with updated bugs for people to validate
+00:14:45	cayman:	no strong opinion
+00:22:50	Nico Flaig:	what's the diff between 32 eth 0x01 and a 32 ETH 0x02?
+00:22:58	Potuz:	They don’t sweep
+00:23:01	Justin Traglia:	Reacted to "They don’t sweep" with 👍
+00:23:02	Parithosh Jayanthi:	Reacted to "They don’t sweep" with 👍
+00:23:04	Luca | Vero:	Not sure about this, there is nothing that prevents one from depositing 32 ETH as 0x02 so it may not help. Exactly
+00:23:18	Nico Flaig:	Replying to "They don’t sweep"
+
+so removing sweep is the benefit?
+00:25:32	Francesco D'Amato:	In principle I think preventing more 0x01 at H* is ok, I guess it’s a tradeoff between how many validators do we actually save having to deal with at the pq fork, versus how much work (including “social work”) it is to do on this kind of accelerated timeline
+00:25:33	Kevaundray Wedderburn:	We will need to process 0x00 withdrawals if we dont burn it
+00:25:45	Luca | Vero:	There was the idea of sending 0x00 balance to their deposit address right?
+00:26:37	Kevaundray Wedderburn:	Replying to "In principle I think..."
+
+I’m okay with preventing more 0x01, if we just automatically withdraw them on the CL side
+00:26:48	Kevaundray Wedderburn:	Replying to "In principle I think..."
+
+Since we can’t modify the deposit contract
+00:27:47	Barnabé Monnot:	i think tweaking minEB is less fair and gives us less guarantees than a cap
+00:28:07	Luca | Vero:	I'd prefer even longer finality over kicking out 32ETH home stakers
+00:28:29	Francesco D'Amato:	Yes I can check the numbers again
+00:28:37	Justin Traglia:	Reacted to "Yes I can check th..." with 🙏
+00:30:44	Ladislaus:	all binance vals are on a single WC, fwiw^^
+00:31:12	Luca | Vero:	We can go down to 10 keys if we make min balance 3M ETH 😅
+00:31:32	Francesco D'Amato:	That’s fine for me, I wasn’t really sure about it myself like I said
+00:31:44	Francesco D'Amato:	Can look into whether using registrations is a viable path
+00:32:47	Dustin:	link to this?
+00:32:49	Potuz:	Prysm’s view is simple, DFI everything
+00:32:57	Dustin:	ok
+00:32:58	Potuz:	We agree with Grandine for the first time ever
+00:33:03	Justin Traglia:	Reacted to "We agree with Gran..." with 😂
+00:33:05	Barnabé Monnot:	Reacted to "We agree with Grandine for the first time ever" with 😂

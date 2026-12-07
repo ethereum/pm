@@ -1,0 +1,1046 @@
+WEBVTT
+
+1
+00:00:15.290 --> 00:00:20.999
+Ben Edgington: Francesco, I saw your point about the, proposer boost networks, but yeah, that's true.
+
+2
+00:00:21.290 --> 00:00:24.230
+Ben Edgington: I guess if we compress the time to a…
+
+3
+00:00:24.460 --> 00:00:30.039
+Ben Edgington: A few days, or a few… couple of weeks, rather than spraying it out over months, then perhaps that's safer.
+
+4
+00:00:32.630 --> 00:00:40.620
+Francesco D'Amato: Yeah, I think there's always the danger when you're crossing this, like, you're kind of around 50%.
+
+5
+00:00:40.870 --> 00:00:48.470
+Francesco D'Amato: But… Yeah, I think probably it's okay if it's not coordinated, but the,
+
+6
+00:00:49.100 --> 00:00:53.200
+Francesco D'Amato: Like, there's some kind of, like…
+
+7
+00:00:53.670 --> 00:01:10.399
+Francesco D'Amato: Like, it maybe doesn't need to be coordinated in the sense of everyone needs to have upgraded by a certain time, but if you do apply this, then it starts applying from a given date, so that at least, like, as long as, you know, 50% more have it by that date, then it's fine.
+
+8
+00:01:19.350 --> 00:01:21.540
+Justin Traglia: Still muted, and I assume you want to talk about this.
+
+9
+00:01:23.250 --> 00:01:24.500
+Justin Traglia: Like, the same topic.
+
+10
+00:01:26.390 --> 00:01:37.700
+Barnabas: Could we actually discuss, whether we want to change this consolidation limit, then, for Glamsterdam? Because if we do, I don't think it can wait till Thursday, if we are expecting to also change it for Hoodi.
+
+11
+00:01:40.190 --> 00:01:45.010
+Justin Traglia: I don't think that we would change it for Hoodi. Or, like, I don't see that as completely necessary.
+
+12
+00:01:45.680 --> 00:01:46.920
+Justin Traglia: It's not gonna happen.
+
+13
+00:01:46.920 --> 00:01:54.230
+Barnabas: Yeah, but I also don't think that it's completely unnecessary to have a different config value for Hoodi.
+
+14
+00:01:55.200 --> 00:02:00.210
+Barnabas: It's gonna cause issues down the line. I think it's a much higher value to have,
+
+15
+00:02:00.850 --> 00:02:06.050
+Barnabas: An extra release for every client, with the updated values.
+
+16
+00:02:07.210 --> 00:02:10.330
+Justin Traglia: I mean, if we… in my opinion, if we,
+
+17
+00:02:10.759 --> 00:02:14.100
+Justin Traglia: If that's necessary, I'd rather just do this in a kyota.
+
+18
+00:02:14.510 --> 00:02:15.749
+Justin Traglia: Is my opinion.
+
+19
+00:02:22.390 --> 00:02:23.480
+Barnabas: Can you explain why?
+
+20
+00:02:25.080 --> 00:02:34.840
+Justin Traglia: I feel like, Hoodi is pretty locked in. I mean, it's gonna happen in, like, what, 6 days or something? I would… I'd really rather not push new releases for that at this point in time.
+
+21
+00:02:35.600 --> 00:02:36.290
+Barnabas: Fifth.
+
+22
+00:02:36.690 --> 00:02:38.110
+Barnabas: We have 8 days.
+
+23
+00:02:40.290 --> 00:02:40.870
+Justin Traglia: Yeah.
+
+24
+00:02:41.370 --> 00:02:44.200
+Justin Traglia: Potus, did you want to say something? I see that you're unmuted.
+
+25
+00:02:45.580 --> 00:03:00.230
+Potuz: Shit, I keep confusing the button to unmute from lowering my hand. Yeah, I wanted to talk on… I mean, the topic already switched, so I think this call is probably a good call to discuss this issue of the slashings, if it needs to be coordinated or not.
+
+26
+00:03:02.650 --> 00:03:04.980
+Justin Traglia: Yep, let's keep talking about that. That sounds good.
+
+27
+00:03:06.360 --> 00:03:09.710
+Potuz: So… so the way Prism implements this.
+
+28
+00:03:09.910 --> 00:03:23.829
+Potuz: it will need coordination, or we are going to eventually force being on a split side, because if we see a slashing, we're going to consider that block invalid. So it's not only that we're going to vote against it, but we're never going to, like,
+
+29
+00:03:24.040 --> 00:03:35.740
+Potuz: to sync it. And the reason is that whenever this attack happens, then we're just quickly going to finalize that invalid chain, which is… or that chain that slashes everyone, so that's a bad idea to have.
+
+30
+00:03:36.430 --> 00:03:42.550
+Potuz: So I agree that there is a danger if, if someone wants to, like, send a tester slash instance to…
+
+31
+00:03:42.970 --> 00:03:48.449
+Potuz: To split the chain, if we're not coordinating a particular time in which this gets active.
+
+32
+00:03:49.040 --> 00:04:05.640
+Potuz: But then, I was thinking perhaps a middle ground would be, and this is why I was talking about this today in the CL channel. A middle ground could be to accept some few slashings by default, and not enable this by default. I don't really know.
+
+33
+00:04:05.640 --> 00:04:10.169
+Potuz: I don't have strong opinions on the topic, it's just that it would be good to have this defined.
+
+34
+00:04:11.250 --> 00:04:15.509
+Potuz: Like, if we allow blocks for up to, like, 5 attester slashings.
+
+35
+00:04:16.110 --> 00:04:19.209
+Potuz: And do the same thing, then we can default to this right now.
+
+36
+00:04:20.000 --> 00:04:29.270
+Potuz: and change the slashers to not broadcast slashing events as… I mean, slashing structure for more than 5 attests slashings.
+
+37
+00:04:48.450 --> 00:04:56.509
+Barnabas: I'm sorry I missed out on a bunch of discussion in the weekend, but what is the actual problem now? Why are we rushing this so much?
+
+38
+00:04:56.960 --> 00:05:01.899
+Potuz: Because if you… if you crack a single key, you can slash the entire Validator set.
+
+39
+00:05:09.810 --> 00:05:11.159
+Potuz: We knew this…
+
+40
+00:05:11.350 --> 00:05:21.360
+Potuz: very early in Mumbai, we talked about this attack, but then we didn't think that this would be possible. And now, rumors are that this may be possible for a few million dollars. So…
+
+41
+00:05:26.800 --> 00:05:29.760
+Kevaundray Wedderburn: Where are these rumors for a few million dollars?
+
+42
+00:05:29.760 --> 00:05:32.189
+Potuz: Well, for several million dollars.
+
+43
+00:05:34.740 --> 00:05:37.359
+Kevaundray Wedderburn: But where are the rumors? Like,
+
+44
+00:05:49.590 --> 00:05:52.080
+Kevaundray Wedderburn: Does anyone know? Or…
+
+45
+00:05:56.670 --> 00:06:01.080
+Kevaundray Wedderburn: Not saying we shouldn't rush, but I'm just trying to get a reference.
+
+46
+00:06:06.780 --> 00:06:09.780
+Kevaundray Wedderburn: Are the room is here in the room with us, or, like…
+
+47
+00:06:10.670 --> 00:06:11.850
+Justin Traglia: Sounds like they're not.
+
+48
+00:06:22.250 --> 00:06:25.119
+Justin Traglia: Okay, do you want to discuss a different topic, or…
+
+49
+00:06:25.220 --> 00:06:26.240
+Justin Traglia: Alright.
+
+50
+00:06:26.240 --> 00:06:32.790
+Potuz: No, the issue is, do we want to ship this or not? And this is an important thing. If we are dismissing the whole thing.
+
+51
+00:06:33.680 --> 00:06:34.760
+Potuz: then…
+
+52
+00:06:35.320 --> 00:06:42.829
+Potuz: and then it does happen that someone can crack a BLS key, then we're really risking the entire Validator set.
+
+53
+00:06:44.660 --> 00:06:56.499
+Potuz: And we need to agree whether or not we are going to… this… we are going to remove slashings or not, because this is the only time we're gonna get our clients to… our users to actually upgrade the nodes.
+
+54
+00:06:58.110 --> 00:07:05.989
+Potuz: We're moving releases for Maynet, for Maynet, bloas in about, I don't know, 2 weeks?
+
+55
+00:07:06.840 --> 00:07:10.470
+Potuz: So, we need to decide now whether we're gonna have this into weeks or not.
+
+56
+00:07:18.000 --> 00:07:22.449
+Barnabas: Again, this should also probably go to Hoodi, if it goes to main net.
+
+57
+00:07:22.760 --> 00:07:29.589
+Potuz: No, this is a soft fork, it doesn't really matter, and if people want to slash themselves in Hoodi, they can just slash themselves in Hoodi.
+
+58
+00:07:30.210 --> 00:07:34.760
+Potuz: I mean, a slash… slashing is not going to become an invalid block.
+
+59
+00:07:35.020 --> 00:07:36.050
+Potuz: So it's fine.
+
+60
+00:07:47.830 --> 00:07:54.880
+Barnabas: I'm just not very happy to test any kind of code straight on mainnet, like, that's… that just feels risky. I know it's a software, but still.
+
+61
+00:07:55.460 --> 00:07:57.889
+Barnabas: All of that just feels so risky, like…
+
+62
+00:07:58.420 --> 00:08:06.700
+Barnabas: If we want to ship it, let's just decide that we're gonna ship it, and then let's just make a new release, and then we can be comfortable that we ship this feature.
+
+63
+00:08:06.990 --> 00:08:08.950
+Barnabas: And that it's already live on a testnet.
+
+64
+00:08:09.650 --> 00:08:14.550
+Barnabas: And if someone… Someone cracks a BRS key, they will…
+
+65
+00:08:14.980 --> 00:08:16.909
+Barnabas: Probably tested on Hoodi first, right?
+
+66
+00:08:32.620 --> 00:08:34.289
+Justin Traglia: And other client teams weigh in.
+
+67
+00:08:51.310 --> 00:08:55.140
+Justin Traglia: Maybe we should think about this more and make a decision on Thursday?
+
+68
+00:08:55.510 --> 00:08:59.040
+Justin Traglia: Potus? It sounds like we're not really prepared to make a decision today.
+
+69
+00:08:59.040 --> 00:09:09.860
+Potuz: Yeah, yeah, it's good to have the discussion here, make it… we have weeks to make the decision on this, it's just that this is something that should probably be… like, really, everyone should be weighing in on this.
+
+70
+00:09:10.210 --> 00:09:20.059
+Potuz: I can think of one thing that is dangerous of enabling this by default, and it's that you can start sending valid slashing events
+
+71
+00:09:20.500 --> 00:09:26.609
+Potuz: And then we are going to be stressed validating them. So, at least, for example, in the
+
+72
+00:09:26.730 --> 00:09:39.619
+Potuz: in my minimal code change in Prism, I didn't touch at all the gossip part for slashings, so we are going to continue, like, broadcasting slashings and having them in the pool with just one packet.
+
+73
+00:09:39.830 --> 00:09:41.710
+Potuz: And then…
+
+74
+00:09:42.080 --> 00:09:47.099
+Potuz: So this could potentially lead to a DOS, because now you can just slash yourself for free.
+
+75
+00:09:47.520 --> 00:09:50.359
+Potuz: So… I haven't really thought about this.
+
+76
+00:09:55.950 --> 00:09:58.750
+Barnabas: Could you also get double the rewards for…
+
+77
+00:09:58.980 --> 00:10:02.429
+Barnabas: attestations, like, if you just run multiple validators?
+
+78
+00:10:05.550 --> 00:10:07.280
+Potuz: I don't understand how.
+
+79
+00:10:08.630 --> 00:10:15.740
+Barnabas: Like, if you attest to, Multiple times Okay, attestation slash…
+
+80
+00:10:16.230 --> 00:10:22.820
+Potuz: You do not… you… you can attest multiple times you're not going to get more rewards.
+
+81
+00:10:27.790 --> 00:10:38.549
+Potuz: You could argue that you could increase your efficiency if you attest for every single block that you see, and then you're more certain to be landing on the right timely head.
+
+82
+00:10:38.720 --> 00:10:41.730
+Potuz: But… That's just very niche.
+
+83
+00:10:50.890 --> 00:10:53.019
+Justin Traglia: Any other thoughts on this from anyone?
+
+84
+00:11:09.860 --> 00:11:11.760
+Potuz: Can we talk about the consolidation, then?
+
+85
+00:11:12.360 --> 00:11:14.110
+Potuz: I mean, is there any other topic?
+
+86
+00:11:14.860 --> 00:11:20.950
+Justin Traglia: Yeah, there are a few topics. There's, like, PQ DevNet2 readiness and lowering the PTC size.
+
+87
+00:11:25.290 --> 00:11:29.100
+Justin Traglia: How about we talk about those first, and then if there's time left, we'll talk about,
+
+88
+00:11:29.220 --> 00:11:34.199
+Justin Traglia: Increasing the consolidation limit for… Claims Jammer, I go to.
+
+89
+00:11:34.490 --> 00:11:40.550
+Justin Traglia: Okay, What's the status of PQ DevNet2?
+
+90
+00:11:40.800 --> 00:11:48.309
+Justin Traglia: branches and everything from clients. Are we all ready, or is there anything that still needs to be done? Instrument, or…
+
+91
+00:11:48.570 --> 00:11:49.870
+Justin Traglia: Yeah, you guys talk.
+
+92
+00:11:52.510 --> 00:12:02.549
+Parithosh Jayanthi: I ran a bunch of local tests with most clients. Already the bugs have been reported in this thread. I think a couple of them have been fixed, but if not, have a look at it.
+
+93
+00:12:02.560 --> 00:12:16.529
+Parithosh Jayanthi: There should be two messages with me, with my name, with the bugs, and on the PQCL chat, Bargawa's also reported a bunch, but some of them are related to slashing, if we're actually thinking of, like.
+
+94
+00:12:16.630 --> 00:12:24.259
+Parithosh Jayanthi: getting rid of slashing, maybe it doesn't make much sense to bother fixing it, but, yeah. Otherwise, I think we're good to go.
+
+95
+00:12:31.690 --> 00:12:32.730
+Justin Traglia: Very awesome.
+
+96
+00:12:33.950 --> 00:12:40.770
+Justin Traglia: Or, sorry, do clients want to say anything else, or is that all?
+
+97
+00:12:44.840 --> 00:12:50.400
+Justin Traglia: Okay. Let's move on to a topic about lowering the PTC size.
+
+98
+00:12:51.260 --> 00:13:01.420
+Justin Traglia: I've already lowered it in the PQ spec from 512 to 128. Potus, I believe you're suggesting we lower it to 32 instead? Why is that?
+
+99
+00:13:03.470 --> 00:13:11.310
+Potuz: I posted somewhere what is the expected time until you get a majority of the BTC, which you need to have,
+
+100
+00:13:11.840 --> 00:13:12.660
+Potuz: wealth.
+
+101
+00:13:12.910 --> 00:13:21.460
+Potuz: you could play also with timing and… with, like, timing your payload, but to get a majority, I think it would take still over a year for…
+
+102
+00:13:21.950 --> 00:13:26.740
+Potuz: For a 10%, for a 10%, staker.
+
+103
+00:13:27.380 --> 00:13:31.610
+Potuz: So it seemed already reasonable, but you can just… Check the numbers there.
+
+104
+00:13:33.920 --> 00:13:39.570
+Justin Traglia: Wasn't it, like, for a 33% stay here, though, it was, like, 10 minutes or something?
+
+105
+00:13:40.890 --> 00:13:41.560
+Potuz: Yeah.
+
+106
+00:13:45.660 --> 00:13:51.459
+Justin Traglia: But I think for 128 PTC size, it wasn't much longer, it was like a month or something, or…
+
+107
+00:13:51.870 --> 00:13:53.260
+Justin Traglia: Still fairly trivial.
+
+108
+00:13:53.260 --> 00:13:58.489
+Potuz: A 33% staker can do much more damage than just… playing with the PTC.
+
+109
+00:14:03.470 --> 00:14:11.680
+Justin Traglia: Clients, would you prefer lowering from 128 to 32, or do you think that… 128 is fine.
+
+110
+00:14:15.790 --> 00:14:21.420
+Justin Traglia: I guess it would be, 25% of the… Network traffic.
+
+111
+00:14:28.350 --> 00:14:30.070
+Justin Traglia: Any stronger opinions on this?
+
+112
+00:14:44.840 --> 00:14:46.940
+Justin Traglia: You guys are way too quiet.
+
+113
+00:14:47.550 --> 00:14:53.830
+Justin Traglia: Okay, I'll lower it to 32 Potus.
+
+114
+00:14:54.110 --> 00:14:56.189
+Justin Traglia: We can do that for DevNet 3.
+
+115
+00:14:57.680 --> 00:14:58.750
+Justin Traglia: Does that sound fine?
+
+116
+00:15:06.240 --> 00:15:18.880
+Potuz: I think these numbers change a lot if we know… if we are going to have aggregation or not. So, if we… if we have lean VM, and then we are including an aggregate, then we can probably change it back. It's fine to test with whatever number you want now.
+
+117
+00:15:24.210 --> 00:15:33.599
+Justin Traglia: Speaking of which, when should we discuss the idea of not using, or sorry, not having aggregation and just concatenating the signatures?
+
+118
+00:15:35.570 --> 00:15:39.670
+Justin Traglia: Is that something we're prepared to discuss today, or is that more of an emergency, emergency thing?
+
+119
+00:15:48.580 --> 00:15:51.029
+Barnabas: How many validators could we handle with CONCAT?
+
+120
+00:15:52.860 --> 00:15:55.490
+Justin Traglia: Probably 16,000 or 32,000.
+
+121
+00:15:58.580 --> 00:16:05.380
+Potuz: No, 32,000, I think it's under no circumstances, and 16,000 is also quite… quite optimistic.
+
+122
+00:16:06.820 --> 00:16:08.060
+Justin Traglia: 16,000.
+
+123
+00:16:08.860 --> 00:16:09.340
+Barnabas: I mean, we could.
+
+124
+00:16:09.340 --> 00:16:09.920
+Justin Traglia: Awesome.
+
+125
+00:16:10.130 --> 00:16:12.730
+Barnabas: We could totally does this on DevNet2, right?
+
+126
+00:16:14.180 --> 00:16:17.040
+Barnabas: Because we're gonna have 65,000 validators there.
+
+127
+00:16:17.460 --> 00:16:18.670
+Barnabas: If we, like.
+
+128
+00:16:19.060 --> 00:16:28.520
+Potuz: I think it's… I wasn't expecting we were gonna go this way. We cannot test this on DevNet. The paths for broadcasting are completely different.
+
+129
+00:16:30.260 --> 00:16:40.450
+Potuz: When you have only single attestations and there's no aggregates, then… then essentially it's the same thing as having a single committee for all attestations.
+
+130
+00:16:41.370 --> 00:16:53.459
+Potuz: And there's no second path of aggregation, so the whole broadcasting moves completely different. The problem with DevNet2 is aggregates are very large, and there's just too few of them, but they get repeated on the P2P stack.
+
+131
+00:16:53.940 --> 00:16:58.479
+Potuz: And the problem with this system would be a lot of attestations floating around.
+
+132
+00:17:01.210 --> 00:17:07.769
+Potuz: Probably not, yeah, probably not… Not a good investment of our time to discuss this here.
+
+133
+00:17:08.230 --> 00:17:16.299
+Justin Traglia: Yeah. One question on this, though, is did you ever find out how many messages gossip topics can support? Like, is there a limit?
+
+134
+00:17:21.900 --> 00:17:25.479
+Potuz: You mean a bottleneck on the… on… on the bandwidth?
+
+135
+00:17:26.050 --> 00:17:33.529
+Justin Traglia: Not bandwidth, but just, like, can a single gossip topic handle, like, 30,000 unique messages?
+
+136
+00:17:35.090 --> 00:17:40.210
+Justin Traglia: Or… Am I misunderstanding this? I thought that… I thought that this was a concern.
+
+137
+00:17:44.730 --> 00:17:47.880
+Justin Traglia: Yeah, it sounds fine then, okay. If you're not concerned, it's okay.
+
+138
+00:17:54.840 --> 00:17:57.760
+Justin Traglia: Alright, let's talk about consolidations, I guess.
+
+139
+00:17:57.950 --> 00:18:00.870
+Justin Traglia: Francesco and Potus, would you like to lead this?
+
+140
+00:18:03.830 --> 00:18:11.860
+Potuz: I want to know what Francesco thinks about this idea of using pre-registration for it. I mean, do we have a reason why not to allow
+
+141
+00:18:12.450 --> 00:18:17.619
+Potuz: The same key, for example, to signal that you're going to be consolidating to this?
+
+142
+00:18:18.930 --> 00:18:21.409
+Francesco D'Amato: Can you say again the idea?
+
+143
+00:18:21.410 --> 00:18:31.220
+Potuz: I don't have an idea, but we can use the registration contract, for example, to say I'm going to be using repeating a key.
+
+144
+00:18:31.650 --> 00:18:37.300
+Potuz: Pre-registering the same key, because anyways, you need to prove, to have proof of possession.
+
+145
+00:18:37.770 --> 00:18:43.669
+Potuz: And then, if you sign for a different validator, then that means that you are also consolidating.
+
+146
+00:18:44.360 --> 00:18:48.210
+Potuz: That second one for the same pre-registered key.
+
+147
+00:18:51.570 --> 00:18:56.030
+Potuz: So, I mean, the abstract idea would be to, like, pre-consolidate
+
+148
+00:18:56.410 --> 00:19:01.939
+Potuz: at the pre-registration, so we can start consuming these pre-consolidations in Hagota.
+
+149
+00:19:02.620 --> 00:19:05.389
+Potuz: And we can do that at any turn that you want.
+
+150
+00:19:09.380 --> 00:19:12.200
+Francesco D'Amato: I mean, we can't,
+
+151
+00:19:12.490 --> 00:19:24.900
+Francesco D'Amato: Yeah, what do you mean by any churn? Like, we… I mean, we can process these preregistrations, but we're not gonna actually consolidate the validators until we actually do the PQ fork, right? Or…
+
+152
+00:19:25.950 --> 00:19:26.620
+Potuz: Yeah, so…
+
+153
+00:19:26.620 --> 00:19:28.310
+Francesco D'Amato: Do you mean, like, actually across the board?
+
+154
+00:19:28.310 --> 00:19:28.850
+Potuz: Yeah.
+
+155
+00:19:29.130 --> 00:19:35.719
+Potuz: Yeah, so the question is, you think it's going to be just too dangerous to process those consolidations very fast at the fork?
+
+156
+00:19:36.140 --> 00:19:54.249
+Francesco D'Amato: No, I mean, I guess… yeah, I don't know, I guess so far the PQ fork plan didn't involve this kind of, you know, fully suspend finality guarantees or something like that at the fork, but I don't know, I think that seems fine to me. I think we should be willing to do that.
+
+157
+00:19:54.280 --> 00:19:59.820
+Francesco D'Amato: So, yeah, I don't know. I think this would be a… potentially an okay option.
+
+158
+00:20:00.180 --> 00:20:05.209
+Francesco D'Amato: It might even be the only option where, like, we can actually make sure that
+
+159
+00:20:05.970 --> 00:20:21.600
+Francesco D'Amato: like, you know, right now, it's like, whatever we say, it's pretty hard to get people to consolidate unless we really… like, even now, you know, it's clear that it really matters, whatever. I don't know, it might be that it's a few months until…
+
+160
+00:20:21.600 --> 00:20:33.389
+Francesco D'Amato: people actually activate fully on this, also because there's a bunch of other stuff going on, so I don't know, it might be that a path like this is… is the only one where you can actually aim for, like, a really, really high consolidation amount.
+
+161
+00:20:37.890 --> 00:20:46.009
+Barnabas: Could we also just disable the 0x01 milliliters, please? I proposed a change already a long while ago.
+
+162
+00:20:46.220 --> 00:20:51.789
+Barnabas: I think the less 001s we have, the easier it's going to be in the future.
+
+163
+00:20:52.450 --> 00:20:57.010
+Barnabas: So at each star, we should, not allow any more 0X01s.
+
+164
+00:21:14.720 --> 00:21:20.400
+Potuz: I'd be fine with this. So, who's depositing 001s, or no one is depositing 001 Validators?
+
+165
+00:21:20.780 --> 00:21:28.320
+Barnabas: there's still a bunch of entities that are depositing 0x01s. Binance, for example, I think, are still,
+
+166
+00:21:29.180 --> 00:21:32.150
+Potuz: I think Binance is net withdrawing now.
+
+167
+00:21:35.740 --> 00:21:38.180
+Justin Traglia: Yeah, they should be in the process of consolidating.
+
+168
+00:21:38.320 --> 00:21:42.269
+Justin Traglia: But they're doing it via the EXCQ and re-depositing, is that correct?
+
+169
+00:21:44.950 --> 00:21:45.670
+Justin Traglia: Yeah.
+
+170
+00:21:47.240 --> 00:21:51.800
+Barnabas: Either way, we should not… We shouldn't need to deal with 0x01s anymore.
+
+171
+00:21:52.150 --> 00:21:55.880
+Barnabas: Like, it's just gonna make it a lot harder, I think.
+
+172
+00:22:17.950 --> 00:22:24.489
+Francesco D'Amato: I think it also just really depends, a lot, like, what the option space, I feel like, depends a lot on
+
+173
+00:22:24.670 --> 00:22:26.809
+Francesco D'Amato: What the timeline ends up being, because…
+
+174
+00:22:27.000 --> 00:22:49.969
+Francesco D'Amato: you know, if we said, okay, this is gonna ship in, whatever, July or something, then I think something like, maybe doing 8148 and, and saying, only… registrations are only for 0.02, and any 0-01 is gonna be exited, that would be fine. There's, like, enough time for everything to happen, and we're also doing this, like, you know, threshold thing that people…
+
+175
+00:22:49.970 --> 00:23:11.609
+Francesco D'Amato: like, I mean, that's not the most important thing, but, okay, but mainly just, there's enough time for people to actually consolidate it, but if we end up moving to a different timeline, I think it becomes a lot harder to just say, oh, we're just gonna prohibit 0x01, or, like, we're gonna, you know, exit all 0x01, if there just hasn't even been enough time for them to act.
+
+176
+00:23:12.710 --> 00:23:18.669
+Barnabas: I'm not saying exit them, I'm saying that we should disallow deposits 001.
+
+177
+00:23:19.670 --> 00:23:25.480
+Barnabas: the EIP that we currently have on on the hazard Web Matters.
+
+178
+00:23:25.630 --> 00:23:29.830
+Barnabas: We just disallow the top, the deposits of 000.
+
+179
+00:23:30.270 --> 00:23:38.110
+Barnabas: And I'm just saying that we need to expand that EIP to also disallow 001. To exit them, I think we should exit them at the…
+
+180
+00:23:38.630 --> 00:23:41.300
+Barnabas: at the iFork, not at the H4k.
+
+181
+00:23:44.660 --> 00:23:55.449
+Potuz: what Francesco just said, I think, automatically does what you wanted. Like, just not allow pre-registrations of 001. Would immediately exit them at the iFork and…
+
+182
+00:23:56.950 --> 00:23:58.759
+Potuz: do whatever on Hykota.
+
+183
+00:24:07.780 --> 00:24:12.040
+Barnabas: Right, but then we also don't need to do the 000 EIP, right?
+
+184
+00:24:12.830 --> 00:24:14.820
+Barnabas: If you… if you just say that
+
+185
+00:24:14.990 --> 00:24:21.949
+Barnabas: 0x02 is the only one that can do the pre-registration, then that basically implies, both of them.
+
+186
+00:24:24.790 --> 00:24:25.500
+Potuz: Yeah, so they're
+
+187
+00:24:26.410 --> 00:24:33.659
+Potuz: The difference with the 000 is that we do not know how to deal with them at the PQ fork, and it's going to cause…
+
+188
+00:24:34.010 --> 00:24:38.139
+Potuz: more money to be wasted somehow? Because…
+
+189
+00:24:38.380 --> 00:24:45.059
+Potuz: It's very likely that we're gonna have to burn whatever ETH is on 00 Validators at the PQ fork.
+
+190
+00:24:45.690 --> 00:24:59.530
+Potuz: So by preventing them from depositing, then we are preventing that burn to feed. Whether for 001, we can allow them to deposit, and we don't need to burn them at the PQ fork. Well, I guess it also depends on what sort of attacks we have.
+
+191
+00:25:00.160 --> 00:25:01.660
+Barnabas: Why do we have to burn it?
+
+192
+00:25:03.640 --> 00:25:10.159
+Potuz: Well, what are you going to do if the keys actually become, if the keys actually become vulnerable?
+
+193
+00:25:10.740 --> 00:25:14.680
+Barnabas: I mean, that's their problem, if they haven't changed it, but we don't need to burn it.
+
+194
+00:25:14.950 --> 00:25:18.580
+Barnabas: Burning it is, like, really not necessarily, like, if…
+
+195
+00:25:18.770 --> 00:25:22.339
+Barnabas: Someone's key got hacked. Too bad, they should have switched, but…
+
+196
+00:25:23.220 --> 00:25:25.060
+Barnabas: We don't need to burn it for them.
+
+197
+00:25:28.640 --> 00:25:30.810
+Barnabas: they can still do a BNS change, and…
+
+198
+00:25:31.780 --> 00:25:39.660
+Potuz: That's the point, you cannot do… you cannot allow BLS change if the keys are… if the keys are vulnerable, you cannot allow BLS changes.
+
+199
+00:25:44.810 --> 00:25:45.530
+Justin Traglia: Nico?
+
+200
+00:25:46.000 --> 00:25:51.800
+Nico Flaig: That's a bit unrelated, but mostly, why do we need to get rid of them, the 0x0 ones?
+
+201
+00:25:52.000 --> 00:25:57.170
+Nico Flaig: Like, is it… Potus mentioned it's because of the sweep, so we want to remove that code path?
+
+202
+00:25:57.410 --> 00:26:10.230
+Potuz: No, I think we want to… we want to consolidate in either world, but if we are in an emergency world in which we cannot ship with aggregation, then we can only deal with very few
+
+203
+00:26:10.610 --> 00:26:22.690
+Potuz: Validators. I actually believe that if we are going to consider ever an emergency fork in which there's no aggregation, then I think consolidation is going to happen naturally anyways, because
+
+204
+00:26:22.910 --> 00:26:26.450
+Potuz: Well, you're only going to be active if you're consolidating.
+
+205
+00:26:33.090 --> 00:26:39.300
+Barnabas: I mean, all of this can be just avoided if we increase the minimum effective balance to, like, something like 64, right?
+
+206
+00:26:39.470 --> 00:26:44.100
+Barnabas: We don't need to do any other changes, we don't need to do… Anything.
+
+207
+00:26:45.070 --> 00:26:50.830
+Barnabas: And every… everything would just imply that We require 0.02 Validator.
+
+208
+00:26:52.640 --> 00:26:57.040
+Barnabas: And that would be, I think, the mean… the smallest amount of change.
+
+209
+00:27:01.170 --> 00:27:06.299
+Barnabas: And that would actually, yeah, push our active Validator count
+
+210
+00:27:06.770 --> 00:27:10.319
+Barnabas: To, yeah, significantly lower than what… where we are right now.
+
+211
+00:27:23.210 --> 00:27:26.670
+Potuz: I kind of feel that these kind of things are going to affect
+
+212
+00:27:27.040 --> 00:27:31.119
+Potuz: The community quite a bit, and if we don't really need to.
+
+213
+00:27:31.320 --> 00:27:36.879
+Potuz: deal with this problem at Hagota, it's a bad idea to, like, gain enemies just for free.
+
+214
+00:27:40.890 --> 00:27:41.630
+Justin Traglia: Yeah, I agree.
+
+215
+00:27:43.280 --> 00:27:45.380
+Barnabas: Well, you were the one who brought it up.
+
+216
+00:27:47.010 --> 00:27:54.179
+Potuz: the 001? No, I want to consolidate, I want… I mean, I'm all on board to have more consolidations than to enable the path.
+
+217
+00:27:54.340 --> 00:28:03.059
+Potuz: So that we get many more consolidated validators at the PQ fork. Actually, I think we should probably increase the max effective balance as well.
+
+218
+00:28:09.510 --> 00:28:13.730
+Barnabas: Wasn't there some arguments about why we needed that to be 2048?
+
+219
+00:28:15.750 --> 00:28:23.470
+Potuz: Yeah, the fact that you could just gain a committee and play shenanigans with 4 choice if you have enough of a stake.
+
+220
+00:28:23.790 --> 00:28:26.070
+Potuz: I'm not really sure if we're past that point.
+
+221
+00:28:37.120 --> 00:28:38.630
+Barnabas: Is this about the same committee?
+
+222
+00:28:40.950 --> 00:28:45.330
+Francesco D'Amato: No, it's about regular committees, like, just a normal fourth choice.
+
+223
+00:28:46.280 --> 00:29:06.020
+Francesco D'Amato: But yeah, I… like, surely that's not, like, the highest that it can be, because there was kind of… I think the security requirements at the time were different than what they are now. I just don't know if it can be increased, like, you know, 2X very fine, 4x probably fine, I don't know if it can be increased, like, a lot more than that.
+
+224
+00:29:06.640 --> 00:29:13.889
+Francesco D'Amato: Yeah, and I guess at a certain point, yeah, I can, it should be pretty easy, but but I guess, would we really…
+
+225
+00:29:14.160 --> 00:29:33.560
+Francesco D'Amato: gain by making it very high, like, you know, it only kind of helps to make, like, a small set even smaller, but it doesn't, like, it's the consolidated Validators that maybe you can, like, make even smaller, but at the end of the day, we have the, you know, 700,000 other ones, that we
+
+226
+00:29:33.570 --> 00:29:37.330
+Francesco D'Amato: So far, I've not been able to even get to consolidate the normal amount.
+
+227
+00:29:38.290 --> 00:29:39.170
+Barnabas: Well.
+
+228
+00:29:39.170 --> 00:29:42.779
+Potuz: This comment is just on the assumption that we capped them somehow.
+
+229
+00:29:43.300 --> 00:29:45.210
+Potuz: If we are forced to do so.
+
+230
+00:29:46.250 --> 00:29:54.249
+Barnabas: Someone did an analysis that there's, like, 50,000, unique visual credentials, so…
+
+231
+00:29:55.120 --> 00:30:00.450
+Barnabas: That means that if everyone would just consolidate optimally, we would be around 50,000 validators.
+
+232
+00:30:00.580 --> 00:30:02.540
+Barnabas: And that is assuming that
+
+233
+00:30:02.730 --> 00:30:10.169
+Barnabas: That is, everybody is… that is running a… this thing, the withdrawal credential, is actually a different operator.
+
+234
+00:30:10.510 --> 00:30:18.160
+Barnabas: Binance, for example, is running a different withdrawal credential for each of their validators, They could even further consolidate.
+
+235
+00:30:18.590 --> 00:30:20.329
+Barnabas: If it's really necessary.
+
+236
+00:30:20.550 --> 00:30:25.010
+Barnabas: So, like, we could definitely go down to, like, 50,000 keys.
+
+237
+00:30:26.370 --> 00:30:31.869
+Barnabas: Even tomorrow, if we increase the consolidation churn, if everyone would actually consolidate.
+
+238
+00:30:46.020 --> 00:30:50.389
+Potuz: So, to… to be perhaps pragmatic, but… but I would…
+
+239
+00:30:50.580 --> 00:31:08.019
+Potuz: propose. I hear where you're coming from, Francesco. I think… I suspect that you want to start consolidating right now, just in case that we are going to ship very, very early. The second fork, and then we need to deal with… we can only deal with less validators.
+
+240
+00:31:08.320 --> 00:31:10.020
+Potuz: However.
+
+241
+00:31:10.200 --> 00:31:16.590
+Potuz: I would prefer not to change Glamsterdam at this point. I don't… wouldn't want to risk Glamsterdam over this.
+
+242
+00:31:16.720 --> 00:31:33.549
+Potuz: If there's a path in which we can either do this on the pre-registration, or increase the churn in HeGotta, and hope that we have a month or so after HeGotta, I would prefer that, and change it in HeGotta, or use the pre-confirmation, but not touch Glamsterdam at this stage.
+
+243
+00:31:34.620 --> 00:31:42.389
+Potuz: I'm not really sure if it's the reasonable stake to take, but it seems to me that it's…
+
+244
+00:31:42.530 --> 00:31:45.480
+Potuz: It's risky to change glamstrom for this.
+
+245
+00:31:47.000 --> 00:31:47.590
+Justin Traglia: 10.
+
+246
+00:31:48.600 --> 00:32:00.819
+Ben Edgington: Yeah, I'd rather have a separate Glamsterdam plus Epsilon hard fork, than change Lampsterdam at this point, you know, taking place a few weeks afterwards, just, just for that.
+
+247
+00:32:04.060 --> 00:32:04.870
+Justin Traglia: I agree.
+
+248
+00:32:07.950 --> 00:32:08.720
+Barnabas: I agree.
+
+249
+00:32:18.870 --> 00:32:27.120
+Justin Traglia: Okay, this actually seems like a really great time to wrap up the call. Any last comments? Otherwise, we should bail. Ben?
+
+250
+00:32:27.800 --> 00:32:44.409
+Ben Edgington: Yeah, not many client devs left, but just a reminder that I did request you do a bit of homework in prep for Thursday, and look at all of the Hagota EIPs and their various statuses, and come to a view on them. I mean, the DevNet is kind of front-running that, but,
+
+251
+00:32:44.460 --> 00:33:00.049
+Ben Edgington: Yeah, I'd like to finish Heze scoping on Thursday. Yeah, it's on the Discord, Dustin, in the, Consensus Dev channel. I think I posted it last Friday, something? No, it was earlier, Wednesday.
+
+252
+00:33:00.320 --> 00:33:01.290
+Ben Edgington: Last week.
+
+253
+00:33:01.840 --> 00:33:04.590
+Ben Edgington: But yeah, so we'll have that conversation on Thursday.
+
+254
+00:33:05.170 --> 00:33:07.379
+Barnabas: Can we still propose new EIPs for it?
+
+255
+00:33:08.950 --> 00:33:13.770
+Ben Edgington: Yeah, there aren't any new ones that have, been…
+
+256
+00:33:13.930 --> 00:33:25.389
+Ben Edgington: proposed except for the, the credential change contract, Kev's, and Potus's EIP. If anyone wants to create EIPs.
+
+257
+00:33:25.390 --> 00:33:35.969
+Ben Edgington: For the stuff we've discussed, like soft fork, for slashing, or whatever, or, changing the, churn rate, with the consolidation rate.
+
+258
+00:33:36.090 --> 00:33:40.149
+Ben Edgington: then, please do it, and we can PFI, stroke CFI them on Thursday.
+
+259
+00:33:42.970 --> 00:33:45.300
+Justin Traglia: Sounds great. Thank you, Ben.
+
+260
+00:33:46.150 --> 00:33:53.869
+Justin Traglia: And, let's call it. Thank you, everyone, for joining. I'll talk to you guys tomorrow at the PQCL breakout. Bye, everyone.
+
+261
+00:33:54.760 --> 00:33:55.350
+Potuz: Bye-bye.
+
