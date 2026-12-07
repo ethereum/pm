@@ -41,6 +41,7 @@ Current facilitators (date started):
 
 Past facilitators:
 - Nixo (ACDE)
+- Alex Stokes (ACDC)
 - Parithosh Jayanthi (interim ACDC)
 - Tim Beiko (ACDE)
 - Danny Ryan (ACDC)
