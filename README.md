@@ -30,7 +30,7 @@ To add an item to an [agenda](https://github.com/ethereum/pm/issues), simply add
 
 Protocol developers, researchers and EIP authors are invited to attend the meetings. Regular attendees include Ethereum client developers, testing and security teams, and independent contributors.
 
-Sometimes non-core contributors with particular expertise on a topic are invited on to discuss a specific agenda item. If you feel you would contribute to the meetings with your attendance please reach out on the [Ethereum R&D Discord](https://discord.com/invite/qGpsxSA) in the relevant channel topic or reach out to [Nixo](mailto:nixorokish@pm.me).
+Sometimes non-core contributors with particular expertise on a topic are invited on to discuss a specific agenda item. If you feel you would contribute to the meetings with your attendance please reach out on the [Ethereum R&D Discord](https://discord.com/invite/qGpsxSA) in the relevant channel topic or reach out to the facilitator of the relevant call (execution, consensus, or testing).
 
 ### Who Facilitates the Meetings
 
@@ -53,7 +53,7 @@ Breakout Rooms are usually chaired by the expert/champion for the topic at hand.
 
 ### Who Manages This Repo
 
-This repo is managed by the Ethereum Foundation's [Protocol Support team](https://ps.ethereum.foundation/team) and ACD call facilitators.
+This repo is managed by ACD call facilitators.
 
 ## Previous AllCoreDevs Meetings
 
