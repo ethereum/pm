@@ -1,0 +1,138 @@
+{
+  "meeting": "PQ-EL Breakout #1 - December 8, 2026",
+  "highlights": {
+    "fork_status_and_schedule": [
+      {
+        "timestamp": "00:17:49",
+        "highlight": "Goals: finalize Hegota EL scope by next ACDE (Thursday); unblock devnets"
+      },
+      {
+        "timestamp": "02:10:26",
+        "highlight": "bogota-devnet-3 skipped; next devnet is hegota-devnet-0 (cross-layer, targeting end of week); Lodestar image ready, Prysm has open PRs"
+      },
+      {
+        "timestamp": "02:07:50",
+        "highlight": "EIP-7851 (setSelfDelegate) was DFI'd in September; must revert that decision at Thursday ACDE"
+      }
+    ],
+    "pq_signature_scheme": [
+      {
+        "timestamp": "00:21:11",
+        "highlight": "SLH-DSA parameters internally final by Thursday; auditor outreach starts tomorrow; ecosystem can begin working against spec now"
+      }
+    ],
+    "eip_8298_setcodefrom_vs_setselfdelegate": [
+      {
+        "timestamp": "01:19:44",
+        "highlight": "Decision: adopt EIP-7851 (setSelfDelegate) over setCodeFrom for Hegota; unknown unknowns in setCodeFrom deemed too risky given timeline"
+      },
+      {
+        "timestamp": "00:44:54",
+        "highlight": "setSelfDelegate: default account handles ECDSA branch + migration opcode; wallet layer handles key management and ERC standards"
+      },
+      {
+        "timestamp": "01:10:00",
+        "highlight": "jochem-brouwer: setSelfDelegate may evolve into setCodeFrom semantics in future (same opcode, extended to non-delegated accounts); discuss async on Discord"
+      }
+    ],
+    "eip_8141_frames": [
+      {
+        "timestamp": "01:32:04",
+        "highlight": "Tree-hash / SSZ proposal for frames (EIP PR #12845, keccak-based): enables per-field Merkle proofs and forward-compatible field additions"
+      },
+      {
+        "timestamp": "01:57:49",
+        "highlight": "Decision: SSZ frames NOT in hegota-devnet-0; async decision on Discord by tomorrow; if included it must use standard SHA-256 SSZ (no divergence from CL)"
+      },
+      {
+        "timestamp": "02:00:39",
+        "highlight": "Max verify gas stays at 100k for devnet-0; needs proper worst-case mempool benchmarking before increasing to 200k\u2013300k"
+      }
+    ],
+    "eip_8151_ec_recover": [
+      {
+        "timestamp": "02:26:31",
+        "highlight": "~1,000 non-upgradable multi-sigs at risk if a signer migrates: EC Recover silently breaks, potentially locking funds"
+      },
+      {
+        "timestamp": "02:31:11",
+        "highlight": "Toni's mitigation (PR #12854): upgraded account PQ-authorizes a hash into TSTORE; precompile checks TSTORE before rejecting; included in hegota-devnet-0 pending 24h Discord review"
+      },
+      {
+        "timestamp": "02:27:43",
+        "highlight": "Carlos: EIP-8151 blast radius broader than expected (Optimism fault-proof, hardcoded gas, non-upgradable multi-sigs); due diligence ongoing at github.com/ethereum/pq-chain-analysis"
+      }
+    ],
+    "selfdestruct_tcreate": [
+      {
+        "timestamp": "02:46:08",
+        "highlight": "Self-destruct refund restore and T-CREATE both excluded from hegota-devnet-0; Ben/Justin prefer T-CREATE over reverting EIP-6780 if anything; revisit for devnet-1 with ecosystem feedback"
+      }
+    ]
+  },
+  "action_items": [
+    {
+      "timestamp": "02:08:04",
+      "action": "Etan and lightclient coordinate final SHA-256 SSZ frames PR; all teams review and decide async on Discord by tomorrow",
+      "owner": "Etan (Nimbus), lightclient, all EL client teams"
+    },
+    {
+      "timestamp": "02:40:49",
+      "action": "Prioritize outreach to multi-sig operators and app layer on EIP-8151 ecRecover impact; use github.com/ethereum/pq-chain-analysis findings",
+      "owner": "CPerezz, Toni Wahrstaetter, ecosystem stakeholders"
+    },
+    {
+      "timestamp": "02:59:04",
+      "action": "Bring EIP-7851 DFI reversal to Thursday ACDE agenda",
+      "owner": "marc | wolovim"
+    }
+  ],
+  "decisions": [
+    {
+      "timestamp": "01:19:44",
+      "decision": "setCodeFrom (EIP-8298) dropped; EIP-7851 (setSelfDelegate) adopted for Hegota"
+    },
+    {
+      "timestamp": "02:10:26",
+      "decision": "bogota-devnet-3 skipped; next devnet is hegota-devnet-0 (cross-layer)"
+    },
+    {
+      "timestamp": "01:57:49",
+      "decision": "SSZ/tree-hash encoding NOT in hegota-devnet-0; async Discord decision by tomorrow for subsequent devnet"
+    },
+    {
+      "timestamp": "02:24:36",
+      "decision": "PR #12858 (ban setSelfDelegate in delegateCall) NOT included in devnet-0; revisit with ecosystem input before devnet-1"
+    },
+    {
+      "timestamp": "02:45:27",
+      "decision": "EIP-8151 ecRecover mitigation PR #12854 tentatively included in hegota-devnet-0; teams may object within 24h on Discord"
+    },
+    {
+      "timestamp": "02:46:08",
+      "decision": "Self-destruct refund restore and T-CREATE excluded from hegota-devnet-0"
+    },
+    {
+      "timestamp": "02:00:39",
+      "decision": "Max verify gas remains at 100k; increase requires dedicated worst-case benchmarking first"
+    }
+  ],
+  "targets": [
+    {
+      "timestamp": "00:21:11",
+      "target": "SLH-DSA parameter freeze \u2014 Friday, December 11, 2026"
+    },
+    {
+      "timestamp": "02:10:26",
+      "target": "hegota-devnet-0 (cross-layer EL+CL) \u2014 targeting end of week"
+    },
+    {
+      "timestamp": "01:19:41",
+      "target": "Hegota EL scope ratification \u2014 ACDE Thursday, December 10, 2026"
+    },
+    {
+      "timestamp": "03:00:12",
+      "target": "Next PQ-EL breakout \u2014 Tuesday (following week)"
+    }
+  ]
+}
