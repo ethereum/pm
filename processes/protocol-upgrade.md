@@ -45,7 +45,7 @@ Ethereum has regular protocol upgrades that introduce performance, security and 
 - Urgent mode does not carry over. If ACD deems it necessary for the next upgrade, ACD must enable it again.
 - While urgent mode is enabled, there is no distinction between the execution layer (ACDE) and consensus layer (ACDC) calls. Any ACD call can make decisions for both layers.
 - While urgent mode is enabled, the testnet and mainnet upgrade dates must all be proposed and agreed on a single ACD call. This replaces the rule that mainnet should not have an upgrade date set until all testnets have been upgraded.
-- By default, testnet upgrades are 7 days apart and the mainnet upgrade is 14 days after the final testnet upgrade. These gaps should only be changed where needed to avoid a major holiday or event. This replaces the 10 day minimum between testnet upgrades and the 30 day minimum between the final testnet and mainnet.
+- By default, testnet upgrades are 7 days apart and the mainnet upgrade is 14 days after the final testnet upgrade. These gaps should only be changed where needed to avoid a major holiday or event.
 - Client releases containing the upgrade date for a network must only be published once the upgrade on the previous network has been deemed a success.
 - The dates should be agreed as far ahead of the first testnet upgrade as the urgency allows, so that the community knows the full schedule in advance.
 - All three dates must be communicated to the community immediately after the ACD call, together with a clear statement that urgent mode is enabled and that the time between upgrades is shortened.
