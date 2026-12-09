@@ -51,7 +51,7 @@ Ethereum has regular protocol upgrades that introduce performance, security and 
 - All three dates must be communicated to the community immediately after the ACD call, together with a clear statement that urgent mode is enabled and that the time between upgrades is shortened.
 - Tooling, DVT, L2s and other infrastructure external to the protocol are expected to keep up with the shortened schedule. Urgent times for Ethereum are urgent times for everything that relies on Ethereum.
 - If an upgrade is not deemed a success, the next upgrades are automatically cancelled. Once the incident has been resolved, the remaining dates must again be agreed on a single ACD call, with the next upgrade no earlier than 7 days after that call.
-- A Bug Bounty Competition, if one is run, must end no later than 7 days prior to the mainnet upgrade, instead of three weeks.
+- A Bug Bounty Competition, if one is run, or audits, must be scheduled to end no later than 7 days prior to the mainnet upgrade.
 - All other requirements in this document remain in effect.
 
 ## Verifying & Reviewing
