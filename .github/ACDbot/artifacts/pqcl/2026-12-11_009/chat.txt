@@ -1,0 +1,652 @@
+00:03:49	Barnabas:	no music?
+00:03:58	Barnabé Monnot:	gm
+00:04:01	Justin Traglia:	Replying to "no music?"
+
+Ha sorry, I'm not that fancy
+00:05:06	Tom Wambsgans:	btc pow = 2^70 hashes / s
+00:07:19	Gottfried Herold:	What is the time to compute a hash on such a single core?
+00:07:21	Justin Traglia:	That may have been a surprisingly good test, with more variance.
+00:08:02	danny:	Estimated 2^40 cores which is probably the relevant parallel to the quantum computer argument
+00:08:11	danny:	2^30 chips
+00:08:57	Potuz:	gm
+00:09:16	Barnabas:	why did this not show up in simulations?
+00:09:36	Barnabas:	do we have someone from each team here?
+00:10:02	Csaba:	My simulations were already running with restricted announce degree
+00:10:51	Barnabas:	these timing parameters should be flags imo
+00:11:00	Barnabas:	so its easier to tweak stuff
+00:11:19	Csaba:	You confuse Waggle with WOOF @Justin Traglia
+00:11:33	Justin Traglia:	Replying to "You confuse Waggle..."
+
+Sorry yeah too many new terms lol
+00:11:38	Barnabas:	Replying to "You confuse Waggle w..."
+
+isn’t waggle a superset of woof?
+00:11:45	Csaba:	Replying to "You confuse Waggle w..."
+
+no
+00:11:46	Satyajit:	Replying to "My simulations wer..."
+
+Was it the one with a prysm implementation or something else? Can you share the link of findings if available
+00:12:15	Kamil Salakhiev:	proposed change for wap devnet https://github.com/ethereum/EIPs/pull/12792/changes/a462c0c0772723c833c3e4e05ce046fea633850f
+00:12:17	Csaba:	Waggle is a transport abstraction. Low level, almost like libp2p streams
+WOOF is the agreed name for whatever we choose for attestation broadcast
+00:12:50	Will Corcoran:	amazing
+00:13:28	Oisin Kyne:	https://ethresear.ch/t/distributed-validator-middlewares-and-post-quantum-signatures/26391/
+00:13:50	Barnabas:	Replying to "You confuse Waggle w..."
+
+does woof not use waggle for the transport layer?
+00:15:42	Csaba:	Replying to "You confuse Waggle w..."
+
+@Barnabas They also both use IP, yet we don’t call them IP ....
+00:16:00	Potuz:	Talking about the VC, it’d be nice to test how we fare the Heze fork transition in the hegota-devnet-0
+00:16:08	Csaba:	Replying to "You confuse Waggle w..."
+
+They are at two different layers of the networking stack
+00:16:58	Csaba:	Replying to "You confuse Waggle w..."
+
+There are other protocols built on Waggle too. Calling them Waggle just creates confusion.
+00:16:59	danny:	Last I looked at a spec was pre-ai
+
+Things have changed a bit, eh?
+00:17:17	Potuz:	Yeah it’s impossible to follow anything
+00:17:26	Justin Traglia:	I would probably allocate 75%+ of our resources to this over the next two weeks.
+00:17:35	danny:	lol. I did a decent job last night but it's a different beast
+00:18:32	Potuz:	I think we should test this with genesis on orbit so that we avoid anything from the fork-consolidations etc…
+00:18:47	Potuz:	And test networking which is what matters
+00:19:19	Justin Traglia:	8530
+00:19:48	Barnabas:	can we just have a diff eip
+00:19:52	Potuz:	That’s the EIP that just changes the signature scheme
+00:20:13	ethDreamer (Mark):	Sorry I’m late
+00:20:13	Francesco D'Amato:	Makes sense
+00:20:33	Francesco D'Amato:	I think having a “basic pq” base makes sense
+00:21:12	Justin Traglia:	Replying to "I think having a ..."
+
+Yeah I think so too.
+00:21:21	Francesco D'Amato:	https://eips.ethereum.org/EIPS/eip-8530
+00:22:03	Barnabas:	I don’t think we should make a call on the 22nd btw.
+00:22:16	Gottfried Herold:	Replying to "Estimated 2^40 cores..."
+
+For the relevant quantum computer argument on discord, this would give a 2^4 == 16 speedup in wal clock time and and increase of 2^4 in total effort, compared to the 2^32 quantum computers baseline.
+Ofc, due to the fact that quantum computers are more difficult to build / need more cooling etc. it is very unlikely that you actually get the same amount of parallelism, so this 2^40 seems to be a very attacker-friendly number.
+00:22:16	Barnabas:	that would be a very rushed decision even in a crunch timeline
+00:23:04	Francesco D'Amato:	For me mainly just getting enough eyes on the core/orbit mechanism and the downstream implications of that
+00:23:21	Francesco D'Amato:	Replying to "For me mainly just g..."
+
+Like increasing confidence of no surprises
+00:24:25	Csaba:	Reacted to "Last I looked at a spec was pre-ai
+
+Things have changed a bit, eh?" with 😂
+00:24:53	Justin Traglia:	https://github.com/ethereum/consensus-specs/pull/5987
+00:24:58	Csaba:	Reacted to "I don’t think we should make a call on the 22nd btw." with 👍
+00:25:29	Barnabé Monnot:	we don’t need a lot of consolidations to be in a somewhat good place with pq-orbit. 2-3 large operators moving to 8192 or close to that amount should be sufficient. and some operators are already aligned behind doing as much as they can
+00:25:54	Csaba:	Replying to "For me mainly just g..."
+
+From the networking part the traffic reduction is massive, which is definitely good
+00:28:08	Justin Traglia:	Yes, max eb change is necessary here.
+00:28:31	Anders Elowsson:	If I remember correctly still around 15M in the core at current consolidation level
+00:28:32	ethDreamer (Mark):	And this maxEB change is possible because we capped committee count?
+00:28:50	Luca | Vero:	noo, please keep H* minimal
+00:28:53	Barnabé Monnot:	fwiw we would have 15M ETH in the core with 7k validators in the core, if MaxEB didn’t change
+00:29:17	Justin Traglia:	Replying to "fwiw we would have..."
+
+Ah so a bit better. ~35%
+00:29:27	Francesco D'Amato:	What we could do is that your maxeb stays at 2048 unless you increase balance beyond that. But would still probably be more complicated for pools I would imagine (now maxeb could change in weird unintended ways with top-ups)
+00:29:45	Justin Traglia:	Replying to "fwiw we would have..."
+
+And then 66% of that 35% would determine finality, right?
+00:29:49	Anders Elowsson:	Replying to "fwiw we would have 1..."
+
+We have run the protocol on 15M in the past if I remember correctly
+00:30:13	Barnabé Monnot:	Replying to "fwiw we would have 1..."
+
+yes. it’s definitely nice to have higher maxEB ofc! also for pq-gasper, less messages to aggregate etc.
+00:30:35	Oisin Kyne:	now maxeb could change in weird unintended ways with top-ups
+why/how does a top up move max-eb for a given key?
+00:30:41	Barnabé Monnot:	Replying to "fwiw we would have 1..."
+
+@Anders Elowsson I think this is not a sufficient condition to assume that we are fine with 15M now though. But yes it is a fact
+00:30:52	ethDreamer (Mark):	Potuz when you wanna make Heze complicated:
+[Full message cannot be displayed on this version]
+00:30:59	Anders Elowsson:	Replying to "fwiw we would have 1..."
+
+I agree, and it is not the same either as there is now a specific consolidated subset
+00:31:03	Will Corcoran:	Reacted to "Potuz when you wanna..." with 😆
+00:31:13	Enrico Delfante:	Reacted to "Potuz when you wanna..." with 😆
+00:31:17	Potuz:	I agree with Justin’s statement though: we are moving complexity to the fork.md in I*
+00:31:25	Caspar Schwarz-Schilling:	Reacted to "I agree, and it is not the same either as there is now a specific consolidated subset" with 👍
+00:31:28	Francesco D'Amato:	Replying to "now maxeb could chan..."
+
+It doesn’t now, it’s an hypothetical way to do things without an explicit custom threshold setting
+00:31:32	Caspar Schwarz-Schilling:	Reacted to "Potuz when you wanna..." with 😆
+00:31:34	Francesco D'Amato:	Replying to "now maxeb could chan..."
+
+(But I think we should just do that)
+00:31:46	Anders Elowsson:	Replying to "fwiw we would have 1..."
+
+See my comment on Discord by the way on sandwich reorgs
+00:31:51	Francesco D'Amato:	Replying to "I agree with Justin’..."
+
+Ah it’s good I never look at fork.md
+00:31:56	Oisin Kyne:	Reacted to "It doesn’t now, it’s an hypothetical way to do things without an explicit custom threshold setting" with 🙏🏽
+00:32:00	Potuz:	Replying to "I agree with Justin’..."
+
+lol
+00:32:03	Justin Traglia:	Reacted to "Ah it’s good I ne..." with 😂
+00:32:06	Barnabas:	we are going to be bottlenecked by Frames being fully cooked anyways. Why do you wanna do nothing for Heze on the CL side?
+00:32:09	Anders Elowsson:	Reacted to "Potuz when you wanna..." with 😆
+00:32:12	Potuz:	Replying to "I agree with Justin’..."
+
+I’ll open the PR to orbit
+00:32:19	Caspar Schwarz-Schilling:	Replying to "Potuz when you wanna..."
+
+Yday I was on a call with him where his handle was Potuz Vader, consider me sufficiently scared 😁
+00:32:22	Csaba:	Replying to "For me mainly just g..."
+
+But Block and Payload(+BAL) will still be large, so I would advocate for handling those well, with segmentation, etc. I have 2 protocols lined up for that.
+00:32:32	Potuz:	Replying to "I agree with Justin’..."
+
+It’s not trivial, dealing with the usual consolidation queue and the pq consolidation queue at the fork is going to suckj
+00:32:44	ethDreamer (Mark):	Reacted to "Yday I was on a call with him where his handle was Potuz Vader, consider me sufficiently scared 😁" with 😂
+00:32:47	Caspar Schwarz-Schilling:	Reacted to "Ah it’s good I never look at fork.md" with 😂
+00:32:52	danny:	Reacted to "Ah it’s good I never look at fork.md" with 😂
+00:33:10	Greg K:	Reacted to "Ah it’s good I never look at fork.md" with 😂
+00:33:15	Luca | Vero:	Replying to "we are going to be b..."
+
+from my pov I don’t want to split attention. Let the CL fully concentrate on shipping I* with Heze off their minds
+00:33:38	Nico Flaig:	fwiw, 8148 is simple in heze since we touch the same functions already due to 8483
+00:33:42	Potuz:	Put that image again Mark
+00:33:44	Parithosh Jayanthi:	I think one tiny helps because the faster we ship it the faster community can do actions
+00:34:01	Parithosh Jayanthi:	Reacted to "Potuz when you wanna..." with 😆
+00:34:03	Barnabas:	Replying to "I think one tiny hel..."
+
+but can we actually ship now? frames are not fully cooked
+00:34:07	Potuz:	Reacted to "Yday I was on a call with him where his handle was Potuz Vader, consider me sufficiently scared 😁" with 😂
+00:34:15	Parithosh Jayanthi:	Replying to "I think one tiny helps because the faster we ship it the faster community can do actions"
+
+Isnt an argument to make it worse
+00:34:20	Greg K:	Reacted to "fwiw, 8148 is simple in heze since we touch the same functions already due to 8483" with 👍
+00:35:22	Francesco D'Amato:	Can we just make it forward compatible with custom threshold etc…? It’s free optionality, why would we give that up
+00:35:43	Parithosh Jayanthi:	Reacted to "Can we just make it forward compatible with custom threshold etc…? It’s free optionality, why would we give that up" with ❤️
+00:35:54	Barnabé Monnot:	Replying to "Can we just make it ..."
+
+the contract should commit to some behaviour of the CL imo, or we should commit to freeze the CL behaviour soon enough, so operators can plan ahead
+00:36:01	Barnabas:	Replying to "Can we just make it ..."
+
+thats even more testing surface tho
+00:36:06	Ignacio:	Let's add the fields in 8483, we already have a pr for it.
+00:37:05	Francesco D'Amato:	I really think we’ll regret not having taken this chance to do mass consolidations
+00:37:28	Francesco Risitano (Tau):	One option is to make the contract just a very simple queuing mechanism of arbitrary bytes. The interpretation of the message is done at the end of block in the system call.
+00:37:30	Anders Elowsson:	Replying to "I really think we’ll..."
+
+Consolidation should be high priority, we always defer
+00:38:06	Barnabé Monnot:	@Kevaundray Wedderburn comments on the key size? 🙂
+00:38:08	Anders Elowsson:	Reacted to "I really think we’ll regret not having taken this chance to do mass consolidations" with 👍
+00:39:29	Kevaundray Wedderburn:	Hey hey, the only reason to change the signature scheme, as noted in my initial message, is for security reasons.
+00:39:32	Dima Gusakov | Lido:	Told ya!
+00:40:26	Ignacio:	Yeah, from 5 to 6 slots.
+00:40:43	Toni Wahrstätter:	Sweep is 2 bytes and packed into existing field
+00:40:50	ethDreamer (Mark):	Reacted to "I really think we’ll regret not having taken this chance to do mass consolidations" with 👍
+00:41:26	Barnabé Monnot:	does it assume validators can consolidate through the preregistration?
+00:41:43	Justin Traglia:	To be clear, ~7 MiB doesn't matter to me. Just something worth pointing out.
+00:41:47	Toni Wahrstätter:	Replying to "does it assume valid..." 
+
+ Yes, target pubkey. But that's all still a pr
+00:41:55	Ignacio:	Reacted to "does it assume val..." with 👍
+00:42:20	Potuz:	I think it’s safe, we can work that out don’t know if Ignacio is here in this call
+00:42:47	Barnabas:	can’t we have this on another sys contract?
+00:42:54	Barnabas:	and have the pq registry as simple as possible?
+00:44:03	Francesco D'Amato:	Could you give an update? Or someone from p2p
+00:44:08	Greg K:	Reacted to "does it assume validators can consolidate through the preregistration?" with 👍
+00:44:46	Francesco D'Amato:	Replying to "and have the pq regi..."
+
+Then you need to do two txs
+00:44:59	Barnabas:	Replying to "and have the pq regi..."
+
+why is this a problem?
+00:45:07	Barnabas:	Replying to "and have the pq regi..."
+
+with frames you could batch it
+00:45:36	Potuz:	Do any of these P2P protocols become needed or useful on orbit for the attestation paths or they are irrelevant mostly?
+00:46:12	Francesco D'Amato:	Replying to "Do any of these P2P ..."
+
+The attestation path in orbit seems very much fine to me
+00:46:14	Francesco D'Amato:	Replying to "Do any of these P2P ..."
+
+There’s so much time
+00:46:57	danny:	Reacted to "There’s so much time" with 😅
+00:47:01	Potuz:	Replying to "Do any of these P2P ..."
+
+Yeah that’s why I am asking cause if we are fine with attestation then it’s mostly the CL block that becomes the bottleneck and we can concentrate on number of signatures only for the on-chain attestations
+00:47:19	Potuz:	Replying to "Do any of these P2P ..."
+
+And then we can avoid committing to any of the P2P changes that are going to be a nightmare to test
+00:47:21	Potuz:	Replying to "Do any of these P2P ..."
+
+At scale
+00:47:39	Francesco D'Amato:	Reacted to "Yeah that’s why I am asking cause if we are fine with attestation then it’s mostly the CL block that becomes the bottleneck and we can concentrate on number of signatures only for the on-chain attestations" with 👍
+00:48:14	Satyajit:	Erasure coding really helps from my experiments in 8411 before.
+00:48:28	Francesco D'Amato:	Replying to "Do any of these P2P ..."
+
+I think we should not do any changes at the attestation level, not sure if something is needed at the block level if we keep it as 0.5 MB normal case and 1-1.5 worst case
+00:49:10	Justin Traglia:	For pq-orbit, we do not want to have big networking changes (waggle/woof), right?
+00:49:33	Csaba:	Replying to "For pq-orbit, we do ..."
+
+We want large block and large payload broadcast done well
+00:49:38	Justin Traglia:	Replying to "For pq-orbit, we d..."
+
+Sounds like it wouldn't be required & any unnecessary changes would slow down shipping.
+00:49:47	Potuz:	Replying to "and have the pq regi..."
+
+The issue is not on the contract itself, the contract is kinda irrelevant, the complexity is in dealing with different consolidation paths.  So the question is do we want to use the fork to consolidate/change max EB/ etc. or not… if we don’t use the fork then we can avoid all these changes in the I fork and we push them to Heze and hope we have enough consolidation there. Otherwise we add this complexity to the I fork and free Heze to be shipped earlier
+00:49:49	Barnabé Monnot:	Reacted to "Sounds like it wouldn't be required & any unnecessary changes would slow down shipping." with 👍
+00:50:12	Francesco D'Amato:	Replying to "For pq-orbit, we do ..."
+
+For attestations, the picture is basically that we’d need to broadcast 128/256 attestations (4k/8k) in 8-9s, without any aggregation step. Should not need anything
+00:50:15	Francesco D'Amato:	Replying to "For pq-orbit, we do ..."
+
+For blocks, idk
+00:50:33	Francesco D'Amato:	Replying to "For pq-orbit, we do ..."
+
+(But plausibly could do without if we need)
+00:50:41	Greg K:	Reacted to "from my pov I don’t want to split attention. Let the CL fully concentrate on shipping I* with Heze off their minds" with 👍
+00:51:03	Barnabas:	Replying to "and have the pq regi..."
+
+I’d push all this to Heze, and not overload Izar.
+00:51:08	Greg K:	Reacted to "I really think we’ll regret not having taken this chance to do mass consolidations" with 👍
+00:51:24	Barnabas:	Replying to "and have the pq regi..."
+
+We going to have plenty of shit on our plate to deal with in Izar without this consolidation complexity add on
+00:52:06	Potuz:	Replying to "and have the pq regi..."
+
+And you also will have to pray that Lido/Binance start reconsolidating after Heze into 8192 Vals after having consolidated all their vals
+00:52:45	Justin Traglia:	I'd like to chat about devnet planning after this discussion finishes. @Barnabas what should we name our pq-orbit branches? Maybe pq-devnet-4? Should we try to have another pq-gasper devnet?
+00:52:49	Barnabas:	Replying to "and have the pq regi..."
+
+Most of Binance is not even done
+00:52:57	Barnabas:	Replying to "and have the pq regi..."
+
+we still have 450k validators that could consolidate
+00:53:13	Francesco D'Amato:	Replying to "and have the pq regi..."
+
+That’s not a good thing 😂
+00:53:18	Barnabas:	Replying to "and have the pq regi..."
+
+we could consider having a mass consolidation contract for Izar, if we notice that the consolidations are not going fast enough
+00:53:41	Francesco D'Amato:	Replying to "and have the pq regi..."
+
+It’s never going to be as effective as piggybacking on pq registrations
+00:53:42	Barnabas:	Replying to "and have the pq regi..."
+
+I’m saying that if we have max eb to 8000 they going to consolidate once into 8k eth
+00:53:44	Francesco D'Amato:	Replying to "and have the pq regi..."
+
+Everyone needs to make that one tx
+00:53:47	Greg K:	Reacted to "It’s never going to be as effective as piggybacking on pq registrations" with 👍
+00:53:48	Barnabé Monnot:	Reacted to "It’s never going to be as effective as piggybacking on pq registrations" with 👍
+00:53:57	Anders Elowsson:	Reacted to "It’s never going to be as effective as piggybacking on pq registrations" with 👍
+00:53:59	Greg K:	Reacted to "Everyone needs to make that one tx" with 👍
+00:54:01	Francesco D'Amato:	Replying to "and have the pq regi..."
+
+It’s just impossible to achieve the same result with a different path I think
+00:54:30	Francesco D'Amato:	Replying to "and have the pq regi..."
+
+One shot, one opportunity 😁
+00:54:36	Csaba:	Replying to "For pq-orbit, we do ..."
+
+Wouldn’t blocks get 500KB+
+00:55:00	Csaba:	And payloads get the PQ sigs on all txs (or the proof)
+00:55:11	Barnabas:	pq-devnet-4 is pq-devnet-2 + wap
+00:55:34	Francesco D'Amato:	Replying to "For pq-orbit, we do ..."
+
+Payloads can be that heavy today though
+00:55:47	Justin Traglia:	Reacted to "pq-devnet-4 is pq-..." with 👍
+00:55:54	Francesco D'Amato:	Replying to "For pq-orbit, we do ..."
+
+It’s not like the worst case payload will change
+00:55:58	Pablo | Lambda:	Reacted to "pq-devnet-4 is pq-devnet-2 + wap" with 👍
+00:56:03	Barnabé Monnot:	Reacted to "It’s not like the worst case payload will change" with 👍
+00:56:14	Barnabé Monnot:	Replying to "pq-devnet-4 is pq-de..."
+
+what’s wap
+00:56:18	Anders Elowsson:	What is the motivation for not setting MaxEB higher than 8k? If we are down to thinking about 100s of validators per slot, then 16k and 32k could still have effect, assuming operators make use of it.
+00:56:29	Barnabas:	Replying to "I'd like to chat abo..."
+
+we could do a completely diff name for orbit or we can mix it in with gasper, up to you guys
+00:56:38	Barnabas:	Replying to "pq-devnet-4 is pq-de..."
+
+woof + announce + pull
+00:56:42	Francesco D'Amato:	Replying to "What is the motivati..."
+
+Without stake weighted sampling, at some point it becomes significantly less secure
+00:56:45	Francesco D'Amato:	Replying to "What is the motivati..."
+
+And also diminishing returns
+00:56:52	Francesco D'Amato:	Replying to "What is the motivati..."
+
+With 8k we could have the whole stake in 5k validators
+00:56:56	Francesco D'Amato:	Replying to "What is the motivati..."
+
+Not sure we really need more than that
+00:56:59	Francesco D'Amato:	Replying to "What is the motivati..."
+
+*6k
+00:57:07	Francesco D'Amato:	Replying to "What is the motivati..."
+
+I mean sure it would be nice, but nothing to lose sleep over
+00:57:11	Barnabé Monnot:	Reacted to "woof + announce + pull" with 🤯
+00:57:24	Anders Elowsson:	Replying to "What is the motivati..."
+
+We need more under more resonable stake distributions to reach sub 10k validators for sure
+00:57:56	Francesco D'Amato:	Yeah but it’s not a huge problem for the future if we have more than that
+00:58:02	Francesco D'Amato:	Replying to "What is the motivati..."
+
+We will have LeanVM at some point
+00:58:05	Anders Elowsson:	Replying to "What is the motivati..."
+
+For example check the upper bounds in this graph: https://notes.ethereum.org/@anderselowsson/Consentrifuge
+00:58:14	Enrico Delfante:	Confusing 🙂
+00:58:20	Potuz:	@Csaba you have your hand up?
+00:58:22	Anders Elowsson:	Replying to "What is the motivati..."
+
+That’s across a Zipfian distribution
+00:58:23	Manu:	Replying to "I'd like to chat abo..."
+
+Diff please
+00:58:42	Anders Elowsson:	Replying to "What is the motivati..."
+
+Operators are more consolidated than that though
+00:58:46	Francesco D'Amato:	Replying to "What is the motivati..."
+
+Well either way, the top end of the stake distribution can only expand by so much?
+00:58:56	Francesco D'Amato:	Replying to "What is the motivati..."
+
+I mean the worst case extra validators is a few thousands
+00:59:01	Francesco D'Amato:	Replying to "What is the motivati..."
+
+With 8k versus infinite maxeb
+00:59:48	Anders Elowsson:	Replying to "What is the motivati..."
+
+@Francesco D'Amato Yeah for sure we gain not very much at some point, but my hunch was just not clear that 8k was the right stopping point
+00:59:55	Luca | Vero:	Replying to "I'd like to chat abo..."
+
+orbit-devnet-0 ?
+01:00:12	Francesco D'Amato:	Replying to "What is the motivati..."
+
+Yeah but making higher has security costs and diminishing returns
+01:00:15	Anders Elowsson:	Replying to "What is the motivati..."
+
+But it might very well be if we run into other complexities at bigger validators
+01:00:17	Francesco D'Amato:	Replying to "What is the motivati..."
+
+Is it optimal in the tradeoff, idk
+01:00:20	Barnabé Monnot:	doesn’t make a difference how large the total set is, it’s 8k active
+01:00:21	Anders Elowsson:	Replying to "What is the motivati..."
+
+Yeah
+01:00:28	Justin Traglia:	Reacted to "doesn’t make a di..." with 👍
+01:00:33	Barnabé Monnot:	Replying to "doesn’t make a diffe..."
+
+but better to test with a larger set imo
+01:00:33	Francesco D'Amato:	No it just includes them
+01:00:35	Francesco D'Amato:	concatenate
+01:02:08	Barnabé Monnot:	7k in core, 1k in orbit
+01:02:16	Potuz:	Did this change?
+01:02:57	Fredrik:	“We assume MaxEB = 8,192 ETH, 8,192 validators attest per epoch, 7,168 attesters in the core (7/8th) and 1,024 validators in the orbit (1/8th).”
+01:04:00	Justin Traglia:	Here's the EIP btw: https://github.com/ethereum/EIPs/pull/12904
+01:04:06	Francesco D'Amato:	| Name         | Value                     |
+| ------------ | ------------------------- |
+| `CORE_SIZE`  | `Uint64(6144)`            |
+| `ORBIT_SIZE` | `Uint64(2**11)` (= 2,048) |
+
+This is in the spec lol
+01:04:10	Francesco D'Amato:	But whatever we want to do
+01:04:47	Justin Traglia:	Reacted to "But whatever we wa..." with 👍
+01:05:12	Fredrik:	Reacted to "| Name         | Value                     |
+| ------------ | ------------------------- |
+| `CORE_SIZE`  | `Uint64(6144)`            |
+| `ORBIT_SIZE` | `Uint64(2**11)` (= 2,048) |
+
+This is in the spec lol" with 👍
+01:05:49	Francesco D'Amato:	I think I found some small issues at the fork transition for pq-gasper
+01:06:01	Justin Traglia:	Replying to "I think I found so..."
+
+Not surprised :)
+01:07:13	Barnabé Monnot:	can we freeze the strategy for consolidations etc so we can freeze the contract?
+01:07:19	Barnabé Monnot:	Replying to "can we freeze the st..."
+
+that seems to be the blocker
+01:07:20	Will Corcoran:	Who is against a freeze?
+01:07:40	Dima Gusakov | Lido:	It’s an emergency mode @Barnabas!
+01:08:35	Francesco D'Amato:	Why do we need multiple signatures for the contract btw? Didn’t Justin have an approach where only the first signature for a given pubkey needs a proof of possession?
+01:09:19	Barnabé Monnot:	+1 to this, some operators are looking at changes for how to operate with stateful keys and it sounded like they wanted to have control over the policies for which keys to use
+01:09:25	Justin Traglia:	Replying to "Why do we need mul..."
+
+Yes.
+01:10:34	Justin Traglia:	Replying to "Why do we need mul..."
+
+Sign a POP when registering a key. Don't sign anything when consolidating.
+01:10:48	Francesco D'Amato:	Reacted to "Sign a POP when registering a key. Don't sign anything when consolidating." with 👍
+01:16:05	Barnabé Monnot:	if we give validators a way to consolidate at the fork with a custom sweep, we will have mass consolidations, it’s that simple
+01:16:18	Anders Elowsson:	Replying to "if we give validator..."
+
+And that is very valuable
+01:16:40	Justin Traglia:	So for validators in the core, rewards are more stable but should be the exact same as an equivalent validator in the orbit. What's the incentive to be part of the core?
+01:17:01	Anders Elowsson:	Replying to "So for validators in..."
+
+There should be a diff in rewards in my view
+01:17:07	Anders Elowsson:	Replying to "So for validators in..."
+
+See Magician message
+01:17:21	Anders Elowsson:	Replying to "So for validators in..."
+
+Because you have less risk for slashing in the Orbit
+01:17:44	Barnabé Monnot:	Replying to "So for validators in..."
+
+@Justin Traglia no incentive but it’s a small set and it’s easy to fill it with operators that want pq to be successful.
+
+it would already be filled with the current maxEB and a fairly high amount of ETH in there
+01:18:15	Anders Elowsson:	Replying to "So for validators in..."
+
+We should not commit to there being no differentiation in rewards right now at least
+01:18:27	Barnabé Monnot:	Replying to "So for validators in..."
+
+not committing, but right now i lean against
+01:18:52	Justin Traglia:	Replying to "So for validators ..."
+
+Also against it right now
+01:18:58	Luca | Vero:	Reacted to "Also against it right now" with 👍
+01:18:59	Anders Elowsson:	Replying to "So for validators in..."
+
+The spec should have a constant that can be used as we continue testing and discussing.
+01:19:12	Anders Elowsson:	Replying to "So for validators in..."
+
+Operators should not see this as off the table
+01:19:16	Francesco D'Amato:	The constant:  WHAT_IF 
+01:19:25	Anders Elowsson:	Replying to "So for validators in..."
+
+Good name
+01:19:35	Anders Elowsson:	Replying to "So for validators in..."
+
+SOCIAL_PRESSURE
+01:19:42	Nico Flaig:	what's the argument against 8148 in heze?
+01:19:48	Luca | Vero:	Replying to "So for validators in..."
+
+Rewarding the core more is rather unfair to those who cannot make it into the core
+01:20:00	Anders Elowsson:	Replying to "So for validators in..."
+
+I agree of course
+01:20:09	Potuz:	It’s CL complexity on a fork that is currently trivial
+01:20:16	Francesco D'Amato:	Replying to "So for validators in..."
+
+Personally I think if it was a long term design, we’d probably want a difference (or we shouldn’t choose the design to begin with)
+01:20:23	Barnabé Monnot:	it seems we just need to decide
+do we want to support mass consolidations
+do we want to support some custom sweep along with this
+and then that decides the contract no? but we’re not aligned
+01:20:24	Nico Flaig:	8148 is trivial though in heze
+01:20:32	Anders Elowsson:	Replying to "So for validators in..."
+
+But it also unfair to those in the core to take larger risks for the same rewards
+01:20:34	Francesco D'Amato:	Replying to "So for validators in..."
+
+But it’s not, and we can live with getting less consolidation
+01:20:35	Luca | Vero:	Replying to "So for validators in..."
+
+I don’t see a good reason to do this. The additional slashing risk is marginal
+01:20:46	Oisin Kyne:	Reacted to "it seems we just need to decide
+do we want to support mass consolidations
+do we want to support some custom sweep along with this
+and then that decides the contract no? but we’re not aligned" with 👍🏽
+01:20:52	Francesco D'Amato:	Replying to "So for validators in..."
+
+Yeah I think the actual price of that risk is very very small
+01:20:52	Csaba:	Replying to "For pq-orbit, we do ..."
+
+If you charge for the signature bytes, maybe, but then your TPS will plummet. Are we OK with that?
+01:21:13	Barnabé Monnot:	Replying to "For pq-orbit, we do ..."
+
+yes
+01:21:16	Justin Traglia:	Replying to "So for validators ..."
+
+It's going to create weird incentives to pool your eth with smaller validators to be part of the core. Which adds complexity for lots of people.
+01:21:22	Barnabas:	potuz, listen to the operators lol
+01:21:23	Barnabé Monnot:	Replying to "For pq-orbit, we do ..."
+
+ethereum guarantees a gas limit, not a TPS
+01:21:41	Justin Traglia:	Replying to "So for validators ..."
+
+In other words, it's going to encourage centralization.
+01:21:48	Luca | Vero:	Reacted to "In other words, it's going to encourage centralization." with 👍
+01:21:52	Francesco D'Amato:	Replying to "For pq-orbit, we do ..."
+
+We definitely should charge for all bytes imo. Is this not being considered?
+01:21:54	Csaba:	Replying to "For pq-orbit, we do ..."
+
+I would opt for using better networking, and having a reasonable TPS.
+01:21:57	Francesco D'Amato:	Replying to "For pq-orbit, we do ..."
+
+Seems crazy to not
+01:22:06	Anders Elowsson:	Replying to "So for validators in..."
+
+I mean you can have it at 2.6% yield for core and 2.58% for orbit and it would still have effect
+01:22:08	Francesco D'Amato:	Replying to "For pq-orbit, we do ..."
+
+It doesn’t matter what the networking is, we still need to charge for resources
+01:22:15	Francesco D'Amato:	Replying to "For pq-orbit, we do ..."
+
+If we have better networking, then we have more resources
+01:22:27	Barnabé Monnot:	Reacted to "If we have better networking, then we have more resources" with 👍
+01:22:27	Anders Elowsson:	Replying to "So for validators in..."
+
+Or whatever the yield, just illustrating a small % diff
+01:22:54	Csaba:	Replying to "For pq-orbit, we do ..."
+
+I have no problems changing for the resources :-)
+01:24:00	Barnabé Monnot:	we have 8000 nodes on the network, so in theory we have that number of validators ideally
+01:24:09	Oisin Kyne:	Reacted to "we have 8000 nodes on the network, so in theory we have that number of validators ideally" with 👍🏽
+01:24:12	Justin Traglia:	Reacted to "we have 8000 nodes..." with 👍🏽
+01:24:36	Barnabé Monnot:	Replying to "we have 8000 nodes o..."
+
+but we can already have 50-60% of the stake in the core with just a few big operators even moving from 2048 ETH balance to 8192 ETH balance
+01:24:37	Oisin Kyne:	Replying to "we have 8000 nodes o..."
+
+1m max EB and let operators make the call 🙂
+01:24:46	Luca | Vero:	Replying to "So for validators in..."
+
+At that small of a difference I don’t think it will have any incentivizing effect since it will only be in place for a few months.
+
+We’ll have ~0 effect but keep the bad optics of this design (since the protocol would literally encourage centralization, even if only a little)
+01:24:50	Barnabé Monnot:	Replying to "we have 8000 nodes o..."
+
+ha well there are issues with that 🙂 but yeah
+01:25:36	Justin Traglia:	Reacted to "At that small of a..." with 👍
+01:25:59	Barnabas:	agreed
+01:26:46	Anders Elowsson:	Replying to "So for validators in..."
+
+It’s not a super big deal but my take would be that the step between consolidating or not for a big operator is much smaller than the step for pooling or not for the small staker, so you can get consolidation effect without negatively affecting decentralization
+01:26:59	Justin Traglia:	I'd strongly prefer allowing 0x01 & 0x02.
+01:27:18	Barnabé Monnot:	Replying to "I'd strongly prefer ..."
+
++1 unless we can autoupgrade type 1 given custom sweep
+01:27:23	Luca | Vero:	Reacted to "+1 unless we can autoupgrade type 1 given custom sweep" with 👍
+01:27:29	Oisin Kyne:	Reacted to "+1 unless we can autoupgrade type 1 given custom sweep" with 👍
+01:27:31	Dima Gusakov | Lido:	Reacted to "+1 unless we can autoupgrade type 1 given custom sweep" with 👍
+01:27:35	Ignacio:	So for 8483, only change now is remove leaf0 constraint then? (no new fields)
+01:27:59	Nico Flaig:	it's trivial, i implemented it on heze in 30mins today
+01:28:03	Oisin Kyne:	Reacted to "So for 8483, only change now is remove leaf0 constraint then? (no new fields)" with 👀
+01:28:07	Dima Gusakov | Lido:	Reacted to "it's trivial, i implemented in on heze in 30mins today" with ❤️
+01:28:13	Potuz:	Reacted to "So for 8483, only change now is remove leaf0 constraint then? (no new fields)" with 👀
+01:28:25	Iván | ethrex:	Yes
+01:28:27	Ignacio:	Replying to "So for 8483, only ..."
+
+Potuz, agree?
+01:28:30	Dima Gusakov | Lido:	Reacted to "Yes" with ❤️
+01:28:34	Dustin:	is the trivial version the one that adds several MB to the state or the one which encodes it less inefficiently?
+01:28:49	Nico Flaig:	Replying to "is the trivial versi..."
+
+no it's in the withdrawal creds
+01:29:01	Potuz:	Claude will cause the first consensus split on Ethereum
+01:29:03	Justin Traglia:	Reacted to "no it's in the wit..." with 👍
+01:29:08	Anders Elowsson:	Reacted to "Claude will cause the first consensus split on Ethereum" with 😃
+01:29:11	Dima Gusakov | Lido:	Reacted to "Claude will cause the first consensus split on Ethereum" with 😃
+01:29:14	Justin Traglia:	Replying to "Claude will cause ..."
+
+glamsterdam?
+01:29:18	Dima Gusakov | Lido:	Reacted to "glamsterdam?" with 😂
+01:29:22	Francesco D'Amato:	After we do 8148 we’re still left with needing to wait for manual consolidations which will probably not happen
+01:29:24	Nico Flaig:	https://github.com/ethereum/consensus-specs/pull/5988  opened a pr in case we want it
+01:29:32	Barnabas:	Reacted to "glamsterdam?" with 😂
+01:29:50	Francesco D'Amato:	Replying to "After we do 8148 we’..."
+
+(Not as a necessity to ship pq-orbit, but even just as a longterm much better state for the validator set to be in)
+01:30:01	Anders Elowsson:	Reacted to "(Not as a necessity to ship pq-orbit, but even just as a longterm much better state for the validator set to be in)" with 👍
+01:30:35	Potuz:	Reacted to "After we do 8148 we’re still left with needing to wait for manual consolidations which will probably not happen" with 👍
+01:30:36	Barnabé Monnot:	can we recap how we’re leaning here?
+ok to make maxEB 8192?
+ok to support mass consolidations at the fork?
+ok to support custom sweeps?
+01:30:37	danny:	Reacted to "Claude will cause the first consensus split on Ethereum" with 👍🏽
+01:31:09	Iván | ethrex:	@Barnabas let’s test our implementations together later but so far it’s ~100 loc on EL and ~600 loc on CL 
+
+EDIT: (on top of hegota-devnet-0 spec)
+01:31:22	Barnabas:	Reacted to "@Barnabas let’s test our implementations together later but so far it’s ~100 loc on EL and ~600 loc on CL" with 👍
+01:31:26	Dima Gusakov | Lido:	Reacted to "@Barnabas let’s test our implementations together later but so far it’s ~100 loc on EL and ~600 loc on CL" with 👍
+01:34:20	Potuz:	Even key generation
+01:34:33	Anders Elowsson:	It’s less work for them if they need to consolidate later otherwise
+01:34:44	Anders Elowsson:	So the piggyback should work
+01:36:01	Francesco D'Amato:	I feel like the left curve thing here is just that they’ll do one tx to register a key and a lot of them will also consolidate while they’re at it
+01:36:17	Barnabé Monnot:	Reacted to "I feel like the left curve thing here is just that they’ll do one tx to register a key and a lot of them will also consolidate while they’re at it" with 👍
+01:38:02	Barnabas:	could we run some initial numbers on this mass consolidation please?
+01:38:08	Barnabé Monnot:	Reacted to "could we run some initial numbers on this mass consolidation please?" with 👍
+01:38:10	Barnabas:	how can clients handle 200k validators for example in a single slot?
+01:38:17	Barnabas:	this feels like a fucking nightmare fork transition
+01:38:40	Potuz:	This is irrelevant Barnabas! We need to handle all validators with or without consolidations
+01:38:47	Potuz:	That’s the point of changing the registry anyway
+01:39:10	Justin Traglia:	If you guys are confident that mass consolidations via the pq registration contract is the right approach, I'm fine with that.
+01:39:56	Barnabas:	first approach is more CROPS friendly imo
+01:40:30	Potuz:	I’m not
+01:40:33	Dima Gusakov | Lido:	When Potuz is saying “shit ton of complications” I’m scared
+01:40:43	Dima Gusakov | Lido:	Glamsterdam flashbacks
+01:40:57	Barnabé Monnot:	i’m happy to write
+01:41:05	Greg K:	Reacted to "i’m happy to write" with 👍
+01:41:12	Will Corcoran:	Reacted to "i’m happy to write" with ❤️
+01:41:15	Dima Gusakov | Lido:	Replying to "i’m happy to write"
+
+I can help with the 8148 option
+01:41:29	Barnabé Monnot:	Reacted to "I can help with the 8148 option" with 🙏
+01:41:32	Justin Traglia:	Reacted to "I can help with th..." with 🙏
+01:41:57	Dima Gusakov | Lido:	Reacted to "i’m happy to write" with ❤️
+01:41:59	Dima Gusakov | Lido:	Reacted to "i’m happy to write" with 👍
+01:42:08	Barnabé Monnot:	is it frozen tuesday or frozen-ish with some reviews and feedback integrated by the week after?
+01:43:33	Greg K:	Replying to "is it frozen tuesday or frozen-ish with some reviews and feedback integrated by the week after?"
+
+week after means christmas?
+01:43:43	Dima Gusakov | Lido:	Reacted to "week after means christmas?" with 🍆
+01:43:50	Barnabé Monnot:	Replying to "is it frozen tuesday..."
+
+well 3 days are a week these months 🙂
+01:44:02	Greg K:	Reacted to "well 3 days are a week these months 🙂" with 💯
+01:44:28	Greg K:	Replying to "is it frozen tuesday or frozen-ish with some reviews and feedback integrated by the week after?"
+
+I mean, let's define frozen as: will never re-discuss it here unless there is very good reason from ecosystem
+01:44:28	Iván | ethrex:	Reacted to "well 3 days are a week these months 🙂" with 🚢

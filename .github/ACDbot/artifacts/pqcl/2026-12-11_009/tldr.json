@@ -1,0 +1,93 @@
+{
+  "meeting": "PQ-CL Breakout #9 - December 11, 2026",
+  "highlights": {
+    "pq_devnet_status": [
+      {
+        "timestamp": "00:05:22",
+        "highlight": "PQ-devnet-2 ran gossip-sub with 186 nodes; pq-devnet-3 running WOOF, then announce-and-pull next \u2014 three runs to determine networking stack"
+      },
+      {
+        "timestamp": "00:09:11",
+        "highlight": "Slow nodes struggling on gossip-sub and WOOF; Kamil proposes restricting announcements to ~4-6 peers per 50ms round; needs client implementation"
+      },
+      {
+        "timestamp": "00:56:37",
+        "highlight": "PQ-devnet-5 = updated PQ-Gasper (Hegota-based, smaller 1.8 KB XMSS sig); PQ-devnet-6 = PQ-Orbit; both targeting next week"
+      }
+    ],
+    "pq_orbit": [
+      {
+        "timestamp": "00:15:46",
+        "highlight": "PQ-Orbit spec cleaned up; push for a DevNet before December 22nd ACDC to inform path decision"
+      },
+      {
+        "timestamp": "00:23:36",
+        "highlight": "Mass consolidations at the fork are the primary concern: incentivizing participation, edge cases with exit churn bypass, stale PQ registrations"
+      },
+      {
+        "timestamp": "00:57:52",
+        "highlight": "PQ-Orbit DevNet to use 65k validators with mixed balances (32 ETH and 2048 ETH); Orbit genesis preferred to avoid fork consolidation complexity"
+      },
+      {
+        "timestamp": "01:01:58",
+        "highlight": "Spec sets CORE_SIZE=6144, ORBIT_SIZE=2048; active set 8k total; no aggregation \u2014 signatures concatenated; ~3-4 attestations per block required for safety"
+      }
+    ],
+    "pq_registration_contract": [
+      {
+        "timestamp": "00:24:28",
+        "highlight": "Two options debated: (A) add target pubkey + sweep threshold fields to PQ registration contract now (Potuz PR); (B) add EIP-8148 custom sweep to Hegota separately and keep contract simple"
+      },
+      {
+        "timestamp": "00:34:22",
+        "highlight": "Contract API must be frozen ASAP \u2014 downstream pools and key-generation tooling are blocked; CL semantics also need freezing"
+      },
+      {
+        "timestamp": "01:10:34",
+        "highlight": "Near-consensus: add fields to EIP-8483 contract, remove leaf-0 constraint; CL processing semantics still need resolution"
+      }
+    ],
+    "xmss_distributed_validator": [
+      {
+        "timestamp": "00:13:27",
+        "highlight": "OBOL (Oisin): MPC protocols for XMSS now viable (Stanford/Dankrad + Project 11 papers); trust-minimized middleware approach similar to BLS DVT feasible; FYI only, not on critical path"
+      }
+    ]
+  },
+  "action_items": [
+    {
+      "timestamp": "00:49:58",
+      "action": "Kamil to share WOOF announcement-restriction commit in PQCL Discord; client teams (at minimum Lighthouse) to implement and roll out on running pq-devnet-3",
+      "owner": "Kamil Salakhiev / CL client teams"
+    },
+    {
+      "timestamp": "01:40:57",
+      "action": "Barnab\u00e9 to write up two-option comparison (contract fields + mass consolidation at fork vs. EIP-8148 in Hegota + simple contract) by Monday; decision on Tuesday call",
+      "owner": "Barnab\u00e9 Monnot (write-up), Dima Gusakov / Lido (EIP-8148 option)"
+    }
+  ],
+  "decisions": [
+    {
+      "timestamp": "01:10:34",
+      "decision": "EIP-8483 contract: add target pubkey and sweep threshold fields, remove leaf-0 signing constraint; CL behavior to be frozen by Tuesday"
+    },
+    {
+      "timestamp": "01:40:03",
+      "decision": "Tuesday call will make a binding decision between: (A) mass consolidation via PQ registration contract fields vs. (B) EIP-8148 custom sweep in Hegota with simplified contract"
+    }
+  ],
+  "targets": [
+    {
+      "timestamp": "00:17:38",
+      "target": "PQ-Orbit DevNet up \u2014 target before December 22nd ACDC"
+    },
+    {
+      "timestamp": "00:34:36",
+      "target": "PQ registration contract API frozen \u2014 target next week (Tuesday decision)"
+    },
+    {
+      "timestamp": "00:58:35",
+      "target": "PQ-devnet-5 (PQ-Gasper) and PQ-devnet-6 (PQ-Orbit) both targeting next week"
+    }
+  ]
+}
