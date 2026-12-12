@@ -16,6 +16,7 @@ Ethereum has regular protocol upgrades that introduce performance, security and 
 - Upgrades must not take place until at least clients representing 90% of the active weight pass all [consensus](https://github.com/ethereum/consensus-specs/) and [execution](https://github.com/ethereum/execution-spec-tests) tests, and are stable.
 - An assessment must be done in ACD to assess if infrastructure external to the protocol is required to be upgraded for the upgrade to move forward.
 - In the event that the upgrade fails, an incident retrospective must take place to understand what went wrong and how it can be proved or strongly inferred that it won't happen on the next testnet.
+- When [urgent mode](#urgent-mode) is enabled for an upgrade, the timelines in that section take precedence over the ones in the rest of this document.
 - ACD can, if needed, override parts of this document. For example in the event of a contentious fork where a client with more than 10% of mainnet validators could otherwise hold up the process.
 
 ### EIPs
@@ -36,6 +37,22 @@ Ethereum has regular protocol upgrades that introduce performance, security and 
 - Mainnet should not have an upgrade date set until all testnets have been upgraded.
 - The upgrade must have gone through at least two testnets.
 - Mainnet must not upgrade less than 30 days after the final testnet has been verified to have been successfully upgraded. This is to ensure enough time has been given to test and spot potential issues before going live on mainnet and to allow for downstream projects to plan their upgrades. L2s need time to produce DAO proposals, organize their own upgrades, etc.
+
+### Urgent Mode
+- Urgent mode exists for publicly known threats to the security of the chain that can only be addressed by a protocol upgrade, for example a cryptographic primitive such as ECDSA becoming practically breakable. In such a scenario the chain cannot afford to wait months between upgrades.
+- ACD can enable urgent mode for an upgrade that addresses such a threat and must reach mainnet faster than the standard timelines allow.
+- Urgent mode is enabled for a single upgrade and stays active until that upgrade has shipped on mainnet. It then ends automatically and the standard timelines in this document apply to the following upgrade.
+- Urgent mode does not carry over. If ACD deems it necessary for the next upgrade, ACD must enable it again.
+- While urgent mode is enabled, there is no distinction between the execution layer (ACDE) and consensus layer (ACDC) calls. Any ACD call can make decisions for both layers.
+- While urgent mode is enabled, the testnet and mainnet upgrade dates must all be proposed and agreed on a single ACD call. This replaces the rule that mainnet should not have an upgrade date set until all testnets have been upgraded.
+- By default, testnet upgrades are 7 days apart and the mainnet upgrade is 14 days after the final testnet upgrade. These gaps should only be changed where needed to avoid a major holiday or event.
+- Client releases containing the upgrade date for a network must only be published once the upgrade on the previous network has been deemed a success.
+- The dates should be agreed as far ahead of the first testnet upgrade as the urgency allows, so that the community knows the full schedule in advance.
+- All three dates must be communicated to the community immediately after the ACD call, together with a clear statement that urgent mode is enabled and that the time between upgrades is shortened.
+- Tooling, DVT, L2s and other infrastructure external to the protocol are expected to keep up with the shortened schedule. Urgent times for Ethereum are urgent times for everything that relies on Ethereum.
+- If an upgrade is not deemed a success, the next upgrades are automatically cancelled. Once the incident has been resolved, the remaining dates must again be agreed on a single ACD call, with the next upgrade no earlier than 7 days after that call.
+- A Bug Bounty Competition, if one is run, or audits, must be scheduled to end no later than 7 days prior to the mainnet upgrade.
+- All other requirements in this document remain in effect.
 
 ## Verifying & Reviewing
 ### Internal Reviews
