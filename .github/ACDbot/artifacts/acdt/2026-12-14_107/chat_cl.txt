@@ -1,0 +1,341 @@
+00:00:35	Francesco D'Amato:	The breakouts also end up on forkcast right?
+00:00:39	Barnabas:	Reacted to "The breakouts also end up on forkcast right?" with 👍
+00:00:41	Barnabas:	Replying to "The breakouts also e..."
+
+yeah
+00:00:42	Justin Traglia:	Yes they do
+00:00:59	Felix (Geth):	If there is some time at the end, I would like to discuss my specs PR that removes p2p wire protocol from consensus-specs
+00:01:29	Justin Traglia:	Replying to "If there is some t..."
+
+Okay
+00:02:43	Barnabas:	we could just do both
+00:04:47	Dima Gusakov | Lido:	I missed the first part
+00:05:50	Barnabé Monnot:	each one (at preregistration, as 8148) helps distinct cohorts
+at preregistration unblocks more centralised operators a lot
+as 8148 unblocks decentralised pools
+00:06:54	Francesco D'Amato:	Would we auto-switch 0x01 to 0x02 and set their custom threshold to 32?
+00:07:12	Dima Gusakov | Lido:	We should if we do mass consolidation
+00:07:18	Barnabas:	Replying to "Would we auto-switch..."
+
+I don’t think we should do this
+00:07:33	Barnabas:	Replying to "Would we auto-switch..."
+
+This won’t result in consolidations the way we would expect
+00:07:48	Francesco D'Amato:	Replying to "Would we auto-switch..."
+
+I mean just to retire 0x01 (though no urgency around that tbf)
+00:08:08	Barnabé Monnot:	i think
+we should do mass consolidations
+we should not delay hegotá
+
+that’s my main outcomes
+00:08:17	Barnabas:	We won’t delay hegota.
+00:08:18	Francesco D'Amato:	I would argue for not doing anything in H*, also because this has impact on the EL, which is the more critical part of the process. The EL is done with the pq transition with H*, we shouldn’t get in the way of that
+00:08:25	Greg K:	I guess we just need to schedule Hegota looking backwards from what we want to do in I*
+00:08:40	Greg K:	Replying to "I guess we just need to schedule Hegota looking backwards from what we want to do in I*"
+
+So, minimal Hegota, given the goals of Izar
+00:08:43	Barnabé Monnot:	Replying to "Would we auto-switch..."
+
+some contracts rely on checking withdrawal credentials including prefix and would break if we auto-update 0x01 to 0x02 i believe
+00:08:50	Francesco D'Amato:	Reacted to "some contracts rely on checking withdrawal credentials including prefix and would break if we auto-update 0x01 to 0x02 i believe" with 👍
+00:09:05	Barnabas:	Replying to "Would we auto-switch..."
+
+yeah this would be a huge UX change
+00:09:11	Barnabas:	Replying to "Would we auto-switch..."
+
+I don’t think it makes sense to do
+00:09:12	Francesco D'Amato:	Replying to "Would we auto-switch..."
+
+Bin it
+00:09:34	Barnabas:	yeah timelines dreamed by researchers are nothing but dreams 😂
+00:09:43	Dima Gusakov | Lido:	Reacted to "yeah timelines dreamed by researchers are nothing but dreams 😂" with 😂
+00:09:46	Barnabas:	we can aim to ship sooner, but I don’t think its realistic
+00:09:54	Nico Flaig:	mass consolidation makes heze more complex just fyi
+00:09:55	Francesco D'Amato:	I think we should do them
+00:09:59	Greg K:	Reacted to "yeah timelines dreamed by researchers are nothing but dreams 😂" with 😂
+00:10:01	Dima Gusakov | Lido:	I’m for it
+00:10:02	Caspar Schwarz-Schilling:	Reacted to "I think we should do them" with 👍
+00:10:02	Potuz:	I would 
+
+Not change the max EB in Hegota, this will be complicated to test, will definitely affect the EL fork, currently we do not need to touch/test any of this. 
+Therefore not do 8148 on H*, since 8148 on H does not really help getting larger operators to consolidate, only smaller fish
+Definitely do mass consolidations in I* and also fix the deposit contract to do 8148 that way
+00:10:46	cayman:	Replying to "mass consolidation m..."
+
+why?
+00:11:36	Dima Gusakov | Lido:	Why do we need to scan?
+00:11:36	Francesco D'Amato:	I didn’t find anything wrong with it in EthLib so far
+00:11:50	Potuz:	I have proofs of the correctness of the spec
+00:11:52	Potuz:	If needed
+00:13:56	Francesco D'Amato:	Could we use the consolidation contract to allow for setting the threshold rather than a new deposit contract? Right now source and target are 48 bytes but they’ll be 40 bytes after the pq fork
+00:14:00	Dima Gusakov | Lido:	We need to know why it already had exit epoch
+00:15:19	Dima Gusakov | Lido:	Without raising MAX_EB in Hegota 8148 idoes not make much sense in Hegota
+00:15:25	Greg K:	Reacted to "Without raising MAX_EB in Hegota 8148 idoes not make much sense in Hegota" with 👍
+00:15:27	Potuz:	Reacted to "Without raising MAX_EB in Hegota 8148 idoes not make much sense in Hegota" with 👍
+00:15:44	Francesco D'Amato:	So:
+Mass consolidations
+8148 and higher maxeb in I*
+
+?
+00:15:59	Barnabé Monnot:	Reacted to "So:
+Mass consolidations
+8148 and higher maxeb in I*
+
+?" with 👍
+00:16:10	Justin Traglia:	Reacted to "So:
+Mass consolida..." with 👍
+00:16:13	Potuz:	For some reason I can’t raise my hand: we are solving completely the problem of 8148 in I*
+00:16:28	Potuz:	And also the preregistration issue via the deposit contract itself, that should be the right approach
+00:16:35	Potuz:	The deposit contract should take care of this data
+00:16:47	Francesco D'Amato:	Replying to "And also the preregi..."
+
+What is the status of the new deposit contract? Is it agreed upon that this is meant to be part of I*?
+00:17:01	Greg K:	Reacted to "For some reason I can’t raise my hand: we are solving completely the problem of 8148 in I*" with 👍
+00:17:33	Greg K:	Let's be precise on preregistration
+00:17:54	Greg K:	Replying to "Let's be precise on preregistration"
+
+PQ-preregistration vs validator/builder pre-registration
+00:19:11	Justin Traglia:	Replying to "Let's be precise o..."
+
+I'm calling them "PQ registrations" and "validator/builder preregistrations"
+00:19:21	Greg K:	Reacted to "I'm calling them "PQ registrations" and "validator/builder preregistrations"" with 👍
+00:20:06	Barnabas:	can we hear from other client teams maybe?
+00:20:14	Francesco D'Amato:	Feels to me it would be preferable to have a solution in I* that allows for setting the custom threshold on existing validators (8148 or something equivalent). Maybe better if we don’t need to involve the EL (e.g. reuse the consolidation contract)
+00:20:29	Greg K:	Reacted to "Feels to me it would be preferable to have a solution in I* that allows for setting the custom threshold on existing validators (8148 or something equivalent). Maybe better if we don’t need to involve the EL (e.g. reuse the consolidation contract)" with 🤔
+00:20:34	Francesco D'Amato:	Replying to "Feels to me it would..."
+
+(Though I generally agree with the “minimum viable for pq” mentality...)
+00:21:37	Dima Gusakov | Lido:	Replying to "Feels to me it would..."
+
+This can be done as a dirty hack
+00:22:01	Dima Gusakov | Lido:	Replying to "Feels to me it would..."
+
+Instead of target_pubkey we can send threshold value
+00:22:17	Dima Gusakov | Lido:	Replying to "Feels to me it would..."
+
+Prefaced with a ton of zeroes
+00:22:25	Dima Gusakov | Lido:	Replying to "Feels to me it would..."
+
+Then we can use the same contract
+00:22:32	Barnabas:	If we do 8148 in H* we could do I* as a CL only fork?
+00:22:49	Dima Gusakov | Lido:	Replying to "If we do 8148 in H* ..."
+
+Good question
+00:23:36	Kevaundray Wedderburn:	Why do exits change?
+00:23:44	Francesco D'Amato:	Voluntary exit is done as a request from the EL
+00:23:49	Kevaundray Wedderburn:	Replying to "Why do exits change?"
+
+Oh voluntary exits
+00:23:51	Greg K:	Reacted to "Voluntary exit is done as a request from the EL" with 👍
+00:23:58	Francesco Risitano (Tau):	Replying to "If we do 8148 in H* ..."
+
+We are planning to do leanPCS and maybe also blobs
+00:24:05	Kevaundray Wedderburn:	Replying to "Why do exits change?"
+
+I thought he meant WC triggered exits
+00:24:06	Francesco D'Amato:	Right ok good point, then seems even more ok to add 8148?
+00:24:13	Parithosh Jayanthi:	We can keep it light on one layer, but does it matter if it’s a “CL-only fork”? If its something small then its basically a one layer fork anyway
+00:24:16	Dima Gusakov | Lido:	Was it?
+00:24:54	Francesco D'Amato:	Replying to "If we do 8148 in H* ..."
+
+Mmm probably not in I*
+00:25:11	Francesco D'Amato:	Replying to "If we do 8148 in H* ..."
+
+In the pq-orbit path at least
+00:25:27	Barnabé Monnot:	sounds like we have agreement on
+mass consolidations including sweep data at I* via preregistrations
+maxEB increase to 8192 with some sane default for already maxed out validators
+this is already good data for staking operators.
+
+if we can conclusively decide full 8148 for I*, it’s even better. could be a negative decision (I would prefer a positive one) but freezing scope would help planning
+00:25:42	Francesco Risitano (Tau):	Replying to "If we do 8148 in H* ..."
+
+Possibly not I’m not sure what the consensus is for these things
+00:25:57	Potuz:	Replying to "If we do 8148 in H* ..."
+
+Francesco: is there a chance of blobs in I*?
+00:26:05	Kevaundray Wedderburn:	Replying to "If we do 8148 in H* ..."
+
+Which Francesco?
+00:26:14	Barnabas:	Replying to "If we do 8148 in H* ..."
+
+any 😂
+00:26:15	Potuz:	Replying to "If we do 8148 in H* ..."
+
+The only one that mentioned blobs 🙂
+00:26:31	Kevaundray Wedderburn:	Reacted to "any 😂" with 😁
+00:26:38	Francesco Risitano (Tau):	Replying to "If we do 8148 in H* ..."
+
+Mostly depends on the status of 8288 tx pool recursion
+00:26:45	Potuz:	Replying to "If we do 8148 in H* ..."
+
+Asking for a friend ;)
+00:26:51	Kevaundray Wedderburn:	Reacted to "Asking for a friend ;)" with 😂
+00:26:55	Francesco D'Amato:	Replying to "If we do 8148 in H* ..."
+
+At least in the pq-orbit path we definitely shouldn’t block on 8288 😄
+00:27:01	Barnabas:	I’m strongly against it, but it is what it is 😄
+00:27:02	Parithosh Jayanthi:	Reacted to "Asking for a friend ;)" with 😂
+00:27:13	Justin Traglia:	Reacted to "I’m strongly agai..." with 😁
+00:27:17	Francesco Risitano (Tau):	Replying to "If we do 8148 in H* ..."
+
+The diff of pq blobs with an 8288 base is not particularly large
+00:27:18	Francesco D'Amato:	Replying to "If we do 8148 in H* ..."
+
+(Otherwise doesn’t make sense to even go down that route)
+00:27:41	Potuz:	I’m lost in the end, are we raising maxEB in Hegota or not?
+00:27:49	Barnabas:	Replying to "I’m lost in the end,..."
+
+no
+00:27:54	Greg K:	Reacted to "I’m lost in the end, are we raising maxEB in Hegota or not?" with 🍻
+00:28:03	Parithosh Jayanthi:	Reacted to "I’m lost in the end, are we raising maxEB in Hegota or not?" with 🍻
+00:28:11	Potuz:	Replying to "I’m lost in the end,..."
+
+Thanks @Justin Traglia this would be my preference too
+00:28:41	Potuz:	@Nico Flaig regarding the complications: we can do what Dima suggest: push the checks to I* or simply have a map in the CL
+00:29:39	Barnabas:	can we DFI 8148 today then please?
+00:30:06	Justin Traglia:	Replying to "can we DFI 8148 to..."
+
+@Ben Edgington can we?
+00:30:06	Barnabas:	and finalize 8483 asap
+00:30:41	Greg K:	Reacted to "and finalize 8483 asap" with 💯
+00:30:43	Greg K:	Reacted to "and finalize 8483 asap" with 👍
+00:31:16	Ben Edgington:	Replying to "can we DFI 8148 today then please?"
+
+I can give a view, but have questions...
+00:31:33	Dima Gusakov | Lido:	Can I get a link to PR?
+00:31:46	Greg K:	Reacted to "Can I get a link to PR?" with 👍
+00:31:50	Barnabas:	Replying to "can we DFI 8148 toda..."
+
+also we only heard from prysm/lodestar/teku
+00:31:56	Barnabas:	Replying to "can we DFI 8148 toda..."
+
+would be happy to hear from other clients too
+00:32:04	Potuz:	https://github.com/ethereum/consensus-specs/pull/5987
+00:32:06	Justin Traglia:	Reacted to "https://github.com..." with 🙏
+00:32:17	Greg K:	Reacted to "https://github.com/ethereum/consensus-specs/pull/5987" with 👀
+00:33:04	Nico Flaig:	Replying to "@Nico Flaig regardin..."
+
+cna look into the implementation, we will definitely need a cache/map
+00:33:27	Francesco D'Amato:	I don’t really see why that’s a problem. You can do that with top-ups anyway
+00:34:02	Potuz:	They aren’t
+00:34:47	Barnabas:	3 things ?
+00:34:56	Francesco D'Amato:	Potuz fixed that I think?
+00:35:51	Kevaundray Wedderburn:	@Potuz / @Nico Flaig 
+
+For the problem of A consolidating into B and B consolidating into C. Don’t we just check that the target has  FAR_FUTURE_EPOCH  on the CL, ie its not been exited?
+00:36:10	Potuz:	Replying to "@Nico Flaig regardin..."
+
+Yeah, I can study the security of removing these checks in H
+00:36:17	Potuz:	Replying to "@Nico Flaig regardin..."
+
+If you are scared with the cache
+00:36:34	Potuz:	We already do these checks
+00:36:54	Potuz:	The problem is different, is if you preregister for example A->B and also have a consolidation in the queue for like B->C for example
+00:36:59	Potuz:	Or even B->A
+00:37:02	Francesco D'Amato:	if max_effective_balance + EFFECTIVE_BALANCE_INCREMENT < balance:
+        max_effective_balance = min(
+            balance - balance % EFFECTIVE_BALANCE_INCREMENT, MAX_EFFECTIVE_BALANCE_PQ
+        )
+
+This is the relevant part for that (can’t lower the MAXEB below EB other than within 1 increment), seems good to me
+00:37:21	Kevaundray Wedderburn:	Reacted to "The problem is different, is if you preregister for example A->B and also have a consolidation in the queue for like B->C for example" with 👍
+00:37:24	Potuz:	Reacted to "if max_effective_balance + EFFECTIVE_BALANCE_INCREMENT < balance:
+        max_effective_balance = min(
+            balance - balance % EFFECTIVE_BALANCE_INCREMENT, MAX_EFFECTIVE_BALANCE_PQ
+        )
+
+This is the relevant part for that (can’t lower the MAXEB below EB other than within 1 increment), seems good to me" with 👍
+00:37:34	Greg K:	And then SFI for Izar 🤣
+00:37:42	Kevaundray Wedderburn:	Reacted to "And then SFI for Izar 🤣" with 😁
+00:38:21	Barnabé Monnot:	is there more to discuss about 8483 now that we’ve pencilled in mass consolidations at Izar?
+00:38:45	Parithosh Jayanthi:	Reacted to "And then SFI for Izar 🤣" with 😁
+00:40:44	Potuz:	Replying to "is there more to dis..."
+
+We can discuss the internal hacks to the contract that Dima suggested and I wanted to avoid, but I think it’ll be mostly up to Ignacio and the reviewers
+00:41:24	Barnabas:	where is the future beacon.md live?
+00:41:32	Potuz:	Replying to "is there more to dis..."
+
+Ie use the pqdata to send the target in case it’s a consolidation.
+00:42:47	Ben Edgington:	Added DFI 8148 to Thursday's ACDE agenda, https://github.com/ethereum/pm/issues/2336#issuecomment-7703626555
+00:42:53	Justin Traglia:	Reacted to "Added DFI 8148 to ..." with 🙏
+00:43:23	Barnabas:	I think thats fine
+00:43:54	Barnabé Monnot:	Reacted to "Ie use the pqdata to send the target in case it’s a consolidation." with 👍
+00:44:24	Barnabas:	small ux improvement suggestion beacon.1.md -> altair.md
+00:44:47	Justin Traglia:	Replying to "small ux improveme..."
+
+beacon_1_altair.md?
+00:46:00	Barnabas:	anyone has the link at hand for this call?
+00:46:04	Barnabas:	Mark is trying to get in
+00:46:11	cayman:	Replying to "small ux improvement..."
+
+well the naming in this repo is around numbered versions instead of forks.. so 1 is consistent at least.. but yea its jarring coming from the consensus specs repo
+00:46:21	Ben Edgington:	https://ethereumfoundation.zoom.us/j/89441658268?pwd=yjqf4TheEb1R7ZSuesCdOAy5tdyVk7.1
+00:46:21	Kevaundray Wedderburn:	Replying to "anyone has the link ..."
+
+https://ethereumfoundation.zoom.us/j/89441658268?pwd=yjqf4TheEb1R7ZSuesCdOAy5tdyVk7.1
+00:46:55	Barnabas:	Reacted to "https://ethereumfoundation.zoom.us/j/89441658268?pwd=yjqf4TheEb1R7ZSuesCdOAy5tdyVk7.1" with 👍
+00:48:06	Barnabas:	I can launch  orb-devnet-x   themed devnets this week, if we have 3 clients ready
+00:48:21	Barnabas:	gonna aim to do wed launch.
+00:48:29	Caspar Schwarz-Schilling:	Reacted to "gonna aim to do wed launch." with 👍
+00:48:43	Dmitrii Shmatko:	Replying to "I can launch  orb-de..."
+
+We have branch too
+00:48:48	Caspar Schwarz-Schilling:	Reacted to "We have branch too" with 🔥
+00:48:55	ethDreamer (Mark):	Replying to "I can launch  orb-de..."
+
+Can have a branch for you very soon
+00:50:04	Potuz:	We should do genesis
+00:50:50	Caspar Schwarz-Schilling:	Reacted to "Can have a branch for you very soon" with ❤️
+00:50:57	Justin Traglia:	Reacted to "Can have a branch ..." with ❤️
+00:51:20	Dima Gusakov | Lido:	Replying to "https://github.com/e..."
+
+Reviewed. Why do we need to supply PQ data for the consolidation?
+00:51:24	Ladislaus:	am in touch with tooling builders already
+00:51:36	Barnabé Monnot:	Reacted to "am in touch with tooling builders already" with 🔥
+00:52:32	Ladislaus:	would be good to have a few more eyes on keystore standards/erc-8519, too
+https://discord.com/channels/595666850260713488/1580531754043838556
+00:52:41	Potuz:	Reacted to "would be good to have a few more eyes on keystore standards/erc-8519, too
+https://discord.com/channels/595666850260713488/1580531754043838556" with 👍
+00:53:11	Dima Gusakov | Lido:	Replying to "https://github.com/e..."
+
+@Potuz
+00:53:51	Parithosh Jayanthi:	Reacted to "am in touch with tooling builders already" with 🔥
+00:54:09	Potuz:	Replying to "https://github.com/e..."
+
+You don’t
+00:54:12	Barnabas:	anyone calculated how expensive this call would be? on the el side
+00:54:18	Potuz:	Replying to "https://github.com/e..."
+
+It was just to make it simpler and not hack the contract
+00:54:38	Dima Gusakov | Lido:	Replying to "https://github.com/e..."
+
+But there is a check
+00:54:40	Potuz:	Replying to "https://github.com/e..."
+
+And then if we use that space we can pack there the target
+00:54:42	Dima Gusakov | Lido:	Replying to "https://github.com/e..."
+
+In the PR
+00:54:57	Potuz:	Replying to "https://github.com/e..."
+
+Yes, I added it but can be removed safely
+00:55:07	Dima Gusakov | Lido:	Replying to "https://github.com/e..."
+
+Ok. Let’s remove it
+00:55:15	Dima Gusakov | Lido:	Replying to "https://github.com/e..."
+
+It will make life simpler
+00:57:35	Francesco Risitano (Tau):	Typed serde
+00:58:22	Potuz:	Reacted to "It will make life simpler" with 👍
+01:00:52	Potuz:	Replying to "https://github.com/e..."
+
+Pushing in a minute
+01:00:57	Dima Gusakov | Lido:	Reacted to "Pushing in a minute" with 🙏
+01:01:40	Francesco D'Amato:	About devnets, I’d prefer to just merge the mass consolidation stuff in anyway
+01:01:52	Francesco D'Amato:	It’s simpler for me than juggling branches with different stuff tbh
+01:02:05	Francesco D'Amato:	Replying to "It’s simpler for me ..."
+
+(Even if we intend to test from genesis)
+01:02:20	Justin Traglia:	Reacted to "It’s simpler for ..." with 👍

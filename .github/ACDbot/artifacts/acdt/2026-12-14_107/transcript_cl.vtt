@@ -1,0 +1,2106 @@
+WEBVTT
+
+1
+00:00:21.700 --> 00:00:23.640
+Justin Traglia: Hey everyone, just one minute.
+
+2
+00:00:49.300 --> 00:00:55.879
+Justin Traglia: Okay, let's get started, I guess. Are there any… I go to definet zero things that we'd like to discuss?
+
+3
+00:00:56.020 --> 00:00:58.640
+Justin Traglia: Regarding the CL specifically.
+
+4
+00:00:58.820 --> 00:01:01.939
+Justin Traglia: Barnabas, were there any issues with any CL clients?
+
+5
+00:01:02.090 --> 00:01:17.430
+Barnabas: There wasn't. I tested the 00 deposits, right at the fork boundary. They were dropped and burnt, as expected. I tested, some deposits that made it in before that.
+
+6
+00:01:18.240 --> 00:01:26.030
+Barnabas: to the post-quantum registry got ignored, 01 got accepted, and 0x02 got accepted as well.
+
+7
+00:01:28.390 --> 00:01:31.820
+Barnabas: Mmm… So, yeah.
+
+8
+00:01:32.970 --> 00:01:36.300
+Barnabas: Okay. No forks, no issues. I think they're good.
+
+9
+00:01:36.470 --> 00:01:40.839
+Barnabas: So basically, we… I think the CL could ship before, like, tomorrow.
+
+10
+00:01:42.280 --> 00:01:42.860
+Justin Traglia: Yeah.
+
+11
+00:01:42.860 --> 00:01:43.220
+Barnabas: 3 figures.
+
+12
+00:01:43.220 --> 00:01:45.740
+Justin Traglia: throughout the, yeah.
+
+13
+00:01:46.080 --> 00:01:49.660
+Justin Traglia: How to handle mass consolidations, or just consolidations in general.
+
+14
+00:01:49.790 --> 00:01:50.160
+Barnabas: Yeah.
+
+15
+00:01:50.160 --> 00:01:58.630
+Justin Traglia: I guess that's a good transition to that topic. How do we feel about modifying the PQ registration contract versus
+
+16
+00:01:58.960 --> 00:02:01.300
+Justin Traglia: Introducing 8148.
+
+17
+00:02:01.440 --> 00:02:07.009
+Justin Traglia: To the custom sweep threshold EIP from Lido.
+
+18
+00:02:08.499 --> 00:02:11.979
+Barnabas: And maybe some of the clients could speak on who implemented it.
+
+19
+00:02:12.139 --> 00:02:13.849
+Barnabas: I'm not sure if anyone's here.
+
+20
+00:02:16.620 --> 00:02:17.350
+Justin Traglia: Barnabe?
+
+21
+00:02:19.800 --> 00:02:25.719
+Barnabé Monnot: I raised my hand right at the time what Barnabasking about the client, but…
+
+22
+00:02:25.980 --> 00:02:37.529
+Barnabé Monnot: I would say… maybe I wouldn't phrase it as an either-or anymore, like, I think there's a world where we want to support mass consolidation through
+
+23
+00:02:37.650 --> 00:02:56.479
+Barnabé Monnot: pre-registrations, and also the functionalities of 8148 to allow operators to, yeah, transition on their own time. In particular, I think Lido and Rocketpool would be the two that would benefit the most from it, and so…
+
+24
+00:02:56.660 --> 00:03:10.050
+Barnabé Monnot: Yeah, that would help, ensuring, like, maximum coverage, so that many operators could mass consolidate at the time of either. More operators could then consolidate, down the lane as well.
+
+25
+00:03:10.170 --> 00:03:20.510
+Barnabé Monnot: So, yeah, I think the option of doing both will be on the table, but I think that's maybe more realistic than to do with 8148 in either and not in Eda.
+
+26
+00:03:31.960 --> 00:03:34.449
+Justin Traglia: Any other thoughts from, maybe, client teams?
+
+27
+00:03:58.240 --> 00:04:00.200
+Justin Traglia: Has anyone evaluated this?
+
+28
+00:04:00.460 --> 00:04:01.609
+Justin Traglia: Never thought about it.
+
+29
+00:04:07.740 --> 00:04:25.999
+Nico Flaig: Yeah, so I looked into 84148, which is now on HAC, it's quite trivial, because the PQ registrations already touch all the code paths. So, like, the main work, at least in Loadstar, was a lot of just wiring.
+
+30
+00:04:26.030 --> 00:04:33.900
+Nico Flaig: And, like, updating execution payload type and stuff like this. So it's really mine on our side, implementation-wise at least.
+
+31
+00:04:38.140 --> 00:04:38.860
+Justin Traglia: Okay.
+
+32
+00:04:45.330 --> 00:04:48.560
+Justin Traglia: I'm not sure how I feel about doing… Oath.
+
+33
+00:04:49.740 --> 00:04:51.510
+Justin Traglia: Barnabas were about to say something?
+
+34
+00:04:52.980 --> 00:04:54.350
+Justin Traglia: I thought I saw you on mute.
+
+35
+00:04:54.350 --> 00:05:00.989
+Barnabas: Yeah, just wanted to say, I'm not sure if anyone from Ilambda is also here, but they also have a branch,
+
+36
+00:05:01.400 --> 00:05:03.279
+Barnabas: for both EL and CL.
+
+37
+00:05:03.450 --> 00:05:10.570
+Barnabas: And I think they said that it was, like, 600 lines of code of change for the CL and, like, 100 lines of code of change on the EL.
+
+38
+00:05:11.790 --> 00:05:12.770
+Barnabas: Which is quite minor.
+
+39
+00:05:15.120 --> 00:05:17.640
+Justin Traglia: Yeah, it is a pretty minor change.
+
+40
+00:05:22.950 --> 00:05:24.660
+Barnabas: I generally think that we should
+
+41
+00:05:25.290 --> 00:05:31.469
+Barnabas: Do everything in our power to help consolidations as fast as possible.
+
+42
+00:05:32.180 --> 00:05:40.579
+Barnabas: And if it means that we need to do 8148, then we should do that. And if it means that we need to do mass consolidations, then we should also do that.
+
+43
+00:05:44.640 --> 00:05:49.060
+Justin Traglia: Would you propose raising the maximum effective balance in H-star as well?
+
+44
+00:05:49.460 --> 00:05:54.919
+Barnabas: Yeah, and I would also increase the maximum churn, consolidation churn.
+
+45
+00:05:56.230 --> 00:05:58.229
+Barnabas: As high as we possibly can.
+
+46
+00:06:00.280 --> 00:06:05.669
+Dima Gusakov | Lido: Yeah, but the one thing to keep in mind is that we… if we do 8148, we need to…
+
+47
+00:06:06.060 --> 00:06:15.539
+Dima Gusakov | Lido: Like, changes the way how we think about max effective balance, so… because it's… would no longer be connected to a specific Validator type, it would be max sweep threshold.
+
+48
+00:06:16.220 --> 00:06:27.480
+Dima Gusakov | Lido: So by default, type 2 validators, I believe, should remain at 2K, again, so that we would not break the stuff that is already built around it, but we allow people to go above if they wish.
+
+49
+00:06:27.990 --> 00:06:28.460
+Justin Traglia: Yeah.
+
+50
+00:06:28.460 --> 00:06:29.910
+Barnabas: Yeah, yeah, I agree.
+
+51
+00:06:29.910 --> 00:06:33.149
+Justin Traglia: UI plan as well. We shouldn't raise the…
+
+52
+00:06:33.730 --> 00:06:37.369
+Justin Traglia: Yeah, effective balance to 81.92 for all.
+
+53
+00:06:37.880 --> 00:06:39.640
+Justin Traglia: 02 validators.
+
+54
+00:06:40.530 --> 00:06:41.600
+Justin Traglia: Barnabas?
+
+55
+00:06:42.970 --> 00:06:45.980
+Barnabé Monnot: Yeah, maybe one question is, in a world where
+
+56
+00:06:46.090 --> 00:06:58.210
+Barnabé Monnot: ISAR would ship quite close to H-star, maybe, let's say, a month, or maybe even less than that. If we really see a use about PQCL in Q1, is there…
+
+57
+00:06:58.450 --> 00:07:09.640
+Barnabé Monnot: a lot of benefits in packing HSTAR with as much features as possible, versus just keeping H-star light and do all that work in either instead.
+
+58
+00:07:15.160 --> 00:07:18.110
+Justin Traglia: Not as much benefit. Like, if…
+
+59
+00:07:18.750 --> 00:07:23.159
+Justin Traglia: The less time there is between H-star and I-star, the less benefit there is, I suppose.
+
+60
+00:07:23.560 --> 00:07:28.559
+Justin Traglia: But we may still be de-risking I-Star some, but that's only if we can, like.
+
+61
+00:07:29.640 --> 00:07:32.479
+Justin Traglia: For example, remove mass consolidations from ISR.
+
+62
+00:07:34.210 --> 00:07:40.280
+Dima Gusakov | Lido: I honestly think that we should not remove mass consolidation, and I think we should do both.
+
+63
+00:07:40.890 --> 00:07:50.169
+Dima Gusakov | Lido: And the… my only concern about… like, my two concerns about putting it all into the iStar is that I-Star will get heavier, will ship later.
+
+64
+00:07:50.450 --> 00:07:54.859
+Dima Gusakov | Lido: Just because of the fact that there will be a lot of stuff there.
+
+65
+00:07:55.410 --> 00:08:01.830
+Dima Gusakov | Lido: And the other concern is that even though I really want us to be optimistic about the timelines.
+
+66
+00:08:01.980 --> 00:08:09.960
+Dima Gusakov | Lido: I can hardly believe how we can realistically ship I, like, I don't know, even a month after H.
+
+67
+00:08:10.490 --> 00:08:16.970
+Dima Gusakov | Lido: Just because of the way how testing and all of this stuff, this… this chain of stuff that should happen before…
+
+68
+00:08:16.970 --> 00:08:31.540
+Dima Gusakov | Lido: usually happens. So if, for any reason, I goes not a month after H, but, like, 2 months after H, and in H, we already have custom sweep threshold, we are winning ourselves a fair share of time.
+
+69
+00:08:31.720 --> 00:08:41.440
+Dima Gusakov | Lido: during which people can already use it. If we are, for some reason, very certain that I will go right after H,
+
+70
+00:08:41.980 --> 00:08:59.359
+Dima Gusakov | Lido: then there is basically no difference whether we make it an H or I, because, like, two weeks difference is nothing. Though we need to be confident that this 2 weeks or a month is indeed a feasible target, because we haven't done it ever before.
+
+71
+00:08:59.980 --> 00:09:03.770
+Dima Gusakov | Lido: And, I'm… I am a little bit concerned about it.
+
+72
+00:09:09.110 --> 00:09:22.420
+Justin Traglia: Yep, that's a very fair point. I mean, I personally do not believe that we're gonna ship I-Star, like, 2 weeks or 4 weeks after H-star. I feel like it will more than likely be, like, mid-May, for example.
+
+73
+00:09:25.130 --> 00:09:29.879
+Justin Traglia: Yeah, no, Barnabe, that's a good point.
+
+74
+00:09:29.990 --> 00:09:30.700
+Justin Traglia: Yeah.
+
+75
+00:09:33.980 --> 00:09:40.639
+Justin Traglia: I think we should chat more about, well, scheduling and also mass consolidations in general. Like, it sounds like
+
+76
+00:09:40.740 --> 00:09:45.480
+Justin Traglia: The majority of people are in favor of doing mass consolidations. Is that accurate, or…
+
+77
+00:09:46.030 --> 00:09:50.019
+Justin Traglia: who may be against mass consolidations at I-Star.
+
+78
+00:09:58.350 --> 00:10:01.900
+Barnabas: Depends what is the scope of mass consolidation? It's basically,
+
+79
+00:10:02.290 --> 00:10:10.509
+Barnabas: you as an operator, you will have to signal that you want to mass consolidate. It's not that we're going to automatically consolidate, right?
+
+80
+00:10:10.910 --> 00:10:13.179
+Justin Traglia: Yeah, there's no automatic consolidations.
+
+81
+00:10:13.180 --> 00:10:18.409
+Barnabas: Okay, if you don't do automatic consolidations, then I'm fine with doing the mass consolidations.
+
+82
+00:10:20.560 --> 00:10:23.209
+Justin Traglia: That's the way I understand it currently, yeah.
+
+83
+00:10:24.090 --> 00:10:31.299
+Justin Traglia: Because everyone's required to, registered PQ key material for, I-Star.
+
+84
+00:10:32.380 --> 00:10:36.050
+Justin Traglia: Pretty much if you introduce a simple way to do consolidations there.
+
+85
+00:10:36.530 --> 00:10:40.430
+Justin Traglia: It should be easier for people to consolidate, is essentially the idea.
+
+86
+00:10:43.100 --> 00:10:43.959
+Justin Traglia: By the way.
+
+87
+00:10:46.240 --> 00:10:53.770
+Justin Traglia: Nico is saying that mass consolidation just… sorry, mass consolidation makes HESI more complex, just FYI.
+
+88
+00:10:54.630 --> 00:10:55.630
+Justin Traglia: Why is that?
+
+89
+00:10:56.360 --> 00:11:06.889
+Nico Flaig: Yeah, I'm guessing we are talking about the PR that Potus put up, right? Like, so you need to scan all the pending consolidations, for example?
+
+90
+00:11:07.090 --> 00:11:11.140
+Nico Flaig: Which would be quite heavy if we assumed the consolidation useful.
+
+91
+00:11:11.930 --> 00:11:12.699
+Justin Traglia: Yes, you're right.
+
+92
+00:11:12.700 --> 00:11:18.250
+Nico Flaig: We need to look at the spec. It's quite complex, in my opinion, like this.
+
+93
+00:11:19.480 --> 00:11:24.949
+Nico Flaig: I'm not sure we've analyzed, really, if this is even correct spec-wise right now.
+
+94
+00:11:25.950 --> 00:11:32.919
+Nico Flaig: So I think this is more complex than even 8148, spec-wise, change-wise. Maybe Potus disagrees, but…
+
+95
+00:11:33.040 --> 00:11:35.739
+Nico Flaig: I think it's really hard to analyze this change.
+
+96
+00:11:38.210 --> 00:11:42.470
+Nico Flaig: Also, because we don't have any implementation yet, how this is decued?
+
+97
+00:11:42.610 --> 00:11:46.849
+Nico Flaig: Or no stable spec in ISAR. Are we gonna handle this?
+
+98
+00:11:51.910 --> 00:11:55.039
+Dima Gusakov | Lido: Do you even need to scan anything in the first place.
+
+99
+00:11:58.350 --> 00:12:08.729
+Dima Gusakov | Lido: Can we just say that whatever is on the fork is processed, and if it renders some of the consolidations in the queue useless, then we just…
+
+100
+00:12:08.750 --> 00:12:20.109
+Dima Gusakov | Lido: drop them when the time reaches. We will lose some speed here if someone decided to put a consolidation request into the queue, and then later on, for some reason.
+
+101
+00:12:20.280 --> 00:12:34.099
+Dima Gusakov | Lido: also decided to participate in mass consolidations. But essentially, it will not make the situation worse, because the consolidation would inevitably be processed, would eventually be processed.
+
+102
+00:12:34.260 --> 00:12:41.699
+Dima Gusakov | Lido: And yes, in some rare cases, on some rare occasions, we might waste some of the consolidation churn.
+
+103
+00:12:41.700 --> 00:12:55.299
+Dima Gusakov | Lido: But at the end of the day, it wouldn't be the end of the world, because the Validator is consolidated already, so if… like, it's… it's the same thing that we have now, right? You can do consolidation requests, you can put it into the long queue, and then for some reason, you can get yourself
+
+104
+00:12:55.450 --> 00:13:09.839
+Dima Gusakov | Lido: slashed, or just exit, and then the consolidation will be dropped. So, essentially, the effect will be the same if we already consolidated this validator and exited the source at the fork. It means that by the time, we need to
+
+105
+00:13:10.080 --> 00:13:12.340
+Dima Gusakov | Lido: Do something about the queue.
+
+106
+00:13:12.580 --> 00:13:14.960
+Dima Gusakov | Lido: It's… well, we will just drop it.
+
+107
+00:13:16.090 --> 00:13:30.980
+Dima Gusakov | Lido: And if the Validator was… because the consolidation queue is weird, right? It's not, like, before processing gets processed almost immediately, and then you… the queue is… has the form of what exit and withdrawable epoch do you have?
+
+108
+00:13:31.420 --> 00:13:38.880
+Dima Gusakov | Lido: So, we just offset the validators that already have exit or withdrawable epoch, we consolidate them.
+
+109
+00:13:40.130 --> 00:13:43.559
+Dima Gusakov | Lido: Oh, yeah, now I get it, Jesus Christ, I'm shutting up.
+
+110
+00:13:46.380 --> 00:13:49.240
+Justin Traglia: Thank you, Lido or Timo.
+
+111
+00:13:49.520 --> 00:13:54.310
+Justin Traglia: Okay.
+
+112
+00:13:54.480 --> 00:13:55.970
+Justin Traglia: Yeah, a lot to think about.
+
+113
+00:13:57.480 --> 00:13:59.259
+Justin Traglia: Potus, would you like to speak?
+
+114
+00:14:03.730 --> 00:14:06.439
+Potuz: Not really. If you have a question, I can reply.
+
+115
+00:14:10.370 --> 00:14:11.240
+Justin Traglia: Okay.
+
+116
+00:14:12.200 --> 00:14:17.640
+Justin Traglia: Or the way I'm feeling right now is that mass consolidation is a good idea at I-Star.
+
+117
+00:14:18.490 --> 00:14:26.180
+Justin Traglia: And I agree with what you're saying, Potus, that changing max effective balance in Heiko to… will probably be way more complicated than it…
+
+118
+00:14:26.640 --> 00:14:27.710
+Justin Traglia: Seems.
+
+119
+00:14:27.940 --> 00:14:35.820
+Potuz: But if we don't change max effective balance in Hegotta, then I think we also should not do 8148 in Hagota, because…
+
+120
+00:14:36.520 --> 00:14:41.720
+Potuz: The purpose of 8148 is to enable consolidations of smaller fish.
+
+121
+00:14:41.950 --> 00:14:50.370
+Potuz: That's my understanding, that that would enable consolidation of smaller fish, because you can just set a smaller, sweep threshold.
+
+122
+00:14:51.200 --> 00:15:01.720
+Potuz: I think this is very low gain for the timings that we are thinking on shipping between HeGotta and I-Star, so I don't see any reason to complicate Hagota over this.
+
+123
+00:15:04.060 --> 00:15:08.780
+Potuz: For that game. It's the mass consolidation we're gonna get from the I-Star fork.
+
+124
+00:15:12.510 --> 00:15:14.070
+Justin Traglia: Yeah, I think I agree with you.
+
+125
+00:15:15.490 --> 00:15:20.509
+Justin Traglia: If we're gonna do mass consolidations, we probably shouldn't do 8148 or max EV.
+
+126
+00:15:23.270 --> 00:15:27.769
+Dima Gusakov | Lido: Yeah, I mean, we shouldn't… we probably shouldn't do it in age.
+
+127
+00:15:28.030 --> 00:15:45.950
+Dima Gusakov | Lido: But in general, there is a problem. If we only do mass consolidations, and we only allow to go to this higher max CB via this mass consolidation, we create the situation when those who were able to do it on the I-Star, on the I-4,
+
+128
+00:15:46.230 --> 00:15:49.520
+Dima Gusakov | Lido: They are okay, and they reserve the spot.
+
+129
+00:15:49.980 --> 00:16:06.009
+Dima Gusakov | Lido: But no one else can do it afterwards, meaning that whenever you need to deal with redemptions or stuff like that, which is relevant for the pools, you will… and you have to exit some of your big validators that you created on the iFork
+
+130
+00:16:06.060 --> 00:16:16.069
+Dima Gusakov | Lido: you are… you are no… you are no longer able to recreate them. So if we do mass consolidation, we should also do 8148 so that
+
+131
+00:16:16.240 --> 00:16:17.140
+Dima Gusakov | Lido: after
+
+132
+00:16:17.360 --> 00:16:32.599
+Dima Gusakov | Lido: you, for some reason, you used max consolidations, and then you had the need to exit the Validator, and then you need to enter back, you should be able to enter back with roughly the… with the same conditions, so with the same max CB.
+
+133
+00:16:32.880 --> 00:16:44.320
+Dima Gusakov | Lido: And I agree with Potus that if we are against raising Maxibi and Higota, speeding up 8148 makes no sense, because it will not be beneficial for PQ.
+
+134
+00:16:49.150 --> 00:16:50.550
+Justin Traglia: Lotus, would you like to speak?
+
+135
+00:16:50.800 --> 00:16:52.349
+Justin Traglia: You said you couldn't raise your hand.
+
+136
+00:16:52.510 --> 00:17:01.330
+Potuz: Yeah, for some reason, I can't raise my hand. So, if we… definitely, if we go with mass consolidation that has this sweep threshold,
+
+137
+00:17:01.630 --> 00:17:06.539
+Potuz: We should fix… A148 in the right way.
+
+138
+00:17:06.700 --> 00:17:18.920
+Potuz: in I-Star. The deposit contract should take these parameters, both the pre-registration of the withdrawal app, the withdrawal credential, and the custom sweep threshold.
+
+139
+00:17:19.349 --> 00:17:26.519
+Potuz: And we just fix all of the deposit flow problems that pools have at the I-Star, which is the right fork to do this.
+
+140
+00:17:29.400 --> 00:17:35.210
+Dima Gusakov | Lido: Yeah, but we should also have the ability to change the switch threshold later on, because if we only allow.
+
+141
+00:17:35.370 --> 00:17:52.719
+Potuz: I agree with that, but that one… that one is really not critical. I think that one is not on the critical path to PQ, that one can be deferred, as long as you can onboard up new validators at any custom threshold that you want, and you can pre-register
+
+142
+00:17:52.760 --> 00:18:01.619
+Potuz: PQ, register your Validator at any custom threshold that you want, that should give us enough leeway to, like, ship this change in the JFORK.
+
+143
+00:18:02.180 --> 00:18:06.360
+Potuz: Because that would require a new message from the EL to the CL, and so forth.
+
+144
+00:18:07.850 --> 00:18:12.530
+Dima Gusakov | Lido: I cannot understand why you are so scared about this message, but let's leave it as.
+
+145
+00:18:12.530 --> 00:18:24.079
+Potuz: Oh, no, I'm not scared, it's just, it's not critical, therefore, my mentality at this moment is, I want to ship the minimum possible set of changes that enable PQ, and after that, I'll worry about anything else.
+
+146
+00:18:24.730 --> 00:18:28.590
+Dima Gusakov | Lido: Right. Without the ability to change the threshold.
+
+147
+00:18:29.300 --> 00:18:42.140
+Dima Gusakov | Lido: What you will get is you will allow big pools, those who have enough money, or those whose security model allows to have this threshold from the get-go, so in Lido case, it will be Lido curated validators.
+
+148
+00:18:42.140 --> 00:18:50.000
+Dima Gusakov | Lido: But all of the community stakers, all of the home stakers, they will be, set aside in this situation.
+
+149
+00:18:50.000 --> 00:18:56.839
+Dima Gusakov | Lido: And given that we don't know how much time would it take us to move from I to J,
+
+150
+00:18:56.970 --> 00:19:11.509
+Dima Gusakov | Lido: It means that over this period, we will no longer be able to onboard new homestakers. First, we will not be able to migrate the old homestakers, or at least in some reliable way, because on our side, it will be, like, an absolute mess.
+
+151
+00:19:11.510 --> 00:19:21.190
+Dima Gusakov | Lido: So if we are okay with saying that we are shipping minimal version of PQ that would indeed favor big players.
+
+152
+00:19:21.790 --> 00:19:41.560
+Dima Gusakov | Lido: it's okay, but if we want also to take care of small players, and I think having this execution layer contract and a counterpart is not that big of a lift. I mean, we've discussed it multiple times, and if we can do something for small stakers as well, I think that will be beneficial, because I don't see that
+
+153
+00:19:41.590 --> 00:19:54.339
+Dima Gusakov | Lido: we are in the situation where we want to transition to PQ at any cost, I thought that we are also trying to think about small operators, and the way to go for small operators is to allow them to ramp up.
+
+154
+00:19:54.670 --> 00:19:59.530
+Dima Gusakov | Lido: And to… not just to set some random threshold at creation.
+
+155
+00:20:00.290 --> 00:20:04.929
+Dima Gusakov | Lido: Well, this is… this is… that is it.
+
+156
+00:20:11.480 --> 00:20:14.449
+Justin Traglia: Barnabas is asking if we can hear from other client teams.
+
+157
+00:20:33.570 --> 00:20:35.529
+Justin Traglia: Is there someone from Lighthouse here, maybe?
+
+158
+00:20:52.970 --> 00:20:54.450
+Justin Traglia: Okay, nevermind.
+
+159
+00:20:57.580 --> 00:20:59.350
+Justin Traglia: Francesco, would you like to speak?
+
+160
+00:21:00.240 --> 00:21:02.219
+Justin Traglia: Let's see what you're writing in the chat.
+
+161
+00:21:08.050 --> 00:21:08.760
+Francesco D'Amato: Ose.
+
+162
+00:21:10.620 --> 00:21:16.370
+Francesco D'Amato: Yeah, sorry, I'm in a room with other people, maybe let me, leave, go to a call booth for a second.
+
+163
+00:21:17.710 --> 00:21:19.010
+Justin Traglia: Okay, no worries.
+
+164
+00:21:30.000 --> 00:21:32.820
+Justin Traglia: My, oh, yep.
+
+165
+00:21:35.240 --> 00:21:37.539
+Francesco D'Amato: Yeah, I was just gonna say, I don't know, I generally…
+
+166
+00:21:37.820 --> 00:21:41.780
+Francesco D'Amato: feel decently strongly, even if we think that 81.48
+
+167
+00:21:41.900 --> 00:21:46.600
+Francesco D'Amato: is simple, that we should not put it in Edita, just because I feel like
+
+168
+00:21:46.720 --> 00:21:52.519
+Francesco D'Amato: whatever problems we have on the CL are just not as important as the EL migration, so I feel like we should not even, like.
+
+169
+00:21:53.570 --> 00:21:59.040
+Francesco D'Amato: You know, have any risk of adding, kind of load on this fork, which is kind of the…
+
+170
+00:21:59.370 --> 00:22:07.359
+Francesco D'Amato: you know, the fork that will get the EL to BPQ, so I would really prefer not to anything negative, but yeah, I think in I-Star…
+
+171
+00:22:08.050 --> 00:22:13.520
+Francesco D'Amato: Seems to me that there's, like, a decent case, even if you can say that this is maybe not,
+
+172
+00:22:13.800 --> 00:22:29.189
+Francesco D'Amato: fully on the critical path to getting the CL to PQAI, like, you could do this without giving stakers this, you know, this custom threshold feature. It does seem small enough to warrant doing it in I-Star.
+
+173
+00:22:29.330 --> 00:22:32.530
+Francesco D'Amato: So yeah, I don't know, I would be in favor, probably, of doing that.
+
+174
+00:22:38.330 --> 00:22:39.359
+Justin Traglia: Yeah, thank you.
+
+175
+00:22:44.840 --> 00:22:50.160
+Justin Traglia: Barnabas is asking if we do 8148 and H-star, could we do I-star as a CL-only fork?
+
+176
+00:22:58.460 --> 00:22:59.460
+Justin Traglia: I mean, are the…
+
+177
+00:22:59.460 --> 00:23:06.320
+Potuz: Requests are new. We need new requests for almost everything, so no, it can never be a CL-only fork.
+
+178
+00:23:06.690 --> 00:23:10.100
+Dima Gusakov | Lido: Right, if we, if we keep the old…
+
+179
+00:23:10.100 --> 00:23:14.750
+Potuz: The deposit… the deposit contract needs to change, it needs to send stuff.
+
+180
+00:23:15.620 --> 00:23:19.370
+Dima Gusakov | Lido: But there is a proposal where deposit contract is unchanged.
+
+181
+00:23:19.370 --> 00:23:23.330
+Potuz: The exits also change. The consolidation.
+
+182
+00:23:23.330 --> 00:23:24.120
+Dima Gusakov | Lido: requests.
+
+183
+00:23:24.120 --> 00:23:25.409
+Potuz: also changed.
+
+184
+00:23:26.220 --> 00:23:26.800
+Potuz: Consultant.
+
+185
+00:23:26.800 --> 00:23:28.340
+Dima Gusakov | Lido: Foundation is how…
+
+186
+00:23:28.340 --> 00:23:32.070
+Potuz: Unless we hack… unless we hack all the contracts, but…
+
+187
+00:23:32.200 --> 00:23:38.329
+Potuz: like, all of their communications between the CL and the EL need to account for XMSS signatures instead of
+
+188
+00:23:38.550 --> 00:23:39.980
+Potuz: And exits, because…
+
+189
+00:23:39.980 --> 00:23:42.340
+Dima Gusakov | Lido: Not the signatures, but the public keys.
+
+190
+00:23:42.340 --> 00:23:50.419
+Potuz: in exits, we're going to add an execution request, voluntary exit cap. That's why that's also going to change. I think we're never contemplating…
+
+191
+00:23:51.400 --> 00:23:52.429
+Potuz: a lonely fork.
+
+192
+00:23:54.230 --> 00:23:55.810
+Justin Traglia: I think that is the only thing.
+
+193
+00:23:56.020 --> 00:23:58.280
+Justin Traglia: Like, Dima's saying, photos.
+
+194
+00:23:59.240 --> 00:24:08.829
+Potuz: Well, not if you decide… I mean, if you decide to hack the contract, then it's fine, but I thought it was general consensus that we're going to deploy a new deposit contract.
+
+195
+00:24:15.300 --> 00:24:19.429
+Kevaundray Wedderburn: I don't think we… Have a choice, right?
+
+196
+00:24:20.930 --> 00:24:25.810
+Kevaundray Wedderburn: Because the signature needs to come with the… with the deposit contract.
+
+197
+00:24:26.400 --> 00:24:36.149
+Potuz: Well, that's also… I mean, I support this, and then I support that we do the proof of concession, but you could argue that you don't need to change anything, because
+
+198
+00:24:36.300 --> 00:24:47.079
+Potuz: you could not use… do proof of possession and hack the contract to fit the signature. But anyways, I think this is just theoretical. We are going to have a new deposit contract, I think.
+
+199
+00:24:47.440 --> 00:24:51.809
+Potuz: And then we should have new contracts for all operations that take XMSS.
+
+200
+00:24:53.880 --> 00:25:02.109
+Kevaundray Wedderburn: Right. Yeah, I mean, it's not possible to hack it unless we mean literally modify the existing deposit contract, which I think is more dangerous than…
+
+201
+00:25:02.340 --> 00:25:03.979
+Kevaundray Wedderburn: Just deploying a new one.
+
+202
+00:25:05.600 --> 00:25:06.290
+Justin Traglia: Yeah.
+
+203
+00:25:08.420 --> 00:25:12.449
+Justin Traglia: I don't think we should plan for having a CL-only fork in front of us.
+
+204
+00:25:22.470 --> 00:25:23.320
+Justin Traglia: Okay.
+
+205
+00:25:30.550 --> 00:25:38.159
+Justin Traglia: Francesco's asking, then it seems even more okay to add 8148, to I-Star, correct? That's what you're implying?
+
+206
+00:25:38.610 --> 00:25:48.480
+Francesco D'Amato: Yeah, I just mean, like, yeah, to I-Star, like, given that it has no chance of being a CL-only fork. I mean, of course, like, yeah, it's still, like, one more execution request, but…
+
+207
+00:25:48.680 --> 00:25:54.420
+Francesco D'Amato: I don't know, it seems to me like kind of marginal complexity. We might as well just do the…
+
+208
+00:25:54.830 --> 00:25:56.100
+Francesco D'Amato: Cleaner thing.
+
+209
+00:25:59.390 --> 00:26:00.989
+Justin Traglia: Yeah, I think I agree.
+
+210
+00:26:04.900 --> 00:26:17.230
+Justin Traglia: I'm… yeah, I'm leaning towards just keeping H-star as simple as possible, doing mass consolidations in I-Star, adding 8148 to I-Star, increasing the maximum effective balance in I-Star.
+
+211
+00:26:22.960 --> 00:26:25.199
+Justin Traglia: Is there anyone that's strongly against this?
+
+212
+00:26:40.890 --> 00:26:41.690
+Justin Traglia: Greg?
+
+213
+00:26:42.690 --> 00:26:52.619
+Greg K: Yeah, I actually agree with that. I think this is the way to go. The only thing that I wanted now to raise is that even if, like, it now looks like that from the CL side.
+
+214
+00:26:52.620 --> 00:27:05.310
+Greg K: Jakota is gonna be quite minimal. Actually, it's almost done, actually, spec-wise. And then I start is much bigger. But then, yeah, the timing of the hard forks is not…
+
+215
+00:27:05.310 --> 00:27:10.329
+Greg K: you know, so clear yet, so it would be good then
+
+216
+00:27:10.340 --> 00:27:13.150
+Greg K: even if things are pushed to I-star, to have
+
+217
+00:27:13.180 --> 00:27:23.390
+Greg K: I-Star spec frozen as soon as possible, because, yeah, of this timing thing. Like, perhaps I-Star and Hikota would be very close apart.
+
+218
+00:27:23.490 --> 00:27:39.949
+Greg K: So, we will need time to, you know, prepare for it. So, I agree with this kind of view of doing Hikota as minimal as possible, but then, you know, let's try also to freeze the iStar spec a lot earlier than, you know, the final date.
+
+219
+00:27:42.460 --> 00:27:44.750
+Justin Traglia: Yeah, we'll try to get it ready as soon as possible.
+
+220
+00:27:46.110 --> 00:27:53.289
+Justin Traglia: Potus… I'm proposing we raise a max effective balance in I-star, not Higota.
+
+221
+00:28:06.920 --> 00:28:14.890
+Justin Traglia: Dima, have you guys had a chance to evaluate Protus' PR, which defines the… Like, the request structure.
+
+222
+00:28:15.100 --> 00:28:19.159
+Justin Traglia: for PQ registrations, which includes the ability to do consolidations.
+
+223
+00:28:21.640 --> 00:28:29.300
+Dima Gusakov | Lido: I did only a quick look, but in general, if… Ew.
+
+224
+00:28:29.600 --> 00:28:31.089
+Dima Gusakov | Lido: Give me a second.
+
+225
+00:28:31.830 --> 00:28:32.920
+Justin Traglia: Yep, no worries.
+
+226
+00:28:33.540 --> 00:28:41.550
+Dima Gusakov | Lido: Do I get it right that we provide the source, Or, no, the original key…
+
+227
+00:28:41.750 --> 00:28:55.350
+Dima Gusakov | Lido: the Validator that we are talking about, then we either provide PQ material and proof of possession, or we provide a target to consolidate to, and we can also provide a new custom suite.
+
+228
+00:28:59.190 --> 00:29:00.759
+Dima Gusakov | Lido: Is that correct, Potus?
+
+229
+00:29:02.740 --> 00:29:10.039
+Potuz: But I think the biggest concern is not on the form, it's the biggest concern is what Nico is pointing, which is…
+
+230
+00:29:11.070 --> 00:29:18.569
+Potuz: I wanted to have some invariance to de-risk this PR. I wanted to have some clear invariance that hold.
+
+231
+00:29:18.880 --> 00:29:38.109
+Potuz: on the request, so that you don't need to think too much about all of the intricacies of validators sending opposing consolidations on the usual path and the PQ registration path, and on top of these exits. Already consolidations were complicated because of how they interact with exits, slashings, and withdrawals.
+
+232
+00:29:38.290 --> 00:29:45.139
+Potuz: So, we're adding an extra third one, which is PQ registrations that would interact with both consolidations and exits.
+
+233
+00:29:45.270 --> 00:30:00.630
+Potuz: So, therefore, I wanted to have some invariance of the form. You cannot request a consolidation that sends… so, like, causes paths. Like, say, A consolidates to B, and B consolidates to C. This already includes loops.
+
+234
+00:30:00.840 --> 00:30:14.549
+Potuz: So I wanted to prevent these things, and in order to prevent this thing, whenever you get a consolidation on either path, if you get a usual consolidation, you need to check that the target of your consolidation is not a source of another consolidation already in place.
+
+235
+00:30:14.680 --> 00:30:27.860
+Potuz: And if you get a consolidation, a PQ registration, you need to check that the target is not a source of a consolidation already in place, so that you don't have these paths at the time of iStar, and you can assume that you don't have these paths.
+
+236
+00:30:28.090 --> 00:30:40.649
+Potuz: So now, to check this, it means that you need to know… well, you need to make this check, and how do you make this check effective in a list that has 200,000 validators, let's say? Well, it requires having a map.
+
+237
+00:30:44.320 --> 00:30:47.160
+Dima Gusakov | Lido: And what this map exactly would be?
+
+238
+00:30:48.450 --> 00:30:53.219
+Potuz: Well, just for every key, for example, you have a consolidation or not.
+
+239
+00:30:55.530 --> 00:30:59.969
+Potuz: Is it a target of a consolidation? Is it a source of a consolidation? This key?
+
+240
+00:31:00.590 --> 00:31:01.870
+Potuz: It's just a simple map.
+
+241
+00:31:07.910 --> 00:31:12.500
+Justin Traglia: Historically, Caches and clients have been a big source of bugs.
+
+242
+00:31:12.650 --> 00:31:15.199
+Justin Traglia: But I assume that we can implement this securely.
+
+243
+00:31:15.440 --> 00:31:20.880
+Potuz: Yeah, the way I'm thinking of implementing this in Prism is actually change the storage of the state itself.
+
+244
+00:31:30.740 --> 00:31:35.600
+Justin Traglia: Yeah, I guess the point I was trying to get from… or the information I was trying to get from Dima was that,
+
+245
+00:31:36.230 --> 00:31:39.830
+Justin Traglia: Do you foresee any issues with this request structure?
+
+246
+00:31:40.050 --> 00:31:43.699
+Justin Traglia: Or, like… Would it be difficult for,
+
+247
+00:31:44.850 --> 00:31:49.239
+Justin Traglia: Some, like, staking entities to work with that are dangerous in some way, or…
+
+248
+00:31:49.480 --> 00:31:52.000
+Justin Traglia: Just… I'm looking for things I don't know.
+
+249
+00:31:56.070 --> 00:31:58.180
+Justin Traglia: Yeah, we can provide the link to the PR.
+
+250
+00:31:58.180 --> 00:32:03.300
+Dima Gusakov | Lido: Yeah, so… from… Like, the only…
+
+251
+00:32:03.520 --> 00:32:08.830
+Dima Gusakov | Lido: real risk that I see with this, consolidations is that
+
+252
+00:32:09.260 --> 00:32:16.819
+Dima Gusakov | Lido: there should be a check that both source and target have the same withdrawal credentials. If this check is in place.
+
+253
+00:32:17.330 --> 00:32:20.870
+Dima Gusakov | Lido: then… it should be fine. If there…
+
+254
+00:32:20.870 --> 00:32:23.089
+Potuz: Wait, wait, we don't have this check now.
+
+255
+00:32:23.410 --> 00:32:24.210
+Potuz: On Consensus.
+
+256
+00:32:24.210 --> 00:32:24.910
+Dima Gusakov | Lido: no.
+
+257
+00:32:26.240 --> 00:32:32.510
+Potuz: I am not adding this check on this path. Why… why would we change the semantics of consolidations?
+
+258
+00:32:38.230 --> 00:32:39.530
+Dima Gusakov | Lido: Let me think about it.
+
+259
+00:32:41.940 --> 00:32:49.259
+Justin Traglia: Otis, I have a separate question. Do you have to… if you're consolidating, do you have to sign over the PQ data?
+
+260
+00:32:50.930 --> 00:32:56.579
+Potuz: Well, I thought that you decided that it was useless, so we didn't,
+
+261
+00:32:56.940 --> 00:32:59.000
+Potuz: We didn't do… we didn't do this?
+
+262
+00:32:59.670 --> 00:33:10.809
+Potuz: That's also something that we do not check today. So, we do not check today that you own the target Validator. So, we are allowing today to send consolidations to validators that you do not own.
+
+263
+00:33:10.930 --> 00:33:16.310
+Potuz: So I think it's actually safe to do… continue doing the same thing and not check the signature data.
+
+264
+00:33:17.310 --> 00:33:20.129
+Potuz: It also solves the problem of belief.
+
+265
+00:33:20.840 --> 00:33:26.370
+Justin Traglia: Yes, it does. Yeah, I don't want to have to sign, like, with different leaves.
+
+266
+00:33:26.660 --> 00:33:28.299
+Justin Traglia: Just to do consolidations.
+
+267
+00:33:31.060 --> 00:33:35.649
+Justin Traglia: Francesco says, I don't really see why that's a problem. You can do that with top-ups anyway.
+
+268
+00:33:38.870 --> 00:33:39.610
+Justin Traglia: Yeah.
+
+269
+00:33:43.980 --> 00:33:44.770
+Justin Traglia: Okay.
+
+270
+00:33:45.970 --> 00:33:46.570
+Justin Traglia: Can I ask?
+
+271
+00:33:46.570 --> 00:33:48.739
+Dima Gusakov | Lido: Can I ask a stupid question, then?
+
+272
+00:33:49.590 --> 00:33:50.949
+Justin Traglia: Of course, go for it.
+
+273
+00:33:51.450 --> 00:33:58.129
+Dima Gusakov | Lido: Yeah, so the stupid question is, if this mass consolidations on the fork are… so much problematic.
+
+274
+00:34:00.440 --> 00:34:01.999
+Dima Gusakov | Lido: Do we really need them?
+
+275
+00:34:05.460 --> 00:34:06.970
+Potuz: They aren't problematic.
+
+276
+00:34:07.530 --> 00:34:14.260
+Potuz: have you heard of one actual problem? Like, Nico pointed to something which is technical and is correct. We need to check
+
+277
+00:34:14.770 --> 00:34:20.329
+Potuz: When we consume the registrations, we need to check… we do an additional check to the…
+
+278
+00:34:20.650 --> 00:34:25.439
+Potuz: to see if the usual consolidation path interacts with it or not. That's it.
+
+279
+00:34:26.710 --> 00:34:35.590
+Potuz: The people that have been more vocal against them haven't really produced a problem. It's just the fact that we're changing… we're overloading the contract to do two things.
+
+280
+00:34:39.100 --> 00:34:43.080
+Justin Traglia: While I don't really think it's an issue, have you considered or fixed the…
+
+281
+00:34:43.219 --> 00:34:48.740
+Justin Traglia: Sorry, it's like the ability to do a mass exit at the fork bypassing the exit churn.
+
+282
+00:34:49.389 --> 00:34:51.360
+Justin Traglia: Like, I know we don't really care, I think.
+
+283
+00:34:53.290 --> 00:34:54.030
+Justin Traglia: Do you know what I'm saying?
+
+284
+00:34:54.030 --> 00:34:55.550
+Potuz: I thought we fixed this.
+
+285
+00:34:56.139 --> 00:34:57.289
+Justin Traglia: Oh, did we? I don't know.
+
+286
+00:34:57.589 --> 00:34:59.519
+Justin Traglia: Sorry, I may be behind.
+
+287
+00:34:59.520 --> 00:35:05.999
+Potuz: We are giving, like, a one ETH. Probably that number needs to be changed. We're giving one ETH slack.
+
+288
+00:35:06.340 --> 00:35:09.790
+Potuz: Namely, you can exit up to 1 ETH for free.
+
+289
+00:35:10.410 --> 00:35:12.229
+Potuz: At the fork.
+
+290
+00:35:12.520 --> 00:35:13.840
+Justin Traglia: But no more than that.
+
+291
+00:35:14.630 --> 00:35:21.649
+Potuz: No, no, so on all of your consolidations. So if you consolidate a bunch of validators, and then you are…
+
+292
+00:35:22.010 --> 00:35:29.770
+Potuz: over the maximum AB, but less than 1 ETH more, then you will exit… you will withdraw that 1 ETH for free.
+
+293
+00:35:30.040 --> 00:35:35.729
+Potuz: But I don't… I don't think you can exit without… Hitting the churn otherwise.
+
+294
+00:35:36.010 --> 00:35:37.750
+Potuz: Unless you found another bug.
+
+295
+00:35:38.330 --> 00:35:40.940
+Justin Traglia: I was unfamiliar with that, no. I did not find a newborn.
+
+296
+00:35:44.320 --> 00:35:56.860
+Justin Traglia: Okay, I think we should try to make a decision on 8148 today, if possible. Ben, Edgington? Ben, do you have anything that you'd like to say about this? Or, like, can we make a decision on this today? Do we have.
+
+297
+00:35:57.670 --> 00:36:10.039
+Ben Edgington: Yeah, just let me clarify that I've understood correctly. So, we're allowing for mass consolidation in Izar, so the contract we deploy ahead of HESA will allow for that, right?
+
+298
+00:36:10.250 --> 00:36:16.410
+Ben Edgington: So in Izar, we will have some kind of 8148-like mechanism that's…
+
+299
+00:36:16.610 --> 00:36:19.660
+Ben Edgington: If we choose to do that mass consolidation, then.
+
+300
+00:36:19.890 --> 00:36:26.589
+Ben Edgington: But we're saying bump anything to do with, Validator suite threshold.
+
+301
+00:36:26.710 --> 00:36:32.620
+Ben Edgington: out of Heze for now. Is that… is that out of Heze with a view to potentially putting it into Izar? Is that right?
+
+302
+00:36:32.930 --> 00:36:34.669
+Justin Traglia: Yes, that's… that sounds right to me.
+
+303
+00:36:34.670 --> 00:36:36.899
+Ben Edgington: Okay. Yeah. I mean, I…
+
+304
+00:36:37.110 --> 00:36:53.439
+Ben Edgington: I'd like to take advantage of our, sort of, new, cadence, decision-making cadence on ACD, so that we can just formalize this on Thursday when we've got all the client teams there. We're missing Lighthouse, it seems like, today, and this is quite low participation, so…
+
+305
+00:36:53.530 --> 00:37:05.809
+Ben Edgington: if we can put off a DFI decision until Thursday, I'll stick it on the agenda at first thing, and then we can just do that, and you can either stick around in the ACDE or not as you… as you see fit.
+
+306
+00:37:05.980 --> 00:37:13.649
+Ben Edgington: But, you know, effectively, it sounds fine as a plan to me, but, yeah, just in terms of formalizing. Sound okay? Yep.
+
+307
+00:37:14.900 --> 00:37:18.890
+Justin Traglia: Yeah, that sounds okay to me. We can pencil in this change.
+
+308
+00:37:20.490 --> 00:37:21.390
+Ben Edgington: Indeed.
+
+309
+00:37:27.070 --> 00:37:35.680
+Justin Traglia: Okay. Is there anything else on 8148, or mass consolidations, or, anything like that.
+
+310
+00:37:36.620 --> 00:37:39.510
+Justin Traglia: That you guys would like to talk about before moving on to the next topic?
+
+311
+00:37:51.060 --> 00:37:52.610
+Justin Traglia: Okay,
+
+312
+00:37:52.740 --> 00:37:59.740
+Justin Traglia: Before I forget about it, Felix, are you here to talk about your PR to Consensus facts? You wanted to talk about something there?
+
+313
+00:38:09.780 --> 00:38:16.429
+Felix (Geth): Yes, I'm here, sorry, I had to, figure out the app. So,
+
+314
+00:38:16.790 --> 00:38:23.530
+Felix (Geth): I just quickly wanted to mention that, after creating the Unified Networking specs repository last week.
+
+315
+00:38:23.780 --> 00:38:29.740
+Felix (Geth): I have now submitted a PR to Consensus specs to remove the content that was moved.
+
+316
+00:38:30.030 --> 00:38:33.600
+Felix (Geth): from the P2Pinterface.md documents.
+
+317
+00:38:34.250 --> 00:38:39.260
+Felix (Geth): I really just mostly want to announce it, like, I'm pretty sure we will find…
+
+318
+00:38:40.420 --> 00:38:46.499
+Felix (Geth): Sometime async to see if anything is broken by that, but…
+
+319
+00:38:47.920 --> 00:38:53.820
+Felix (Geth): this was anyway gonna come, so I just want to be… for me, it's kind of required that we…
+
+320
+00:38:54.100 --> 00:39:00.190
+Felix (Geth): do this quite fast, otherwise people will keep editing these files, and then I have to figure out how to
+
+321
+00:39:00.510 --> 00:39:05.090
+Felix (Geth): You know, port those changes over to the new specs, which is not a great situation.
+
+322
+00:39:05.640 --> 00:39:08.059
+Felix (Geth): So, first of all, my question would be, like.
+
+323
+00:39:09.500 --> 00:39:15.840
+Felix (Geth): anyone strongly against this, it would be kind of too late, but… you know.
+
+324
+00:39:19.000 --> 00:39:23.420
+Justin Traglia: Are the networking specs mostly finalized? Are they, like, production quality?
+
+325
+00:39:25.350 --> 00:39:26.509
+Felix (Geth): I mean, they should be.
+
+326
+00:39:27.130 --> 00:39:27.730
+Justin Traglia: Okay.
+
+327
+00:39:27.730 --> 00:39:31.790
+Felix (Geth): I mean, they've been reviewed in the sense that, like, it is the same content that we had before.
+
+328
+00:39:32.820 --> 00:39:36.230
+Felix (Geth): There's no… there was no change in the content.
+
+329
+00:39:36.980 --> 00:39:41.769
+Felix (Geth): Compared to Consensus specs. We haven't made any actual changes.
+
+330
+00:39:45.460 --> 00:39:52.780
+Felix (Geth): Mainly the difference is that in the network specs, we have the… In… in… in consensus specs.
+
+331
+00:39:53.080 --> 00:40:07.629
+Felix (Geth): the format is that we have phase zero, and then we have layered specs on top of phase zero, and then in network specs, it's kind of the other way. We have these, like, reified specs. So there was a process, which is done by LLM, where
+
+332
+00:40:07.770 --> 00:40:16.290
+Felix (Geth): The contents of Phase 0 up to… Gloss were…
+
+333
+00:40:16.420 --> 00:40:23.109
+Felix (Geth): sort of reified into spec versions. And these are, like, complete spec versions.
+
+334
+00:40:23.890 --> 00:40:34.530
+Felix (Geth): I have reviewed the output of this, and I am confident in it, but it is something to keep in mind, is that the format of the specs also changes a little bit.
+
+335
+00:40:35.540 --> 00:40:37.849
+Felix (Geth): Like, it's not just copying the files.
+
+336
+00:40:39.060 --> 00:40:42.740
+Justin Traglia: Are the file names still just called, like, Beacon 0, Beacon 1, Beacon 2?
+
+337
+00:40:43.290 --> 00:40:45.550
+Felix (Geth): It has changed a little bit now.
+
+338
+00:40:45.750 --> 00:40:59.050
+Felix (Geth): So, in network specs, we have the current version, which is called Beacon.nd. This is always going to be the latest stable network spec, so in our case, it's the one for Gloas. And, we have an archive
+
+339
+00:40:59.660 --> 00:41:19.520
+Felix (Geth): Which contains the past spec versions. And, these… it has a… it's in a separate directory, below the one where the Beacon.md sits, and there you have Beacon.1.md and Beacon.2.md and so forth. So this is the… the format that we settled on in the end.
+
+340
+00:41:22.600 --> 00:41:26.570
+Justin Traglia: Okay. Are the upgrade names mentioned anywhere? Like…
+
+341
+00:41:27.190 --> 00:41:33.440
+Felix (Geth): Yeah, so there is a metadata in each spec that kind of links it back to the fork, if you want to know about this.
+
+342
+00:41:33.530 --> 00:41:50.289
+Felix (Geth): And, there is also cross-linking, so the idea, like, for now, I'm kind of cross-linking the… it back to the consensus specs, for example, for the validation functions, and this will keep being done, but also from Consensus specs, we should probably mention, like, where the…
+
+343
+00:41:50.530 --> 00:41:56.579
+Felix (Geth): the rest of the spec is, kind of, so in my PR, it was added that there are some links back.
+
+344
+00:42:02.320 --> 00:42:13.810
+Felix (Geth): And, I have some further comments about this. So, mostly this change will not…
+
+345
+00:42:14.270 --> 00:42:31.110
+Felix (Geth): cause too much additional work, but there are some cases. So, specifically, one thing I didn't do yet is that there are some files inside of the features directory of Consensus specs where people have made changes that they are proposing in an EIP. So, in this case.
+
+346
+00:42:31.170 --> 00:42:42.229
+Felix (Geth): if a wire protocol change is proposed in an EIP, and also a change to the Consensus specs is proposed in the same time, we have to do kind of parallel PR, because…
+
+347
+00:42:42.410 --> 00:42:44.749
+Felix (Geth): And there is a way to have
+
+348
+00:42:44.860 --> 00:42:48.719
+Felix (Geth): In progress, specifications, also in the…
+
+349
+00:42:49.150 --> 00:43:01.739
+Felix (Geth): network specs repository, it's a little bit different, but basically we have a way to also publish draft versions of the specs, which are related to an EIP, so the process is kind of the same, but
+
+350
+00:43:02.200 --> 00:43:15.200
+Felix (Geth): I just wanted to mention that this… this will be something new. If someone wants to propose a change that goes across the wire protocol and also changes, for example, gossip validation, then they have to make a PR in both repos.
+
+351
+00:43:15.390 --> 00:43:18.080
+Felix (Geth): At the same time, instead of one.
+
+352
+00:43:18.310 --> 00:43:22.040
+Felix (Geth): So this… but this is just a consequence of splitting the spec.
+
+353
+00:43:24.880 --> 00:43:26.620
+Justin Traglia: Yeah, I also think that's fine.
+
+354
+00:43:27.070 --> 00:43:34.350
+Justin Traglia: Barnabas has a good question in the chat. He's asking, like, where do future Beacon.md files live? Like, the work-in-progress ones?
+
+355
+00:43:34.950 --> 00:43:54.749
+Felix (Geth): Yeah, so the idea with this is, at the moment, there are none, but, if there were some, then they would… there would be, like, a draft folder. It's documented in the README of network specs, so we would… it's a similar situation as with the archive, so there is, like, another folder, drafts, where these documents would then be placed.
+
+356
+00:43:55.310 --> 00:44:10.679
+Felix (Geth): And the idea with this is mostly that initially I had it all in one directory, but then it was kind of confusing, because if you just want to see the current… like, if you just want to navigate the files, especially in the GitHub File Explorer, if you have, like.
+
+357
+00:44:10.680 --> 00:44:23.090
+Felix (Geth): 20-something files all named Beaconomething.md, it's very hard to know which one is the current one, so now I have these subdirectories to make it more like… you will just be able to find the Beacon.md very fast.
+
+358
+00:44:23.280 --> 00:44:28.499
+Felix (Geth): and then also navigate to the drafts and so on, like, I think it makes more sense with the subdirectory.
+
+359
+00:44:30.170 --> 00:44:40.599
+Felix (Geth): Yeah, so regarding this thing, Barnabas, I don't want to rename it like this, because the idea is that we want to have the base name of the file be kind of the same.
+
+360
+00:44:40.600 --> 00:44:52.069
+Felix (Geth): So we can also have other specifications. You can see it, for example, in Execution Directory, it uses the same layout. There we have ETH and Snap, and now also WebTX, and if we,
+
+361
+00:44:52.110 --> 00:45:00.910
+Felix (Geth): propose… Multiple protocols in one directory, then we cannot just, you know, name it after the fork.
+
+362
+00:45:00.910 --> 00:45:19.469
+Felix (Geth): If you guys absolutely want it, I'm also fine with, like, adding the fork into the file name, but in general, my comment about this is that for the P2P protocol, the old forks are generally not very interesting, because this network protocol is not in active use anymore. Like, nobody will talk to you
+
+363
+00:45:19.470 --> 00:45:25.280
+Felix (Geth): Using these… this old wire protocol version, because It is in the past.
+
+364
+00:45:31.280 --> 00:45:38.040
+Justin Traglia: Okay, Felix, I mean, to answer your core question, yes, I think it's fine to create a PR for Consensus specs now.
+
+365
+00:45:38.150 --> 00:45:39.299
+Justin Traglia: To remove this.
+
+366
+00:45:39.860 --> 00:45:55.779
+Felix (Geth): Okay, yeah, I have already created this PR. In fact, I'm still working on it. I really just wanted to make sure people are aware of this, especially in this call, since this is kind of the spec and testing outlet, so I feel it's important for us to agree on these steps.
+
+367
+00:45:57.810 --> 00:45:58.450
+Justin Traglia: Okay.
+
+368
+00:45:58.570 --> 00:45:59.680
+Justin Traglia: Yep, thank you.
+
+369
+00:46:06.480 --> 00:46:13.730
+Justin Traglia: Okay, let's jump back to other PQ things. Is there anything else regarding 8483 that we'd like to talk about now?
+
+370
+00:46:13.880 --> 00:46:17.000
+Justin Traglia: I see there's some… chatter on Discord.
+
+371
+00:46:26.380 --> 00:46:28.060
+Justin Traglia: What about PQ Orbit?
+
+372
+00:46:29.110 --> 00:46:33.530
+Justin Traglia: maybe updates from Barnabay, or… Francesco?
+
+373
+00:46:35.630 --> 00:46:37.480
+Justin Traglia: Do we want to try to have a DevNet?
+
+374
+00:46:37.740 --> 00:46:43.120
+Justin Traglia: Soon? Or do you want to discuss that more on DevNet… sorry, on the PQCL breakout tomorrow?
+
+375
+00:46:43.890 --> 00:46:53.920
+Francesco D'Amato: I guess, yeah, I mean, one thing I want to mention is, like, I feel like compared to PUG Caspar, there's maybe a bit lower value in…
+
+376
+00:46:54.050 --> 00:47:02.090
+Francesco D'Amato: DevNets, because it feels like with PQGasper, we're also using DevNets to test all of this, like, networking options, and here we really…
+
+377
+00:47:02.130 --> 00:47:12.920
+Francesco D'Amato: there isn't really anything like that to test, like, I mean, most of what needs to be tested is the… I mean, most of it's just, kind of state transition logic changes and things like this.
+
+378
+00:47:12.920 --> 00:47:28.999
+Francesco D'Amato: So I don't know if, you know, if it makes sense to try to rush through, like, a DevNet on Wednesday or something like that, but maybe there's more value in doing more, like, local DevNets. Even, like, multi-client, but still, like, local DevNets, so it might… maybe needs a bit less,
+
+379
+00:47:29.000 --> 00:47:33.099
+Francesco D'Amato: I don't know, resources or coordination or something like that. But yeah, otherwise, I do feel like
+
+380
+00:47:33.200 --> 00:47:36.569
+Francesco D'Amato: This pack seems to me, is a, you know.
+
+381
+00:47:36.880 --> 00:47:45.019
+Francesco D'Amato: good enough state to do those soon, like, as soon as clients are able to have, like, branches that they're happy with.
+
+382
+00:47:45.190 --> 00:47:59.259
+Francesco D'Amato: Like, maybe we should, have a plan of merging in, all of the things that we've, discussed, like, you know, Potuses, PRs and such things, and that can be the base for… for, implementing for now.
+
+383
+00:48:04.430 --> 00:48:06.649
+Justin Traglia: Yeah, merging those things sounds good.
+
+384
+00:48:08.490 --> 00:48:18.979
+Justin Traglia: I do think there would be value in at least having some, like, local DevNets, just as, like, a proof of concept before making a decision on anything on ACDC.
+
+385
+00:48:20.670 --> 00:48:27.280
+Justin Traglia: Barnabas, you said, I can launch Orb DevNet X themed DevNets this week. We have 3 clients ready.
+
+386
+00:48:28.550 --> 00:48:34.199
+Justin Traglia: Like, which commit are they ready for, exactly?
+
+387
+00:48:36.310 --> 00:48:38.460
+Barnabas: Well, we have a… we have a spec, right?
+
+388
+00:48:38.910 --> 00:48:44.369
+Barnabas: So whatever is the latest comment to that package, I will write up a notes page for that.
+
+389
+00:48:45.690 --> 00:48:46.420
+Justin Traglia: Okay.
+
+390
+00:48:47.770 --> 00:48:50.030
+Justin Traglia: Yeah, maybe double-check with Francesco.
+
+391
+00:48:50.290 --> 00:48:53.809
+Justin Traglia: First, he may have some, like, other changes that he.
+
+392
+00:48:54.320 --> 00:48:55.170
+Justin Traglia: Just real quick.
+
+393
+00:48:55.930 --> 00:49:09.240
+Francesco D'Amato: Yeah, I… I mean, nothing, like, too much ahead of the one that's on the Consensus specs repo, but, I guess, what about the mass consolidation stuff? Like, do we want to first get those merged in?
+
+394
+00:49:12.020 --> 00:49:13.430
+Justin Traglia: Honestly, I mean, it's…
+
+395
+00:49:13.940 --> 00:49:19.080
+Justin Traglia: if we're gonna start PQ orbit from Genesis, like, it doesn't really matter, right? Like, that's just…
+
+396
+00:49:19.430 --> 00:49:20.949
+Justin Traglia: Stuff to handle at the fork.
+
+397
+00:49:24.720 --> 00:49:30.940
+Barnabas: Yeah, I think one of the main, goals are going to be how we're gonna handle the I-Strack transition.
+
+398
+00:49:31.770 --> 00:49:34.389
+Barnabas: So, yeah, I don't know if…
+
+399
+00:49:34.560 --> 00:49:40.320
+Barnabas: We are ready for that for this year, in general, or do we want to test that,
+
+400
+00:49:40.910 --> 00:49:46.960
+Barnabas: Only next year, because I feel like that's gonna be one of the harder parts to… to implement.
+
+401
+00:49:48.150 --> 00:49:52.100
+Justin Traglia: Yeah, I agree. I would advocate for CHINTA next year.
+
+402
+00:49:56.060 --> 00:50:03.109
+Barnabas: Yeah, if you're just aiming to do, like, Orb Genesis, then I think we can totally do this this week.
+
+403
+00:50:03.430 --> 00:50:11.710
+Barnabas: And then maybe early January, we can aim to do the full I-Star fork transition H star.
+
+404
+00:50:14.790 --> 00:50:15.380
+Justin Traglia: Yep.
+
+405
+00:50:16.550 --> 00:50:25.889
+Justin Traglia: And ideally, we come to a decision on PQ Gaspar versus PQ Orbit before any of that, so we don't each have to come up with our own testing strategy and whatnot.
+
+406
+00:50:28.310 --> 00:50:32.939
+Justin Traglia: Okay. Barnabas?
+
+407
+00:50:34.400 --> 00:50:39.550
+Barnabé Monnot: Maybe one quick comment. I've heard from several staking operators that they would also like to
+
+408
+00:50:39.640 --> 00:50:58.669
+Barnabé Monnot: be more involved with, testing, key generation, depositing, etc. Like, I know not everything is in place right now, but it might be worth thinking a little bit about how we might want to involve more, like, these teams that will need to… to test, like, their own migration flows, and there's many different types of them.
+
+409
+00:50:58.700 --> 00:51:09.100
+Barnabé Monnot: So yeah, just raising it for now, but don't really have a plan, so I think it would be good to have one now that we have a better view of the scope of the deposit contract and everything.
+
+410
+00:51:10.900 --> 00:51:12.999
+Barnabas: Yeah, we're gonna need to update the launch pad as well.
+
+411
+00:51:13.790 --> 00:51:16.209
+Barnabas: That's gonna require quite some work.
+
+412
+00:51:17.630 --> 00:51:19.550
+Potuz: Can't raise my hand, I'm sorry.
+
+413
+00:51:20.060 --> 00:51:26.339
+Potuz: But can we freeze now the contract, either for PQ and the semantics of the contract?
+
+414
+00:51:30.590 --> 00:51:35.700
+Justin Traglia: I mean, we were talking about freezing it on Thursday at ACDE, but…
+
+415
+00:51:37.830 --> 00:51:41.259
+ethDreamer (Mark): I mean, I thought we said Tuesday, but I think…
+
+416
+00:51:41.800 --> 00:51:49.100
+ethDreamer (Mark): Have we made the decision that we are going to do the consolidation stuff at the fork, or have we not made that decision?
+
+417
+00:51:50.750 --> 00:51:55.070
+Justin Traglia: It feels like we have made that decision. I mean, we can decide that here and now if you want to.
+
+418
+00:51:55.900 --> 00:52:09.289
+ethDreamer (Mark): Yeah, because I think the concern was about performance at the fork, mostly, and then there was a secondary concern about… I mean, from staking pools about, I guess, how easy that would be for their tooling. I think…
+
+419
+00:52:09.710 --> 00:52:10.580
+ethDreamer (Mark): But…
+
+420
+00:52:11.050 --> 00:52:17.799
+ethDreamer (Mark): I thought it was mostly about concern for performance of the fork, and I benchmarked it, Terrence benchmarked it, it's really…
+
+421
+00:52:18.000 --> 00:52:25.859
+ethDreamer (Mark): not, I mean, it's milliseconds. Compared to… compared to the hashing that it takes, it's nothing.
+
+422
+00:52:26.830 --> 00:52:28.600
+ethDreamer (Mark): And like…
+
+423
+00:52:29.060 --> 00:52:37.289
+ethDreamer (Mark): I mean, the only way that it gets faster at the fork not doing it is if there's a significant amount of consolidations in…
+
+424
+00:52:37.680 --> 00:52:45.330
+ethDreamer (Mark): HESI, and then just because the Validator set happens to be smaller, like, epoch processing will go by faster.
+
+425
+00:52:45.630 --> 00:52:50.720
+ethDreamer (Mark): But… Yeah, I mean, the point is, like.
+
+426
+00:52:51.420 --> 00:52:53.150
+ethDreamer (Mark): I think we can handle it.
+
+427
+00:52:57.290 --> 00:53:10.719
+Potuz: So, I'm less worried about the governmental part of, like, making a decision or not. I just want to know if we can send Ignacio to work out the difference in the contract, and sort of, like, have this at least penciled in.
+
+428
+00:53:12.100 --> 00:53:24.479
+Potuz: And then decide, for example, we can start discussing whether or not we want to include in the PQ data the target pop key instead of, like, not in the PQ data. We could have a flag, make it cheaper that way.
+
+429
+00:53:24.530 --> 00:53:33.559
+Potuz: If you're sending a PICI registration, you don't need to send PICU… you need to send your PICI data, and if you're sending a consolidation, you don't need to send this extra target.
+
+430
+00:53:33.700 --> 00:53:37.119
+Potuz: you put it inside of the PQ data with a Boolean flag, for example.
+
+431
+00:53:37.480 --> 00:53:39.610
+Potuz: So that would mean that we need to…
+
+432
+00:53:39.950 --> 00:53:44.840
+Potuz: presumably, like, avoid some bytes of possible picky data.
+
+433
+00:53:50.190 --> 00:53:58.259
+Justin Traglia: To answer your question, yes, we should send Ignacio and have him work on this. I believe there's enough support for this that it will be…
+
+434
+00:53:59.110 --> 00:54:01.190
+Justin Traglia: Accepted, or whatever the word is.
+
+435
+00:54:04.440 --> 00:54:07.230
+ethDreamer (Mark): Well, so if we can make the decision on the…
+
+436
+00:54:07.480 --> 00:54:13.550
+ethDreamer (Mark): to do the consolidations at the fork, then, yeah, I don't see any reason to just… start…
+
+437
+00:54:14.220 --> 00:54:17.360
+ethDreamer (Mark): like, free… like, at least freeze the interface of the contract.
+
+438
+00:54:23.730 --> 00:54:29.110
+Justin Traglia: Barnabas is asking, has anyone calculated how expensive this call would be on the EL side?
+
+439
+00:54:31.260 --> 00:54:33.409
+Justin Traglia: like, I know Ignacio did.
+
+440
+00:54:34.400 --> 00:54:39.720
+Justin Traglia: Calculate this before we decided to do mass consolidations, and it was fairly cheap.
+
+441
+00:54:40.200 --> 00:54:45.619
+Justin Traglia: I don't think that adding… An extra 100 bytes will be that much more expensive.
+
+442
+00:54:57.190 --> 00:55:00.939
+Justin Traglia: Yeah, I mean, I'm fine with making a decision on this here, but…
+
+443
+00:55:03.580 --> 00:55:05.869
+Justin Traglia: I can't really, like, have a vote or anything.
+
+444
+00:55:14.730 --> 00:55:23.260
+Potuz: Tony benchmarked the price, and he said that there's a maximum of 200 that can actually get in into a block at 200 megabytes, 200 megabz.
+
+445
+00:55:30.930 --> 00:55:35.529
+Barnabas: Is it 200 consolidation requests, or is it, like, 1 to 200 consolidations?
+
+446
+00:55:37.400 --> 00:55:40.299
+Barnabas: Or is it… Is it the same value?
+
+447
+00:55:40.300 --> 00:55:48.550
+Potuz: Oh, I'm actually muted. I actually don't know if there's any difference between the… the… with the current, idea for the… for the…
+
+448
+00:55:49.260 --> 00:55:56.599
+Potuz: Well, first of all, Tony's benchmark, I think it's only for PQ registrations. It doesn't include this extra data on the… on the…
+
+449
+00:55:57.010 --> 00:56:16.649
+Potuz: on the contract, but also, I think, like, adding this data on the contract makes it more expensive and not that much, and we can avoid this extra data also by this hack of, like, putting in the PQ data, so I… I respect that there's no difference between with or without consolidations, how many of them you can put in a… in a block. It's going to be 200 requests per block.
+
+450
+00:56:21.910 --> 00:56:24.390
+Justin Traglia: I don't really think it's a hack to put the…
+
+451
+00:56:24.800 --> 00:56:29.880
+Justin Traglia: like, target PUPKey and the PQ data. I just see it as, like, a union, or whatever.
+
+452
+00:56:32.180 --> 00:56:36.180
+Justin Traglia: That would be my preference, by the way. Like, I would prefer not to add.
+
+453
+00:56:36.560 --> 00:56:39.090
+Justin Traglia: Two extra fields.
+
+454
+00:56:39.270 --> 00:56:41.940
+Justin Traglia: when, doing consolidations, right?
+
+455
+00:56:41.940 --> 00:56:47.900
+Potuz: Oh, you need to have… you need to have one field for sure, because the sweep threshold is sent by PK request as well.
+
+456
+00:56:48.390 --> 00:56:56.340
+Potuz: So at least one field should be extra. But also, the problem of the, like, putting it in the PQ data is that
+
+457
+00:56:56.510 --> 00:57:14.200
+Potuz: Unless the PQ data, like, actually have some space extra in the slot. If there's space extra in the slot, it's fine, but otherwise, you need to… you need to, like, avoid some PQ data with starting with some bytes, and you're going to use that byte to say what's next is not PQ data, but it's actually a target pop key.
+
+458
+00:57:14.410 --> 00:57:18.679
+Potuz: You need to signal that this thing is not PQ data, but it's a PUBQ.
+
+459
+00:57:19.470 --> 00:57:25.090
+Justin Traglia: Yep, I understand what you're saying. I mean, so the PQ data will be 72 bytes, or actually 80 bytes now.
+
+460
+00:57:25.330 --> 00:57:31.040
+Justin Traglia: And the target pub key would be 48 bytes, and the sweep threshold would be, what, 2 bytes?
+
+461
+00:57:31.200 --> 00:57:32.230
+Justin Traglia: So there's the index.
+
+462
+00:57:32.230 --> 00:57:38.140
+Potuz: So you need to send a Boolean somewhere saying this is a consolidation, or this is a registration.
+
+463
+00:57:39.100 --> 00:57:43.400
+Justin Traglia: You would just say if the first 30 bytes are all zero. It's a consolidation.
+
+464
+00:57:47.160 --> 00:57:47.880
+Justin Traglia: Boom.
+
+465
+00:57:48.260 --> 00:57:49.309
+Justin Traglia: Yeah, 30.
+
+466
+00:57:54.030 --> 00:57:57.129
+Justin Traglia: Or it could be the last 30, it doesn't really matter where you put it.
+
+467
+00:58:01.760 --> 00:58:10.700
+Justin Traglia: But also, that's just sort of more complicated to think about it… to think about. If they are separate fields, it's… it's, like, easier to read.
+
+468
+00:58:11.310 --> 00:58:13.339
+Justin Traglia: So there's pros and cons.
+
+469
+00:58:20.840 --> 00:58:28.269
+Justin Traglia: Any last thoughts on this? This whole topic? Should we try to finalize something here and now, or maybe tomorrow, or on Thursday?
+
+470
+00:58:32.700 --> 00:58:40.140
+Barnabas: Or maybe the… PQ DevNet, DevNets, the networking results, so we can shut that network off.
+
+471
+00:58:40.790 --> 00:58:44.580
+Barnabas: Because it's, like, almost 200 nodes, so it's very expensive to keep it running.
+
+472
+00:58:44.910 --> 00:58:46.940
+Barnabas: I would like to have a conclusion of that.
+
+473
+00:58:49.210 --> 00:58:50.889
+Justin Traglia: I didn't realize those were still running.
+
+474
+00:58:51.050 --> 00:58:52.920
+Justin Traglia: Is there anyone that still needs them?
+
+475
+00:58:53.110 --> 00:58:54.499
+Justin Traglia: I guess that's your question?
+
+476
+00:58:54.910 --> 00:58:55.570
+Barnabas: Yeah.
+
+477
+00:58:56.000 --> 00:59:02.199
+Barnabas: I would like to shut you off end of the day, and yeah, there's a few more DevNets that we are shipping off end of this day.
+
+478
+00:59:02.970 --> 00:59:08.420
+Barnabas: Both D'Amato and, did I also give, but those are EL related.
+
+479
+00:59:11.520 --> 00:59:14.520
+Barnabas: I'm just checking if anyone is taking an active look still.
+
+480
+00:59:17.820 --> 00:59:23.390
+ethDreamer (Mark): I'm not, but I… I have most of the…
+
+481
+00:59:26.290 --> 00:59:28.619
+ethDreamer (Mark): I have most of the plots,
+
+482
+00:59:30.080 --> 00:59:33.889
+ethDreamer (Mark): And I don't know, like, it does seem as though…
+
+483
+00:59:35.240 --> 00:59:41.089
+ethDreamer (Mark): Waggle has the best… or, like, WAP has the best performance from bandwidth perspective,
+
+484
+00:59:41.870 --> 00:59:49.950
+ethDreamer (Mark): like, it's a bit slower for propagation, although I did some experiments and found that you could improve that quite a bit.
+
+485
+00:59:50.700 --> 00:59:54.029
+ethDreamer (Mark): If you just want to accelerate, like, messages that you need.
+
+486
+00:59:54.540 --> 00:59:56.999
+ethDreamer (Mark): To, like, for example, the messages…
+
+487
+00:59:57.170 --> 01:00:10.280
+ethDreamer (Mark): If you… you can tell a lot earlier when you get, like, the first pieces of an aggregate, whether or not that aggregate would overlap one that you're about to publish, and then you could decide that you want that aggregate faster, so that you could get it by the deadline, and then…
+
+488
+01:00:11.110 --> 01:00:16.219
+ethDreamer (Mark): Accelerate the things, but in terms of bytes per messages, or bytes per message, like.
+
+489
+01:00:16.440 --> 01:00:18.090
+ethDreamer (Mark): What if there's a clear win.
+
+490
+01:00:18.350 --> 01:00:23.170
+ethDreamer (Mark): It's got comparable latency to…
+
+491
+01:00:26.060 --> 01:00:31.949
+ethDreamer (Mark): It's got comparable latency. I can't… I can't see if I'm sharing other images, or is it just one image?
+
+492
+01:00:33.720 --> 01:00:38.110
+Barnabas: It's just the C16 bandwidth by message type is the only one we can see.
+
+493
+01:00:38.620 --> 01:00:44.440
+ethDreamer (Mark): Alright, now I'm trying to figure out, Zoom, how I can… Alright, so…
+
+494
+01:00:44.440 --> 01:00:47.059
+Justin Traglia: Okay, we only have a minute and a half left, Mark.
+
+495
+01:00:47.250 --> 01:00:48.750
+ethDreamer (Mark): Okay. But anyway.
+
+496
+01:00:48.750 --> 01:00:49.480
+Justin Traglia: But…
+
+497
+01:00:49.480 --> 01:00:53.829
+ethDreamer (Mark): WEP does seem to be the best performing for bandwidth, which is our main concern now.
+
+498
+01:00:53.980 --> 01:00:57.870
+ethDreamer (Mark): Even… even with lower latencies, and that latency can be improved.
+
+499
+01:00:58.110 --> 01:01:01.710
+ethDreamer (Mark): So, that's the, that's the, like, TLDR of the network.
+
+500
+01:01:03.030 --> 01:01:04.200
+Justin Traglia: Nice, thank you.
+
+501
+01:01:05.130 --> 01:01:09.400
+Justin Traglia: But to answer your question, Barnabas, I think we can and should shut down the DevNet now.
+
+502
+01:01:11.450 --> 01:01:16.970
+Barnabas: Do we want to investigate any other options, like gossip-sub with Anselmpool?
+
+503
+01:01:18.040 --> 01:01:21.689
+Barnabas: Or is it something that we are not really interested in?
+
+504
+01:01:27.980 --> 01:01:30.449
+Justin Traglia: Personally, I'm not interested in it. I think if we…
+
+505
+01:01:31.710 --> 01:01:35.519
+Justin Traglia: I think if we end up doing PQ Gasper or PQ Orbit, we probably won't.
+
+506
+01:01:36.520 --> 01:01:39.649
+Justin Traglia: make any of these big networking changes. We'll just keep gossip.
+
+507
+01:01:47.150 --> 01:01:54.870
+ethDreamer (Mark): I mean, that… The other thing about that is, like, while my projections indicate that's possible, but…
+
+508
+01:01:55.590 --> 01:01:57.829
+ethDreamer (Mark): We'd be relying a little heavily on them.
+
+509
+01:01:58.470 --> 01:01:59.539
+ethDreamer (Mark): At that point.
+
+510
+01:02:00.310 --> 01:02:01.609
+ethDreamer (Mark): Whereas, like, with WAP,
+
+511
+01:02:02.170 --> 01:02:05.610
+ethDreamer (Mark): I don't think… I think it would be a safer bet. We have a more margin.
+
+512
+01:02:07.400 --> 01:02:11.639
+Barnabas: But if you don't have the aggregates, then what do we need the app for?
+
+513
+01:02:13.800 --> 01:02:17.729
+ethDreamer (Mark): Oh, I thought you said if we… I thought he was saying if we were doing PQ Caspar.
+
+514
+01:02:19.190 --> 01:02:27.949
+Barnabas: Oh yeah, no, if we do PQ, Caspar, we definitely should look into BEP, I think, more. But if we do, Orb, then we probably don't need…
+
+515
+01:02:29.910 --> 01:02:30.580
+ethDreamer (Mark): Yeah.
+
+516
+01:02:31.120 --> 01:02:31.700
+Justin Traglia: Yep.
+
+517
+01:02:32.640 --> 01:02:36.550
+ethDreamer (Mark): It's unclear about the large blocks, if that's an issue with networking or not.
+
+518
+01:02:38.870 --> 01:02:41.340
+Justin Traglia: Okay, Barnabas, I hope you have enough information.
+
+519
+01:02:41.720 --> 01:02:43.060
+Justin Traglia: To make a decision there.
+
+520
+01:02:43.490 --> 01:02:44.069
+Barnabas: Yeah.
+
+521
+01:02:46.140 --> 01:02:51.010
+Justin Traglia: Alright, everyone, it's 9.30, or sorry, the call is, concluded.
+
+522
+01:02:51.190 --> 01:02:54.059
+Justin Traglia: Bye, everyone. I'll talk to you guys again on Tuesday.
+
+523
+01:02:56.540 --> 01:02:57.190
+Kevaundray Wedderburn: Justin?
+
+524
+01:02:57.190 --> 01:02:57.630
+Ladislaus: Bent.
+
+525
+01:02:57.630 --> 01:02:58.440
+Kevaundray Wedderburn: Right?
+
+526
+01:02:58.440 --> 01:02:59.340
+Potuz: Bye-bye.
+
