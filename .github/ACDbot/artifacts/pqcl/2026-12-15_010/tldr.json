@@ -1,0 +1,152 @@
+{
+  "meeting": "PQ-CL Breakout #10 - December 15, 2026",
+  "highlights": {
+    "devnet_status": [
+      {
+        "timestamp": "00:05:47",
+        "highlight": "PQ devnet-4 shut down; orb-devnet-0 targeting Wednesday, needs 3+ CL clients; Prysm has working branch"
+      },
+      {
+        "timestamp": "00:07:13",
+        "highlight": "orb-devnet-0 spec published; major changes: 160-bit security keys, updated consensus spec, system contract PR #60 reused from prior devnet"
+      },
+      {
+        "timestamp": "00:10:05",
+        "highlight": "Prysm computing wrong genesis block root and state root vs. spec; Terence investigating"
+      }
+    ],
+    "deposit_contract_and_frontrunning": [
+      {
+        "timestamp": "00:11:18",
+        "highlight": "Lido (Dima) proposed using PQ registration to populate EL validator\u2192withdrawal-credential registry, enabling frontrun-proof deposit contract with separate createValidator/topUpValidator ops"
+      },
+      {
+        "timestamp": "00:15:30",
+        "highlight": "Francesco (Tau) countered: optional EL pre-registration (caching expected message hash) avoids mandatory PQ proof path; solo validators unaffected; Lido found this viable"
+      }
+    ],
+    "light_client_deprecation": [
+      {
+        "timestamp": "00:19:54",
+        "highlight": "Sync committee removal breaks Coinbase light-client verification stack; Coinbase uses it as cryptographic check on tx send/receive; not hard-breaking but reduces certainty"
+      },
+      {
+        "timestamp": "00:23:17",
+        "highlight": "Francesco (Tau) proposed off-chain LeanVM proof aggregation over beacon blocks as light-client replacement; Potuz flagged sync committee's slow-rotation guarantee is hard to replicate with per-epoch committees"
+      },
+      {
+        "timestamp": "00:28:35",
+        "highlight": "FCR noted as better than light clients for off-chain infra; bridging use cases (e.g., Across/SP1Helios) remain unresolved"
+      }
+    ],
+    "pq_consensus_model_decision": [
+      {
+        "timestamp": "00:31:28",
+        "highlight": "Mikhail proposed skipping PQ Gasper post-orbit in favor of PQDC; no immediate opposition but no decision; cayman +1'd orbit\u2192DC path in chat"
+      },
+      {
+        "timestamp": "01:28:27",
+        "highlight": "Ben Edgington: formal PQ Gasper vs PQ orbit decision deferred to ACDC December 22nd public Q&A; no dark-room decisions; rough consensus needed on call"
+      },
+      {
+        "timestamp": "01:37:56",
+        "highlight": "Mark (ethDreamer): PQ Gasper may be viable with slow LeanVM prover + QUIC; full-node upload bandwidth near cap with Gossip Sub; CPU instruction targets not yet finalized"
+      },
+      {
+        "timestamp": "01:58:43",
+        "highlight": "Barnabas proposed running two parallel DevNets (orb-devnet-1 and PQ Gasper devnet) both forking Gloas\u2192Hegota\u2192iStar, to benchmark fork transition before deciding"
+      }
+    ],
+    "validator_structure_and_mass_consolidation": [
+      {
+        "timestamp": "00:38:02",
+        "highlight": "Potuz: PQ registration contract ABI effectively final \u2014 single 80-byte field used for both PQ data and target pub key on EL\u2194CL path; PR to be updated"
+      },
+      {
+        "timestamp": "00:40:21",
+        "highlight": "Potuz proposed removing withdrawal credential prefix concept, adding version field + execution address + sweep threshold as separate validator fields; Lido/Coinbase prefer minimal changes now, cleanup fork later"
+      },
+      {
+        "timestamp": "00:49:42",
+        "highlight": "Lido (Dima): old BLS key must remain usable (or a transformation of it) for EIP-7002/7251 contract calls post-fork; full XMSS-only switch at iStar is operationally very painful"
+      },
+      {
+        "timestamp": "01:03:47",
+        "highlight": "Coinbase: migrating 0x01\u21920x02 validators takes ~3 months; needs decision ASAP; cannot do self-consolidation currently because 0x01\u21920x02 upgrade blocked"
+      },
+      {
+        "timestamp": "01:11:00",
+        "highlight": "Vitalik post references 40-byte addresses; Potuz and Emil (Tom) noted Sphincs+ pub key hash is still only 80-bit collision resistant even at 40 bytes; EL 20-byte addresses not changing"
+      }
+    ],
+    "0x00_validators": [
+      {
+        "timestamp": "00:54:53",
+        "highlight": "EF blog post planned: 0x00 deposits disabled at Hegota, BLS-to-execution change removed at iStar; urges migration off 0x00 now"
+      },
+      {
+        "timestamp": "00:55:60",
+        "highlight": "0x00 validators not to be auto-migrated; keep minimal state entry and let community recover later; Potuz: keep registry, don't delete from state"
+      }
+    ],
+    "timeline_and_schedule": [
+      {
+        "timestamp": "01:42:28",
+        "highlight": "Rough targets discussed: Hegota on Sepolia ~end of Jan, Hoodi ~mid-Feb, mainnet ~early-to-mid March; iStar testnet mid-March described as 'close to impossible'; mainnet iStar early May more realistic"
+      },
+      {
+        "timestamp": "01:46:50",
+        "highlight": "Dima (Lido): iStar in March operationally infeasible for large staking operators; most holidays canceled, still 12h/day on migration planning"
+      }
+    ]
+  },
+  "action_items": [
+    {
+      "timestamp": "00:49:42",
+      "action": "Dima to write short note on why BLS key reference must survive iStar fork for EIP-7002/7251 EL contracts",
+      "owner": "Dima Gusakov (Lido)"
+    },
+    {
+      "timestamp": "01:11:00",
+      "action": "Potuz to open PR with proposed validator structure redesign (separate version, execution address, sweep threshold, VRF fields)",
+      "owner": "Potuz"
+    },
+    {
+      "timestamp": "01:26:40",
+      "action": "All CL client teams: implement orbit,cl metrics profile version 0.6 (spec pushed by Mark)",
+      "owner": "CL client teams"
+    }
+  ],
+  "decisions": [
+    {
+      "timestamp": "00:09:36",
+      "decision": "orb-devnet-0 will reuse system contract PR #60 (same commit as prior devnet); no EL changes required; EL branches reused from prior devnet"
+    },
+    {
+      "timestamp": "00:47:58",
+      "decision": "PQ registration request uses single 80-byte field for both PQ data and target pub key on both user\u2192contract and EL\u2192CL paths; Potuz to update PR"
+    },
+    {
+      "timestamp": "01:28:27",
+      "decision": "PQ Gasper vs PQ orbit decision deferred to ACDC December 22nd; formal decision after open public Q&A with rough consensus required"
+    },
+    {
+      "timestamp": "01:58:43",
+      "decision": "Run two parallel DevNets \u2014 one for PQ orbit, one for PQ Gasper \u2014 both forking Gloas\u2192Hegota\u2192iStar, to benchmark fork transition before deciding consensus model"
+    }
+  ],
+  "targets": [
+    {
+      "timestamp": "00:05:47",
+      "target": "orb-devnet-0 launch \u2014 Wednesday December 17, 2026 (3+ CL clients required)"
+    },
+    {
+      "timestamp": "01:28:27",
+      "target": "PQ Gasper vs PQ orbit decision \u2014 ACDC December 22, 2026"
+    },
+    {
+      "timestamp": "01:43:50",
+      "target": "Hegota on Sepolia ~end of January 2027; Hoodi ~mid-February; mainnet ~early-to-mid March"
+    }
+  ]
+}

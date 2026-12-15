@@ -1,0 +1,129 @@
+{
+  "meeting": "PQAI Community Call: App and Wallet Impact - December 15, 2026",
+  "highlights": {
+    "fork_status_and_schedule": [
+      {
+        "timestamp": "00:11:58",
+        "highlight": "Hegota scope: EL limited to 3 EIPs \u2014 EIP-8141 (Frame Transactions), EIP-7851 (setSelfDelegate), EIP-8151 (disable EC Recover); targeting Q1 2027"
+      },
+      {
+        "timestamp": "00:09:24",
+        "highlight": "User-facing PQ accounts targeting Q1 2027; CL backend transition to follow Q1\u2013Q2 2027"
+      },
+      {
+        "timestamp": "00:23:09",
+        "highlight": "EIP-8288 (LeanSphinx aggregation, ~20K gas post-aggregation vs ~300K pre) planned for I* fork shortly after Hegota; not in Hegota scope"
+      }
+    ],
+    "eip_proposals_hegota": [
+      {
+        "timestamp": "00:14:46",
+        "highlight": "EIP-8141 (Frame Transactions): separates proof/verify frames; enables in-place EOA\u2192PQ smart account migration; LeanSphinx natively supported"
+      },
+      {
+        "timestamp": "00:20:46",
+        "highlight": "EIP-7851 (setSelfDelegate): new opcode allowing accounts to upgrade/rotate code in-place; prerequisite for PQ account migration"
+      },
+      {
+        "timestamp": "00:21:40",
+        "highlight": "EIP-8151 (disable EC Recover): turns off ECDSA for accounts with code; vouching mechanism via TSTORE mitigates ~90\u201395% of lockout risk; decision expected following day"
+      }
+    ],
+    "pq_accounts_and_wallets": [
+      {
+        "timestamp": "00:29:36",
+        "highlight": "EF/Ethlabs building canonical LeanSphinx verifier + canonical PQ account (multi-transport: Frame Transactions + ERC-4337); same address cross-chain via bootloader factory"
+      },
+      {
+        "timestamp": "01:05:17",
+        "highlight": "Key derivation standard (BIP-32 for LeanSphinx) to be published by end of day in LeanSphinx repo; EF cryptographers finalizing alternative to EIP-8499"
+      },
+      {
+        "timestamp": "01:07:48",
+        "highlight": "VERIFY gas cap (currently 100K, likely 300K in Hegota) is a placeholder; final value pending mempool DoS benchmarks; SLH-DSA contract verifiers require ~767K\u2013894K gas, incompatible with current caps"
+      },
+      {
+        "timestamp": "01:35:17",
+        "highlight": "EF explicitly will not ship precompile acceleration for ML-DSA due to lattice safety concerns; NIST-compliant users recommended to use SLH-DSA instead"
+      }
+    ],
+    "testing_progress": [
+      {
+        "timestamp": "00:58:38",
+        "highlight": "hegota-devnet-0 launched; Frame Transactions and pre-registration contract live; ~2\u20133 devnets/week cadence; specs still actively changing"
+      },
+      {
+        "timestamp": "01:00:04",
+        "highlight": "Tooling and links: https://hegota-devnet-0.ethpandaops.io; faucet available; large validator deposit testing available on request"
+      }
+    ],
+    "eip8151_impact_analysis": [
+      {
+        "timestamp": "00:46:32",
+        "highlight": "EC Recover gas cost will be lowered to unblock hard-coded contracts; vouching via TSTORE resolves most lockout cases except user-op relay paths"
+      },
+      {
+        "timestamp": "00:50:58",
+        "highlight": "OP Labs fault-proof contract ($679M) cannot use vouching; expected to migrate to ZK proofs before Hegota"
+      },
+      {
+        "timestamp": "00:53:36",
+        "highlight": "Analysis repo live at github.com/ethereum/pq-chain-analysis; wallets urged to surface at-risk users via UI warnings before fork"
+      }
+    ]
+  },
+  "action_items": [
+    {
+      "timestamp": "01:05:17",
+      "action": "Publish BIP-32 LeanSphinx key derivation standard to LeanSphinx repo",
+      "owner": "EF cryptographers (Nico)"
+    },
+    {
+      "timestamp": "00:53:36",
+      "action": "Wallets add UI warnings for users at risk of fund lockout under EIP-8151",
+      "owner": "Wallet teams (MetaMask, Coinbase Wallet, others)"
+    },
+    {
+      "timestamp": "01:07:23",
+      "action": "Contribute findings to pq-chain-analysis repo; flag contracts affected by EC Recover changes",
+      "owner": "App/protocol teams (Uniswap, Safe, others)"
+    }
+  ],
+  "decisions": [
+    {
+      "timestamp": "00:11:58",
+      "decision": "PFI for Hegota: EIP-8141 (Frame Transactions), EIP-7851 (setSelfDelegate), EIP-8151 (disable EC Recover)"
+    },
+    {
+      "timestamp": "00:23:11",
+      "decision": "EIP-8288 (LeanSphinx aggregation) deferred to I* fork; not in Hegota"
+    },
+    {
+      "timestamp": "01:35:17",
+      "decision": "No precompile acceleration for ML-DSA on L1; NIST-compliant users directed to SLH-DSA"
+    },
+    {
+      "timestamp": "01:23:27",
+      "decision": "No plans to add SHA support to LeanSphinx; protocol standardizes on Keccak"
+    }
+  ],
+  "targets": [
+    {
+      "timestamp": "00:09:24",
+      "target": "Hegota mainnet \u2014 Q1 2027 (user-facing PQ accounts)"
+    },
+    {
+      "timestamp": "00:58:38",
+      "target": "hegota-devnet-0 \u2014 launched December 14, 2026"
+    },
+    {
+      "timestamp": "01:05:17",
+      "target": "BIP-32 LeanSphinx derivation standard \u2014 end of day December 15, 2026"
+    },
+    {
+      "timestamp": "01:39:04",
+      "action": "EF to announce frozen LeanSphinx spec \u2014 this week (December 2026)",
+      "target": "LeanSphinx spec freeze \u2014 week of December 15, 2026"
+    }
+  ]
+}

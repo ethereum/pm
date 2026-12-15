@@ -1,0 +1,2306 @@
+WEBVTT
+
+1
+00:04:53.690 --> 00:04:54.810
+D: Hey, BNG!
+
+2
+00:05:10.890 --> 00:05:11.909
+Vadim Fadeev: Hi, guys!
+
+3
+00:06:23.300 --> 00:06:28.600
+marc | wolovim: Hello, people and note-taking bots. We will get started in just a couple minutes.
+
+4
+00:07:40.300 --> 00:07:46.170
+Julian Ma: Hey everyone, thanks for joining. We'll just wait a few minutes and have some people pour in, and then we'll get started.
+
+5
+00:08:06.190 --> 00:08:07.490
+vitalik: GM…
+
+6
+00:08:10.680 --> 00:08:12.080
+Guzman, Jeremy D.: GM, GM.
+
+7
+00:08:23.330 --> 00:08:24.470
+Daniel@T-Rex: Morning, guys.
+
+8
+00:08:37.020 --> 00:08:37.830
+Julian Ma: Alright.
+
+9
+00:08:37.980 --> 00:08:55.270
+Julian Ma: Hey everyone, thanks everyone for joining. This is the first PQC community call for Ethereum, which I think is super exciting. I'll start with giving a brief overview of what we're gonna do today, and then I'll hand it over to some people from the Ethereum Foundation and EF Labs to talk us through a bit of the PQ plans that we have here.
+
+10
+00:08:55.410 --> 00:09:10.869
+Julian Ma: But yeah, I just want to start with, it's incredibly exciting to see that there's so many of you here, and that's, I think, as an Ethereum community, we have the opportunity to be one of the first communities at this scale to walk through the actual technical deep dive of how the PQC transition will look like.
+
+11
+00:09:11.120 --> 00:09:24.179
+Julian Ma: It's something that I think everyone at the core ethereum there, as well as on the various companies represented here, has focused on a lot recently, and we're sprinting hard to make sure that we can transition into PQC as fast as possible.
+
+12
+00:09:24.280 --> 00:09:33.530
+Julian Ma: The high-level plans is that we're looking to make the user-facing accounts post-quantum secure as fast as possible, and this will happen somewhere in Q1 of 2027.
+
+13
+00:09:34.100 --> 00:09:42.170
+Julian Ma: After that, the Consensus layer backend will follow, and that will happen shortly after that in Q1, Q2, as well.
+
+14
+00:09:42.370 --> 00:09:52.700
+Julian Ma: This call is meant to be the first of a series of calls where we talk with people across the ecosystem, as we've been doing for the past couple of weeks, but then just in a larger capacity.
+
+15
+00:09:52.730 --> 00:10:12.369
+Julian Ma: We won't have all of the answers here of how we're actually gonna figure out all of the details, but that's actually the goal of this call as well. We want to make sure that we have a good way to surface the voice of the community, and make sure that we have all of the right information to take into consideration when designing this for a tech.
+
+16
+00:10:12.620 --> 00:10:27.570
+Julian Ma: Okay, so with that said, the agenda for today is that first, Toni will talk us through a bit of the general overview of which EIPs are necessary for the PQC transition for Ethereum's user-facing consens layer.
+
+17
+00:10:27.820 --> 00:10:39.629
+Julian Ma: This will be a bit of a general overview. After that, Derek from EF Labs and Toni from the Ethereum Foundation will talk us through the deep dive of the post-quantum accounts that we have.
+
+18
+00:10:40.470 --> 00:10:52.729
+Julian Ma: After that, Carlos from the Ethereum Foundation will talk us through EIP8151, which could imply some breaking changes for applications. So we want to hear your feedback on that one as well.
+
+19
+00:10:52.730 --> 00:11:01.570
+Julian Ma: And then lastly, we'll have Parry from the Ethereum Foundation, tell everyone about, what, what is possible to be tested today.
+
+20
+00:11:01.570 --> 00:11:15.859
+Julian Ma: And the goal here is that you can start seeing how these changes will factor into your systems today. Again, these won't be the final details that we have, some of these are still being worked on, but it will allow you to at least get started with some of that.
+
+21
+00:11:16.040 --> 00:11:24.959
+Julian Ma: Okay, so having just said that, I'll hand it over to Toni, if he's here, to start us off with a general overview of how the transition would look like.
+
+22
+00:11:29.770 --> 00:11:35.689
+Toni Wahrstätter: Awesome, thank you very much, Julian. I hope you can all see my screen. I've already shared it.
+
+23
+00:11:37.500 --> 00:11:41.079
+Toni Wahrstätter: Yes, I guess it might work, so let's get started.
+
+24
+00:11:41.320 --> 00:11:58.860
+Toni Wahrstätter: So I've prepared a very simple presentation for today. Glamsterdam is shipping in January, as we know, and Hegota is planned to ship in Q1 next year. And because we want to ship Hegota so fast, of course, the fork scope needed to be reduced quite dramatically.
+
+25
+00:11:59.320 --> 00:12:07.600
+Toni Wahrstätter: And eventually, we ended up with, like, on the execution layer side, with 3 EIPs, EIP8141,
+
+26
+00:12:07.920 --> 00:12:12.119
+Toni Wahrstätter: 7851, and 8151.
+
+27
+00:12:12.340 --> 00:12:20.350
+Toni Wahrstätter: And there's not really anything else on the EL side for Hegota. So, as you can already see, the fork will be very small.
+
+28
+00:12:20.480 --> 00:12:24.340
+Toni Wahrstätter: The only focus of the fork will be the PQ transition.
+
+29
+00:12:24.560 --> 00:12:32.780
+Toni Wahrstätter: And… yeah, that's basically the reason. Just keeping things as slim as possible to be able to ship it fast.
+
+30
+00:12:32.880 --> 00:12:45.130
+Toni Wahrstätter: And in the following presentation, I will just talk you through a little bit of how it will look like on the technical level, how you will migrate your EOA to a PQ account.
+
+31
+00:12:45.610 --> 00:12:57.680
+Toni Wahrstätter: And also, what the other EIPs, like 7851, which is set self-delegate, and 8151, which is disabling EC Recover, the precompile, how they will interact with that.
+
+32
+00:12:58.690 --> 00:13:03.249
+Toni Wahrstätter: So let's first quickly look at the problem that we are facing today.
+
+33
+00:13:03.660 --> 00:13:10.940
+Toni Wahrstätter: So, EOA users today, they have an address, and the address is nothing else than the hash of the public key.
+
+34
+00:13:11.420 --> 00:13:21.479
+Toni Wahrstätter: And this is quite nice, it's very handy because the protocol stores the address. Users don't need to store the public key if you do… if you submit a transaction from an EOA.
+
+35
+00:13:21.820 --> 00:13:26.979
+Toni Wahrstätter: You can verify it against their address, and this is very nice.
+
+36
+00:13:27.230 --> 00:13:38.930
+Toni Wahrstätter: Now the problem, of course, quantum computers can get from the public key to the private key, which means if you're not, like, rotating around and doing bunker mode, you can be… your private key can…
+
+37
+00:13:38.940 --> 00:13:57.879
+Toni Wahrstätter: basically be broken. And, of course, like, staying in bunker mode or rotating wallets is not, like, a very nice UX, so we need a way for users to upgrade their account in place. So if you are a happy EOA user today, you should be able to keep that account and just continue what you're doing.
+
+38
+00:13:58.300 --> 00:14:08.700
+Toni Wahrstätter: And this is because of many reasons. Some just like their account, some have NFTs, ENS approvals, DeFi positions, and so on. So there are many reasons why
+
+39
+00:14:09.270 --> 00:14:14.209
+Toni Wahrstätter: Just saying, yeah, move over to a new account is just not enough for many of the users we have.
+
+40
+00:14:14.680 --> 00:14:33.709
+Toni Wahrstätter: And the same applies for EIP7702, which allows you to do delegations, and those delegations can also be updated with your ECDSA key. So, we need a way for EOAs to stop accepting ECDSA, as well as 7702 accounts.
+
+41
+00:14:34.310 --> 00:14:36.760
+Toni Wahrstätter: And this is where we are coming from here.
+
+42
+00:14:37.700 --> 00:14:46.259
+Toni Wahrstätter: So let me directly jump into the first EIP here that, is the headliner for the Hegota fork, namely frame transactions.
+
+43
+00:14:46.720 --> 00:14:58.110
+Toni Wahrstätter: And frame transactions is, in my opinion, like, one of the big unlocks we have in Hegota, because it doesn't only allow us to do the PQ transition, but it's very nice on many aspects.
+
+44
+00:14:58.240 --> 00:15:06.840
+Toni Wahrstätter: And what frame transactions do is they nicely separate the cryptography part from the validation part.
+
+45
+00:15:07.360 --> 00:15:15.539
+Toni Wahrstätter: So, a frame transaction can have a proof. You can think of an EOA transaction today, it has a ECDSA signature.
+
+46
+00:15:16.480 --> 00:15:20.470
+Toni Wahrstätter: And the proof would also have, like, the signature inside.
+
+47
+00:15:20.830 --> 00:15:38.280
+Toni Wahrstätter: Today, you would submit your EOA transaction, and the protocol checks, is the signature valid. With frame transactions, we split that part in two, so there will be a proof frame that never actually enters the protocol, and then there is a verify frame that just checks, was this account signed?
+
+48
+00:15:38.290 --> 00:15:41.720
+Toni Wahrstätter: But just to give you a quick example how this would look like.
+
+49
+00:15:41.740 --> 00:15:46.009
+Toni Wahrstätter: You would have a transaction with, for example, an ECDSA signature.
+
+50
+00:15:46.500 --> 00:15:53.020
+Toni Wahrstätter: And what… the protocol would validate the signature, and what your wallet would need to do is checking
+
+51
+00:15:53.600 --> 00:15:58.180
+Toni Wahrstätter: Was there actually a proof validated that allows
+
+52
+00:15:58.650 --> 00:16:02.560
+Toni Wahrstätter: To authenticate… that allows to… that authenticates this wallet.
+
+53
+00:16:02.970 --> 00:16:10.020
+Toni Wahrstätter: So it's a very nice split between the proof and the verify frame, and I have it here at the bottom of the page.
+
+54
+00:16:10.540 --> 00:16:16.269
+Toni Wahrstätter: Basically, the proof checks, is the signature valid, and the verify frame checks
+
+55
+00:16:16.550 --> 00:16:20.350
+Toni Wahrstätter: Does this valid proof unlock my wallet?
+
+56
+00:16:21.990 --> 00:16:27.610
+Toni Wahrstätter: And every… many of you might know how 7702 transactions look like today.
+
+57
+00:16:28.140 --> 00:16:32.139
+Toni Wahrstätter: They… you can see it on the left-hand side, they have this…
+
+58
+00:16:32.250 --> 00:16:35.400
+Toni Wahrstätter: Small indicator, and then the address…
+
+59
+00:16:35.640 --> 00:16:37.700
+Toni Wahrstätter: That we are delegating to.
+
+60
+00:16:38.260 --> 00:16:45.760
+Toni Wahrstätter: And this is very handy, because as soon as you place code into an account, it cannot do ECDSA signing anymore.
+
+61
+00:16:46.010 --> 00:16:56.020
+Toni Wahrstätter: This is, like, an old mechanism, I think EIP367 or something. An account that has code can never accept ECDSA signatures anymore.
+
+62
+00:16:56.020 --> 00:17:08.569
+Toni Wahrstätter: And we use that fact in the PQ transition, because what we need to do is… the minimum is writing code to an account, because as soon as an account contains code, you cannot sign from it anymore.
+
+63
+00:17:09.010 --> 00:17:10.480
+Toni Wahrstätter: And since you…
+
+64
+00:17:10.800 --> 00:17:17.790
+Toni Wahrstätter: can still override 7702 delegation, we need this new type of delegation that you can see here on the right-hand side.
+
+65
+00:17:18.240 --> 00:17:24.279
+Toni Wahrstätter: So this new delegation would indicate this account turned off ECDSA,
+
+66
+00:17:24.450 --> 00:17:30.170
+Toni Wahrstätter: And it's now delegating to the address put into after the prefix.
+
+67
+00:17:31.740 --> 00:17:38.170
+Toni Wahrstätter: So this is basically it, how you turn off an EOA. You just write code into it, and of course.
+
+68
+00:17:38.340 --> 00:17:44.759
+Toni Wahrstätter: At that point, you already need some way to interact with that account, because, of course, we cannot risk someone locking
+
+69
+00:17:44.910 --> 00:17:46.390
+Toni Wahrstätter: Themselves out.
+
+70
+00:17:48.360 --> 00:17:51.690
+Toni Wahrstätter: The migration itself would look like
+
+71
+00:17:51.920 --> 00:17:59.119
+Toni Wahrstätter: you can see on this slide. This is a frame transaction, it's a single transaction with, 5 frames.
+
+72
+00:17:59.680 --> 00:18:15.350
+Toni Wahrstätter: And what you would do is, as an EOA, you would submit a transaction, and the transaction has, for example, like in this picture, 5 different frames. Two of them are proof frames, one of them is a verifier frame, and then we have two sender frames.
+
+73
+00:18:15.550 --> 00:18:20.109
+Toni Wahrstätter: And when we start at the top, you can see there is a ECDSA
+
+74
+00:18:20.270 --> 00:18:26.409
+Toni Wahrstätter: key used. And this is the old key that you're now sunsetting.
+
+75
+00:18:26.530 --> 00:18:29.559
+Toni Wahrstätter: So the transaction is still signed with your old key.
+
+76
+00:18:30.250 --> 00:18:37.649
+Toni Wahrstätter: And then we use the default code in frame to write a delegation into the account. So you…
+
+77
+00:18:37.810 --> 00:18:47.640
+Toni Wahrstätter: you sign with your ECDSA key, you write the delegation into your account, and as of that point, most of the responsibility is handed over to the account.
+
+78
+00:18:48.110 --> 00:19:01.619
+Toni Wahrstätter: And what happens at the account? This is the, the third, the second last row. We can see it becomes this delegation set, and as of that point, the wallet is basically established, and you have to initialize it.
+
+79
+00:19:02.650 --> 00:19:09.679
+Toni Wahrstätter: The second row that you can see here is another proof frame with… that already contains the Lean Sphinx key.
+
+80
+00:19:09.920 --> 00:19:25.090
+Toni Wahrstätter: And the wallet can then use that to do something like a proof of possession. So if the wallet wants to make sure that the user is registering a key that they actually hold, then the wallet can optionally do a quick proof of possession check.
+
+81
+00:19:25.100 --> 00:19:33.760
+Toni Wahrstätter: it's very elegantly, implemented in frames, where this is very simple to do, and I would generally recommend it, because,
+
+82
+00:19:33.820 --> 00:19:34.880
+Toni Wahrstätter: It's
+
+83
+00:19:35.300 --> 00:19:51.150
+Toni Wahrstätter: removing this problem for users, that they would actually set a key that they don't control, because then it's over. Like, you cannot update it anymore, and the… since ECDSA was disabled was disabled, you cannot even unlock it anymore.
+
+84
+00:19:51.780 --> 00:20:05.650
+Toni Wahrstätter: A normal transaction would, as of then, look like this. You would have one proof frame, one verify frame, one sender frame. The proof frame does the cryptography, we check a lean sphinx signature. The verify frame will ask
+
+85
+00:20:05.750 --> 00:20:14.690
+Toni Wahrstätter: Has there been a Lean Sphinx signature that is valid and authenticates my wallet? Then the verify frame will say approve.
+
+86
+00:20:14.840 --> 00:20:22.029
+Toni Wahrstätter: And as soon as the verified frame, say, is approved, we go into the sender frame, and then you can do anything as you want today.
+
+87
+00:20:22.670 --> 00:20:28.599
+Toni Wahrstätter: As of the perspective from the account that just authenticated.
+
+88
+00:20:30.940 --> 00:20:46.460
+Toni Wahrstätter: And then, there are some few functions that I just want to highlight. I know there is a lot of standardization work going on right now, so please don't, stick to those names, but essentially, a wallet will need a way to initialize itself, to set a key.
+
+89
+00:20:46.830 --> 00:20:56.830
+Toni Wahrstätter: A wallet will need a function to validate a transaction or a user op. This is then involving checking that the proof frame was valid.
+
+90
+00:20:57.310 --> 00:21:09.290
+Toni Wahrstätter: then a wallet will probably want to upgrade. So, with this new opcode that is shipped in Hegota, set self-delegate, wallets will be able to upgrade to new account and new code.
+
+91
+00:21:09.630 --> 00:21:26.450
+Toni Wahrstätter: And finally, this is vouch and call. It may… it's mostly for users affected by us turning off Easy Recover. Carlos will go into more depth about that, but just to, quickly highlight what this vouching is doing.
+
+92
+00:21:26.700 --> 00:21:33.269
+Toni Wahrstätter: With turning off EC Recover, you could get locked out of your multi-sig wallet.
+
+93
+00:21:33.830 --> 00:21:40.750
+Toni Wahrstätter: And what we are doing in EIP8151 is implementing a vouching mechanism. It's very simple.
+
+94
+00:21:40.860 --> 00:21:52.270
+Toni Wahrstätter: If you call the EC Recover precompile, the precompile does not only do the EC recover as of GetHeader, but it will also look into the temporal storage that you can set with TSTOR.
+
+95
+00:21:52.510 --> 00:22:04.770
+Toni Wahrstätter: And if you wrote the hash of what you're signing into it, it will accept it. And the nice thing is, or the TLDR is, you can put your EC recover behind your PQ authorization.
+
+96
+00:22:04.980 --> 00:22:20.340
+Toni Wahrstätter: So this means you can still use it, you can upgrade your EOA despite being a signer on a multi-sig that uses EC Recover, and you cannot, like, lock yourself out from that wallet. And I would call this mechanism almost like a…
+
+97
+00:22:20.360 --> 00:22:35.439
+Toni Wahrstätter: like, a fallback for security, just to not risk that there is, let's say, a 2 out of 2 multi-sec, and one of the EOA signers upgrades, because as of that point, EC recovery is turned off, and you could never unlock that wallet again.
+
+98
+00:22:36.870 --> 00:22:51.140
+Toni Wahrstätter: Finally, just as a heads up, many people have read about lean sphinx. What we're expecting is very, very big signatures. So this is something we are looking into, how to mitigate the negative effects on throughput.
+
+99
+00:22:51.320 --> 00:22:59.490
+Toni Wahrstätter: that comes with those big signatures. There is EIP8288 by Vitalik and Tomar,
+
+100
+00:22:59.790 --> 00:23:09.080
+Toni Wahrstätter: introducing aggregation. This will be the ultimate scaling feature in the future, because we can suddenly aggregate all those big signatures and won't need to have them.
+
+101
+00:23:09.300 --> 00:23:11.279
+Toni Wahrstätter: In the transactions anymore.
+
+102
+00:23:11.450 --> 00:23:20.469
+Toni Wahrstätter: helping a lot for scaling, but this is not planned for Hegota. So as of Hegota, we will actually be in a situation where we will have to live with those big signatures.
+
+103
+00:23:22.330 --> 00:23:31.210
+Toni Wahrstätter: Yeah, that's all I have so far. I don't know if there are any questions. Please drop them. I haven't looked at the chat, if there is anything.
+
+104
+00:23:32.400 --> 00:23:38.560
+Julian Ma: Yeah, thank you, Toni. Maybe what I'll do is I'll summarize some of the questions that we're seeing in chat with a lot of upvotes.
+
+105
+00:23:38.600 --> 00:23:52.570
+Julian Ma: And then later on in the call, we'll have more room for live Q&A. But I think the question that we're seeing most is around this aggregation, so maybe if you could dive into that a little bit more, yeah, what are the plans for Lean Sphinx agitation here?
+
+106
+00:23:52.680 --> 00:24:01.030
+Toni Wahrstätter: So, one of the very important points here is, and this is already done with frame transactions, we don't want the signatures to enter the EVM.
+
+107
+00:24:01.700 --> 00:24:16.079
+Toni Wahrstätter: This is very important, because otherwise you couldn't aggregate them anymore, and this is why we separate them cleanly with a proof frame and a verify frame. So with aggregation, in the future, you can, aggregate multiple signatures.
+
+108
+00:24:16.200 --> 00:24:25.460
+Toni Wahrstätter: it's very similar than Bitcoin segment, right? But with aggregation. So instead of keeping the signatures in the transaction, you basically
+
+109
+00:24:25.810 --> 00:24:37.360
+Toni Wahrstätter: put them at the block level, and you aggregate them all together. So there will be one object in the block, it can be in the block body, it can be in the block header, it can even be outside the block.
+
+110
+00:24:37.600 --> 00:24:46.039
+Toni Wahrstätter: And this, it would then basically be a proof that all the signatures in the block are valid.
+
+111
+00:24:46.590 --> 00:24:53.979
+Toni Wahrstätter: And the nice thing is, it's not just concatenating all the signatures, that would be easy, but it's actually using a Stark to aggregate them.
+
+112
+00:24:58.080 --> 00:24:59.250
+Julian Ma: What does that do?
+
+113
+00:24:59.250 --> 00:25:02.569
+Toni Wahrstätter: Sorry, now I can hear you. Can you repeat that, please?
+
+114
+00:25:02.930 --> 00:25:13.020
+Julian Ma: Yep, yeah, thanks for that. I was wondering, I see some questions in chat as well about what that does towards the gastros, for example, so maybe gastrose before and after aggregation, if you could say something about that.
+
+115
+00:25:13.300 --> 00:25:24.649
+Toni Wahrstätter: I don't know the exact gas costs by heart now, but I know that the Lean Sphinx signature, just the gas… just the data, will cost around 200 to 300K gas.
+
+116
+00:25:24.750 --> 00:25:38.669
+Toni Wahrstätter: So this is a lot that transactions have to pay just for their data footprint. And with aggregation, this will become super cheap. I think we're talking about 20,000 gas, or 30,000 gas here. So aggregation will not just
+
+117
+00:25:39.130 --> 00:25:51.639
+Toni Wahrstätter: make the block smaller again, but it will also make it much more… much cheaper to actually use Lean Sphinx, or the other, aggregatable schemes, like LeanPCS in the future.
+
+118
+00:25:52.750 --> 00:26:06.289
+Julian Ma: Okay, awesome. And then the last question that I see in chat, I think you may have mentioned this already, but I'm seeing from your team, just to summarize, are there any PQ precompiles that we could expect that would allow for, like, different signature types than Dean Sphinx as well?
+
+119
+00:26:07.970 --> 00:26:22.250
+Toni Wahrstätter: Yeah, I think this is… this is, something that is discussed right now. I would love if there's more input on that. I guess this call is a good opportunity. I think we should, consider more cryptography to be put into precompiles with Hegota.
+
+120
+00:26:22.390 --> 00:26:24.370
+Toni Wahrstätter: yo.
+
+121
+00:26:24.800 --> 00:26:28.930
+Toni Wahrstätter: Right now, Lean Sphinx is 100% locked in to happen.
+
+122
+00:26:29.060 --> 00:26:33.869
+Toni Wahrstätter: But it doesn't mean that other things couldn't happen at the same time, and I would actually
+
+123
+00:26:33.980 --> 00:26:38.029
+Toni Wahrstätter: appreciate if we have, like, alternatives to Lean Sphinx, too.
+
+124
+00:26:39.270 --> 00:26:55.249
+Toni Wahrstätter: I wouldn't bet on Hegota, maybe. Like, it's very hard to tell, like, if we want to ship additional cryptography and accept delaying Hegota, maybe it doesn't even need to delay Hegota. Like, many of the things are, to be figured out, and are figured out right now.
+
+125
+00:26:55.610 --> 00:27:00.880
+Toni Wahrstätter: But in general, I think everyone agrees that, we should support, like, all of the
+
+126
+00:27:01.190 --> 00:27:06.170
+Toni Wahrstätter: Or most of the standards that people want to use that are secure.
+
+127
+00:27:06.990 --> 00:27:22.780
+Julian Ma: Awesome. Okay, thank you so much, Toni. We'll move on to Derek from EF Labs now to give us a deep dive into PQ accounts. But two, two things to note is, so we will have more room for Q&A afterwards. I'll just summarize some of the top questions that come up in the chat.
+
+128
+00:27:22.780 --> 00:27:40.759
+Julian Ma: And secondly, the room's at capacity, so we're at 300 people here live, which I think is really great to see. The meeting is obviously being recorded, and it will be published on YouTube, all in the open, so everyone can follow as well. That being said, I'd invite Derek to take the stage.
+
+129
+00:27:44.580 --> 00:27:48.170
+Derek Chiang | Ethlabs: Hey guys, let me just figure out how to share my screen here.
+
+130
+00:27:52.530 --> 00:27:55.359
+Derek Chiang | Ethlabs: Alright, can you guys see my presentation?
+
+131
+00:27:56.440 --> 00:27:57.640
+Julian Ma: Yes, we can see it.
+
+132
+00:27:57.890 --> 00:28:08.849
+Derek Chiang | Ethlabs: Okay. Yeah, so I wanted to tell you more about the accounts that we are actually all going to be migrating to, right? So, I think in the previous presentation, you know, Toni gave a great overview of
+
+133
+00:28:09.000 --> 00:28:25.459
+Derek Chiang | Ethlabs: how a EOA can turn into a smart account, and he mentioned that with the new opcodes set self-delegate, right, like, the EOA can, you know, migrate to a smart account, right? But I think, like, a very important detail that, you know, I want to dive into now is
+
+134
+00:28:25.590 --> 00:28:28.799
+Derek Chiang | Ethlabs: What exactly is this account you want to migrate into, right?
+
+135
+00:28:30.790 --> 00:28:40.989
+Derek Chiang | Ethlabs: So, this question is important because, you know, unlike EOAs, right, you know, because, like, for EOAs, like, all the EOAs that are the same, right, you know, your EOA, my EOA,
+
+136
+00:28:41.000 --> 00:29:04.539
+Derek Chiang | Ethlabs: They all use the same logic, which is that they validate the transactions with Easy Recover, right? But smart accounts, by definition, are smart contracts, which means that there can be an infinite number of implementations of them, right? So that's, like, a great thing, because it gives people flexibility to program their accounts, but it also gives the users and what is a very practical question, which is, okay, which exact accounts are we integrating with?
+
+137
+00:29:07.630 --> 00:29:23.780
+Derek Chiang | Ethlabs: So, to solve this problem, right, you know, to reduce, I guess, you know, what you could say, unnecessary, fragmentation, you know, in the UX for users, you know, the EF, Ethlabs, you know, as well as, like.
+
+138
+00:29:24.070 --> 00:29:31.929
+Derek Chiang | Ethlabs: you know, with contributions from projects like MetaMask and Offchain Labs, you know, we are building a set of building blocks.
+
+139
+00:29:32.060 --> 00:29:36.440
+Derek Chiang | Ethlabs: for people to essentially standardize accounts in this PQ world.
+
+140
+00:29:36.840 --> 00:29:44.510
+Derek Chiang | Ethlabs: So, the first building block that we are building on the left here is what we call a canonical LeanSphinx verifier.
+
+141
+00:29:44.620 --> 00:29:51.300
+Derek Chiang | Ethlabs: So this is a smart contract that, knows how to verify the links thing's signatures.
+
+142
+00:29:51.760 --> 00:30:01.299
+Derek Chiang | Ethlabs: And the reason why we call this a building block is because it means that anyone who's developing their own smart accounts doesn't have to reinvent the wheel in terms of
+
+143
+00:30:01.300 --> 00:30:11.789
+Derek Chiang | Ethlabs: you know, building the cryptography logic of verifying links signatures. Rather, the… like, any smart account that anyone builds can just call into this
+
+144
+00:30:12.170 --> 00:30:15.779
+Derek Chiang | Ethlabs: can just call into this LeanSphinx verifier to verify LeanSphinx signatures.
+
+145
+00:30:17.070 --> 00:30:27.489
+Derek Chiang | Ethlabs: The second building block, you know, like, the second major piece that we're building is what we call the canonical account. So this is a,
+
+146
+00:30:27.860 --> 00:30:44.380
+Derek Chiang | Ethlabs: fully functional and canonical and audited and hopefully also formally verified smart accounts that uses the LeanSphinx verifier to check signatures, but because the account itself is a complete smart account, any wallet can just integrate with the canonical account.
+
+147
+00:30:44.510 --> 00:31:00.710
+Derek Chiang | Ethlabs: So, we want to build this option because, you know, like, while we know that there are, you know, and there are gonna be a lot of, like, great commercial, you know, options as far as, like, you know, just, like, other companies developing and offering smart accounts out there, we just want to make sure that the community also has, like, a very simple.
+
+148
+00:31:01.030 --> 00:31:11.340
+Derek Chiang | Ethlabs: an extremely secure, you know, audited smart account that, you know, that anyone can use, you know, if they want to just use, like, you know, I guess, quote-unquote, the official solution, right?
+
+149
+00:31:15.770 --> 00:31:28.229
+Derek Chiang | Ethlabs: So now I'm going to dive a little bit into the design of the canonical smart accounts. So, in order to understand how the canonical smart account works, I think it's important to talk about
+
+150
+00:31:28.230 --> 00:31:37.309
+Derek Chiang | Ethlabs: sort of, like, what we are giving up when we transition from EOAs to smart accounts, right? Because even though we all like to kinda, I guess, you know.
+
+151
+00:31:37.450 --> 00:31:47.039
+Derek Chiang | Ethlabs: talk about how EOAs are bad and everything. The truth is that, like, when we talk to people about the EOA to smart account transitions.
+
+152
+00:31:47.250 --> 00:31:54.859
+Derek Chiang | Ethlabs: it turns out that, like, a lot of people actually really like their EOAs, right? You know, because EOAs, they actually have a number of really good properties.
+
+153
+00:31:54.860 --> 00:31:56.590
+Derek Chiang | Ethlabs: So,
+
+154
+00:31:56.590 --> 00:32:21.250
+Derek Chiang | Ethlabs: for example, like, the EL8, they always have, like, the same address on every single chain, right? The EL8 doesn't require any special support from, you know, like, it doesn't require any special support of AA from the underlying chain, right? So in this PQ world, you know, like, we are gonna have Ethereum who implements firm transactions, we are gonna have a lot of L2s who follow Ethereum and implement firm transactions.
+
+155
+00:32:21.500 --> 00:32:29.010
+Derek Chiang | Ethlabs: But we're also gonna have EVM chains that may… that may… that may or may not implement firm transactions.
+
+156
+00:32:29.010 --> 00:32:35.180
+Derek Chiang | Ethlabs: but they also might implement their own, like, native AA systems, right? You know, so for example, we know as a fact.
+
+157
+00:32:35.180 --> 00:32:53.870
+Derek Chiang | Ethlabs: that base, Monad, and Tempo, they all have their own native AE systems, right? So, if a smart account was, I guess, tied to a particular EA system, the smart account may only work on some of the chains, but, the EOA is always going to work on every chain, right? So, like, it has, like, a great portability advantage here.
+
+158
+00:32:55.070 --> 00:33:03.919
+Derek Chiang | Ethlabs: And then, another thing is that, like, EOA is fully portable between wallets, right? You know, so with a EOA, you can easily, you know, obviously you can, you know.
+
+159
+00:33:03.920 --> 00:33:18.310
+Derek Chiang | Ethlabs: import the same zip phrase into any wallet today, and you will get the same address, you know, you'll get your account back. And that's just something that people take for granted… that take for granted today. But in a world in which, like, assuming that, like, every wallet implements their own smart accounts.
+
+160
+00:33:18.490 --> 00:33:36.060
+Derek Chiang | Ethlabs: that kind of, like, inter-allet portability is actually not something that can just be guaranteed, you know, so it's something that we are going to have to be intentional about. So, yeah, so I just want to call out kind of, like, the advantages of EOAs that we want to replicate with the smart accounts that we are designing.
+
+161
+00:33:36.060 --> 00:33:39.100
+Derek Chiang | Ethlabs: You know, so now… so now I'm gonna talk about how we are… how we are doing this.
+
+162
+00:33:41.760 --> 00:33:51.350
+Derek Chiang | Ethlabs: So, regarding the, the cross-chain portability side, right, like, how do we make sure that the accounts can work on as many EVM chains as possible?
+
+163
+00:33:51.770 --> 00:34:01.329
+Derek Chiang | Ethlabs: The way that we are doing this right now is that we are building what we call a multi-transport, you know, and specifically, I guess, you know, two-transport canonical accounts.
+
+164
+00:34:01.670 --> 00:34:04.890
+Derek Chiang | Ethlabs: So what do we mean by transport? By transport, I simply mean
+
+165
+00:34:05.040 --> 00:34:22.999
+Derek Chiang | Ethlabs: how you send transactions for this account, right? You know, for EOA today, we send transactions with this standard called EIP1559, right, you know, which is, like, the regular transactions that you send with any wallets today. Now, with these PQ canonical smart accounts, it's going to support two transports.
+
+166
+00:34:23.380 --> 00:34:27.449
+Derek Chiang | Ethlabs: So one is, of course, Frame Transactions, you know, which is the native EOA standards that's…
+
+167
+00:34:27.530 --> 00:34:42.470
+Derek Chiang | Ethlabs: Ethereum and, like, other L2s are hopefully moving into. And then another transport… another AE standard it supports is ERC 437, which, if you remember, is the currency, the most widely used AE standards. It's like this…
+
+168
+00:34:42.550 --> 00:34:48.490
+Derek Chiang | Ethlabs: out-of-protocol, right, like, this is the important part, it's what we call a out-of-protocol AA standards.
+
+169
+00:34:48.810 --> 00:35:01.239
+Derek Chiang | Ethlabs: which can work on any chain without special support from the chain itself, right? So supporting ERC437 means that these accounts will definitely work on any EVM chain.
+
+170
+00:35:01.240 --> 00:35:16.540
+Derek Chiang | Ethlabs: through ERC 437, right? And then on the chance that support firm transactions, the Wallet can use firm transactions because, you know, it's gonna have, like, higher performance, you know, lower gas cost than ERC 437, but on chains that don't support
+
+171
+00:35:16.700 --> 00:35:20.970
+Derek Chiang | Ethlabs: firm transactions, the account is still gonna work through ERCM.
+
+172
+00:35:24.280 --> 00:35:28.170
+Derek Chiang | Ethlabs: But… What about a chance that, you know.
+
+173
+00:35:28.470 --> 00:35:37.350
+Derek Chiang | Ethlabs: have their own AE standards, you know, like bass, monad, and tempo that I just mentioned. Now, you know, obviously, you can still use CRC 437 on those chins.
+
+174
+00:35:37.350 --> 00:35:50.690
+Derek Chiang | Ethlabs: But the thing is that, you know, the reason why NativeA exists is because NativeA is supposed to be, you know, give the user better UX, right? You know, like, through lower transaction times, you know, and lower gas costs and whatnot, right?
+
+175
+00:35:51.270 --> 00:36:04.299
+Derek Chiang | Ethlabs: So, ideally, the canonical account can work, you know, can just, like, support a native A standard on every chain, but practically, you know, of course, since there are so many standards, you know, that's not actually doable, right? You know, so, like, what can we do here?
+
+176
+00:36:05.660 --> 00:36:20.810
+Derek Chiang | Ethlabs: So here I'm gonna talk about an idea that's actually very fresh, you know, and that we are still very actively prototyping, you know, but, you know, so I'm gonna… I'm only going to talk in high level here, and a lot of feedback here. So essentially, like, what we are building is this idea called a bootloader.
+
+177
+00:36:21.010 --> 00:36:28.189
+Derek Chiang | Ethlabs: So what do we mean by a busloader? So it means that, like, the canonical accounts are actually designed such that,
+
+178
+00:36:28.290 --> 00:36:35.710
+Derek Chiang | Ethlabs: The account address will… so the account itself will be deployed by what we call a bootloader factory.
+
+179
+00:36:35.750 --> 00:36:55.499
+Derek Chiang | Ethlabs: which will take in the initial set of keys and deploy an account, right? So if you're familiar with, like, how, create tool works, then you might recall that, like, the AGS of the account is derived from the… essentially the implementation of the account, right? You know, like the factory.
+
+180
+00:36:55.880 --> 00:37:09.730
+Derek Chiang | Ethlabs: plus the initial set… you know, plus, like, the initial deployment data, which in this case is the initial set of keys, right? And because we are going to deploy the accounts with the same bootloader and with the same set of keys on every chain.
+
+181
+00:37:09.820 --> 00:37:18.390
+Derek Chiang | Ethlabs: These canonical accounts will have the same address on every channel, just like yours today. So that's, like, a really big advantage that we're replicating, right?
+
+182
+00:37:19.340 --> 00:37:20.240
+Derek Chiang | Ethlabs: But…
+
+183
+00:37:20.600 --> 00:37:30.029
+Derek Chiang | Ethlabs: how do we, again, solve the problem that, like, we actually want this account to use, I guess, you know, different native A standards, potentially, on different chains? Well.
+
+184
+00:37:30.110 --> 00:37:42.160
+Derek Chiang | Ethlabs: The reason why this account is called a bootloader is because it's actually not, like, a real smart company, but rather, like, all that it does is that, like, when it sends the first transaction, you know, or even, like, when it gets deployed.
+
+185
+00:37:42.290 --> 00:38:00.279
+Derek Chiang | Ethlabs: it's going to load the actual smart account implementation that we intend for that chain, right? So, for example, on Ethereum, and also on most of, like, the L2s that implement frames, this bootloader will load the canonical PQ account implementation that I just talked about.
+
+186
+00:38:00.300 --> 00:38:13.489
+Derek Chiang | Ethlabs: But on certain specific chains, where, like, maybe, like, if you're on Wallet and you're not happy with just using 437 on that chain, you prefer to, for example, on base, use, like, a specific smart account that implements Base.
+
+187
+00:38:13.600 --> 00:38:20.769
+Derek Chiang | Ethlabs: that implements the Native AE standard of base, then you can decide that the bootloader will load
+
+188
+00:38:21.050 --> 00:38:32.700
+Derek Chiang | Ethlabs: a specific smart account that was engineered just for base, right? So, with this design, again, we get the advantage of, like, having the same address on every single chain.
+
+189
+00:38:33.240 --> 00:38:51.100
+Derek Chiang | Ethlabs: while the smart accounts actually is able to run different implementations optimized for each chain. Now, of course, again, I just want to emphasize again that we expect the canonical account implementation to work very well on all the chains that implement frames, and even the chains that don't implement frames have
+
+190
+00:38:51.100 --> 00:39:09.370
+Derek Chiang | Ethlabs: through 437. But if any Wallet wants to optimize for the chains that have their own native AE standards, they are free to do so, you know, through, you know, again, like, loading the chain-specific implementation, while still keeping the same address across chains, right? So this is, like, the point of the pushloader design.
+
+191
+00:39:11.200 --> 00:39:15.410
+Derek Chiang | Ethlabs: You know, yeah, if you have questions, you know, happy to dive in after the pronunciation.
+
+192
+00:39:15.990 --> 00:39:21.049
+Derek Chiang | Ethlabs: Okay, so, now let's talk about the second,
+
+193
+00:39:21.320 --> 00:39:39.580
+Derek Chiang | Ethlabs: aspects of the portability, right? You know, which is, what about the portability between wallets, right? So UAs, again, they can be freely exported, imported between wallets through a seed phrase, through a private key. Can we do the same with smart accounts in a world in which the wallets, they may be running different smart account implementations?
+
+194
+00:39:40.450 --> 00:39:48.849
+Derek Chiang | Ethlabs: So again, right, you know, like, I'm only going to talk high level here, but, essentially part of the PQ account efforts also involves developing
+
+195
+00:39:48.850 --> 00:40:01.850
+Derek Chiang | Ethlabs: what we call a accounts interoperability standard, right? So, what this means is that, like, even though MetaMask and Phantom, you know, the wallets, they might be intimate… they might be…
+
+196
+00:40:01.850 --> 00:40:09.460
+Derek Chiang | Ethlabs: running different implementations. I mean, of course, we hope that they will all just be running the canonical implementation, but even if they were running different implementations.
+
+197
+00:40:10.000 --> 00:40:27.270
+Derek Chiang | Ethlabs: hopefully, you know, we can push all the Wallet to implement the accounts interoperability standards. So this standard will essentially spec… will essentially specify things such as, kind of like, the, just, like, how the accounts actually store keys in terms of, like, the storage.
+
+198
+00:40:27.270 --> 00:40:36.470
+Derek Chiang | Ethlabs: And then, and also, like, how the accounts can, you know, upgrade their implementations, right? So with, like, all those, like, interfaces and all those details.
+
+199
+00:40:36.560 --> 00:40:51.209
+Derek Chiang | Ethlabs: standardized, it would be possible, you know, when you import an account into another wallet, for that wallet to call a standard function on the original implementation, to migrate into the new implementation.
+
+200
+00:40:51.260 --> 00:41:06.429
+Derek Chiang | Ethlabs: and both implementations will, you know, because they fetch the keys from the same storage in the EVM, your account is going to continue to work, even though they are now… even though it's now running a different implementation, right?
+
+201
+00:41:06.680 --> 00:41:19.339
+Derek Chiang | Ethlabs: So that's, like, the high-level idea of how this works. You know, and this account interoperability work is led by, you know, Michele from Ethlabs, as well as, you know, with participation from, you know, like, Toni and, like, others.
+
+202
+00:41:19.340 --> 00:41:28.179
+Derek Chiang | Ethlabs: So, you know, if you have, like, comments, you know, and feedback about these standards, please definitely reach out to, Ms. Love, Toni, and, like, you know, and other people.
+
+203
+00:41:29.520 --> 00:41:43.150
+Derek Chiang | Ethlabs: Yeah, so to kind of, like, summarize, right, you know, like, what's our goal here? We are trying to build a, first of all, canonical Linux things verifier that any smart accounts can integrate with.
+
+204
+00:41:43.280 --> 00:41:45.739
+Derek Chiang | Ethlabs: And we're also trying to build
+
+205
+00:41:45.980 --> 00:41:55.240
+Derek Chiang | Ethlabs: one single cross-chain PQ canonical account that anyone can integrate with as, like, a no-brainer, you know, as, like, the default choice if they want to.
+
+206
+00:41:55.240 --> 00:42:20.139
+Derek Chiang | Ethlabs: And this account should be as portable as an EOA in both, like, the cross-chain and the cross-body sense, and of course, it's meant to be safe against quantum and against AI, right? So again, you know, this effort is, you know, very, very active, you know, with participations from many projects. If you want to get involved, you know, please message me, you know, Derek Chiang on Telegram. You know, I would love to get your feedback, would love to get
+
+207
+00:42:20.140 --> 00:42:23.370
+Derek Chiang | Ethlabs: Yeah, so that's the end of my presentation.
+
+208
+00:42:24.730 --> 00:42:32.700
+Julian Ma: Thanks, Derek. Thanks. I'll ask you a few questions that I'm seeing in chats, and that we've heard previously in the WeChat that we've done.
+
+209
+00:42:32.700 --> 00:42:48.540
+Julian Ma: But I also just wanted to say that we're now livestreaming this meeting on X. The link has been sent in the chat, so if you know anyone that's unable to get in because of the capacity limits, please point them towards this livestream, and we'll have more of these as well. We want it to be as broadly accessible as possible.
+
+210
+00:42:48.910 --> 00:42:57.430
+Julian Ma: Okay, so Derek, a question I saw in chat is, is there a deadline to migrate to these new, post-quantum accounts?
+
+211
+00:42:58.550 --> 00:43:01.660
+Derek Chiang | Ethlabs: Well, so technically, you know.
+
+212
+00:43:02.030 --> 00:43:18.670
+Derek Chiang | Ethlabs: there's no non-practical attack against ECDSA today, right? So until that happens, technically, your ECDSA are still secure, but because, like, it's very hard to predict when the attacks will happen, we, of course, generally encourage people to move into
+
+213
+00:43:18.720 --> 00:43:23.589
+Derek Chiang | Ethlabs: you know, PQC accounts when it's safe to do so.
+
+214
+00:43:23.690 --> 00:43:42.989
+Derek Chiang | Ethlabs: you know, I say it's safe to do so because, like, even today, you can technically migrate into, you know, a safe where, like, the signers are, you know, using some of these, like, PQ algorithms, but I think for most users, we don't necessarily recommend people doing that, just because, you know, when the non-risk of ECDSAA is still low enough.
+
+215
+00:43:43.010 --> 00:43:58.539
+Derek Chiang | Ethlabs: you know, the risk of you losing money from the migration may be even higher than the risk of attack against ECDSA itself, right? So, generally, you know, I think for the migration to make sense, we want to lower the friction of
+
+216
+00:43:58.540 --> 00:44:05.019
+Derek Chiang | Ethlabs: you know, of the migration, which is why we're developing these accounts, right? You know, so, like, once we're developing these canonical accounts.
+
+217
+00:44:05.100 --> 00:44:24.239
+Derek Chiang | Ethlabs: and once we ship all the Pico migration EIPs, there will be, like, a very seamless and very, I guess, well-tested path for people to migrate from EL8 for PICO accounts. So at that point, the cost-benefits analysis of migration will change, right, you know, because the cost will be so low.
+
+218
+00:44:24.650 --> 00:44:34.830
+Derek Chiang | Ethlabs: right, like, even… even though the risk of ECDSA is still low, it might make sense for a lot of people to migrate, yeah, so… so that's my, kind of, like, long and nuanced, like, and, you know, and a little nuanced answer.
+
+219
+00:44:35.600 --> 00:44:44.980
+Julian Ma: Awesome. Okay, thanks. One other question I saw is, what's the state of this work now? Is there some, maybe, prototype that people can play around with already, or what can people expect?
+
+220
+00:44:47.000 --> 00:44:57.760
+Derek Chiang | Ethlabs: Yeah, so the status is… so, we, we, so the status is basically that, like, this is, like, a very active, effort, you know, and,
+
+221
+00:44:57.760 --> 00:45:13.969
+Derek Chiang | Ethlabs: You know, and again, right, you know, like, people from Ethlabs, you know, EF, you know, MetaMask, Offchain, and Alchemy, and I think, like, some other projects I may be forgetting, you know, are already contributing. So, you know, again, like, if you want to get involved in terms of, like, you know.
+
+222
+00:45:14.080 --> 00:45:31.429
+Derek Chiang | Ethlabs: you know, either contribute to the codes, or maybe to test these accounts in your projects. We would love to… to have your, you know, your participation and contribution. Yeah, so, yeah, so if you want to get involved, just message me on Telegram, and I will add you to the right working groups.
+
+223
+00:45:32.220 --> 00:45:33.890
+Julian Ma: I do. Thank you so much, Derek.
+
+224
+00:45:33.940 --> 00:45:39.389
+Julian Ma: We have way more questions, but we'll move on for now, and then, again, we'll open up for more questions later on.
+
+225
+00:45:39.430 --> 00:45:54.530
+Julian Ma: We have two more presentations now. These will likely be a bit shorter, so yeah, just so you will know. Okay, so thanks, Derek. Then I'd love to ask Carlos from the Ethereum Foundation to come talk about EIP 8151.
+
+226
+00:45:54.700 --> 00:45:55.669
+Julian Ma: If you're here.
+
+227
+00:45:57.210 --> 00:46:00.630
+CPerezz: Yep, I sent a request to share the screen.
+
+228
+00:46:11.250 --> 00:46:14.260
+CPerezz: Okay, I hope you can see it. Okay, nice.
+
+229
+00:46:14.260 --> 00:46:15.710
+Julian Ma: Yes, we can see his screen.
+
+230
+00:46:16.080 --> 00:46:19.110
+CPerezz: Okay, so, yeah, basically,
+
+231
+00:46:19.220 --> 00:46:33.679
+CPerezz: With EIP8151, what we are aiming is to disable ECDSA keys from basically being used in the protocol, and that's mainly needed if we want to do a full post-quantum migration. I will skip
+
+232
+00:46:33.840 --> 00:46:47.959
+CPerezz: a ton of stuff, just for the sake of making this shorter. But basically, one of the key things in this entire research on issues with EIP8151 is gonna be
+
+233
+00:46:47.960 --> 00:46:56.120
+CPerezz: the vouching scheme from Toni, which will likely save a bunch of issues and contract migrations and whatnot.
+
+234
+00:46:56.190 --> 00:47:15.209
+CPerezz: I'll try to elaborate now. So basically, if we were to do EIP8151 now, as it's merged today, with no PRs, this is more or less the numbers that we would get on money being locked. This, what we have so far, I assume we're gonna find more, but…
+
+235
+00:47:15.340 --> 00:47:32.920
+CPerezz: Mainly, one of our first worries was that there's a ton of contracts that have hard-coded gas costs for EC Recover, and that basically is an issue, because some of them are not even upgradable, which basically means whatever is there, they need to withdraw it, and otherwise it's completely locked.
+
+236
+00:47:32.990 --> 00:47:51.750
+CPerezz: So one of the actions that we're going to take is we're going to lower the gas costs of EC Recover, such that all of these hard-coded contracts have a way out of this logging of funds, though please don't hard-code the gas costs anymore, because it's…
+
+237
+00:47:51.750 --> 00:47:55.499
+CPerezz: just leading to… to these kind of problems.
+
+238
+00:47:55.500 --> 00:48:08.419
+CPerezz: The other one is, once we have started migrating our accounts, prior to the vouching scheme, that Toni proposed, which is likely gonna be merged, I don't know, today, tomorrow, or something like that.
+
+239
+00:48:08.450 --> 00:48:26.200
+CPerezz: Mainly in accounts like Multisix or similar, if we have a multisig that is a 2 out of 3, and 2 of the accounts migrate into code, basically the multi-sync is locked forever, and there's just no way to retrieve any value from the inside.
+
+240
+00:48:26.340 --> 00:48:40.149
+CPerezz: there's a ton of, very weird, edgy cases that we have found that don't hold a lot of money, but are worth maybe a mention. Nevertheless, one of the things that is worth mentioning is the amount of
+
+241
+00:48:40.890 --> 00:48:58.840
+CPerezz: money at risk, it's significantly higher when it comes to contracts that relay on curves that apparently will be weaker due to AI, discoveries in quantum than what is at risk due to EIP8151, so it… it looks like it's gonna be a
+
+242
+00:48:58.900 --> 00:49:01.100
+CPerezz: A worthy migration to do, no matter what.
+
+243
+00:49:01.590 --> 00:49:18.530
+CPerezz: So after swarming, for findings, cruising across the entire, Ethereum state as of block 26 million, whatever, like, 3 or 4 days ago, basically we identified several categories, where we would,
+
+244
+00:49:18.620 --> 00:49:30.180
+CPerezz: have issues, or we have the danger of getting people's funds locked. So I will try to go through, one of the relevant ones after the bouncing is applied.
+
+245
+00:49:30.180 --> 00:49:43.200
+CPerezz: So, prior to that, and to explain what the vouching is, besides what Toni mentioned, this is basically an escape hatch, so to say, such that we can make the account's code,
+
+246
+00:49:43.200 --> 00:50:07.459
+CPerezz: circumvent the AC Recover ban, so to say, if we need it for a signature inside of a contract, for example. So, we will still not be able to sign anything with our account directly, but we will be able to use these signatures in contracts like a multi-seq with the vouching, such that we still have the escape hatch, so that the migration doesn't basically put a lot of people at risk.
+
+247
+00:50:07.570 --> 00:50:14.969
+CPerezz: Or with a really big urge of migrating. There's only two categories, if I remember correctly, that
+
+248
+00:50:15.360 --> 00:50:21.320
+CPerezz: don't escape, these kinds of problems. One is,
+
+249
+00:50:21.740 --> 00:50:34.469
+CPerezz: OP Labs, OP Labs contract, for the foolproof, mechanism, where basically is recover returning different values in different chains is
+
+250
+00:50:34.590 --> 00:50:37.239
+CPerezz: Just basically breaking up,
+
+251
+00:50:37.590 --> 00:50:52.110
+CPerezz: the soundness of the entire thing. The positive thing is that they are apparently migrating to a new, mechanism based on CK proofs or something like that, so if they migrate soon enough, or earlier than HeGoda, there shouldn't be…
+
+252
+00:50:52.110 --> 00:50:58.729
+CPerezz: Any issues with that, and that's $679 million, so definitely a considerable chunk.
+
+253
+00:50:58.780 --> 00:51:05.020
+CPerezz: And the other one, if I recall correctly, was, when…
+
+254
+00:51:05.370 --> 00:51:24.889
+CPerezz: you call… you call into your account, but be a user ops, because that shouldn't allow the code to apply the vouch for, the actual scape hatch, and therefore your account's funds, would still be locked, no matter what, so there would be no way for you to…
+
+255
+00:51:24.910 --> 00:51:31.070
+CPerezz: To actually move them, when you go through some kind of relayer, or contract in the middle, or something like that.
+
+256
+00:51:31.270 --> 00:51:34.859
+CPerezz: So, to basically put,
+
+257
+00:51:35.760 --> 00:51:49.309
+CPerezz: a TLDR summary of the entire findings is most of the value that would get locked gets fixed by vouching and changing gas costs, so most of the accounts, if not…
+
+258
+00:51:49.320 --> 00:52:03.580
+CPerezz: all of them, would, basically not need to rush into a migration, because they could still migrate to code and have an escape hatch. But one of the big issues that we have is that
+
+259
+00:52:03.720 --> 00:52:22.579
+CPerezz: things like the antibiotic signature, and some other, very specific cases or contracts still wouldn't allow, due to entering via user op, or similar calling, methodologies, wouldn't still allow to retrieve the funds, and therefore in here, we should, no matter what, try to…
+
+260
+00:52:22.580 --> 00:52:35.730
+CPerezz: remove them, or… or yeah, just take them before the… before the fork happens. So, for that, one of the things that I, was kind of playing with is that if we could have
+
+261
+00:52:36.170 --> 00:52:49.829
+CPerezz: wallets, to basically show some kind of thing in the UI. I did it here with Ravi, but I assume this can be done with any of them. This would be a really easy way to reach out to a lot of these users, because
+
+262
+00:52:50.230 --> 00:53:00.040
+CPerezz: As a reminder, the top value in most of the families, it's basically distributed across 10 or 20
+
+263
+00:53:00.740 --> 00:53:16.229
+CPerezz: contractual accounts, and the rest is… it's just across a ton… a ton of, like, minority holders, or something like that. And these minority holders are just unreachable from our side, like, we don't even know who they are. So wallets are probably the only way we have
+
+264
+00:53:16.280 --> 00:53:24.089
+CPerezz: To reach them, and basically showcase them, or tell them that, hey, you're gonna get locked, if you don't act now.
+
+265
+00:53:24.180 --> 00:53:36.430
+CPerezz: On the same way, preventing users from actually engaging into protocols that we know have this flow. And therefore, if we let more people join them, it's more people that we need to get out afterwards.
+
+266
+00:53:37.020 --> 00:53:39.629
+CPerezz: And yeah, just to finalize,
+
+267
+00:53:39.870 --> 00:53:52.190
+CPerezz: All of the findings are in this repo, so you can basically just point your agent here, or whatever, and you should basically be able to figure out if any of the
+
+268
+00:53:52.590 --> 00:54:10.109
+CPerezz: of the issues is affecting you, or holdings that you have, or whatever it is. There's also this GitHub page, where you can put the contract, and it basically will figure out if you are related to any of these issues. But yeah, the summary to finish is basically…
+
+269
+00:54:10.280 --> 00:54:17.930
+CPerezz: if we end up merging the vouching, which I think is, like, it will happen no matter what, and we lower the gas cost for ECDSA recover.
+
+270
+00:54:17.940 --> 00:54:32.349
+CPerezz: 90% of the issues or 95% of the issues are just gone, and then our job will mainly be going… narrowing the spec… the spectrum towards this, like, very tiny and edge-gz-y,
+
+271
+00:54:32.350 --> 00:54:45.599
+CPerezz: situations where… where there's just no… no alternative than removing the funds as soon as possible. So we will be… continue to work on… on finding all of these things as soon as possible. But as a reminder, we are working by…
+
+272
+00:54:45.610 --> 00:54:57.210
+CPerezz: decompiling bytecode and similar techniques. So, what we're doing is best effort, but it's never a guarantee that you're not affected or anything like that. That's why I think it would be very interesting if
+
+273
+00:54:57.210 --> 00:55:06.309
+CPerezz: If more people want to contribute on this effort, it will be a significant improvement and a significant boost for the entire outreach.
+
+274
+00:55:07.090 --> 00:55:09.829
+CPerezz: So yeah, that would probably be it from my side.
+
+275
+00:55:10.010 --> 00:55:11.930
+Julian Ma: Okay, thanks, Carlos. Thank you.
+
+276
+00:55:12.090 --> 00:55:23.980
+Julian Ma: I'm seeing a question in chats. Both Ranjo and Mira seem to ask questions about the timeline. So, first part of the question would be, is this already decided? Is there a consensus on
+
+277
+00:55:23.980 --> 00:55:36.530
+Julian Ma: doing ERP 8151 in Q1, and the second one would be about how does the, I guess, the migration order, the rollout timeline impact, how many users, would experience,
+
+278
+00:55:36.560 --> 00:55:41.660
+Julian Ma: Either, either lockouts or account issues, when 81.51 merges.
+
+279
+00:55:42.860 --> 00:55:50.919
+CPerezz: So, not decided yet, but most likely it will be decided, I hope, tomorrow. Like…
+
+280
+00:55:51.020 --> 00:56:05.640
+CPerezz: we need to decide as soon as possible, because otherwise it's time that we're losing for outreach. So yeah, hopefully tomorrow we can settle. At least my feeling after doing all of this analysis is we should definitely go for that. The vouching, I'm more, like.
+
+281
+00:56:05.980 --> 00:56:17.319
+CPerezz: removes a ton of the issues and saves a lot of value locked, so I think that's… it's a no-brainer to do it. But if we truly want to go post-quantum safe and post-AI safe and whatnot.
+
+282
+00:56:17.450 --> 00:56:23.090
+CPerezz: I think we need to disable ECDSA as soon as possible, otherwise we're just delaying the inevitable.
+
+283
+00:56:24.100 --> 00:56:39.900
+Julian Ma: Right, yeah, so yeah, just to summarize, there's no decision on that yet. These are just, yeah, we're presenting the ideas that are here in Ethereum to all of you to make sure that we're doing this together, and that we have room to collect feedback, so please let us know if there's anything.
+
+284
+00:56:40.270 --> 00:56:54.660
+Julian Ma: Okay, thanks, Kirill. With that said, we'll have the last person speak a bit, which is Parry from the Ethereum Foundation. We'll talk a bit about how testing-ready all of this is, so that you can start getting familiar with the various parts of the PQ transition.
+
+285
+00:57:02.750 --> 00:57:03.580
+Julian Ma: Yeah, it will be…
+
+286
+00:57:03.580 --> 00:57:04.360
+CPerezz: Lumi.
+
+287
+00:57:04.800 --> 00:57:06.479
+CPerezz: But he'll speak in a second.
+
+288
+00:57:06.860 --> 00:57:08.600
+Julian Ma: Oh, okay. Okay. Thanks.
+
+289
+00:57:09.530 --> 00:57:25.579
+Julian Ma: Okay, then we'll wait for Pari for a second. Other people, feel free to share questions in the chat already, and then we can front-load those a little bit, and then we'll also, yeah, we'll… after Pari, we'll open up for questions, just publicly, more generally as well.
+
+290
+00:57:55.270 --> 00:57:58.890
+Redwan - EOA: Hello, Jillian. Can we just, like, hop in and ask a question here?
+
+291
+00:57:59.900 --> 00:58:01.179
+Julian Ma: Okay, go for it.
+
+292
+00:58:01.420 --> 00:58:09.900
+Redwan - EOA: Yeah, what… what do we say, like, some folks, like, you know, like, GP Morgan, DTCC, or some other, like, operator, like, usually on BESU, or…
+
+293
+00:58:10.180 --> 00:58:14.979
+Redwan - EOA: or on more, like, private tail, too, if they want to kind of test this out, like, what's the…
+
+294
+00:58:15.920 --> 00:58:18.500
+Redwan - EOA: What's the best practice, how they should approach this?
+
+295
+00:58:19.690 --> 00:58:21.460
+Julian Ma: Yeah,
+
+296
+00:58:21.870 --> 00:58:30.939
+Julian Ma: Sorry, Redwan, I'm gonna park you there for a little bit. We'll start with your question afterwards. Parithosh, Pari's back now, so we'll go with Pari first, and then I'll get back to you, Redwan.
+
+297
+00:58:34.680 --> 00:58:37.210
+Parithosh Jayanthi: Hi, sorry about that, can you guys see my screen?
+
+298
+00:58:37.570 --> 00:58:38.510
+Parithosh Jayanthi: Go ahead.
+
+299
+00:58:38.510 --> 00:59:02.519
+Parithosh Jayanthi: Okay, perfect. So, to your… to your question about how you guys can join, we have Hegota DevNet Zero that launched, yesterday, so this is the perfect DevNet for the community to start getting involved. Most of the base EIPs that are required to… for you to interact with the chain and understand what's going on are already included here. Please do note that the EIPs are still
+
+300
+00:59:02.520 --> 00:59:25.120
+Parithosh Jayanthi: actively getting modified, changed, as we learn and change things. So, we will be launching these DevNets quite regularly. You can keep up on either the ETH PandaOps website or on various Twitter pages to know what the latest DevNet is. Right now, we're imagining we're going through about 2 to 3 DevNets a week, so it is still quite rapid iteration.
+
+301
+00:59:25.120 --> 00:59:32.700
+Parithosh Jayanthi: But once we've frozen the specs, once we've started getting closer to freezing the specs and so on, it should, yeah, the churn will reduce.
+
+302
+00:59:32.940 --> 00:59:55.189
+Parithosh Jayanthi: The main interesting thing for the CL side is the pre-registration contract. So, if you're someone who's a validator and you want to actually pre-register your Validator for the post-quantum transition, you can interact with the deposit contract here. The tooling is still being finalized, but as you can see, we've already been testing how the preregistrations would look. Frame transactions are already
+
+303
+00:59:55.760 --> 01:00:01.660
+Parithosh Jayanthi: DevNet, so you should be able to interact with them. We have a couple of visuals for the frame transactions as well.
+
+304
+01:00:01.660 --> 01:00:17.660
+Parithosh Jayanthi: Now, we have an exhaustive link of, all the tooling for the DevNet under hegota-devnet-0 at .ethpandaOps.io, and more importantly, what does change is the spec sheet.
+
+305
+01:00:17.660 --> 01:00:20.780
+Parithosh Jayanthi: So, this is also a dedicated sheet.
+
+306
+01:00:21.150 --> 01:00:31.890
+Parithosh Jayanthi: notes… we'll be sharing all the links for everything later. And the spec sheet is important because it tells you what version of the specification we're targeting, as well as the different commits.
+
+307
+01:00:31.890 --> 01:00:56.669
+Parithosh Jayanthi: The reason this is important, at least at this early stage, is that things change quite fast, and you might want to know, actually, what you're implementing, what tooling supports, what you're implementing, and so on. This covers most of what's going on at Hegota DevNets. These are the ones that we recommend that the community actively get involved with. However, if you're someone who's a lot more technical, and you want to just get your hands dirty.
+
+308
+01:00:56.670 --> 01:01:05.819
+Parithosh Jayanthi: We have had a whole line of PQ devnets. The post-quantum debnets are prototyping how the consensus layer, as well as the networking layer, changes in the future.
+
+309
+01:01:05.900 --> 01:01:14.870
+Parithosh Jayanthi: We're also actively prototyping with orb DevNets, so this is another proposal for how the consensus layer might be changing over time.
+
+310
+01:01:14.870 --> 01:01:39.699
+Parithosh Jayanthi: There's a lot going on right now. The ETH R&D Discord channel has a whole section called Post Quantum. If you're someone who's interested and want to keep… wants to keep up on a day-to-day basis, we recommend checking that out. If someone needs funds, if you don't have, yeah, if you need funds in order to get involved, please reach out, please check out the faucet. And if you need a significantly larger amount of funds to test out
+
+311
+01:01:39.700 --> 01:01:48.390
+Parithosh Jayanthi: Validator deposits or smart contract approaches that just aren't covered by 500 ETH, then reach out and we're happy to help you out.
+
+312
+01:01:50.540 --> 01:01:58.229
+Julian Ma: Okay, thank you, Parry. With that being said, I think we're at the hour, so we have about 1 hour left, and I'd love to open up for questions.
+
+313
+01:01:58.300 --> 01:02:17.790
+Julian Ma: So I'll ask Redwan to re, pose this question, please, and then I see that we have a line of people lining up, which is great, so please feel free to raise your hand. And I've also seen people typing questions in the chat. If you feel like that would be helpful for a larger group, please raise your hand as well, and we can, yeah, open it up to a larger group. Okay, Redwan, feel free.
+
+314
+01:02:17.940 --> 01:02:28.410
+Redwan - EOA: Yeah, thank you, Jelene. My question is, like, how… how… how is the best way to, to help, like, folks? You know, let's say GP Morgan, they have, like, deployed a tokenized deposit on mainnet.
+
+315
+01:02:28.420 --> 01:02:39.119
+Redwan - EOA: DTCC, they've done a lot of experiments, you know, on BESU, with, like, they have a suite of, like, more 700 smart contracts. Those organizations, and there is some more that have been deploying, you know, on Ethereum or L2.
+
+316
+01:02:39.510 --> 01:02:45.870
+Redwan - EOA: How can they now, you know, kind of test this and be part of the… that kind of post-quantum,
+
+317
+01:02:46.220 --> 01:02:57.489
+Redwan - EOA: you know, like, roadmap. Is this too early for them? What's the best way for them to get them engaged in those conversations? Because I think they're pretty scared too, and that would be pretty helpful.
+
+318
+01:02:58.430 --> 01:02:59.339
+Redwan - EOA: Yeah. Thank you.
+
+319
+01:02:59.340 --> 01:03:04.840
+Julian Ma: So, I'll take that one, but others from the group, feel free to add on.
+
+320
+01:03:04.880 --> 01:03:10.610
+Julian Ma: What we're seeing here is that there are some early ways that you can start with testing, as Parry has just laid out, basically.
+
+321
+01:03:10.630 --> 01:03:16.850
+Julian Ma: We really encourage people to get familiar with the various building blocks that are being worked on here.
+
+322
+01:03:16.850 --> 01:03:25.819
+Julian Ma: But we want to emphasize is that these aren't yet set in stone. And so people are moving quite fast here, where, yeah, Ethereum is very much looking to sprint towards PQC.
+
+323
+01:03:25.820 --> 01:03:45.569
+Julian Ma: And so there are some ways to start getting familiar with the tech, basically, either joining some of these DevNets and testing out some of the EIPs there, or just getting more familiar with the specifications, which is a good first step. And I also know that there will be some sort of webinar tomorrow for some of the institutions as well. So there's outreach being done there as well.
+
+324
+01:03:45.790 --> 01:03:46.490
+Julian Ma: Okay.
+
+325
+01:03:46.680 --> 01:03:50.409
+Julian Ma: With that said, I'll start with Lucas. Yeah, feel free to unmute.
+
+326
+01:04:02.760 --> 01:04:08.189
+Julian Ma: Lucas, do you hear me? Or… okay, see that Lucas is not in there. Ryan, do you want to go?
+
+327
+01:04:10.170 --> 01:04:10.800
+Julian Ma: Yeah, thanks.
+
+328
+01:04:10.800 --> 01:04:12.260
+Ryan McPeck: so… Could you…
+
+329
+01:04:12.260 --> 01:04:18.870
+Julian Ma: Maybe introduce yourself, and yeah, maybe if people could, when asking a question, just quickly introduce themselves so that everyone has some context there.
+
+330
+01:04:18.870 --> 01:04:21.440
+Ryan McPeck: Or maybe one fun fact or something?
+
+331
+01:04:21.640 --> 01:04:41.500
+Ryan McPeck: No. Yeah, I'm Ryan McPeck, I'm, from MetaMask. So, just some, some quick thoughts and questions and things that I've, talked to others on the side is, some changes are needed for 8141 in our eyes. I think the most important thing being…
+
+332
+01:04:41.850 --> 01:04:55.440
+Ryan McPeck: the use of, like, a key store, or external keys from the account. Right now, frames doesn't work outside of the sender. So, kind of adding that kind of spec to 8141, and hopefully we can get something finalized there.
+
+333
+01:04:55.440 --> 01:05:05.570
+Ryan McPeck: I see, some standardization across wallets. That would be very helpful. And if any other wallets want to talk, we've talked to some, but…
+
+334
+01:05:05.570 --> 01:05:20.059
+Ryan McPeck: I think this would be the time to kind of get unified on, maybe, you know, you know, Derek talked about the accounts kind of stuff, but specifically, like, some sort of, like, key storage, so we have interoperability.
+
+335
+01:05:20.060 --> 01:05:30.250
+Ryan McPeck: I think that would be very good. Another thing to frames is increasing the gas verification. We're seeing some limits being hit when testing with
+
+336
+01:05:30.350 --> 01:05:37.649
+Ryan McPeck: SLH, DSA, so if we can increase that to 150 gas, that's kind of, like, secondary, I would say.
+
+337
+01:05:38.370 --> 01:05:41.200
+Ryan McPeck: And the third one is key derivation.
+
+338
+01:05:41.340 --> 01:05:51.579
+Ryan McPeck: The only standard we see is 84.99 for key derivation for Lean Sphinx. If we can get standardized on something, I know EF,
+
+339
+01:05:51.580 --> 01:06:04.890
+Ryan McPeck: has said they don't really like, 8499, from what I heard. So, I… we… we don't really care what it is, it just needs to be something that's standardized, so if someone takes their SRP from MetaMask.
+
+340
+01:06:05.030 --> 01:06:09.460
+Ryan McPeck: To another wallet, they… the user sees the same thing and that kind of stuff.
+
+341
+01:06:09.750 --> 01:06:16.240
+Ryan McPeck: So, yeah, that's, those are my questions slash, comments. Thanks.
+
+342
+01:06:16.630 --> 01:06:24.159
+Julian Ma: Thanks, Ryan. I'm wondering if light clients, or Matt, or Derek Chiang are available to respond to that?
+
+343
+01:06:28.410 --> 01:06:41.649
+Derek Chiang | Ethlabs: Yeah, sure, you know, I can, yeah, I mean, I guess Ryan, you know, we, you know, I actually, I already talked to Ryan about this in multiple occasions, you know, so, but, but, you know, so I think the…
+
+344
+01:06:43.920 --> 01:07:02.310
+Derek Chiang | Ethlabs: on the keystore slash account interoperability side, right, you know, that's absolutely a huge priority for the account's efforts. Yeah, so, you know, just want to maybe echo Ryan's call here, that if you're interested, you know, especially if you are building a wallet, you know, please, you know, reach out to…
+
+345
+01:07:02.310 --> 01:07:06.749
+Derek Chiang | Ethlabs: really either me, or Ms. Love from Ethlabs or Ryan.
+
+346
+01:07:06.750 --> 01:07:23.600
+Derek Chiang | Ethlabs: you know, we all know how to adhere to, like, the working group in which a number of wallets are trying to figure out the interoperability standards. You know, let's definitely figure out a way for accounts to be interoperable in these PQ world. And then on the point about the,
+
+347
+01:07:26.500 --> 01:07:31.740
+Derek Chiang | Ethlabs: I'm kind of blanking here, right? Like, what was, like, the last thing… the last point you made? The…
+
+348
+01:07:31.890 --> 01:07:50.380
+Ryan McPeck: There's verify frames, so, like, increasing the gas limit. The risk there is public mempools, but thinking just, like, a 50K increase to it wouldn't be too troublesome, or maybe 100K, so that works with other signature types. And then, key derivation.
+
+349
+01:07:50.880 --> 01:08:02.460
+Derek Chiang | Ethlabs: Okay, makes sense. Yeah, yeah, I think, I think, like… I mean, Matt can correct me if I'm wrong here, but I'm pretty sure, like, the 100K number that we put on the stack was just, literally just a placeholder, you know, and that we haven't actually done…
+
+350
+01:08:02.580 --> 01:08:16.440
+Derek Chiang | Ethlabs: a lot of benchmark over, like, what's… what's the gas limit that's actually safe. But, you know, suffice to say that the goal of the limit is definitely for the manpool to be usable for everyday transactions, right? You know, so if it turns out that
+
+351
+01:08:16.439 --> 01:08:28.369
+Derek Chiang | Ethlabs: you know, the popular use cases of RAM transactions require higher limits. You know, of course, you know, we're extremely incentivized to increase the limits, so I definitely don't expect, like, a huge…
+
+352
+01:08:28.370 --> 01:08:39.980
+Derek Chiang | Ethlabs: fight there, you know, in terms of, like, increasing the limits. And then regarding the key derivation standards, you know, 100% align with you that that's 100% necessary, you know, we want people to…
+
+353
+01:08:39.979 --> 01:08:57.119
+Derek Chiang | Ethlabs: be able to just import their seed phrase into a wallet and get their LeanSphinx key, just like what they can do with EOAs today. Yeah, so, like I said, A499 is, like, the public, spec'd-out standard out there. I know that, Nikol, as well as, like, the cryptography at EF,
+
+354
+01:08:57.120 --> 01:09:02.119
+Derek Chiang | Ethlabs: Working on a possibly, like, alternative standards, which they're hoping to make public soon.
+
+355
+01:09:02.120 --> 01:09:12.029
+Derek Chiang | Ethlabs: But, yeah, but Definitely just want to confirm that this is, like, a high-priority item that, we are very, very aware of, right? You know, that we are very… we're very, very well, like, aware of.
+
+356
+01:09:13.729 --> 01:09:19.369
+Parithosh Jayanthi: Hey, Nico speaking here very quickly, I just want to say we are…
+
+357
+01:09:19.489 --> 01:09:22.159
+Parithosh Jayanthi: In agreement in the group.
+
+358
+01:09:22.389 --> 01:09:24.789
+Parithosh Jayanthi: And we should be able to give you the…
+
+359
+01:09:25.199 --> 01:09:31.859
+Parithosh Jayanthi: BIP32 derivation standard, by end of the day, something like this, so…
+
+360
+01:09:32.209 --> 01:09:36.479
+Parithosh Jayanthi: Yeah, and we should put it in the LeanSphinx repo, probably.
+
+361
+01:09:37.060 --> 01:09:44.640
+Julian Ma: Okay, thanks, Der. Thanks, Nico. Okay, Tom, please, yeah, feel free to unmute, and please introduce yourself just briefly there.
+
+362
+01:09:45.359 --> 01:09:55.859
+Tom Lehman | EIP-8182: Hi, hi everyone, thanks, I'm Tom Lehman, lover of Ethereum, author of EIP8182. So yeah, I put some messages in the chat, you know, I just want to chime in because, you know.
+
+363
+01:09:55.859 --> 01:10:13.749
+Tom Lehman | EIP-8182: you know, I think it's, there's a huge technical undertaking here, and I think, you know, it's going great, and it's very exciting, actually, and we're getting great things beyond post-quantum, but I just want to try to ask and pull us back to, like, what is the goal, right? The goal is not to ship the best
+
+364
+01:10:13.999 --> 01:10:32.059
+Tom Lehman | EIP-8182: post-quantum L1, right? The goal is to deliver value, you know, to users and get them to, you know, have a safe and good experience on Ethereum and be able to achieve, you know, what they're achieving today and more. And so, like, I think one example that might be good to look at is, like, Tornado Cash, right? So, you know, the Hearing Foundation, everyone basically said.
+
+365
+01:10:32.219 --> 01:10:47.749
+Tom Lehman | EIP-8182: withdraw from this thing today, right? And yes, there was some stuff around it, don't rush, don't make mistakes, but it was basically the strongest message you could really imagine saying without causing panic, and then you look what happens, and you see, you know, more than 80% of the TVL is still there, and
+
+366
+01:10:47.749 --> 01:11:11.889
+Tom Lehman | EIP-8182: not apples to apples whatsoever, but I think it, like, underscores this question of, like, if you ask people to do something, they're not going to, do it. And so, my question is, like, how do we achieve that positive outcome? I think the way to first start with that is to say, you know, what is the goal? By X date, we want Y percent. And of course, it's all made up, right? It's impossible to say, but just to start from that standpoint and do the best. And so then, you know, you start to say, okay, this MetaMask discussion that just happened now.
+
+367
+01:11:11.889 --> 01:11:27.499
+Tom Lehman | EIP-8182: you know, maybe that should raise in importance, maybe we should invert some things we're talking about. The tech is also super important, but yeah, starting with, like, what is the goal so we don't end up in a situation where we do, we deliver all of this great tech stuff, and we still fail the ultimate goal.
+
+368
+01:11:30.030 --> 01:11:45.949
+Julian Ma: Yeah, definitely aligned on the goals there. I'm wondering if Dr. Tall and Ansader to quickly respond to that, and also just want to note that we will be moving through these questions a bit faster. With that said, Ansgar, I'm curious if you have a place to respond to that.
+
+369
+01:11:46.120 --> 01:11:54.700
+Ansgar Dietrichs: Yeah, I mean, if I understood Tom basically saying it's like, you know, the question of, like, the high-level goals. I mean, I do think, obviously, just given that
+
+370
+01:11:54.990 --> 01:12:07.859
+Ansgar Dietrichs: this topic now kind of came… came out at us and came at Ethereum, just in this kind of… with the speed, I think right now the… the clear, objectives, I think, for the ecosystem are to just…
+
+371
+01:12:07.900 --> 01:12:27.109
+Ansgar Dietrichs: have a technical platform for a full transition of the ecosystem ready first. This is just the first goal, and then in parallel, once we have all the pieces for this in place, and as we start to roll them out, start to get things ready for users to migrate and so on, I think then questions around
+
+372
+01:12:27.210 --> 01:12:42.710
+Ansgar Dietrichs: more holistically, like, what does success here look like? In the sense of not just on the technical level, it's just that there we have to make the… lock in the decisions first, but holistically, like, how can we reach everyone? How can we make sure everyone migrates effectively, successfully.
+
+373
+01:12:42.710 --> 01:12:52.250
+Ansgar Dietrichs: What timelines, like, all these questions I do think will come up. They will come up, I think, early into the new year. I think it's just that, like, in terms of just
+
+374
+01:12:52.430 --> 01:13:09.050
+Ansgar Dietrichs: the things that we need to do to get right first, these things that need changes in the protocol just have the longest lead times, and so they just need attention first. So, I do totally agree with the spirit of the question, or the comment, but I do think that the ordering here makes sense.
+
+375
+01:13:11.830 --> 01:13:25.510
+Julian Ma: Okay, thanks. Tom, I hope that at least starts to answer your question. I'd love to discuss it more later on. Then I'll go on Vadim to ask your question. Please introduce yourself, and please also keep the question slightly short, if possible.
+
+376
+01:13:25.730 --> 01:13:29.369
+Vadim Fadeev: Yeah, hello guys, I'm Blockchain Technical Elite at Oneinch.
+
+377
+01:13:29.510 --> 01:13:47.939
+Vadim Fadeev: And, I have, like, a simple… a few simple questions. First of all, we have not only transaction type number 6, we have also transaction type number 5, we will have, like, separated signatures, and how it will affect, like, in general, the development, and will be the transaction type accepted.
+
+378
+01:13:48.200 --> 01:13:53.430
+Vadim Fadeev: Like, anyway, if you're going to have, like, transaction time number 6 for the Hegota.
+
+379
+01:13:53.920 --> 01:14:13.279
+Vadim Fadeev: And the second question also, I have heard that it will be, like, four hot folks coming in two years, and they are related to the post-quantum encryption. Can you at least maybe give us some insight on what is cooking?
+
+380
+01:14:13.280 --> 01:14:29.930
+Vadim Fadeev: And how many changes we, will have to make later on, and, well, for us to understand, like, what should be, like, what it will affect us, and what could be the possibility for us, what could be the outcomes for the upcoming talks.
+
+381
+01:14:30.880 --> 01:14:41.039
+Julian Ma: Okay, thanks, thanks, Vadim. Wondering again if I could call on either, Lightline or Derek, to answer those questions, and Lightline Matthas from the Ethereum Foundation as well.
+
+382
+01:14:54.740 --> 01:15:01.719
+Julian Ma: Just one more time, either Derek or Matth, could you answer the question from Vadim? Let me know if you need a rephrasing as well.
+
+383
+01:15:03.110 --> 01:15:07.060
+Derek Chiang | Ethlabs: Yeah, I think I would benefit from a rephrasing.
+
+384
+01:15:07.280 --> 01:15:14.369
+Vadim Fadeev: Yeah, like, quickly saying, like, transaction type number 5, EIP8175.
+
+385
+01:15:14.580 --> 01:15:17.089
+Vadim Fadeev: How it will affect us, and…
+
+386
+01:15:17.370 --> 01:15:20.899
+Vadim Fadeev: What could be the additional hard forks?
+
+387
+01:15:21.350 --> 01:15:23.309
+Vadim Fadeev: coming, so…
+
+388
+01:15:23.420 --> 01:15:39.330
+Vadim Fadeev: maybe there will be some additional changes for post-quantum world, and if they can also affect us, and what way they could affect us, because we have information only, like, about Hegota, maybe there are, like, some additional hard folks applying
+
+389
+01:15:39.490 --> 01:15:40.510
+Vadim Fadeev: somehow.
+
+390
+01:15:42.200 --> 01:15:50.569
+Derek Chiang | Ethlabs: Got it. Yeah, so, we understand that, like, a lot of, like, these PQ changes are very disruptive, you know, so our goal is to…
+
+391
+01:15:50.720 --> 01:16:09.399
+Derek Chiang | Ethlabs: sort of, like, get the most disruptive changes done in, like, one fork at once, so that the community only has to deal with this once, right? So Hegota is that fork that we are targeting, you know, so again, just to recap, right, you know, the goal is to ship Hegota towards the end of Q1 2027, or the beginning of Q2 2027.
+
+392
+01:16:09.400 --> 01:16:24.070
+Derek Chiang | Ethlabs: And the hard fork should include the major PQ EIPs, including, you know, Frame transactions, which is the transaction type you mentioned, as well as, you know, EIP 8151 and EIP7851, right? So those are the…
+
+393
+01:16:24.160 --> 01:16:34.779
+Derek Chiang | Ethlabs: three core PQ EIPs that, I think, will affect the community the most from, like, a smart contract engineering perspective. And then the PQ changes that will come after that, such as…
+
+394
+01:16:34.780 --> 01:16:51.199
+Derek Chiang | Ethlabs: EIP82A8, and others, you know, you know, and LeanDA, those will usually, like, either, for example, for, you know, for LeanDA, it will mostly only affect the DA users, which are the L2, the L2s, so, like, the… the… the blast radius would be limited.
+
+395
+01:16:51.200 --> 01:17:08.900
+Derek Chiang | Ethlabs: And then for, for example, EIP 8288, from the user perspective, it would mostly feel like optimization, in the sense that, you know, so AEA is like the PQ aggregation EIP, right? You know, so it would essentially make everyone's PQ transactions cheaper, because we would be aggregating them.
+
+396
+01:17:08.900 --> 01:17:19.819
+Derek Chiang | Ethlabs: You know, and therefore, amortizing the cost, right? So, yeah, so TLDR is just that, like, we are trying to contain all the major breaking trend changes in the next four.
+
+397
+01:17:20.180 --> 01:17:35.680
+Derek Chiang | Ethlabs: And then after that, the PQ changes will be largely either very content, or more… mostly just about optimizations. So for the users, everything would just get cheaper and faster over time, but with no visible UX changes.
+
+398
+01:17:36.630 --> 01:17:37.130
+Derek Chiang | Ethlabs: Does that…
+
+399
+01:17:37.130 --> 01:17:51.330
+Vadim Fadeev: Well, it answers the second part. The first part is, like, the composable transaction, EIP8175. Are you guys planning to include them before hard fork, like, with almost 100% warranty, or not?
+
+400
+01:17:52.310 --> 01:18:02.379
+Derek Chiang | Ethlabs: Oh, I see. Yeah, so I think there may be a misunderstanding here, you know, so the… a lot of, like, transaction EIPs have been proposed, a lot of native AI EIPs have been proposed.
+
+401
+01:18:02.440 --> 01:18:19.960
+Derek Chiang | Ethlabs: EIP81575 is one of them for sure, but, only one is selected. The one that's selected is called Firm Transactions, EIP8141, you know, so yeah, so there's not gonna be a bunch of different AE transaction types. There's only going to be one, which is Frame Transactions, and it's for Ethereum and most of the L2s.
+
+402
+01:18:22.020 --> 01:18:33.900
+Julian Ma: Okay, thank you so much. Yeah, we'll have to move on for now, but yeah, Vadim, please reach us if there's still more questions. Michael, feel free to unmute, and please introduce yourself briefly.
+
+403
+01:18:34.690 --> 01:18:43.199
+michael.lewellen: Hi, my name is Michael Llewellyn. I'm running Solution Engineering at Turnkey, which is a big wallet provider. I just wanted to kind of generally ask around…
+
+404
+01:18:43.340 --> 01:18:54.440
+michael.lewellen: The PQ migration roadmap, how it's currently very AI-centric, and that's, I think, long been the plan, but has that ever been revisited in light of an urgency now to move towards post-quantum?
+
+405
+01:18:54.650 --> 01:19:05.679
+michael.lewellen: Mainly to compare against the fact that other chains are pursuing a more EOA-centric roadmap, and at least for EVM chains, it would allow for easier cross-chain compatibility and less complexity being put on
+
+406
+01:19:05.760 --> 01:19:24.009
+michael.lewellen: a lot of the different other, like, app-level or wallet-level ecosystem actors. That's not to say I don't think AA is still a good long-term goal, so… but I guess it's just a question around that, and, like, how we feel like we… if we're still going to stick to AA, how do we make sure that it's going to be, like, a smooth enough transition, and we deal with some of the complexity we thought we might have had years to solve?
+
+407
+01:19:24.760 --> 01:19:42.709
+Julian Ma: Yeah, thanks for that. I think either Derek or Ansar from EF Labs are probably well suited to answer that question. To summarize, I'd say, are we looking at EOAs that could be PQ as well? And if not, how do we see a large portion now suddenly using much more smart accounts?
+
+408
+01:19:45.970 --> 01:19:54.510
+Ansgar Dietrichs: Yeah, I mean, I can briefly answer. I mean, I think it's… it's a valid question. When it came up, we briefly…
+
+409
+01:19:54.630 --> 01:20:08.109
+Ansgar Dietrichs: thought about this as well, just because of the timing, of course, and to just basically, like, do the minimum… basically the simplest possible change with PQ. In the end, given that,
+
+410
+01:20:08.410 --> 01:20:22.280
+Ansgar Dietrichs: basically, like, Ethereum for a long time has already been planning to move to… towards native account abstraction. The, plans of the migration were already quite far advanced anyway, like, just to reiterate, like, we were already planning to be
+
+411
+01:20:22.380 --> 01:20:40.429
+Ansgar Dietrichs: to move to… to native Ocon Obstruction in the coming up hard fork, even before… before any of this, post-quantum slash AI topic came up, so… so this was anyway already, like, very close to completion, and what we really don't want is for the… for the remaining
+
+412
+01:20:40.450 --> 01:20:43.180
+Ansgar Dietrichs: For the next 10 years, to basically, again, have a…
+
+413
+01:20:43.510 --> 01:20:56.629
+Ansgar Dietrichs: split, dual, tech stack, where basically accounts that were migrated right after the hard fork basically are now using this new EOA format, and other accounts are using account abstraction.
+
+414
+01:20:56.630 --> 01:21:07.440
+Ansgar Dietrichs: This is a one-time opportunity to just get that standardization layer right, and we are working also very closely with these other EVM chains that you mentioned to say that on this key store level, we can have
+
+415
+01:21:07.440 --> 01:21:18.940
+Ansgar Dietrichs: unification, so that no matter what chain you use, your keys are always in the same place, your address is always the same. There might be more EA-like transport layers that you use on some of these chains,
+
+416
+01:21:18.940 --> 01:21:37.139
+Ansgar Dietrichs: But basically, this has been just very in line with Ethereum's approach for a long time, and the decision has been made that on the L1, we will continue with that path, just because it's by now the more dearest path that actually gets us to the desired outcome faster.
+
+417
+01:21:38.830 --> 01:21:39.580
+Julian Ma: Hi, dear.
+
+418
+01:21:39.710 --> 01:21:40.880
+Julian Ma: Thank you, Ansgar.
+
+419
+01:21:41.010 --> 01:21:57.859
+Julian Ma: I'll call Manusheel next. Just one note is that we have about 15 minutes left, so we'd like to move through some of the questions a bit faster, if possible, and then let's see how we go from there. With that said, please, Manusheel, feel free to ask questions, and please introduce yourself.
+
+420
+01:21:58.090 --> 01:22:18.749
+Manusheel Gupta: Sure. Hi, everyone. This is Manu from LebP2P. I'm currently maintaining Go and also looking after most of the implementations. I think my question was answered by Cyrus. We basically are trying to support PKIX and also interoperability at the infra layer, and essentially, we are trying to cover TLS, quick.
+
+421
+01:22:18.750 --> 01:22:35.439
+Manusheel Gupta: And also, I would say, like, some of the key ingredients at the peer communication layer in terms of PQ signature and aggregation. So I did share the respective specs, and would love to hear more on what we could do better at the infra layer to enable PQ migration and support, basically.
+
+422
+01:22:36.760 --> 01:22:45.169
+Julian Ma: Okay, that sounds good. So, basically, are you saying that you'd like to… you'd like to share the specs with the team working on PQC, and then go from there?
+
+423
+01:22:45.600 --> 01:22:47.030
+Manusheel Gupta: Yeah, absolutely.
+
+424
+01:22:47.450 --> 01:22:54.659
+Julian Ma: Awesome. Please feel free to send them either to me, I'll send my email here in the chat, and then we can go further from there.
+
+425
+01:22:55.160 --> 01:22:55.660
+Julian Ma: Perfect.
+
+426
+01:22:55.880 --> 01:22:57.090
+Manusheel Gupta: Thank you so much, yeah.
+
+427
+01:22:57.090 --> 01:23:02.400
+Julian Ma: Thanks, Manicheal. Nicola, please feel free to unmute, and please introduce yourself quickly.
+
+428
+01:23:03.460 --> 01:23:05.159
+Nicola Ceornea | Freedom Factory: Can you guys hear me?
+
+429
+01:23:06.220 --> 01:23:07.549
+Julian Ma: Yes, we can hear you well.
+
+430
+01:23:07.550 --> 01:23:19.370
+Nicola Ceornea | Freedom Factory: Okay, hello, my name is Nicola, I'm with the Phillip Factory team, we are building a post-Contem Roder Wallet. So, my question is, are there any plans for Lean Sphinx to support Sha? Because,
+
+431
+01:23:19.370 --> 01:23:29.160
+Nicola Ceornea | Freedom Factory: Long story short, most hardware wallets don't have a cash accelerator, and currently Key Jan and Signature are very slow. We are talking, like, approaching a minute.
+
+432
+01:23:29.170 --> 01:23:46.670
+Nicola Ceornea | Freedom Factory: And this is just, you know, for DeFi or trading, this is not, like, a good UX. And my understanding with EIP8288, the aggregation will only cover LeanSphinx and not other signature schemes. So, I would like to know, I mean, what's the plan, more or less.
+
+433
+01:23:47.390 --> 01:24:02.570
+Julian Ma: Yeah, thanks for that. So, I see that, lightclient is saying in chat that there is no planned support for LeanSphinx to support SHA. I'm wondering, lightclient, if you could, yeah, say a bit more to that there?
+
+434
+01:24:05.200 --> 01:24:19.119
+lightclient: I don't think I'm the best ever since to comment more on this, honestly. I'm essentially just saying what I've heard from our cryptography team, but the TLDR is that we use KCAC
+
+435
+01:24:19.120 --> 01:24:29.669
+lightclient: in the execution layer, and there's no way to basically change the hash functions exposed in the EVM, and so we want to kind of move everything in Ethereum towards KCAC.
+
+436
+01:24:30.120 --> 01:24:42.229
+lightclient: So that means also in the CL, and therefore, like, we wouldn't then reintroduce Shaw via, like, Blink Sphinx. So that's basically my understanding. I personally don't have a specific… Nope.
+
+437
+01:24:42.620 --> 01:24:47.920
+lightclient: Point of view? Nikov? Yeah. Nikov here. I'm gonna chime in quickly.
+
+438
+01:24:48.020 --> 01:25:00.220
+lightclient: So, the variants that you're using right now are using SHA, and they go fast, but you're using the full variant without pruning, and inland thinks you can do pruning.
+
+439
+01:25:00.370 --> 01:25:03.890
+lightclient: Which improves greatly the signing times.
+
+440
+01:25:04.250 --> 01:25:10.870
+lightclient: So you should not… Have an issue, actually. Your device should be somewhere…
+
+441
+01:25:11.070 --> 01:25:14.230
+lightclient: In 10-second signing, something like this.
+
+442
+01:25:16.890 --> 01:25:18.909
+Julian Ma: Okay, yeah, thanks to both of you.
+
+443
+01:25:18.910 --> 01:25:19.320
+lightclient: Interesting.
+
+444
+01:25:19.650 --> 01:25:21.319
+lightclient: answers your question, Nicola?
+
+445
+01:25:23.360 --> 01:25:26.430
+Nicola Ceornea | Freedom Factory: Mostly… yeah, mostly, thanks.
+
+446
+01:25:27.230 --> 01:25:33.429
+Julian Ma: Okay, thanks. Yeah, just for context, Nico also works at the Ethereum Foundation, working on Deanx, so that's why.
+
+447
+01:25:33.630 --> 01:25:37.339
+Julian Ma: Mira, please feel free to unmute and briefly introduce yourself.
+
+448
+01:25:37.860 --> 01:25:53.539
+Mira Belenkiy: Hi, good morning. So my name is Mira. I am from Circle. We are a stablecoin company, and we also have our own EVM blockchain. And I just have a couple quick comments, and ending with a question request. So, like a lot of other regulated,
+
+449
+01:25:53.540 --> 01:25:59.390
+Mira Belenkiy: providers, we really need to have hardware-backed wallets, which means,
+
+450
+01:25:59.450 --> 01:26:08.800
+Mira Belenkiy: basically, MLDSA or SLHDSA with the standard hash functions are, for the next 3 to 5 years, are pretty much required for us.
+
+451
+01:26:09.360 --> 01:26:27.960
+Mira Belenkiy: So I was wondering if there's any way that we could get frames to support that. The other thing is with… I like the direction of the EIP8151 is moving, where there is some way for contracts which support EC recovery to stay functional.
+
+452
+01:26:29.260 --> 01:26:46.179
+Mira Belenkiy: But I noticed there was a kind of almost a throwaway note in 8141, where you could use verified claims instead of T-Store, and that, to me, seems a much better solution. It keeps EC Recover pure, and it'll work much better with relayers, which is really becoming, kind of.
+
+453
+01:26:46.180 --> 01:26:58.910
+Mira Belenkiy: the standard with AI-based X402 standard, all the… the increased use in 3009, permit, a lot of swaps in DeFi, everything is getting relayed by someone else.
+
+454
+01:26:58.920 --> 01:27:10.350
+Mira Belenkiy: And so that would just make things much simpler. The other thing is it would move the onus from deploying your smart account, which now supports the correct vouching.
+
+455
+01:27:10.350 --> 01:27:21.940
+Mira Belenkiy: to actually just have a very simple, you know, do this at the frame level, depending how you… what you add to the frame, that makes sure that EC Recover now works with a post-quantum signature.
+
+456
+01:27:22.230 --> 01:27:32.010
+Mira Belenkiy: And that kind of leads into my final kind of questions and comment. The migration presentation was very Ethereum-focused. We're gonna do this, we're gonna do that.
+
+457
+01:27:32.030 --> 01:27:48.000
+Mira Belenkiy: I would like to see, actually have, like, a user-focused, where the user sees this rolled out, here's what the user does first, this is what the user does second, to ensure that the user has continued access to all the smart contacts with which the user typically interacts.
+
+458
+01:27:48.950 --> 01:28:00.650
+Julian Ma: Yeah, okay, thanks for the question. I think we're definitely aligned on that. There should be a user focus first, and I think, as Tom mentioned before as well, those are the end goals here.
+
+459
+01:28:00.650 --> 01:28:11.060
+Julian Ma: I'm wondering if Matthias, or maybe Toni could comment more on the first parts of the question as well, or the latter parts. Just keep in mind that we are time-limited here.
+
+460
+01:28:12.020 --> 01:28:12.870
+lightclient: Hey.
+
+461
+01:28:13.160 --> 01:28:26.210
+Toni Wahrstätter: I can very quickly do so. So, regarding the vouching, we should definitely look into what is the best mechanism. One constraint we are facing is hard-coded 3,000 gas, but this is one of the constraints why we can't just
+
+462
+01:28:26.440 --> 01:28:33.469
+Toni Wahrstätter: put too much work behind EC Recover, because if it only costs 3,000 gas, and people have hard-coded that, and we don't wanna…
+
+463
+01:28:33.710 --> 01:28:40.280
+Toni Wahrstätter: mess with them in Hegota already, with those hard-coded, transactions, with those hard-coded calls.
+
+464
+01:28:40.430 --> 01:28:51.759
+Toni Wahrstätter: then the least work we put behind EC Recover, the better, but I still very much agree with you, and I guess we should just chat async and figure out what is the best solution for the vouching.
+
+465
+01:28:54.550 --> 01:29:01.599
+lightclient: Nico, again, stealing lightclient's laptop. The… for the first part of your question.
+
+466
+01:29:01.720 --> 01:29:08.509
+lightclient: You will be able to use NIST-compliant verifiers that are doing, MLDSA.
+
+467
+01:29:08.980 --> 01:29:10.369
+lightclient: Or…
+
+468
+01:29:10.520 --> 01:29:23.389
+lightclient: Sphinx, NIST, Sphinx. They will be more expensive, because they will… they are quite expensive in the EVM, but a lot of work has been done on the MLDSA verifiers, and
+
+469
+01:29:23.610 --> 01:29:27.589
+lightclient: if I remember correctly, there are no… in the…
+
+470
+01:29:27.740 --> 01:29:36.479
+lightclient: 600K gas, ballpark. So with frame, you will be able to use, like, NIST-compliant verifiers if you need to.
+
+471
+01:29:37.620 --> 01:29:43.949
+Mira Belenkiy: So, will there be, like, validated contracts on-chain that we could use? Or how will this work?
+
+472
+01:29:46.700 --> 01:29:49.210
+lightclient: Sorry, I missed the first part, can you say it again?
+
+473
+01:29:49.210 --> 01:30:03.560
+Mira Belenkiy: how will this work from a user standpoint? Is there a validated smart contract on-chain which verifies these signatures? Are we using 4337? What is the path that you're suggesting?
+
+474
+01:30:04.610 --> 01:30:09.869
+lightclient: Yes, you will have a smart contract verifier, that you can call with…
+
+475
+01:30:10.100 --> 01:30:12.839
+lightclient: With, with your frame account, or…
+
+476
+01:30:13.120 --> 01:30:17.980
+lightclient: And you will be able to verify that signature, if that's the signature that you want.
+
+477
+01:30:19.400 --> 01:30:24.589
+lightclient: So, Frimilo's for, arbitrary scheme verification.
+
+478
+01:30:25.020 --> 01:30:37.419
+Julian Ma: Okay, thanks. Thanks, Nikol. Thanks, Mira. We'll keep it there. And also, I know that we're in touch, so we can continue async. Just recognizing that we have 5 minutes left here, I see that we still have 5 questions in the pipeline.
+
+479
+01:30:37.420 --> 01:30:46.430
+Julian Ma: I know some people from the… working on the PQC transition didn't stay on a bit longer, but yeah, just wanted to recognize that, that that's the case.
+
+480
+01:30:46.520 --> 01:31:00.630
+Julian Ma: With that said, I appreciate everyone here staying until the end, basically, with 200 participants and more than 3,000 people on the livestream. With that said, Nick, please feel free to unmute, briefly introduce yourself, and go for the question.
+
+481
+01:31:00.880 --> 01:31:14.299
+Nick Bailo: Hi, we're a team of cryptographers and engineers. We built QuantumSmart Wallet and ETH Global Mumbai, and we're among the final VIN finalists. Before the recent post-quantum hype.
+
+482
+01:31:14.300 --> 01:31:24.789
+Nick Bailo: And we're now preparing for a mainnet launch with smart account contract and PQ signature verifiers with security audits.
+
+483
+01:31:24.850 --> 01:31:26.539
+Nick Bailo: Plan before launch.
+
+484
+01:31:26.690 --> 01:31:44.979
+Nick Bailo: At the same time, Ethereum is advising users against early migration to some post-quantum wallets. How do you see the role of independent post-quantum wallet teams at this stage? And is there scope for closer collaboration with PQC team?
+
+485
+01:31:46.690 --> 01:31:59.080
+Julian Ma: Yeah, thanks, Nick. I'm wondering, Ansgar, do you have a comment on that? So the question is around, those working on hardware wallets, that supply post-quantum signatures.
+
+486
+01:31:59.080 --> 01:32:08.790
+Julian Ma: What is their… what is their current role, and is there any, advice from either Ethlabs or Ethereum Foundation on, whether users should migrate now already?
+
+487
+01:32:09.950 --> 01:32:23.889
+Ansgar Dietrichs: Yeah, I mean, I would specifically say that, in principle, so basically, like, maybe one distinction that we've only made… not made super clear in this call is that there is going to be the hard fork on Ethereum, where,
+
+488
+01:32:23.890 --> 01:32:35.209
+Ansgar Dietrichs: the requirements, for example, for in-place migration of existing accounts will come to the chain. In principle, users can use post-quantum secure wallets before, of course.
+
+489
+01:32:35.210 --> 01:32:47.790
+Ansgar Dietrichs: However, given that specifically over these coming weeks, we are working with all the wallets to have a, basically an agreed-upon standardization layer, I think I would very strongly urge any
+
+490
+01:32:47.790 --> 01:32:58.649
+Ansgar Dietrichs: Wallets, hardware wallets, software wallets, anyone building the space that wants to maybe immediately have a post-quantum offering to participate in this process and wait with any
+
+491
+01:32:59.140 --> 01:33:14.619
+Ansgar Dietrichs: ship solutions until this standardization layer is fully finalized. Like, it's totally… it makes a lot of sense to have an offering that then goes live, before the hard fork, for example, so that still makes a lot of sense, so that would be, let's say, in January at some point.
+
+492
+01:33:14.620 --> 01:33:21.380
+Ansgar Dietrichs: But if you go ahead and do this now, before, say, for example, right now, Lean Sphinx is still not fully finalized.
+
+493
+01:33:21.380 --> 01:33:33.179
+Ansgar Dietrichs: And, and also these, these kind of, account, obstructions, where are your keys stored and everything, if you basically, like, ship something, finalize something before the industry reaches a…
+
+494
+01:33:33.190 --> 01:33:41.159
+Ansgar Dietrichs: In agreed standard, then you will end up in a position where you're the one non-standardized wallet that just does not… is not compatible with anything else.
+
+495
+01:33:41.160 --> 01:33:55.700
+Ansgar Dietrichs: So I would just, like, strongly urge to participate in the standardization process, and then be maybe the first, or one of the first to… to support, to roll this out in a full product once it is standardized, but please do… please, yeah, don't do this before the standardization effort comes to a conclusion.
+
+496
+01:33:55.920 --> 01:33:57.610
+Ansgar Dietrichs: That would be all I would say.
+
+497
+01:33:58.780 --> 01:34:04.170
+Julian Ma: Okay, thanks, Ansgar. Matthias, feel free to unmute and please briefly introduce yourself.
+
+498
+01:34:04.170 --> 01:34:10.890
+Matthias Geihs: Yes, Matthias from MetaMask, I do cryptography at MetaMask. So, I was also
+
+499
+01:34:10.890 --> 01:34:28.979
+Matthias Geihs: interested in learning the general opinion on the support for the NIST post-quantum standards, so specifically MLDSA. Is there any chance we could get, like, first layer support? I know, in principle, any verifier can be supported as a smart contract.
+
+500
+01:34:28.980 --> 01:34:33.530
+Matthias Geihs: But that's probably prohibitively expensive for most users.
+
+501
+01:34:33.700 --> 01:34:38.089
+Matthias Geihs: So I was just wondering if we could get another opinion on that.
+
+502
+01:34:38.380 --> 01:34:41.359
+Matthias Geihs: the support for MLDSA, specifically.
+
+503
+01:34:41.680 --> 01:34:53.120
+Julian Ma: Yeah, so I think we've, we've seen a similar question before. Yeah, wondering whether either light clients or Aler could give a brief answer to that?
+
+504
+01:34:55.560 --> 01:34:59.069
+Ansgar Dietrichs: Yeah, maybe to jump in one more time, I put it in chat just now,
+
+505
+01:34:59.500 --> 01:35:17.940
+Ansgar Dietrichs: Basically, in here, I'm just relaying the opinion from the kind of group of cryptographers, both directly working on Ethereum and or in academia that they have been working closely together with. There is continued concerns about the long-term safety of MLDSA in particular.
+
+506
+01:35:17.980 --> 01:35:20.960
+Ansgar Dietrichs: With the… the lattice,
+
+507
+01:35:21.220 --> 01:35:37.859
+Ansgar Dietrichs: cryptography behind that in this kind of new age of AI and mathematical attacks there. Obviously, likelihood still is that this is totally fine, but there's a non-trivial risk that this ends up not fine, so Ethereum very explicitly has chosen to not
+
+508
+01:35:37.950 --> 01:35:47.570
+Ansgar Dietrichs: put any specific support behind MLDSA. That means that, yes, you can always use native implementations, like, direct, like, EVM-based, pure implementations.
+
+509
+01:35:47.570 --> 01:36:02.249
+Ansgar Dietrichs: And the idea is that we are supporting crypto agility, so that should be completely seamless, but it will not… but what we will not do, at least on the L1, is, and very specifically, like, intentionally not, we will not ship acceleration for MLDSA in particular, for that reason.
+
+510
+01:36:02.250 --> 01:36:10.080
+Ansgar Dietrichs: For anyone that does have specific needs to be, NIST compliant, we would, recommend instead,
+
+511
+01:36:10.180 --> 01:36:17.110
+Ansgar Dietrichs: SLHDSA as the… Much more robust alternative.
+
+512
+01:36:17.350 --> 01:36:18.520
+Matthias Geihs: Got it. Thanks.
+
+513
+01:36:20.690 --> 01:36:39.889
+Julian Ma: Okay, thank you. Also, I just sent it in the chat. We'll go on to Kushal for questions. That's because Kushal had his hand up well before we announced the end of it. I'm wondering, Hunt Club and YC, could you guys put your questions in the comments, please, and then we have someone get to them async? With that being said, Daniel, please unmute, ask your question, and briefly introduce yourself.
+
+514
+01:36:40.150 --> 01:36:49.909
+Daniel Gretzke | Uniswap Labs: Hi, I'm Daniel, I'm a smart contract engineer at Uniswap Labs. I don't have any questions, but I have 3 things that I would like to draw attention to.
+
+515
+01:36:50.220 --> 01:37:06.689
+Daniel Gretzke | Uniswap Labs: I'll keep it quick, because, for the sake of time. First, we would like to add an, or see, an outcome field added to frame receipts, because right now, if the transaction succeeds, I'll have just status 1,
+
+516
+01:37:06.690 --> 01:37:20.809
+Daniel Gretzke | Uniswap Labs: And it's difficult then to see if individual frames have rolled back. We added… so my colleague Chris and I, we added comments to PR907 on the execution APIs repo.
+
+517
+01:37:21.240 --> 01:37:28.160
+Daniel Gretzke | Uniswap Labs: that has, like, all the details, and I think it's important just from a UX or DevEx perspective to get these fields.
+
+518
+01:37:28.400 --> 01:37:38.939
+Daniel Gretzke | Uniswap Labs: The second thing that we would like to raise is, we would like to propose binding, an account, or has claim to an account.
+
+519
+01:37:39.060 --> 01:37:41.950
+Daniel Gretzke | Uniswap Labs: Just because there are a couple…
+
+520
+01:37:42.720 --> 01:37:53.390
+Daniel Gretzke | Uniswap Labs: protocols that do not check for an address, EC Recover always used to, return the signer's address. So, for example, Permit 2, or CalSwap.
+
+521
+01:37:53.660 --> 01:38:05.629
+Daniel Gretzke | Uniswap Labs: They don't explicitly have the, account, included in the signature. And, that essentially means that
+
+522
+01:38:07.090 --> 01:38:11.489
+Daniel Gretzke | Uniswap Labs: because Haste only returns a Boolean, we need to…
+
+523
+01:38:11.490 --> 01:38:14.809
+Daniel Gretzke | Uniswap Labs: Use nested signatures or rehashed signatures.
+
+524
+01:38:14.810 --> 01:38:31.700
+Daniel Gretzke | Uniswap Labs: And that would then fall on a wallet to correctly verify. We see a risk of fragmentations if wallets don't support this correctly, then a portion of users could remain unsafe, so it would be great to move that from, like, wallet implementations into the core protocol.
+
+525
+01:38:31.780 --> 01:38:50.770
+Daniel Gretzke | Uniswap Labs: And then the third issue that I would like to raise is, we see, with the kind of forced migration to smart contract wallets, we see two areas of concern. One is the interaction between wallets and, smart contracts.
+
+526
+01:38:50.970 --> 01:38:55.970
+Daniel Gretzke | Uniswap Labs: Now, basically, it's up to the implementation of the wallet, which…
+
+527
+01:38:56.410 --> 01:39:11.959
+Daniel Gretzke | Uniswap Labs: there is a risk for fragmentation, and then also with the handling of the smart contract wallet code, it also now has a chance to fragment and create vendor login, which we would ideally want to avoid and kind of keep the properties that we have right now with
+
+528
+01:39:11.980 --> 01:39:23.770
+Daniel Gretzke | Uniswap Labs: being able to freely move around different wallets. We are… I think a lot of teams are working on different standards for their own wallet, and I think it's important to…
+
+529
+01:39:23.860 --> 01:39:29.660
+Daniel Gretzke | Uniswap Labs: aggregate all these efforts, so… I would just like to shout out that
+
+530
+01:39:29.750 --> 01:39:36.520
+Daniel Gretzke | Uniswap Labs: there is the PQ Wallet channel on the ETH R&D research, where I think it's a great,
+
+531
+01:39:36.610 --> 01:39:52.129
+Daniel Gretzke | Uniswap Labs: place to collaborate on that. And then, if you have, like, if you just want to chat, reach out to me, Gretzky, on Twitter, or DAGR7 on Telegram, reach out, and then we can just chat, if you are currently working on a wallet.
+
+532
+01:39:52.440 --> 01:39:53.210
+Daniel Gretzke | Uniswap Labs: Yep.
+
+533
+01:39:53.640 --> 01:39:54.030
+Julian Ma: Brilliant.
+
+534
+01:39:54.030 --> 01:39:54.890
+Daniel Gretzke | Uniswap Labs: From my side.
+
+535
+01:39:55.210 --> 01:40:05.050
+Julian Ma: Thanks, Daniel. I'm wondering, maybe LightClient or Derek is well-suited to respond to that. Also, just, yeah, keep in mind that we're over time now, so I need to speed it up a bit as well.
+
+536
+01:40:07.560 --> 01:40:20.270
+lightclient: Hey, yeah, I think I need to look into your proposal on the claims being bound to account. I saw the outcome proposal. I'll… yeah, let's think about that a little bit more.
+
+537
+01:40:20.750 --> 01:40:31.449
+lightclient: And the last one, I don't know if that was really a question or more just, like, a concern, but I think it's something that we do need to keep in mind as we're pushing people to the smart accounts.
+
+538
+01:40:31.520 --> 01:40:44.559
+lightclient: If you could send me the first point that you made about the hasClaim bound to account on the chat or in Telegram, so I can take a look at it again, that would be good. I feel like I saw something a while back about it, but I am not finding it right now.
+
+539
+01:40:45.370 --> 01:40:47.240
+Daniel Gretzke | Uniswap Labs: Yep, I'll… I'll send it to you.
+
+540
+01:40:47.670 --> 01:40:53.059
+Julian Ma: Okay, thank you. Then, Alex, please feel free to unmute, and feel free to introduce yourself.
+
+541
+01:40:53.570 --> 01:41:03.910
+Alex Shoykhet (Coinbase): Yeah, hi, I'm Alex, Shoyhet, I work on Coinbase Wallet as a developer. So really my question is just around understanding that
+
+542
+01:41:04.160 --> 01:41:14.690
+Alex Shoykhet (Coinbase): is just to check understanding. So right now, the proposal is that the frame zero for upgrading a raw EOA is to sign with your Sec P256K1,
+
+543
+01:41:14.690 --> 01:41:29.640
+Alex Shoykhet (Coinbase): And then that lets you, authorize a new signer. For new accounts, or, like, that's to migrate users, for new accounts, is that still the plan, or is there another way for somebody to never use their Sec P256K1 to add a…
+
+544
+01:41:29.640 --> 01:41:39.959
+Alex Shoykhet (Coinbase): Lean Sphinx signer. If that takes too long to answer, maybe the request is that we could have an example chart like you had for, that spelled out those, those five frame.
+
+545
+01:41:40.090 --> 01:41:45.660
+Alex Shoykhet (Coinbase): Frames for upgrading, with just, you know, a new account that has never transacted before.
+
+546
+01:41:47.860 --> 01:41:54.589
+Julian Ma: Yep, thank you. Again, I'd say either Derek or lightclient, feel free to jump in there.
+
+547
+01:41:55.870 --> 01:42:09.679
+lightclient: You know, there's a handful of ways that you could bootstrap the account. There's a couple examples, although they're a little bit more CDSA-focused, but I think they generally apply, and they're in the, rationale section of EIP8141.
+
+548
+01:42:09.710 --> 01:42:20.730
+lightclient: The general idea is that it's allowed in the prefix to have one default frame, which is a contract deployment. If that contract that's deployed is the sender of the transaction.
+
+549
+01:42:20.850 --> 01:42:27.580
+lightclient: So you can deploy a smart account in the prefix, and then use that to verify the transaction.
+
+550
+01:42:27.830 --> 01:42:39.059
+lightclient: So that would probably be the recommended way. There are, like, questions about could we do this with the default account, which aren't fully sketched out yet? But yeah, if you wanted to just, like, deploy a code account, that would be how you would do it.
+
+551
+01:42:41.950 --> 01:42:52.000
+Julian Ma: Okay, thank you. And then finally, we'll have Kushal YQ and seeing if someone can answer your question in chat. Kushal, please briefly introduce yourself.
+
+552
+01:42:53.140 --> 01:43:05.359
+Kushal Babel: Hey, thank you for accommodating the question. I'm Kushal, researcher at Category Labs. I committed from a point of view of adoption of frame transactions across other EVM chains.
+
+553
+01:43:05.740 --> 01:43:08.180
+Kushal Babel: So, this is more of, like, a…
+
+554
+01:43:08.320 --> 01:43:16.719
+Kushal Babel: You know, suggestion slash request for comments on a small tweak slash extension to frame Transactions EIP.
+
+555
+01:43:16.890 --> 01:43:33.610
+Kushal Babel: Where, the transaction can spec… so right now, the transaction has this implicit default code that is run when the… implicitly the transaction… the account is codeless. But if there's a way for frame transactions to just indicate in the flag bits that use default code.
+
+556
+01:43:33.650 --> 01:43:43.260
+Kushal Babel: then that would go a long way to have wider adoption of frame transactions across EVM chains, because then the users can choose to indicate the default code
+
+557
+01:43:43.340 --> 01:43:47.680
+Kushal Babel: Flag bit in their transaction, and then the chains can
+
+558
+01:43:48.020 --> 01:43:56.480
+Kushal Babel: adapt, their native implementations of AA and frame transactions to, to cater to, the…
+
+559
+01:43:56.480 --> 01:44:09.360
+Kushal Babel: you know, handling the frame transactions better. So that's one small extension that I think makes a lot of sense to accommodate other EVM chains that would like to do something custom in the default code.
+
+560
+01:44:09.930 --> 01:44:18.639
+Kushal Babel: So maybe I'll just pause there in the interest of time. Other things, anyway, we are in touch, so I'll, I'll relay the other suggestions offline.
+
+561
+01:44:19.160 --> 01:44:25.219
+Julian Ma: Yeah, okay, thank you so much, Kushal. I think again, Matt, let me, let me, give it to you.
+
+562
+01:44:26.120 --> 01:44:39.570
+lightclient: Yeah, this is the type of thing that we've been discussing a lot in the last couple weeks, and I would like to figure out how to correctly support accounts, basically delegating to the default account.
+
+563
+01:44:39.820 --> 01:44:53.029
+lightclient: I think there were proposals from Tony to do something, like, original as, like, some sentinel value that you could have in your code, and it would basically say, like, this account is going to be using the default account, whatever that is.
+
+564
+01:44:53.120 --> 01:45:12.159
+lightclient: You could also just say that there is a certain address which represents the default account, just like a precompile, there's no code implementation, this is just the protocol's default account implementation, and you could delegate to that using something like setSelfDelegate. So I think one of those types of,
+
+565
+01:45:12.160 --> 01:45:19.079
+lightclient: mechanisms would be how I would… how I would do it, and I think that we're gonna try to figure out how to… how to make that happen.
+
+566
+01:45:20.770 --> 01:45:38.810
+Kushal Babel: Okay, then it'll be super helpful to chat about it, because, doing it through the transport layer of the transaction makes it more portable across accounts and chains and wallets, so that wallets don't have one more thing about sentinel values and delegation mechanisms to keep track of. They can just…
+
+567
+01:45:38.950 --> 01:45:45.430
+Kushal Babel: choose to set the bit in the transport layer in the frame transaction itself. But, yeah, happy to chat offline about it.
+
+568
+01:45:46.210 --> 01:45:56.630
+Julian Ma: Okay, thanks, Kushal, and YQ, unfortunately, we can't get to your question live now. I think there's been some answers in chats, and otherwise, feel free to contact me on email. I sent it in the chat there as well.
+
+569
+01:45:56.830 --> 01:46:09.379
+Julian Ma: With that being said, this was the end of the first PQI community call for Ethereum. I think it's been very exciting, I think it's very exciting to work through all of this as a community, working through the technical deep dives here.
+
+570
+01:46:09.380 --> 01:46:18.369
+Julian Ma: So thanks, everyone, for joining here live, thanks for joining overtime, and thanks for the, I think, over 4,000 viewers on the livestream. So yeah, on to the next one. Thanks, everyone.
+
+571
+01:46:22.110 --> 01:46:23.120
+Toni Wahrstätter: Thank you, bye.
+
+572
+01:46:23.840 --> 01:46:24.710
+Vadim Fadeev: Mariane.
+
+573
+01:46:25.540 --> 01:46:26.510
+S: Thank you.
+
+574
+01:46:26.510 --> 01:46:27.539
+Alex Shoykhet (Coinbase): Thank you so much.
+
+575
+01:46:27.980 --> 01:46:28.780
+Alex Shoykhet (Coinbase): Bye.
+
+576
+01:46:28.780 --> 01:46:29.380
+S: Right.
+
