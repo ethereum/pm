@@ -1,0 +1,104 @@
+00:04:11	Sukun Tarachandani:	I don’t have a presentation for pollinate. Sorry 😅
+00:05:01	Sukun Tarachandani:	We can discuss it for a bit though. I had a question on seacast. How important is mesh formation, and sampling to seacast?
+00:13:12	Csaba:	Replying to "We can discuss it fo..."
+
+Mesh formation: first clarify what “mesh” means, because I think there are some misconceptions. Mesh is: a selected subset of “peers”, and symmetric relations.
+
+Selected subsets are important, especially for push
+Symmetric relations: we can get away without it, but it limits some of the protection mechanism. I think we can go without forcing symmetric relations in many traffic patterns.
+00:14:35	Sukun Tarachandani:	Replying to "We can discuss it fo..."
+
+By mesh I mean the push relationship between peers with JOIN / GRAFT etc
+00:14:36	Csaba:	Replying to "We can discuss it fo..."
+
+Sampling: it is only needed for the sampled use cases (kind of intuitive ;-) 
+
+You can absolutely instantiate SEACAST without the sampling part, that’s what I’m doing or block, for payloads, and for aggregates.
+00:46:42	Lucas Saldanha:	not at this moment
+00:47:01	Lucas Saldanha:	need to properly think about it
+00:50:58	Lucas Saldanha:	I like the idea of converging into reusable pieces and into this sort of generalized protocol. But I wonder if it is a bit early to “force” a convergence?
+01:01:20	Daniel Knopik:	ah: one thing i forgot to ask: are we going to push for pollinate in orb-devnet-*
+01:01:40	Bosul Mun:	https://github.com/ethereum/network-specs/pull/340
+01:01:42	Kamil Salakhiev:	Replying to "ah: one thing i forg..."
+
+we have ~256 sigs per slot in my understanding
+01:02:15	Sukun Tarachandani:	Replying to "ah: one thing i forg..."
+
+I think pq-orbit will be fine without it and that’s the point of the system, minimal possible changes. 
+
+If orb-devnet-1 shows issues then we can use pollinate.
+01:02:25	Kamil Salakhiev:	Replying to "ah: one thing i forg..."
+
+If gossipsub is okay there, maybe we defer it to pq - dc?
+01:02:50	Daniel Knopik:	Replying to "ah: one thing i fo..."
+
+but we can have moar sigs with better networking? or is disk growth the limiting factor?
+01:03:05	Sukun Tarachandani:	Replying to "ah: one thing i forg..."
+
+I’d like to use it with pq-gasper devnets though.
+01:03:14	Kamil Salakhiev:	Replying to "ah: one thing i forg..."
+
+more sigs -> larger beacon blocks
+01:04:40	Sukun Tarachandani:	Replying to "ah: one thing i forg..."
+
+>but we can have moar sigs with better networking?
+
+But the whole point is to get a system that works with minimal changes, no?
+01:05:46	Kamil Salakhiev:	realized that I didn’t share the report I was presenting https://notes.ethereum.org/@kamilsa/rJc7jEKxQg
+01:09:46	Felix (Geth):	Sorry my laptop died when Daniel started speaking
+01:10:02	Felix (Geth):	So I didn't hear what he said at all 😣
+01:11:13	Daniel Knopik:	Replying to "ah: one thing i fo..."
+
+>larget beacon block
+yeah kamil but that is (from network perspective) solvable if we dont gossip the full attestations with the block, but cache them instead from their previous dissemination - thats why i wonder if the current validator count has been picked because of disk growth or napkin networking limits
+01:11:48	Daniel Knopik:	Replying to "ah: one thing i fo..."
+
+>But the whole point is to get a system that works with minimal changes, no?
+
+without sacrificing parts of the peerset unnecessarily (imo)
+01:13:38	Csaba:	Just a quick mention that AFAIK Tor still requires TCP.
+
+Tor is definitely not a main research direction for us now, but maybe worth keeping in mind.
+01:18:51	Kamil Salakhiev:	Replying to "ah: one thing i forg..."
+
+@Daniel Knopik yeah, I love approach of not sending all signatures with the beacon block. 
+
+The only ugly thing is after we ship that to mainnet its likely we will need to drop it once we switch to leanVM proofs in the next fork
+01:21:03	Daniel Knopik:	Replying to "ah: one thing i fo..."
+
+yeah. which would be fine by me.
+
+but if there is no appetite for it even here, it sounds like this is a battle i cant win :D
+01:22:54	Kamil Salakhiev:	Replying to "ah: one thing i forg..."
+
+We can also just develop a spec for beacon block broadcast with less signatures, measure the benefits, and propose to ACD
+01:24:16	Csaba:	I think QUIC should become mandatory, and TCP could remain as optional.
+01:24:50	Daniel Knopik:	Reacted to "I think QUIC shoul..." with 👍
+01:26:34	Lucas Saldanha:	it is againg the problem with the optional things in the spec :p
+01:27:54	Csaba:	Disruption is no problem these days, we anyway have to get used to it :-)
+01:28:07	Lucas Saldanha:	the “good” thing with pq is that it basically forces us to implement/re-implement something. So we might as well use the opportunity to all choose the same “thing” to implement.
+01:29:34	Csaba:	I have to drop, see you later
+01:29:39	Lucas Saldanha:	forget about optional stuff, etc… let’s choose QUIC as main transport, and whatever we want as a fallback (TCP+TLS or whatever)
+01:31:57	Sukun Tarachandani:	Reacted to "forget about optional stuff, etc… let’s choose QUIC as main transport, and whatever we want as a fallback (TCP+TLS or whatever)" with 👍
+01:32:01	Kamil Salakhiev:	Reacted to "forget about optional stuff, etc… let’s choose QUIC as main transport, and whatever we want as a fallback (TCP+TLS or whatever)" with 👍
+01:32:49	Sukun Tarachandani:	Replying to "ah: one thing i forg..."
+
+>without sacrificing parts of the peerset unnecessarily (imo)
+
+The necessity is “what can the network support today”, no?
+01:34:56	Daniel Knopik:	Replying to "ah: one thing i fo..."
+
+>We can also just develop a spec for beacon block broadcast with less signatures, measure the benefits, and propose to ACD
+
+IMO this requires Pollinate so that nodes can fetch attestations that are missing when the block is received
+01:36:10	Daniel Knopik:	Replying to "ah: one thing i fo..."
+
+>The necessity is “what can the network support today”, no?
+
+IMO we should not restrict us to that, larger validator set is more important to me than the two weeks we save by restricting us to gossipsub
+01:36:25	Sukun Tarachandani:	Reacted to ">The necessity is “what can the network support today”, no?
+
+IMO we should not restrict us to that, larger validator set is more important to me than the two weeks we save by restricting us to gossipsub" with 👍
+01:37:02	Daniel Knopik:	i am off on 30th dec
+01:37:19	Daniel Knopik:	tramping :)
+01:37:45	Mikel Cortes:	I need to drop as well guys, see ya!
