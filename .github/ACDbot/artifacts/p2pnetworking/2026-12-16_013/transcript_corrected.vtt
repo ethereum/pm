@@ -1,0 +1,3094 @@
+WEBVTT
+
+1
+00:01:14.780 --> 00:01:15.600
+Kamil Salakhiev: Hello.
+
+2
+00:01:21.470 --> 00:01:22.320
+Felix (Geth): Aww.
+
+3
+00:01:23.760 --> 00:01:24.830
+Daniel Knopik: Hello!
+
+4
+00:01:26.120 --> 00:01:27.110
+Kamil Salakhiev: Good morning.
+
+5
+00:01:27.650 --> 00:01:29.870
+Kamil Salakhiev: Good evening, I suppose.
+
+6
+00:01:34.560 --> 00:01:35.740
+Lucas Saldanha: Hey, folks.
+
+7
+00:01:47.840 --> 00:01:51.530
+Kamil Salakhiev: Yeah, maybe let's give another minute or two people to join?
+
+8
+00:03:12.230 --> 00:03:17.659
+Kamil Salakhiev: Okay, yeah, I guess let's just get started.
+
+9
+00:03:17.980 --> 00:03:23.889
+Kamil Salakhiev: And it's also a pretty tight agenda today, shall we?
+
+10
+00:03:24.230 --> 00:03:29.369
+Kamil Salakhiev: propose maybe we skip updates, because we'll cover them anyways, I think, during discussions.
+
+11
+00:03:29.900 --> 00:03:38.160
+Kamil Salakhiev: Yeah, so today's agenda is, yeah, just briefly touch on, how the…
+
+12
+00:03:38.290 --> 00:03:41.649
+Kamil Salakhiev: recent PQ DevNets went,
+
+13
+00:03:43.010 --> 00:03:50.690
+Kamil Salakhiev: maybe discuss some future steps, future directions, improve there, if we need to improve anything. Then,
+
+14
+00:03:52.350 --> 00:04:00.690
+Kamil Salakhiev: Yeah, Sukun will… present, Pollinate, which is a WorkGo-based protocol for attestation broadcast.
+
+15
+00:04:00.900 --> 00:04:07.350
+Kamil Salakhiev: And then Boswell and Felix will discuss quick transport for node-to-node connection, and…
+
+16
+00:04:07.720 --> 00:04:12.810
+Kamil Salakhiev: Yeah, if time permits, yeah, we'll discuss, noise duplication.
+
+17
+00:04:13.630 --> 00:04:15.880
+Kamil Salakhiev: Sorry. Okay, we can then skip this.
+
+18
+00:04:18.690 --> 00:04:22.050
+Kamil Salakhiev: Yeah, maybe next time I'm pulling it, anyways.
+
+19
+00:04:22.750 --> 00:04:28.340
+Kamil Salakhiev: Okay, let's get started. Yeah, just… I wanted to briefly…
+
+20
+00:04:28.590 --> 00:04:35.960
+Kamil Salakhiev: Cover the DevNets, oh yeah. So if… Boom.
+
+21
+00:04:39.140 --> 00:04:53.310
+Kamil Salakhiev: Yeah, I think pretty much everyone should be aware, but yeah, anyways. Yeah, we… between… we were running a bunch of DevNets, yeah, starting from December 8th, well, PQ DevNets, among
+
+22
+00:04:53.510 --> 00:05:04.490
+Kamil Salakhiev: multiple clients, the goal was… well, one of the main goals was to test different, transport, basically compare how we use… well, whether gossip-salp is suitable for the
+
+23
+00:05:04.770 --> 00:05:10.129
+Kamil Salakhiev: proofs broadcast and compare this with WOOF, and WOOF with announcement pool.
+
+24
+00:05:10.620 --> 00:05:14.840
+Kamil Salakhiev: Yeah.
+
+25
+00:05:15.000 --> 00:05:18.900
+Kamil Salakhiev: Okay, and,
+
+26
+00:05:19.520 --> 00:05:37.709
+Kamil Salakhiev: Yeah, I will share this link, after I finish speaking. But yeah, basically, the difference was… well, yeah, PQ.NET2 was purely gossip sub, then PQ.NET3 was woof, where we had push phase for 250 milliseconds and request, like, 100 milliseconds.
+
+27
+00:05:37.860 --> 00:05:47.460
+Kamil Salakhiev: And then, yeah, we had WOOF with only announcement pool, which was enabled by just setting push phase to 0 millisecond and request delay to also 0 milliseconds.
+
+28
+00:05:47.980 --> 00:05:55.020
+Kamil Salakhiev: That was the network setup, basically 65 key validators, around 180, nodes, so…
+
+29
+00:05:55.570 --> 00:06:03.280
+Kamil Salakhiev: Yeah, the notes were super nodes, large notes and small notes, yeah, with these download link, coupling capacities, yeah.
+
+30
+00:06:04.230 --> 00:06:06.020
+Kamil Salakhiev: So…
+
+31
+00:06:06.430 --> 00:06:16.469
+Kamil Salakhiev: Yeah, I just tried to summarize some numbers to keep not really going too deep, but yeah, just some… maybe giving some of my numbers.
+
+32
+00:06:16.800 --> 00:06:21.330
+Kamil Salakhiev: First of all, Yeah, what the…
+
+33
+00:06:21.500 --> 00:06:39.709
+Kamil Salakhiev: what I noticed is, like, we were not covering the worst case, which I think important to notice, because here, we were… what we were doing is, we were doing committee rotation, so, yeah, each committee, could have… well, we could have either one committee, two, four, eight, or 16.
+
+34
+00:06:39.850 --> 00:06:44.100
+Kamil Salakhiev: And, yeah, each committee at most could have, like, 4 aggregates.
+
+35
+00:06:44.460 --> 00:06:49.850
+Kamil Salakhiev: But in reality, in most cases, yeah, we had much less than 4 aggregates.
+
+36
+00:06:49.990 --> 00:06:53.020
+Kamil Salakhiev: And also, there was a rule that
+
+37
+00:06:56.550 --> 00:07:00.719
+Kamil Salakhiev: There was a rule that, yeah, if,
+
+38
+00:07:01.120 --> 00:07:11.449
+Kamil Salakhiev: For example, the aggregator at position 1, Observes that, well, the position zero aggregate,
+
+39
+00:07:11.950 --> 00:07:19.019
+Kamil Salakhiev: kind of is already good enough, then, yeah, next aggregator is just not broadcasting his aggregate.
+
+40
+00:07:19.120 --> 00:07:25.149
+Kamil Salakhiev: But he's only doing that if he, actually received the aggregation in full.
+
+41
+00:07:25.300 --> 00:07:31.330
+Kamil Salakhiev: Which was happening, which was mostly the case during gossip-sub.
+
+42
+00:07:31.430 --> 00:07:39.290
+Kamil Salakhiev: The reason is… Yeah, most of the nodes… well, most of the validators, they were…
+
+43
+00:07:39.750 --> 00:07:45.229
+Kamil Salakhiev: Yeah, they were, like, basically hosted by supernodes, and…
+
+44
+00:07:45.370 --> 00:07:55.110
+Kamil Salakhiev: supernodes have… well, they are fast notes, and yeah, basically, supernodes were basically fine, with gossip sub, and,
+
+45
+00:07:55.310 --> 00:07:56.760
+Kamil Salakhiev: Yeah.
+
+46
+00:07:57.340 --> 00:08:00.850
+Kamil Salakhiev: just, I have it… this number's a bit lower, but yeah.
+
+47
+00:08:01.150 --> 00:08:16.329
+Kamil Salakhiev: supernodes were fast enough to get the aggregate. So, basically, because, like, supernodes, they host most of the validators, it's very likely that the next aggregator at position 1 is also hosted by SuperNode.
+
+48
+00:08:16.410 --> 00:08:32.399
+Kamil Salakhiev: And basically, when we run gossip sub, yeah, they are receiving this aggregate from aggregator at position 0, and they are able… and they are just able to decide that, okay, they don't need to create the aggregate, and they are not sending this aggregate into the network.
+
+49
+00:08:32.580 --> 00:08:41.639
+Kamil Salakhiev: Yeah, that was not case for WOOF and WOOF. WOOF is WOF plus Announcement pool.
+
+50
+00:08:41.980 --> 00:08:47.560
+Kamil Salakhiev: So, basically, super nodes got a bit slower with,
+
+51
+00:08:49.180 --> 00:08:52.700
+Kamil Salakhiev: And, yeah, which is why they were…
+
+52
+00:08:52.890 --> 00:08:57.319
+Kamil Salakhiev: In most cases, they were sending, yeah, the second aggregate.
+
+53
+00:08:57.730 --> 00:08:59.890
+Kamil Salakhiev: Yeah, hope it's clear.
+
+54
+00:09:00.280 --> 00:09:07.790
+Kamil Salakhiev: But yeah, how this would be in reality in the mainnet? That's a good question, because here,
+
+55
+00:09:08.710 --> 00:09:10.040
+Kamil Salakhiev: Yeah,
+
+56
+00:09:10.190 --> 00:09:23.180
+Kamil Salakhiev: When we had, for example, like, 16 committees, basically the size of each committee was very small, so the nodes were able to broadcast all of their attestations on time, and
+
+57
+00:09:23.590 --> 00:09:26.600
+Kamil Salakhiev: I think in most, if not all, cases.
+
+58
+00:09:27.820 --> 00:09:30.030
+Kamil Salakhiev: Yeah, the first… the very first proof
+
+59
+00:09:30.190 --> 00:09:37.529
+Kamil Salakhiev: created by the aggregator at position 0, already covered most, if not all, aggregates. Sorry, if not all, attestations.
+
+60
+00:09:37.880 --> 00:09:41.390
+Kamil Salakhiev: And, but in reality, on the mainnet, we expect
+
+61
+00:09:41.850 --> 00:09:47.590
+Kamil Salakhiev: yeah, each community size could be of size approximately 1.5K, and
+
+62
+00:09:47.870 --> 00:09:51.640
+Kamil Salakhiev: It's more likely that, yeah,
+
+63
+00:09:52.170 --> 00:09:55.600
+Kamil Salakhiev: The next aggregates, they may cover more signatures.
+
+64
+00:09:55.960 --> 00:10:00.389
+Kamil Salakhiev: Again, it's hard to simulate because it's, like, large scale.
+
+65
+00:10:01.730 --> 00:10:05.230
+Kamil Salakhiev: It's, like, too large-scale simulation to run anywhere.
+
+66
+00:10:05.390 --> 00:10:09.680
+Kamil Salakhiev: So yeah, that's…
+
+67
+00:10:10.940 --> 00:10:17.449
+Kamil Salakhiev: Yeah, I'm just saying that it's important also to consider, like, worst scenarios where we have all four aggregates.
+
+68
+00:10:18.660 --> 00:10:22.159
+Kamil Salakhiev: Maybe on simulations, yeah.
+
+69
+00:10:23.020 --> 00:10:31.380
+Kamil Salakhiev: Okay, yeah, that's basically the aggregate propagation numbers. I think what is interesting here is they are very different.
+
+70
+00:10:31.980 --> 00:10:37.510
+Kamil Salakhiev: Well, yeah, first of all, like, these are the numbers, so, we have,
+
+71
+00:10:37.990 --> 00:10:43.570
+Kamil Salakhiev: I think supernodes, then after the slash, large notes, and then slow notes.
+
+72
+00:10:45.870 --> 00:10:47.849
+Kamil Salakhiev: And that's in different setups.
+
+73
+00:10:48.120 --> 00:10:55.130
+Kamil Salakhiev: So, basically… What is interesting is… if we…
+
+74
+00:10:55.940 --> 00:11:05.800
+Kamil Salakhiev: removed from these statistics, Lodestar, Nimbus, and Prysm, the numbers become very different. I didn't check too deeply why it's happening.
+
+75
+00:11:06.330 --> 00:11:09.780
+Kamil Salakhiev: But yeah, maybe they were not…
+
+76
+00:11:10.230 --> 00:11:14.820
+Kamil Salakhiev: Yeah, there are some differences in protocol implementation, so yeah, we need to kind of…
+
+77
+00:11:15.490 --> 00:11:21.790
+Kamil Salakhiev: Go through implementations and ensure everyone is implementing the… well… Everything in the same way.
+
+78
+00:11:22.070 --> 00:11:30.400
+Kamil Salakhiev: But yeah, what we observe here is, indeed, like, with gossip sub, it actually takes less than 0.6
+
+79
+00:11:30.550 --> 00:11:37.350
+Kamil Salakhiev: Second, to propagate, The aggregates to most of the peers, and…
+
+80
+00:11:37.630 --> 00:11:44.919
+Kamil Salakhiev: Which is… which is explaining why we only had Mostly one aggregate.
+
+81
+00:11:45.140 --> 00:11:48.009
+Kamil Salakhiev: pure committee when we were running gossip-sub.
+
+82
+00:11:48.530 --> 00:11:50.240
+Kamil Salakhiev: Yeah.
+
+83
+00:11:50.800 --> 00:11:57.709
+Kamil Salakhiev: when we switched to WOOF, yeah, it got much slower. Yeah, I think WOOF… yeah, WOF is just… was, like, I think the worst.
+
+84
+00:11:58.550 --> 00:12:03.699
+Kamil Salakhiev: Yeah, among all, runs of the DevNets.
+
+85
+00:12:03.990 --> 00:12:17.699
+Kamil Salakhiev: Yeah, but for a nonsense pool, especially if we remove… and that's, yeah, was actually Volodymyr's findings, if we remove, for example, loads, Nimbus and Prysm, yeah, yeah, results…
+
+86
+00:12:18.490 --> 00:12:33.409
+Kamil Salakhiev: seems to be good for WOOF and the notes and pull for large notes, and especially for small notes. So we see that, for example, for gossip sub, like P95 among small notes was approximately, like, 15 seconds, and
+
+87
+00:12:33.990 --> 00:12:38.020
+Kamil Salakhiev: with announcement pool, it was, like, 2.6 seconds.
+
+88
+00:12:39.130 --> 00:12:44.060
+Kamil Salakhiev: Yeah, but yeah, super nodes, they are getting a bit slow. Well, not a bit, but yeah.
+
+89
+00:12:44.460 --> 00:12:46.760
+Kamil Salakhiev: Quite smaller, quite slower.
+
+90
+00:12:47.250 --> 00:12:52.000
+Kamil Salakhiev: That's also important to note. So yeah, if we really care…
+
+91
+00:12:52.170 --> 00:12:55.750
+Kamil Salakhiev: That, yeah, the network can survive, with, like.
+
+92
+00:12:57.270 --> 00:13:01.870
+Kamil Salakhiev: Yeah, even when, like, most of the notes are small nodes, I think, yeah, that's…
+
+93
+00:13:02.770 --> 00:13:10.190
+Kamil Salakhiev: Yeah, WOOF with the notes pool seems to be reasonable, but yeah, we should also consider, like, super nodes, they are getting slower.
+
+94
+00:13:10.370 --> 00:13:12.049
+Kamil Salakhiev: With this approach.
+
+95
+00:13:12.430 --> 00:13:21.190
+Kamil Salakhiev: And yeah, just some numbers for the, uplink congestion, so yeah, it seems like with the Northern Paul, it was the smallest, or the, like.
+
+96
+00:13:21.850 --> 00:13:24.069
+Kamil Salakhiev: Yeah, it was a Mongoli thing.
+
+97
+00:13:24.420 --> 00:13:25.910
+Kamil Salakhiev: Only small notes.
+
+98
+00:13:26.290 --> 00:13:27.409
+Kamil Salakhiev: Yeah.
+
+99
+00:13:30.700 --> 00:13:32.160
+Kamil Salakhiev: Actually, yeah, I should…
+
+100
+00:13:32.650 --> 00:13:41.039
+Kamil Salakhiev: Recheck that, because it's probably… yeah, that are the numbers during the full slot, and what would make more sense is just
+
+101
+00:13:41.500 --> 00:13:48.380
+Kamil Salakhiev: check the numbers when we… like, for the second path… second half of the slot, I mean, starting from second…
+
+102
+00:13:48.500 --> 00:13:52.650
+Kamil Salakhiev: 7.2, so yeah, like, when we start actually broadcasting the proofs.
+
+103
+00:13:53.030 --> 00:14:00.900
+Kamil Salakhiev: But yeah, anyways, even with that number, yeah, also, WOOF with an onset pool was more efficient.
+
+104
+00:14:01.070 --> 00:14:06.940
+Kamil Salakhiev: And downlink congestion was also better with… Yeah.
+
+105
+00:14:07.800 --> 00:14:09.020
+Kamil Salakhiev: and the notes and pull.
+
+106
+00:14:09.160 --> 00:14:14.880
+Kamil Salakhiev: So yeah, basically, just some numbers, yeah, I'm happy to open, like, just some…
+
+107
+00:14:15.470 --> 00:14:24.050
+Kamil Salakhiev: Room for discussions, like, if there are any questions, or any ideas, or, like, if we need to reflect on anything, or, like, improve anything.
+
+108
+00:14:24.910 --> 00:14:33.890
+Kamil Salakhiev: Yeah, discussions, they are not relevant for the DevNets.
+
+109
+00:14:34.320 --> 00:14:37.740
+Kamil Salakhiev: Yeah, I think what we have… oh, yeah,
+
+110
+00:14:38.920 --> 00:14:44.389
+Kamil Salakhiev: what was… what else did I have? Yeah, I think there were also, like, discussions,
+
+111
+00:14:44.540 --> 00:14:47.789
+Kamil Salakhiev: In Discord, maybe I should…
+
+112
+00:14:48.050 --> 00:14:52.300
+Kamil Salakhiev: Yeah, there are mainly two ideas is, like, yeah, we should maybe increase
+
+113
+00:14:52.540 --> 00:14:59.359
+Kamil Salakhiev: Number of requests that we are making, because currently we're limiting, so we're basically doing
+
+114
+00:14:59.690 --> 00:15:02.290
+Kamil Salakhiev: One request, per peer.
+
+115
+00:15:04.060 --> 00:15:06.930
+Kamil Salakhiev: I mean, pure, pure, pure message.
+
+116
+00:15:07.220 --> 00:15:16.099
+Kamil Salakhiev: Per aggregate. Maybe we can increase that to be higher, but yeah, we should also study, like, how the small nodes would…
+
+117
+00:15:16.460 --> 00:15:17.660
+Kamil Salakhiev: React to that.
+
+118
+00:15:18.790 --> 00:15:27.700
+Kamil Salakhiev: yeah, I did some simulations, it looked like, yeah, what we can do is maybe increase this number only for supernodes, and then… because…
+
+119
+00:15:27.810 --> 00:15:30.320
+Kamil Salakhiev: That would be good for them to get the…
+
+120
+00:15:30.490 --> 00:15:36.449
+Kamil Salakhiev: proofs from the aggregators at position 0 faster, and then we don't need to create, like.
+
+121
+00:15:36.920 --> 00:15:41.850
+Kamil Salakhiev: Well, they don't need to create, like, second proof, and yeah, that would save some bandwidth if…
+
+122
+00:15:42.540 --> 00:15:46.949
+Kamil Salakhiev: They observed that, like, the very first proof from their committee was already good enough.
+
+123
+00:15:47.510 --> 00:15:54.630
+Kamil Salakhiev: I think that was… That might be one direction. Another was a rescoding.
+
+124
+00:15:55.350 --> 00:16:01.619
+Kamil Salakhiev: Yeah, I did… I did some simulations, but yeah, I need to a bit…
+
+125
+00:16:02.020 --> 00:16:11.730
+Kamil Salakhiev: Cleaned up, but yeah, especially… Yeah, we… maybe one place where recording could be helpful is, like…
+
+126
+00:16:12.090 --> 00:16:15.820
+Kamil Salakhiev: When we have some adversary environments, so that…
+
+127
+00:16:15.940 --> 00:16:19.060
+Kamil Salakhiev: Some peers are not responding to the…
+
+128
+00:16:19.290 --> 00:16:25.849
+Kamil Salakhiev: Chunk requests, and then, yeah, it's basically fine, because, like, yeah, we also request them from someone else, and…
+
+129
+00:16:25.950 --> 00:16:31.009
+Kamil Salakhiev: Yeah, so we might be better than without recording.
+
+130
+00:16:31.640 --> 00:16:34.490
+Kamil Salakhiev: That's just assumption, I would need to check that.
+
+131
+00:16:34.650 --> 00:16:40.329
+Kamil Salakhiev: My main concern with the ECE is, like, what library would we use, and…
+
+132
+00:16:40.680 --> 00:16:47.060
+Kamil Salakhiev: Whether, like, seals will be okay by adding Additional dependency.
+
+133
+00:16:47.360 --> 00:16:53.059
+Kamil Salakhiev: We cannot just reuse zkzg library, because it was more… It is very much…
+
+134
+00:16:54.430 --> 00:16:56.259
+Kamil Salakhiev: Basically hard-coded for the…
+
+135
+00:16:57.510 --> 00:17:06.310
+Kamil Salakhiev: For the… for blobs, and yeah, here we more, like, have arbitrary-sized data, and yeah, we might need some… something else.
+
+136
+00:17:07.880 --> 00:17:13.669
+Kamil Salakhiev: Yeah, I don't know, just…
+
+137
+00:17:15.950 --> 00:17:20.400
+Kamil Salakhiev: That's basically how the DevNet ran. I think, yeah, we'll be…
+
+138
+00:17:22.300 --> 00:17:26.220
+Kamil Salakhiev: Yeah, I'll give forward to show us some. Yeah, I think we'll be…
+
+139
+00:17:26.440 --> 00:17:31.170
+Kamil Salakhiev: running PQ DevNet 5 really soon.
+
+140
+00:17:31.500 --> 00:17:35.940
+Kamil Salakhiev: I think yesterday we discussed that, yeah, we might just stick with WOOF,
+
+141
+00:17:36.730 --> 00:17:38.220
+Kamil Salakhiev: But yeah, it's doable.
+
+142
+00:17:39.960 --> 00:17:46.649
+Kamil Salakhiev: Yeah, it's not, like, final version of the protocol, so yeah, we might iterate here.
+
+143
+00:17:46.910 --> 00:17:48.040
+Kamil Salakhiev: Okay, Csaba.
+
+144
+00:17:51.040 --> 00:17:58.449
+Csaba: Yeah, just wanted to say another recording that, yeah, the ZKZ library is not the right one. In,
+
+145
+00:17:58.660 --> 00:18:08.319
+Csaba: both, Silva and my implementation uses, other libraries. They both use Leopard, and also.
+
+146
+00:18:08.530 --> 00:18:14.669
+Csaba: we had a first version, which was not using lower pad, just a simple encoding. Now we both have lower pad,
+
+147
+00:18:14.850 --> 00:18:17.380
+Csaba: I also pushed,
+
+148
+00:18:17.970 --> 00:18:29.559
+Csaba: compatibility fixes to, to, to Go implementation of, of Leopard. So, both in Lust and, in Go, now you have, quite efficient, Leopard.
+
+149
+00:18:30.110 --> 00:18:31.500
+Csaba: on,
+
+150
+00:18:33.170 --> 00:18:41.649
+Csaba: On, on, yeah, on both 8-bit and 16-bit, yeah, you can find it, in my implementation.
+
+151
+00:18:41.720 --> 00:18:55.830
+Csaba: Or, yeah, I was also pushing a PL for the Azure coding, then obviously whether people want it or not, depends on whether they want it or not. It definitely has its advantages.
+
+152
+00:18:57.700 --> 00:18:59.250
+Kamil Salakhiev: Yeah, yeah,
+
+153
+00:19:00.280 --> 00:19:12.830
+Kamil Salakhiev: Yeah, I'm curious, maybe if… to get maybe… do we have to ask, like, for any opinion, maybe from cryptography team or someone, like, what AIC library we should use, and…
+
+154
+00:19:14.130 --> 00:19:24.319
+Csaba: I mean, you can… you can ask them, but I don't think they know more about the edge recording libraries than networking people. So, the… if…
+
+155
+00:19:25.300 --> 00:19:33.470
+Csaba: If you want to know a lot about those, we have been working with those for years. Leopard is definitely the fastest one.
+
+156
+00:19:33.980 --> 00:19:41.019
+Csaba: But you don't have to use Leopard. It depends on… under the restrictor code, to…
+
+157
+00:19:41.040 --> 00:19:55.029
+Csaba: power of 2, can then or not, Leopard has the advantages that the code is not restricted to power of 2. If you are, restricting to that, you can use, simpler…
+
+158
+00:19:55.350 --> 00:20:01.189
+Csaba: Once, Silva is using that. So, what do you want to ask from the cryptography team?
+
+159
+00:20:01.780 --> 00:20:12.290
+Kamil Salakhiev: No, just general opinion, like, if we have… ideally, it would be great not to introduce some new dependencies, maybe we can… maybe they're already using something which we can reuse.
+
+160
+00:20:12.650 --> 00:20:16.010
+Kamil Salakhiev: Yeah, maybe I can just…
+
+161
+00:20:16.580 --> 00:20:24.200
+Francesco Risitano (Tau): Yeah, can I just touch on this? Because, obviously for blobs, we have a specific field
+
+162
+00:20:24.510 --> 00:20:42.890
+Francesco Risitano (Tau): That we operate over. So, if we want unification between the erasure coding used for blobs and potentially for, you know, other parts of the protocol, blocking blobs, etc, and the networking stack.
+
+163
+00:20:43.110 --> 00:20:52.120
+Francesco Risitano (Tau): Which likely will… well, it may make sense, because in any case, we're going to need to use that erasure code for the blobs.
+
+164
+00:20:52.380 --> 00:21:06.310
+Francesco Risitano (Tau): So if you then had a separate arranger coding, you know, algorithm over some alternative field, with different parameters, then, you know, you do have some divergence, and…
+
+165
+00:21:06.440 --> 00:21:15.690
+Francesco Risitano (Tau): kind of duplication of dependencies, so, I don't have the answer, but I'm just raising that as a consideration.
+
+166
+00:21:17.310 --> 00:21:23.749
+Csaba: Yeah, absolutely. So, yeah, I mean, the main thing to understand, I think, is… is the…
+
+167
+00:21:25.170 --> 00:21:48.750
+Csaba: in the design space is… is what are the limitations. So, depending on… like, the lead someone code is not changing from… and… and the repair properties are not changing based on these, decisions. So, when we are making these decisions, we should… we should consider, the codes they use, we should consider, the speed, whether… we should consider whether it's limiting us to…
+
+168
+00:21:48.800 --> 00:21:52.439
+Csaba: fast inflow decode is limited to…
+
+169
+00:21:52.620 --> 00:22:01.190
+Csaba: powers of two or not, and whether we are okay with that. We can… we can go through all these days, I think, Francesco.
+
+170
+00:22:01.460 --> 00:22:02.630
+Csaba: the…
+
+171
+00:22:03.470 --> 00:22:11.369
+Csaba: the… like, from a normal networking perspective, Leopard is a very nice fast code, but it handles speeds which we…
+
+172
+00:22:11.510 --> 00:22:29.269
+Csaba: are not aiming to. Actually, it really handles gigabits per sec, speed. So, so we can, we can also set, like, in the case of KZG, we were settling with something much, much, much, much slower, and we can also take some… some middle ground, there.
+
+173
+00:22:31.820 --> 00:22:32.490
+Kamil Salakhiev: Okay.
+
+174
+00:22:33.620 --> 00:22:35.250
+Kamil Salakhiev: Yeah, I think who…
+
+175
+00:22:35.450 --> 00:22:42.809
+Kamil Salakhiev: We were previously discussing that, yeah, we kind of want to iteratively add new features and, like, very carefully consider how much they…
+
+176
+00:22:43.090 --> 00:22:44.580
+Kamil Salakhiev: Kind of…
+
+177
+00:22:44.850 --> 00:22:49.659
+Kamil Salakhiev: How much we gain when we bring them, and also, like, how much complexity they also bring.
+
+178
+00:22:49.910 --> 00:23:00.570
+Kamil Salakhiev: So, ideally, to keep everything simple and only add something that's actually worth it. So, yeah, it would be great to maybe, yeah, I will be doing that, so yeah, but yeah, there's also…
+
+179
+00:23:00.940 --> 00:23:10.559
+Kamil Salakhiev: I mean, feel free to join this exploration, yeah, just check, like, how EC is helping, whether it makes sense, overall, you know, under different scenarios.
+
+180
+00:23:13.020 --> 00:23:19.610
+Kamil Salakhiev: Yeah, maybe some… any other techniques, yeah, we might also consider, maybe fine-tune some parameters that we have in WOOF.
+
+181
+00:23:20.440 --> 00:23:29.199
+Kamil Salakhiev: So yeah, just saying that, that's not the final version, so yeah, we can iterate a bit on it. Okay, Lucas?
+
+182
+00:23:32.090 --> 00:23:39.480
+Lucas Saldanha: I was just gonna ask, because you, you, you briefly mentioned that for DevNet 5, We're gonna use…
+
+183
+00:23:39.660 --> 00:23:41.120
+Lucas Saldanha: use, WOOF.
+
+184
+00:23:41.240 --> 00:23:43.230
+Lucas Saldanha: So that was the final decision?
+
+185
+00:23:43.970 --> 00:23:44.660
+Kamil Salakhiev: I'm…
+
+186
+00:23:44.730 --> 00:23:45.980
+Lucas Saldanha: I'm not sure if it's.
+
+187
+00:23:46.430 --> 00:23:52.110
+Kamil Salakhiev: Yeah, just briefly asked Barnabas about that, and I think he said, yeah, maybe just do Bob,
+
+188
+00:23:52.110 --> 00:24:03.529
+Lucas Saldanha: Okay. But, is there any… are we planning to do any, like, are we gonna iterate more on anything, or are we gonna keep it, like, stable for now to see how it compares, or what's the plan?
+
+189
+00:24:04.840 --> 00:24:14.159
+Kamil Salakhiev: Yeah, I think… well, it depends on, like, when we're actually launching the DevNet 5, I don't remember. I think we're currently focused… they're more focused on, like, Orb Zero DevNets.
+
+190
+00:24:14.440 --> 00:24:21.370
+Kamil Salakhiev: Okay. Yeah. If we have time, yeah, we definitely need to be updated. I think…
+
+191
+00:24:21.490 --> 00:24:27.819
+Kamil Salakhiev: one… yeah, as I said, like, yeah, one thing we're exploring is the sea, another is,
+
+192
+00:24:28.100 --> 00:24:32.120
+Kamil Salakhiev: Fine-tuning the, like, number of requests that we're doing.
+
+193
+00:24:32.360 --> 00:24:40.050
+Kamil Salakhiev: Your peer currently is just one, and yeah, it might be… maybe it makes sense to increase it a bit, at least for super nodes.
+
+194
+00:24:40.540 --> 00:24:43.560
+Kamil Salakhiev: Or maybe for everyone, yeah.
+
+195
+00:24:43.950 --> 00:24:49.140
+Kamil Salakhiev: for now, I think it's already, I would say, okay.
+
+196
+00:24:51.900 --> 00:24:57.439
+Kamil Salakhiev: But yeah, if there is an appetite to, like, improve it further, yeah, I think we can do this.
+
+197
+00:25:02.490 --> 00:25:10.920
+Kamil Salakhiev: Alright, I think… That's it for the DevNets,
+
+198
+00:25:15.690 --> 00:25:22.089
+Kamil Salakhiev: Okay, sukun do we discuss Pollinate, or we just do it next time?
+
+199
+00:25:22.200 --> 00:25:23.149
+Kamil Salakhiev: What do you suggest?
+
+200
+00:25:24.910 --> 00:25:32.509
+Sukun Tarachandani: We can discuss it. I basically do want to discuss the fact that these are all, like, very similar protocols, so…
+
+201
+00:25:32.510 --> 00:25:33.140
+Kamil Salakhiev: Hmm.
+
+202
+00:25:33.400 --> 00:25:35.970
+Sukun Tarachandani: Maybe we should converge to one thing?
+
+203
+00:25:37.970 --> 00:25:45.350
+Sukun Tarachandani: If you will give me a couple of minutes, I have some white-coded presentation if you want to
+
+204
+00:25:45.540 --> 00:25:47.620
+Sukun Tarachandani: Start the discussion somewhere?
+
+205
+00:25:49.330 --> 00:25:49.980
+Daniel Knopik: Yeah.
+
+206
+00:25:49.980 --> 00:25:50.670
+Kamil Salakhiev: Maybe…
+
+207
+00:25:50.670 --> 00:25:57.220
+Daniel Knopik: roof and Pollinate really similar enough so that we can, you know, abstract over it, because I thought these were
+
+208
+00:25:57.460 --> 00:26:00.740
+Daniel Knopik: Specifically in Excel, like, for, for WOOF and…
+
+209
+00:26:01.080 --> 00:26:04.930
+Daniel Knopik: whatever I had cooked up for at 4-in-1, Sure.
+
+210
+00:26:05.080 --> 00:26:07.559
+Daniel Knopik: But… move and Pollinate as well, you say?
+
+211
+00:26:09.630 --> 00:26:14.520
+Sukun Tarachandani: Yeah, because they are, like, syncing this set of items over.
+
+212
+00:26:15.260 --> 00:26:21.880
+Sukun Tarachandani: one context field, right? Like, it may be the attestation data as data-out route, or…
+
+213
+00:26:22.040 --> 00:26:27.929
+Sukun Tarachandani: In the case of WOOF, it may be the chunks of a specific aggregate.
+
+214
+00:26:30.320 --> 00:26:32.510
+Sukun Tarachandani: You don't think so?
+
+215
+00:26:34.990 --> 00:26:40.870
+Daniel Knopik: So… I guess… On one hand, On the other hand, like.
+
+216
+00:26:44.880 --> 00:26:53.230
+Daniel Knopik: So… The… Obvious difference is that… And…
+
+217
+00:26:55.440 --> 00:27:08.690
+Daniel Knopik: for an object in WOOF, it's absolutely mandatory that we get 100% of, each chunk, of the chunks, right? For,
+
+218
+00:27:09.100 --> 00:27:19.290
+Daniel Knopik: Pollinate its… Not… It's, like… the… be… Don't have to optimize.
+
+219
+00:27:19.650 --> 00:27:25.949
+Daniel Knopik: For… for full completion of the object, where the object is the set of all.
+
+220
+00:27:26.200 --> 00:27:30.770
+Daniel Knopik: possible… What am I saying?
+
+221
+00:27:31.720 --> 00:27:33.040
+Daniel Knopik: attestations.
+
+222
+00:27:33.300 --> 00:27:39.010
+Daniel Knopik: Because there even might not be all of the chunks Or attestations.
+
+223
+00:27:39.340 --> 00:27:40.990
+Daniel Knopik: around, right?
+
+224
+00:27:43.050 --> 00:27:44.560
+Sukun Tarachandani: Sure, yes.
+
+225
+00:27:44.560 --> 00:27:45.070
+Daniel Knopik: Soap.
+
+226
+00:27:45.670 --> 00:27:54.400
+Daniel Knopik: So… We might… just… Optimize, you know, different direction.
+
+227
+00:27:54.530 --> 00:27:58.019
+Daniel Knopik: Because the shape of… and, like, the timing…
+
+228
+00:27:58.660 --> 00:28:01.770
+Daniel Knopik: of chunks is completely different. For example, I think…
+
+229
+00:28:03.130 --> 00:28:11.489
+Daniel Knopik: It might make more sense to have… Longer, long, longer push phase.
+
+230
+00:28:12.070 --> 00:28:15.720
+Daniel Knopik: But, but, yeah, maybe, maybe, kind of…
+
+231
+00:28:16.780 --> 00:28:19.829
+Daniel Knopik: Right, if we can parameterize it well enough.
+
+232
+00:28:21.060 --> 00:28:28.340
+Sukun Tarachandani: I mean, my point is we are not using any of these things, is that, like… so there are, like, two worldviews here. One is that,
+
+233
+00:28:28.850 --> 00:28:37.290
+Sukun Tarachandani: Since the algorithms themselves are same, or, like, more or less the same, we try to parameterize them and, like, just make one thing out of it.
+
+234
+00:28:37.710 --> 00:28:49.659
+Sukun Tarachandani: The other is to say, in the future, they might change depending on the fact that these objects are different, so even if they look same, we should keep them separate, and then keep on optimizing them independently.
+
+235
+00:28:51.520 --> 00:28:51.890
+Kamil Salakhiev: Yeah, my God.
+
+236
+00:28:51.890 --> 00:29:00.600
+Sukun Tarachandani: Right now, like, there is very little difference between what every other algorithm is doing. Like, even zcache, so that's what… that was what my comment here was, that…
+
+237
+00:29:00.940 --> 00:29:04.780
+Sukun Tarachandani: If you, like, remove mesh formation and sampling from zkast.
+
+238
+00:29:04.880 --> 00:29:09.469
+Sukun Tarachandani: it's also pretty much the same. Like, it has a few more optimizations, but…
+
+239
+00:29:09.840 --> 00:29:20.920
+Sukun Tarachandani: those optimizations can be added to WOOF or Pollinate or any of these algorithms independently, like, not everyone needs to do those things for participating in zkast.
+
+240
+00:29:22.730 --> 00:29:30.699
+Daniel Knopik: I mean… I'd be careful with that, because we might, again, end up with, like.
+
+241
+00:29:31.290 --> 00:29:38.889
+Daniel Knopik: A single protocol that we can… that we can't fine-tune anymore because of… You know, abstraction.
+
+242
+00:29:39.340 --> 00:29:42.200
+Daniel Knopik: And, being too rigid then.
+
+243
+00:29:42.470 --> 00:29:46.450
+Daniel Knopik: especially with… if we really end up with Waggle Announce and pull.
+
+244
+00:29:46.650 --> 00:29:53.280
+Daniel Knopik: we can get a lot… rid of a lot of logic in the current implementation, right? Because the whole…
+
+245
+00:29:53.380 --> 00:30:00.549
+Daniel Knopik: pushing thing. If we don't push ever, we can just remove all these parameters and the logic, which
+
+246
+00:30:03.990 --> 00:30:06.770
+Daniel Knopik: It's nice, because we don't have, like, a… Well, would…
+
+247
+00:30:06.770 --> 00:30:08.370
+Kamil Salakhiev: do have open… Simple code to show.
+
+248
+00:30:08.370 --> 00:30:09.949
+Daniel Knopik: That's, very funny.
+
+249
+00:30:10.320 --> 00:30:13.000
+Kamil Salakhiev: Yeah, for proof producers, I think we can keep bushes.
+
+250
+00:30:13.430 --> 00:30:14.390
+Kamil Salakhiev: As long as they're.
+
+251
+00:30:14.390 --> 00:30:15.040
+Daniel Knopik: Okay, sure.
+
+252
+00:30:15.550 --> 00:30:27.709
+Kamil Salakhiev: Yeah, there are some trade-offs from, like, maybe a networking privacy perspective, so they can review themselves when they push, yeah, without waiting for any requests, but yeah, that's… other than that,
+
+253
+00:30:28.140 --> 00:30:31.880
+Kamil Salakhiev: Yeah. But yeah, I agree, maybe…
+
+254
+00:30:32.390 --> 00:30:38.779
+Kamil Salakhiev: Yeah, there are some specifics for, like, each individual protocols, but they might share some…
+
+255
+00:30:38.890 --> 00:30:46.970
+Kamil Salakhiev: Set of parameters, like, like push window, like, for how long we're pushing, and so on, and,
+
+256
+00:30:47.180 --> 00:30:50.499
+Kamil Salakhiev: Yeah, maybe unifying these things would be good.
+
+257
+00:30:50.830 --> 00:30:53.939
+Kamil Salakhiev: So just, yeah, it would be easier to implement to everyone.
+
+258
+00:30:54.110 --> 00:30:56.890
+Kamil Salakhiev: So they understand, like, what these parameters actually are.
+
+259
+00:30:57.430 --> 00:30:59.700
+Kamil Salakhiev: Yeah.
+
+260
+00:31:00.190 --> 00:31:15.330
+Sukun Tarachandani: Yeah, so, like, for people who have not, like, looked into Pollinate, I'll just go over it very quickly. So, it is a way of… for nodes to sync attestations, and these can be any attestations, as long as you have some form of a committee on it.
+
+261
+00:31:15.660 --> 00:31:25.669
+Sukun Tarachandani: Technically, it also does not need to be a committee, as long as you can identify the validators themselves who will attest, and you have a way of verifying those validators, so…
+
+262
+00:31:25.670 --> 00:31:38.900
+Sukun Tarachandani: If the committee validators were selected by VRF, you could do this, only that you cannot use bitmaps then, because the committee is not fixed. You'll have to take… go from the Validator ID to the Validator's proof that they were part of the committee.
+
+263
+00:31:38.900 --> 00:31:47.650
+Sukun Tarachandani: But the idea is, like, very similar to both, so there are two sep… there are only two roles. One is, like, if you are a publisher, or if you are just a forwarder.
+
+264
+00:31:47.780 --> 00:31:51.800
+Sukun Tarachandani: So, if you are a publisher, you can publish more liberally to your peers.
+
+265
+00:31:52.290 --> 00:32:02.650
+Sukun Tarachandani: And because, like, you know very likely that you are the one who has this unique piece in the network. And then for other things, basically.
+
+266
+00:32:03.010 --> 00:32:05.200
+Sukun Tarachandani: So first I have to announce.
+
+267
+00:32:05.200 --> 00:32:26.320
+Sukun Tarachandani: So, what we do is that we pick a small set of peers, in… not small as much, but yeah, a smallish set of peers. So, for the… this case, I have chosen it to be 10 peers every 50 milliseconds, and you share what… whose messages… attestations you have. So, you basically share the attestation data route.
+
+268
+00:32:26.320 --> 00:32:29.240
+Sukun Tarachandani: And the committee's bitmap, basically.
+
+269
+00:32:31.250 --> 00:32:38.499
+Sukun Tarachandani: And now the other point is that you… your peers are also sharing their bitmaps with you, so you can see…
+
+270
+00:32:38.740 --> 00:32:46.349
+Sukun Tarachandani: Like, you can look at these bitmaps and see which piece is very rare, and if you see that you have some piece which your peers do not have.
+
+271
+00:32:46.350 --> 00:32:59.549
+Sukun Tarachandani: Then you can forward them to a few peers without, like, worrying about there being too much duplicate data. In this case, I've been very conservative, and I only forward it once, and that too only when I see the fact that no… none of the peers have this piece.
+
+272
+00:32:59.550 --> 00:33:02.199
+Sukun Tarachandani: Other than the peer who sent the piece to me, of course.
+
+273
+00:33:03.210 --> 00:33:06.220
+Sukun Tarachandani: And then, basically, there is a request path.
+
+274
+00:33:06.560 --> 00:33:23.689
+Sukun Tarachandani: And the rest is fairly straightforward. After a timeout, you request it from other peers. And I have another message, which is sort of optional, but I feel it's, like, useful in some Byzantine setting, where basically you can
+
+275
+00:33:23.950 --> 00:33:33.680
+Sukun Tarachandani: send a peer to… Basically, you send a syncmey object to a peer, and that, and when a peer receives a synchrony request, they are supposed to…
+
+276
+00:33:33.680 --> 00:33:58.679
+Sukun Tarachandani: send you all the messages they have, and basically it's sending their have lists, not the data itself, so it's not that much of a burden on the receiving peer, and then you can request specific items from them. So, in the sense, like, if you join a mesh late, or you feel like your existing peers are not sending you enough data, this peer can just randomly connect to someone else in the network and send a sync to your
+
+277
+00:33:58.680 --> 00:34:00.670
+Sukun Tarachandani: Object and get up to speed on the mesh.
+
+278
+00:34:01.720 --> 00:34:05.299
+Sukun Tarachandani: This is, like, strictly optional to be filed, like, we can skip syncme itself.
+
+279
+00:34:05.470 --> 00:34:11.349
+Sukun Tarachandani: And, like, I will not go through the simulation, and, against gossip sub, like.
+
+280
+00:34:11.480 --> 00:34:24.599
+Sukun Tarachandani: This obviously performs really good, because gossip-sub has this lot of wasteful things, but also, like, take these numbers with a grain of salt. I did… like, this is from a previous presentation, and I don't actually want to present the numbers, because, like, at this point, we should…
+
+281
+00:34:24.730 --> 00:34:27.509
+Sukun Tarachandani: Have a common framework for simulations?
+
+282
+00:34:27.730 --> 00:34:29.669
+Sukun Tarachandani: So that,
+
+283
+00:34:30.150 --> 00:34:39.750
+Sukun Tarachandani: we can actually compare these different algorithms. Like, my framework is different from Kamil's framework is probably different from Caba's framework, so the numbers right now don't mean much.
+
+284
+00:34:40.080 --> 00:34:45.129
+Sukun Tarachandani: So, like… Just to then go back to the…
+
+285
+00:34:45.570 --> 00:34:59.779
+Sukun Tarachandani: a discussion that we are having. Basically, then, what we are doing is we are sharing our sets with a set of sync… like, this metadata-sharing peers, and then these metadata sharing peers request the object from you.
+
+286
+00:34:59.990 --> 00:35:05.420
+Sukun Tarachandani: This is actually, like, pretty much the same as what WOOF with an ounce and pull does.
+
+287
+00:35:06.750 --> 00:35:12.309
+Sukun Tarachandani: And, it's also somewhat similar for zkast.
+
+288
+00:35:12.620 --> 00:35:14.310
+Sukun Tarachandani: But,
+
+289
+00:35:14.750 --> 00:35:20.230
+Sukun Tarachandani: zkast has this other complexity, which I guess if we remove, then that's also, like, similar with the
+
+290
+00:35:20.370 --> 00:35:22.959
+Sukun Tarachandani: Few more other optimizations added on top.
+
+291
+00:35:23.430 --> 00:35:28.409
+Sukun Tarachandani: And, so just one other thing that I'd like to mention that is that
+
+292
+00:35:28.680 --> 00:35:38.109
+Sukun Tarachandani: Like, the number of peers in your metadata sharing set that you share your… this metadata set with, you can basically look at your uplink bandwidth.
+
+293
+00:35:38.190 --> 00:35:57.549
+Sukun Tarachandani: and then decide how many peers you want to share it with at what frequency, so that you use only a fraction of your uplink. So this is what I did with the attestation data thing, and that is how I got these numbers, where I wanted to basically put my budget at 5% of my uplink, so that,
+
+294
+00:35:58.170 --> 00:36:14.740
+Sukun Tarachandani: And that basically gave me how many peers I can share it to. So, as you can see, like, if I share it to 10 peers per 50 milliseconds, it's actually fine. I'm well within my budget of 156KB per second, which is, like, 5% of a 25 megabit uplink.
+
+295
+00:36:14.740 --> 00:36:21.240
+Sukun Tarachandani: And that's basically how I got this number. I think we should use some sort of a similar calculation like this for WOOF as well.
+
+296
+00:36:21.330 --> 00:36:23.870
+Sukun Tarachandani: So that, like, this part of our…
+
+297
+00:36:24.040 --> 00:36:27.599
+Sukun Tarachandani: Bandwidth usage is, like, capped.
+
+298
+00:36:27.720 --> 00:36:31.160
+Sukun Tarachandani: And we reserve something for our actual data usage, like…
+
+299
+00:36:31.160 --> 00:36:54.669
+Sukun Tarachandani: Yeah, which I believe was one of the problems with, like, the earlier simulation of PQ.Net, which did not do great. Now, coming back to zkast, like, this is, like, the conversation that was going on in the chat blog. Basically, zkast has these lots of optimizations on strategies around when you push and when you pull and everything, which are actually very compatible with both Pollinate and WOOF.
+
+300
+00:36:54.670 --> 00:36:55.719
+Sukun Tarachandani: and everything.
+
+301
+00:36:55.720 --> 00:37:05.600
+Sukun Tarachandani: But what it has extra is these two pieces, which are not exactly compatible, and they're, like, a different form of a broadcast algorithm design space.
+
+302
+00:37:05.710 --> 00:37:08.880
+Sukun Tarachandani: Which is like mesh formation, where you…
+
+303
+00:37:09.660 --> 00:37:17.270
+Sukun Tarachandani: Send grafts and prunes to a pier and get into these symmetric relationships of forwarding every object you receive.
+
+304
+00:37:17.640 --> 00:37:26.920
+Sukun Tarachandani: Say… and then sampling is a completely different beast for things like data columns where you don't want all the columns and only a few of them.
+
+305
+00:37:27.260 --> 00:37:39.669
+Sukun Tarachandani: I actually, yeah, I was interested in understanding your view, Caba, if, like, you feel we should keep these, or can we, like, have a zkastT without these, and then later on add these two features?
+
+306
+00:37:43.310 --> 00:37:50.440
+Csaba: Yeah, I'm not in love with mesh formation. Just to be clear, I think that's a bit misunderstood.
+
+307
+00:37:50.780 --> 00:37:55.399
+Csaba: The mesh has a few advantages.
+
+308
+00:37:55.800 --> 00:37:57.000
+Csaba: one is…
+
+309
+00:37:57.260 --> 00:38:11.250
+Csaba: It's being the basis of this calling that we have in a lot… to a large extent, so it just ties into that, and, you know, until we are not defining that, we are just hand-waving, basically, things.
+
+310
+00:38:11.380 --> 00:38:28.220
+Csaba: To some extent, on the… on the… one of the most important sides, which is not the… the performance, but the, the robustness of the… and the security of these schemes. So… so that's… that's, an advantage which is, which is kind of an…
+
+311
+00:38:28.330 --> 00:38:35.049
+Csaba: inhalited advantage, but it's not like… it's better performing because of that. It's just…
+
+312
+00:38:35.980 --> 00:38:39.439
+Csaba: Effect of life kind of thing.
+
+313
+00:38:39.630 --> 00:38:48.190
+Csaba: The mesh… So the mesh is, is, is two things, basically. It's a selected subset.
+
+314
+00:38:49.050 --> 00:38:51.829
+Csaba: And, yeah, I will speak about it separately.
+
+315
+00:38:51.830 --> 00:39:09.359
+Csaba: And then it's also, symmetric relations. So, explicitly saying, you know, you… so there's one thing is explicitly saying, I selected you, so that's one thing, and then there's, so there's the second thing, and the third thing is that if you are influencing this to be symmetric.
+
+316
+00:39:09.880 --> 00:39:14.040
+Csaba: And these are kind of the logical steps. And,
+
+317
+00:39:14.630 --> 00:39:20.359
+Csaba: Yeah, it basically helps, you, you… held peace accountable.
+
+318
+00:39:20.370 --> 00:39:24.189
+Csaba: It's… it gives you… in… in the pushes.
+
+319
+00:39:24.200 --> 00:39:43.760
+Csaba: it gives you, some performance advantage on the push side of things. So depending on how much… well, we push… put ourselves in this, push versus pull compromise, which, as I understand, current wolf is… is… you push only in the first node, and then, then…
+
+320
+00:39:43.870 --> 00:39:59.099
+Csaba: you pull, or that's rough. So there are kind of different places where you can put yourself on the compromise. Gossip Sub was at the very bad place for loud messages, definitely, on that compromise.
+
+321
+00:39:59.720 --> 00:40:06.209
+Csaba: But we have studied that quite a lot, so we know it's a compromised space.
+
+322
+00:40:06.330 --> 00:40:12.799
+Csaba: But when you have the push component, it does seem to have advantages, but it's not like…
+
+323
+00:40:13.580 --> 00:40:18.309
+Csaba: we must have it. We can definitely derive protocols without it.
+
+324
+00:40:19.480 --> 00:40:25.980
+Csaba: I'm doing it because I have a DFIs which are just not using it, so…
+
+325
+00:40:26.710 --> 00:40:29.779
+Csaba: It's okay, we can get out, get without it.
+
+326
+00:40:30.520 --> 00:40:37.130
+Csaba: on the, on the sampling, the sampling is, is, yeah, I guess, Francesco knows that really well.
+
+327
+00:40:37.130 --> 00:40:51.670
+Csaba: The, the same thing is something we know we need, for blobs. We have protocols for that, we know we will need it for, for payloads, at one point, when ZK is coming back.
+
+328
+00:40:51.820 --> 00:41:04.099
+Csaba: And we will need it for this and that, so the sampling support is… is kind of there, because it's… it's… we know it will be coming, so there's just planning for the future.
+
+329
+00:41:07.020 --> 00:41:11.990
+Sukun Tarachandani: And, like, how do you think about sampling in zkast versus sampling via subnets?
+
+330
+00:41:13.060 --> 00:41:14.280
+Sukun Tarachandani: Which is sort of what we.
+
+331
+00:41:14.280 --> 00:41:19.050
+Csaba: No, no, no, so, so, so, sampling via subnets was, was,
+
+332
+00:41:19.500 --> 00:41:31.490
+Csaba: mental, yeah, I'm not using the term that comes to mind. So, sampling via subnets, was a side product of, the way
+
+333
+00:41:32.150 --> 00:41:39.880
+Csaba: sampling was conceived at the time, and gossip sub was the thing that everyone had implemented, and everyone wanted to work on top of.
+
+334
+00:41:40.030 --> 00:41:46.289
+Csaba: But we, we… We never sort of sampling as it has to be over subnets.
+
+335
+00:41:46.450 --> 00:41:52.090
+Csaba: That was just a mapping of the sampling problem on top of, the…
+
+336
+00:41:52.430 --> 00:42:06.930
+Csaba: PubSub topics, as defined by Gossip Sub. So it was, like, lots of in directions. It was mapping to PubSub topics, as the first thing, and mapping to PubSub topics as the way Gossip Subs are doing, is doing it.
+
+337
+00:42:07.160 --> 00:42:23.469
+Csaba: So that's not the way how you would like to do it when you are… when you are designing a new protocol, and we… we had different designs there, like, in Full DAS it was already ID space, two-dimensional ID space based, and then in, in… in zkast, it's… it's more,
+
+338
+00:42:23.570 --> 00:42:29.119
+Csaba: flee… fleet up even… even some debt. So… No, it's… it's…
+
+339
+00:42:29.370 --> 00:42:46.870
+Csaba: kind of a fleet design from the restrictions that were coming from, impaled us from the fact that we wanted to map on… on… on these things called topics, and we wanted to map on this thing called gossip Sub, which was… was a fixed, specification.
+
+340
+00:42:47.690 --> 00:43:03.040
+Csaba: it didn't even have the cells, we were faking cells a little bit, then we added the cells to the gossip sub, then some has it implemented, some not. So this, this is kind of the… but if you look at it as a, as a pure thing, the way it is…
+
+341
+00:43:03.040 --> 00:43:13.220
+Csaba: defined in zkast now is… is the… is… is… is much of… more of a… of a pure form of… of interests of notes in… in individual pieces of the data.
+
+342
+00:43:17.460 --> 00:43:22.660
+Csaba: And then the… the kind of topic alignment is along… along dimensions of edge recording.
+
+343
+00:43:23.170 --> 00:43:24.989
+Csaba: When you are using it as recording.
+
+344
+00:43:27.950 --> 00:43:30.619
+Csaba: Because that's… that's what makes it efficient.
+
+345
+00:43:36.480 --> 00:43:37.540
+Sukun Tarachandani: Okay…
+
+346
+00:43:38.750 --> 00:43:45.459
+Sukun Tarachandani: And I'm curious, like, how do others think about this question as… like, we have these similar protocols, so…
+
+347
+00:43:45.460 --> 00:43:46.040
+Csaba: Yep.
+
+348
+00:43:46.430 --> 00:43:56.189
+Sukun Tarachandani: Like, there is this idea that in the future, we may improve these specific items, so let's not hold ourselves and keep them separate somehow. Or, like.
+
+349
+00:43:56.190 --> 00:43:57.320
+Csaba: So, I…
+
+350
+00:43:57.470 --> 00:43:59.510
+Sukun Tarachandani: Yeah, go on, I think you get the question.
+
+351
+00:44:00.770 --> 00:44:15.100
+Csaba: Okay, so there are different views to this. There's the researcher view, there's the implementer view, but even in implementations, there are different views I see, so the teams which are looking at it as, at the end of the day, we will implement, we will have…
+
+352
+00:44:15.100 --> 00:44:28.570
+Csaba: One implementation in the codebase which will handle these things, and we don't want to implement different protocols, from scratch, and we want to focus on the commonalities, and there are a lot of use which are trying to build it up.
+
+353
+00:44:28.570 --> 00:44:36.140
+Csaba: bottom-up, from every single piece, every single sub-protocol.
+
+354
+00:44:36.290 --> 00:44:45.520
+Csaba: And, like, both make sense from a human perspective to capture the complexity, I think, and there's just two ways of…
+
+355
+00:44:45.620 --> 00:44:55.120
+Csaba: of looking at the same problem from, both from the zurge and from implementation. There are different preferences on, on, on how you are approaching complexity.
+
+356
+00:44:55.120 --> 00:45:13.919
+Csaba: From my point of view, I… my way of approaching this complexity was to try to, come up with a single framework from which you can, derive sub-protocols, in which, if you don't need sampling, you are not using sampling, and you are not doing anything related to sampling, obviously.
+
+357
+00:45:14.280 --> 00:45:29.429
+Csaba: if you don't need EL recording, you are not using, you just have segments and k equals N, and either you just handle it as K equals N, or you know how to handle it as special case, special, because it's a special case.
+
+358
+00:45:30.900 --> 00:45:36.029
+Csaba: Yeah, from my point of view, these things converge.
+
+359
+00:45:36.330 --> 00:45:42.959
+Csaba: the… The building blocks are shared, so…
+
+360
+00:45:43.940 --> 00:45:51.969
+Csaba: It's in literature, it's in our publications, we have to find the right mappings to the…
+
+361
+00:45:52.280 --> 00:45:55.569
+Csaba: to the users. The problem is that it's not finding the
+
+362
+00:45:56.190 --> 00:46:13.490
+Csaba: the light mappings to the use cases, because the use cases are changing, and we are following them. So there's the kind of the underlying difficulty that we are facing, that the consensus team does not know what's the exact pattern, because they want to define it based on what we tell them. And…
+
+363
+00:46:13.960 --> 00:46:15.729
+Csaba: And thus, there is no…
+
+364
+00:46:17.100 --> 00:46:27.859
+Csaba: we are not mapping to a traffic pattern, we are mapping to a larger problem, which is itself continuously changing. And that's… that's what I see as the main complexity.
+
+365
+00:46:33.840 --> 00:46:37.399
+Sukun Tarachandani: Daniel Lucas, do you have an opinion on this?
+
+366
+00:46:49.180 --> 00:46:50.170
+Sukun Tarachandani: Okay.
+
+367
+00:46:50.330 --> 00:46:58.690
+Sukun Tarachandani: I mean, so one issue that I've had with, like, this having a larger protocol whose subset is used by the application is that
+
+368
+00:46:59.150 --> 00:47:08.770
+Sukun Tarachandani: you still have to guard against all of the features of the larger protocol in the lower layer. So, say we don't use this sort of mesh formation.
+
+369
+00:47:08.920 --> 00:47:27.199
+Sukun Tarachandani: But the zkast implementation does support it, so I now have to ensure that it is still, like, DOS resistant when, like, appear in this subnet, or, like, in this network, which is not using mesh formation, will send me craft, prune, and everything.
+
+370
+00:47:27.610 --> 00:47:28.500
+Sukun Tarachandani: Oh.
+
+371
+00:47:30.090 --> 00:47:42.810
+Csaba: Yeah, I don't see that as a huge code complexity, like, guarding against, you know, it's… you have an entry point where a graft is arriving, and if it's not allowed, you kind of…
+
+372
+00:47:42.970 --> 00:47:45.940
+Csaba: Should be able to ban that,
+
+373
+00:47:46.210 --> 00:47:48.610
+Csaba: So, so in, in that sense.
+
+374
+00:47:48.920 --> 00:47:54.190
+Csaba: parameterizing an underlying codebase to… to allow only upload file.
+
+375
+00:47:55.060 --> 00:48:07.900
+Csaba: doesn't sound too complex to me, at least in Go and in Nimb, it wouldn't be too difficult. I guess not… also not in LAST, because there are people doing it. So…
+
+376
+00:48:08.400 --> 00:48:12.960
+Csaba: Yeah, but I don't know all programming languages.
+
+377
+00:48:13.300 --> 00:48:20.319
+Csaba: it just doesn't feel difficult. The advantage is what you have in zkast is that
+
+378
+00:48:20.790 --> 00:48:40.229
+Csaba: because it has all these mechanisms, it already cares about things, that are coming up, that, you know, just asking is slow, we have to push. Asking from everyone is slow, we have to ask from, this subset,
+
+379
+00:48:40.570 --> 00:48:44.309
+Csaba: No, it's kind of withhold, when you're asking,
+
+380
+00:48:44.550 --> 00:48:58.000
+Csaba: And, so you have to do something about it. These zync are already mostly handled, obviously not have this thing, but, but that was work put into, into handling these, which we can…
+
+381
+00:48:59.030 --> 00:49:14.899
+Csaba: In some sense, we are rediscovering in individual protocols, and then there will be… will come the problem of, okay, now you put it in a code base, it's relatively unrealistic that you will have a node which is doing only
+
+382
+00:49:14.900 --> 00:49:21.580
+Csaba: One of the laws, so you will have to put it into one codebase, and you will have to handle the… the…
+
+383
+00:49:22.570 --> 00:49:26.599
+Csaba: The sharing of resources, between these protocols.
+
+384
+00:49:26.910 --> 00:49:35.939
+Csaba: in zkast, I have a sharing and sharing framework, now, so, to, to handle
+
+385
+00:49:36.910 --> 00:49:44.610
+Csaba: What has priority over what, and how you are sharing resources when you are limited on the queues.
+
+386
+00:49:45.480 --> 00:49:54.460
+Csaba: Yeah, it's just… it's components that you typically need in a networking system.
+
+387
+00:49:54.590 --> 00:50:01.380
+Csaba: Which you can say, I'm saying it lets us define them, another view of…
+
+388
+00:50:01.580 --> 00:50:06.180
+Csaba: Of, of looking at it as, is that let's, let's, let's… C…
+
+389
+00:50:06.920 --> 00:50:15.790
+Csaba: what happens, and then we will define it later, when we figure out that there is that thing, but that is that thing. It's there in all…
+
+390
+00:50:17.670 --> 00:50:25.440
+Csaba: distributed systems, usually. If you've, like, a distributed system.
+
+391
+00:50:26.060 --> 00:50:41.620
+Csaba: piece, software, you have to face these issues. It's not that, by thinking of them gradually, they go away. They are there, they just… you just don't see them yet. So that's… that's what I was trying to do with zkast.
+
+392
+00:50:42.310 --> 00:50:48.080
+Csaba: But obviously, yeah, on the individual sub-solutions, there are lots of details.
+
+393
+00:51:05.310 --> 00:51:10.929
+Daniel Knopik: Yeah. I agree with you, Lucas, on what you just wrote.
+
+394
+00:51:14.470 --> 00:51:20.069
+Daniel Knopik: I really want to avoid
+
+395
+00:51:20.590 --> 00:51:27.230
+Daniel Knopik: basically putting us into the same situation that we had with gossip-sub before, by…
+
+396
+00:51:27.650 --> 00:51:30.659
+Daniel Knopik: Generalizing too much and then suffering from it.
+
+397
+00:51:31.700 --> 00:51:37.699
+Daniel Knopik: So, the other way around, fields… More reasonable to me.
+
+398
+00:51:38.260 --> 00:51:39.000
+Daniel Knopik: Hmm.
+
+399
+00:51:41.910 --> 00:51:46.760
+Lucas Saldanha: Yeah, I think… I almost, like, kind of…
+
+400
+00:51:47.320 --> 00:51:55.080
+Lucas Saldanha: split, because, like, I love the idea of finding, like, a generalized solution that would solve everything.
+
+401
+00:51:56.390 --> 00:52:00.130
+Lucas Saldanha: Hmm… I'm not sure…
+
+402
+00:52:00.570 --> 00:52:07.580
+Lucas Saldanha: Yeah, I haven't really looked too much into ZKS, so I'm not sure how that would fit into the zync, for example.
+
+403
+00:52:07.730 --> 00:52:14.149
+Lucas Saldanha: But I think, especially in this point where we are, that we're kind of exploring different, options and everything.
+
+404
+00:52:14.980 --> 00:52:21.359
+Lucas Saldanha: I think… it's probably a bit early to force that convergence, I would say.
+
+405
+00:52:21.590 --> 00:52:24.060
+Lucas Saldanha: But eventually, as things mature.
+
+406
+00:52:24.530 --> 00:52:30.419
+Lucas Saldanha: we… I think we should always keep that in the back of my mind, in the back of our minds, I would say, like.
+
+407
+00:52:30.590 --> 00:52:39.050
+Lucas Saldanha: You know, are there enough similarities that we can kind of merge two of these sub-protocols, or whatever we're gonna call them, and just leave
+
+408
+00:52:39.160 --> 00:52:45.600
+Lucas Saldanha: You know, the buttons and levers that we need to kind of potentially customize Things?
+
+409
+00:52:45.970 --> 00:52:56.250
+Lucas Saldanha: Or are they divergent enough that they're actually two separate things? I think that having that, you know, freedom at this point where we are, it's probably a good thing.
+
+410
+00:52:56.450 --> 00:53:03.180
+Lucas Saldanha: But I do… yeah, I do think that… having that… possible…
+
+411
+00:53:03.350 --> 00:53:09.150
+Lucas Saldanha: convergence in mind is gonna make things easier for the future, because I think, I do agree that, you know.
+
+412
+00:53:09.520 --> 00:53:20.280
+Lucas Saldanha: when it comes to, like, you know, not just distributed systems, right, any kind of systems, there are reusable pieces and things that we should be able to… there are commonalities that potentially can be…
+
+413
+00:53:20.520 --> 00:53:25.439
+Lucas Saldanha: Generalized, but… But anyway, yeah, so…
+
+414
+00:53:25.650 --> 00:53:26.650
+Lucas Saldanha: That's the only thing that you can.
+
+415
+00:53:26.650 --> 00:53:27.590
+Csaba: Yes, indeed.
+
+416
+00:53:27.590 --> 00:53:28.180
+Lucas Saldanha: at this point.
+
+417
+00:53:29.770 --> 00:53:37.639
+Csaba: Yeah, so what I was trying to do with zkast is to qualify some of these commonities, and qualifying them as,
+
+418
+00:53:37.770 --> 00:53:40.119
+Csaba: Has the advantage of, of, of…
+
+419
+00:53:40.340 --> 00:53:45.389
+Csaba: You know, being aware of the commonalities and of the differences.
+
+420
+00:53:45.390 --> 00:54:06.640
+Csaba: So, look at it as an experiment in that, and then it's obviously not this solution to have this thing or the right choice for everything, and that has to be said. You just have these things codified, so you can easily reason about them and parameterize them, and get to some point.
+
+421
+00:54:08.670 --> 00:54:16.849
+Csaba: Then there is… that is always the… the wisdom of, you can always make something custom, which is…
+
+422
+00:54:17.260 --> 00:54:31.260
+Csaba: better performance than the genetic, by definition, because otherwise the world would just not work, custom, by definition, can be better. It's just… the question is whether it's worth the…
+
+423
+00:54:31.260 --> 00:54:41.360
+Csaba: The effort, the complexity of handling these separate zync, when you can also crystallize some of the commonalities.
+
+424
+00:54:41.490 --> 00:54:45.780
+Csaba: And the experiment in zc is to crystallize these commonalities.
+
+425
+00:54:54.210 --> 00:54:55.109
+Kamil Salakhiev: Yeah, Daniel.
+
+426
+00:54:57.400 --> 00:55:03.730
+Daniel Knopik: Yeah, another thing that I wanted to reply to, regarding the mesh.
+
+427
+00:55:05.420 --> 00:55:09.920
+Daniel Knopik: So, Caba, you mentioned that it's easy
+
+428
+00:55:10.130 --> 00:55:24.720
+Daniel Knopik: To implement, and on one hand, sure, but on the other hand, I… dislike… having… stateful… Relations.
+
+429
+00:55:25.090 --> 00:55:34.350
+Daniel Knopik: Because… So, you also said earlier in the call that it makes it easier to actually,
+
+430
+00:55:34.560 --> 00:55:40.139
+Daniel Knopik: Score, because you have, like, a longer relationship with that peer, but it also makes
+
+431
+00:55:40.250 --> 00:55:44.839
+Daniel Knopik: That scoring really necessary and needed in the first place?
+
+432
+00:55:45.150 --> 00:55:52.050
+Daniel Knopik: In my opinion. Like, of course, you still need to score without measures, but with measures, it's…
+
+433
+00:55:52.410 --> 00:55:55.269
+Daniel Knopik: Like, crucial to quickly rotate out.
+
+434
+00:55:55.470 --> 00:55:56.530
+Daniel Knopik: Bad P.S.
+
+435
+00:55:56.720 --> 00:55:58.739
+Daniel Knopik: Yeah, that's where you're, like, the swoof.
+
+436
+00:55:59.290 --> 00:56:01.719
+Daniel Knopik: it's not as bad, so…
+
+437
+00:56:02.360 --> 00:56:12.100
+Daniel Knopik: I guess my point is, it might be easy to implement, per se, but from my experience, and from… also from what I've
+
+438
+00:56:12.930 --> 00:56:18.290
+Daniel Knopik: Yeah, but to… I had to… tackle in Lighthouse and Rust-P2P.
+
+439
+00:56:19.650 --> 00:56:32.479
+Daniel Knopik: stateful things open many vectors for abuse, and, especially, like, the older code we had in gossip-sub from the, let's say, pre-AI age.
+
+440
+00:56:32.660 --> 00:56:41.290
+Daniel Knopik: Had a couple of vulnerabilities with… exactly associated with these things, like, oh, we have some,
+
+441
+00:56:41.710 --> 00:56:55.619
+Daniel Knopik: control messages, but what happens when a thousand of these are packed into one RPC? Or what happens if a peer switches graft and prune rapidly? And of course, we can
+
+442
+00:56:55.900 --> 00:57:02.790
+Daniel Knopik: Think about all these things and, you know, put appropriate measures and Timeouts and whatever in place.
+
+443
+00:57:03.140 --> 00:57:15.330
+Daniel Knopik: But previously, That was not done cleanly, and… Of course, we're learning I'm still, like, very… cautious of…
+
+444
+00:57:15.690 --> 00:57:19.300
+Daniel Knopik: introducing… Yeah.
+
+445
+00:57:19.830 --> 00:57:25.230
+Daniel Knopik: more… Of this… meta features.
+
+446
+00:57:25.450 --> 00:57:34.840
+Daniel Knopik: Or, like, yeah, meta… Control, so basically anything that needs excessive…
+
+447
+00:57:35.380 --> 00:57:41.880
+Daniel Knopik: Control messages, because every control message Yeah, there's a vector.
+
+448
+00:57:43.580 --> 00:57:45.410
+Daniel Knopik: That's just from experience.
+
+449
+00:57:47.260 --> 00:57:51.139
+Csaba: Yeah, I don't think I said it's easy,
+
+450
+00:57:51.700 --> 00:57:54.539
+Csaba: Among the points, but I think it's…
+
+451
+00:57:56.740 --> 00:58:12.660
+Csaba: I mean, it brings its complexities compared to not having, not having relations, negotiated relations. So there's no question in that, and also that, handling that has its own criminal cases and Dutch cases.
+
+452
+00:58:13.180 --> 00:58:20.500
+Csaba: I think the problems… The robustness problems that you try to solve in the protocol.
+
+453
+00:58:20.780 --> 00:58:30.449
+Csaba: are kind of a different question, and you can either decide to solve them without or with. And traditionally, many protocols settled on solving them
+
+454
+00:58:31.280 --> 00:58:36.920
+Csaba: With these negotiated relations. And,
+
+455
+00:58:38.630 --> 00:58:42.039
+Csaba: And it's just… it's just good to, to, to understand
+
+456
+00:58:42.520 --> 00:58:58.550
+Csaba: how we would solve them without, and also why other protocols settled on having these relations negotiated. Without saying, you know, one is better than the other, definitely a meshless solution.
+
+457
+00:58:58.780 --> 00:59:01.720
+Csaba: Well, I'm just randomly picking his… is…
+
+458
+00:59:03.210 --> 00:59:07.540
+Csaba: Is desirable from the simplicity and beauty point of view.
+
+459
+00:59:07.970 --> 00:59:10.230
+Csaba: the… the problem as…
+
+460
+00:59:10.930 --> 00:59:27.089
+Csaba: Kamil discovered with the… with the purse is that, that you do need to restrict, for example, and you cannot just pull from 200 notes. And you do need to add this complexity. So if you look at the overall complexity of pill selection.
+
+461
+00:59:27.260 --> 00:59:31.680
+Csaba: And, and, and, and peeling in a peer-to-peer system.
+
+462
+00:59:31.970 --> 00:59:46.090
+Csaba: you do have a bunch of layers. So there's the layer of nodes that you heard of, there's the layer of nodes that you have some descriptor of, there's the nodes that you know that they are live, that you… because you connected to them, and…
+
+463
+00:59:46.240 --> 01:00:05.219
+Csaba: connected, because you had some message exchange with them, at one point. There's the layer of nodes that you have selected to have more frequent relations with them, that can be pulled, push, announce, whatever. There's the layer of nodes with which you have relation, an agreement, and so on and so forth. And it's… it's, it's a very…
+
+464
+01:00:05.460 --> 01:00:08.250
+Csaba: The more you go into…
+
+465
+01:00:08.770 --> 01:00:28.529
+Csaba: into what makes a protocol work perform and be robust, the more, I think, you realize that you… that these things have their place in the design. And maybe we can eliminate one way, but we should understand the cost of that. And that's what I'm saying. So I'm… again, I'm not in love with the mesh. I've been doing protocols without mesh.
+
+466
+01:00:28.530 --> 01:00:34.279
+Csaba: It's okay, it's fine. It's just, you should carefully watch your, your…
+
+467
+01:00:34.410 --> 01:00:40.300
+Csaba: abstractions and assumptions behind these things. That's kind of the essence.
+
+468
+01:00:41.080 --> 01:00:41.809
+Daniel Knopik: Sounds good.
+
+469
+01:00:45.250 --> 01:00:50.730
+Kamil Salakhiev: Okay, let me just embark this discussion, maybe, because it's been already an hour.
+
+470
+01:00:53.340 --> 01:01:01.380
+Kamil Salakhiev: Yeah, we can continue this async if we want, but yeah, let's proceed to the next item. I think Felix and Bosso wanted to speak about…
+
+471
+01:01:01.670 --> 01:01:05.320
+Kamil Salakhiev: Quick transport, yeah.
+
+472
+01:01:05.470 --> 01:01:08.679
+Kamil Salakhiev: So, who is going to speak? Felix, Bosul?
+
+473
+01:01:18.520 --> 01:01:28.310
+Felix (Geth): I can also speak. It's fine. Both can speak. Yeah, so, yesterday,
+
+474
+01:01:29.340 --> 01:01:35.260
+Felix (Geth): We also published the first draft of the… Note-to-node connection.
+
+475
+01:01:35.990 --> 01:01:41.350
+Felix (Geth): this is…
+
+476
+01:01:41.850 --> 01:01:49.810
+Felix (Geth): In some way, it's, the attempt to… make,
+
+477
+01:01:50.860 --> 01:01:54.339
+Felix (Geth): definition of how we want to use QUIC.
+
+478
+01:01:54.830 --> 01:01:58.650
+Felix (Geth): Kind of from the ground up, so… Mmm.
+
+479
+01:01:59.950 --> 01:02:05.949
+Felix (Geth): D… This comes out of the observations that
+
+480
+01:02:06.840 --> 01:02:08.720
+Felix (Geth): There is some work going on.
+
+481
+01:02:08.930 --> 01:02:11.239
+Felix (Geth): with Multistream Select V2.
+
+482
+01:02:11.960 --> 01:02:16.790
+Felix (Geth): And this Multistream Select V2 is… kind of…
+
+483
+01:02:19.100 --> 01:02:31.599
+Felix (Geth): Trying to combine a lot of features into the transport protocol, so… it's… from what I understood.
+
+484
+01:02:31.750 --> 01:02:38.340
+Felix (Geth): in multi-stream Select V2, the idea is to, Do more negotiation
+
+485
+01:02:38.480 --> 01:02:47.680
+Felix (Geth): At the start of the connection, and then also Limit the round trips for… negotiating…
+
+486
+01:02:47.840 --> 01:02:54.470
+Felix (Geth): These one-off streams that are used by… the… the P2P…
+
+487
+01:02:56.450 --> 01:03:05.760
+Felix (Geth): connection. So, for example, in the Beacon chain, When an announcement is made.
+
+488
+01:03:06.030 --> 01:03:14.959
+Felix (Geth): It… a new stream will be open, but for every time this happens, then some round trip has to occur just to agree that this stream is now…
+
+489
+01:03:15.270 --> 01:03:23.900
+Felix (Geth): Assigned to this specific… transfer operation, and Multistream Select tries to make this more efficient by just
+
+490
+01:03:24.660 --> 01:03:27.369
+Felix (Geth): Removing some… some round trips.
+
+491
+01:03:27.850 --> 01:03:35.390
+Felix (Geth): And then the other thing about it is that there is some… Work there to… move the identify…
+
+492
+01:03:37.640 --> 01:03:47.940
+Felix (Geth): step… To make it, like… not operate inside of… E.
+
+493
+01:03:49.320 --> 01:03:51.220
+Felix (Geth): Ugh, how can I explain this?
+
+494
+01:03:52.580 --> 01:04:02.790
+Felix (Geth): Basically, instead of making identify, like, a completely separate protocol, it just… it has some text in there that basically says we can kind of push the…
+
+495
+01:04:03.550 --> 01:04:13.050
+Felix (Geth): Capabilities that are available Early in the connection, and then we can use this information to have more knowledge
+
+496
+01:04:13.380 --> 01:04:18.109
+Felix (Geth): During the lifetime of the connection about what the peer actually supports.
+
+497
+01:04:18.560 --> 01:04:26.690
+Felix (Geth): I don't know if I was able to get that across correctly, but… so these were some observations in Multistream Select V2.
+
+498
+01:04:27.840 --> 01:04:33.789
+Felix (Geth): And then, I mean, from our side, Bosul was working before on the web transport, and
+
+499
+01:04:33.950 --> 01:04:40.520
+Felix (Geth): We both were discussing a lot, like, how can we turn this into the… Note-to-node connection.
+
+500
+01:04:41.470 --> 01:04:47.179
+Felix (Geth): And at the same time, preserve the… Stuff that is being used
+
+501
+01:04:47.870 --> 01:04:56.419
+Felix (Geth): in… on the lip U2P side, and so this draft that we published is a very early draft, but the idea is kind of to come to some merged…
+
+502
+01:04:56.530 --> 01:05:00.120
+Felix (Geth): Understanding that we can then use on the EL and the CL.
+
+503
+01:05:02.900 --> 01:05:12.009
+Felix (Geth): Yeah, there is. And then maybe the third thing that's important about this is that we anyway have to figure out how we will make a…
+
+504
+01:05:12.890 --> 01:05:17.539
+Felix (Geth): a quick connection that uses post-quantum TLS,
+
+505
+01:05:18.550 --> 01:05:27.889
+Felix (Geth): And there are some… and also have this integrated with the ENRs, and so this is also kind of the… in there.
+
+506
+01:05:29.660 --> 01:05:31.500
+Felix (Geth): Anyway,
+
+507
+01:05:35.350 --> 01:05:43.050
+Felix (Geth): Yeah, sorry for my… but… Weird, presentation, but, mostly… I just…
+
+508
+01:05:43.370 --> 01:05:46.050
+Felix (Geth): Thought it would be good to get some feedback.
+
+509
+01:05:46.490 --> 01:05:53.239
+Felix (Geth): I guess, like, where this is going, and if… since this is very early for this draft.
+
+510
+01:05:53.590 --> 01:06:08.890
+Felix (Geth): it would be good to agree early on that, like, this direction is actually where we will end up, especially with the ELs. I'm not that worried about the EL, because we for sure know that we have to replace the protocol there.
+
+511
+01:06:09.030 --> 01:06:15.659
+Felix (Geth): But I also know that, like, for example, on Lighthouse's side, there were already some experiments with post-quantum TLS and…
+
+512
+01:06:16.780 --> 01:06:20.220
+Felix (Geth): talking with Joao, he would… was…
+
+513
+01:06:20.670 --> 01:06:26.750
+Felix (Geth): kind of trying to figure out some more things, like how the lip P2P connection can be optimized.
+
+514
+01:06:27.350 --> 01:06:35.049
+Felix (Geth): So, yeah, I just… I just think we should converge on some direction early, and so this… this is the attempt to…
+
+515
+01:06:35.540 --> 01:06:37.409
+Felix (Geth): Bring these things together.
+
+516
+01:06:48.690 --> 01:06:49.540
+Kamil Salakhiev: Sukun?
+
+517
+01:06:51.100 --> 01:06:57.249
+Sukun Tarachandani: Yeah, I'd just like to add one reason to, like, move away from the lip P2P handshake, is that
+
+518
+01:06:57.620 --> 01:07:05.109
+Sukun Tarachandani: The currently structured lip P2P handshake has 3 signatures in the whole handshake process.
+
+519
+01:07:05.400 --> 01:07:21.220
+Sukun Tarachandani: And, like, it was fine with ECDSA, but I think with MLDSA, this would be, like, about 12KB when we can do it with an 8KB or something with… when we don't use such… don't use that extra signature.
+
+520
+01:07:21.570 --> 01:07:25.420
+Sukun Tarachandani: That led me to PET, quick handshake introduces.
+
+521
+01:07:25.870 --> 01:07:28.359
+Sukun Tarachandani: So… we should…
+
+522
+01:07:28.910 --> 01:07:35.229
+Sukun Tarachandani: Oh, yeah, try to move to this one, I think, like, especially from the handshake perspective, this one's much better.
+
+523
+01:07:40.740 --> 01:07:41.809
+Kamil Salakhiev: From the news?
+
+524
+01:07:45.100 --> 01:07:52.679
+Daniel Knopik: Yeah, so… I look into… PR, you shared?
+
+525
+01:07:53.140 --> 01:08:00.679
+Daniel Knopik: In principle, so, because you mentioned Gladhouse, and you mentioned Joao's, revention to Joel.
+
+526
+01:08:00.780 --> 01:08:03.000
+Daniel Knopik: Sort of us not here under trial, but…
+
+527
+01:08:03.170 --> 01:08:12.780
+Daniel Knopik: As you all know, Zhao is a… Fan and defender of… All things lipid to P…
+
+528
+01:08:12.990 --> 01:08:18.490
+Daniel Knopik: And Multistream Select can be optimized, and so he was… Working.
+
+529
+01:08:18.649 --> 01:08:19.520
+Daniel Knopik: on that.
+
+530
+01:08:21.560 --> 01:08:25.830
+Daniel Knopik: So… And what Sukun just said.
+
+531
+01:08:26.130 --> 01:08:34.350
+Daniel Knopik: Like, handshake's not ideal as well, with regards to signatures, so… I'm just…
+
+532
+01:08:34.540 --> 01:08:45.130
+Daniel Knopik: Yeah, like, I'm mostly working with Joao, of course, so I was just wondering… how… Big the appetite is.
+
+533
+01:08:45.810 --> 01:08:50.090
+Daniel Knopik: for… or, like… Like, who… who's, like…
+
+534
+01:08:50.479 --> 01:08:56.709
+Daniel Knopik: in favor of trying to keep P2P alive, versus being neutral to it, versus…
+
+535
+01:08:57.149 --> 01:09:02.609
+Daniel Knopik: actively being against trying to fix lip P2P for our purposes.
+
+536
+01:09:03.990 --> 01:09:05.480
+Daniel Knopik: I'm very undecided.
+
+537
+01:09:05.689 --> 01:09:06.540
+Daniel Knopik: Myself.
+
+538
+01:09:17.439 --> 01:09:18.300
+Daniel Knopik: No one knows.
+
+539
+01:09:18.300 --> 01:09:20.479
+Sukun Tarachandani: very neutral to it, like, yeah.
+
+540
+01:09:21.460 --> 01:09:28.730
+Sukun Tarachandani: I don't really mind lib2P, but I don't really have any strong attachment to anything. It's okay.
+
+541
+01:09:30.600 --> 01:09:34.399
+Sukun Tarachandani: I do want to change the handshake, though, so if nothing, I would…
+
+542
+01:09:34.630 --> 01:09:40.900
+Sukun Tarachandani: I'll definitely just use this one. There is no reason to go with the B2BP quick handshake now.
+
+543
+01:09:45.160 --> 01:09:51.649
+Kamil Salakhiev: Feels like as long as, yeah, these changes are backwards compatible, and we can, yeah, we don't have to, like, migrate everyone at once.
+
+544
+01:09:52.140 --> 01:09:55.530
+Kamil Salakhiev: which we don't do here, I think. Should be fine.
+
+545
+01:09:55.990 --> 01:09:59.649
+Kamil Salakhiev: Maybe changing some stuff, but yeah.
+
+546
+01:09:59.950 --> 01:10:04.109
+Kamil Salakhiev: At the same time, not introducing two drastic changes also would be good.
+
+547
+01:10:11.410 --> 01:10:30.130
+Sukun Tarachandani: I think beyond the handshake, both the proposals are pretty much the same. If you look at Multistream B2 or this. The only difference is that the lib2P thing works with TCP, so I think that's, like, another thing we have to decide on, like, do we want TCP at all, or do we just do quick?
+
+548
+01:10:34.670 --> 01:10:40.959
+Felix (Geth): Sorry, guys, my laptop died, like I wrote in the chat, so I just unfortunately didn't hear this.
+
+549
+01:10:41.270 --> 01:10:44.030
+Felix (Geth): what, what, what Daniel was saying.
+
+550
+01:10:44.640 --> 01:10:50.920
+Felix (Geth): So about the… about the TCP, I think there is some…
+
+551
+01:10:52.780 --> 01:11:09.679
+Felix (Geth): there is some way we can do this, but also we would have to kind of define it new also, because we have to just figure out how we will configure the TLS to do the same kind of trick.
+
+552
+01:11:10.140 --> 01:11:12.750
+Felix (Geth): I think it will work, but it's not…
+
+553
+01:11:14.170 --> 01:11:16.880
+Felix (Geth): Definitely wasn't the focus for now.
+
+554
+01:11:18.150 --> 01:11:29.530
+Felix (Geth): Maybe for the quick thing, there's the… the one big direction is that we also have to convert the discovery protocol to post-quantum, and we kind of want to use the same
+
+555
+01:11:29.630 --> 01:11:40.370
+Felix (Geth): platform there, so this quick transfer protocol will ultimately also be used for the discovery. It's not really in the current draft, because some small things will have to change.
+
+556
+01:11:40.580 --> 01:11:43.319
+Felix (Geth): But there are some, like.
+
+557
+01:11:44.090 --> 01:11:52.980
+Felix (Geth): more abstract design goals behind this than just replacing the P2P, so there is… it's more like…
+
+558
+01:11:54.910 --> 01:11:58.480
+Felix (Geth): One thing, for example, is this ENR record.
+
+559
+01:11:58.880 --> 01:12:00.450
+Felix (Geth): exchange.
+
+560
+01:12:01.170 --> 01:12:15.659
+Felix (Geth): So, when we are moving to the post-quantum discovery, one problem is the ENR signatures are no longer possible. I made an issue in the network specs about this, and been discussing on there.
+
+561
+01:12:15.850 --> 01:12:27.439
+Felix (Geth): And then… if we don't have signed ENRs anymore, then we have to always validate the ENR updates
+
+562
+01:12:27.600 --> 01:12:37.090
+Felix (Geth): Against the node, so in some ways, the role of the ENRs changes, and this means the transport protocol has to be able to
+
+563
+01:12:37.550 --> 01:12:41.070
+Felix (Geth): Confirm…
+
+564
+01:12:41.490 --> 01:12:51.680
+Felix (Geth): the ENR is, like, in a much faster way than before. And so, this is one of the reasons why, in the draft, the record exchange is sort of baked into the
+
+565
+01:12:51.950 --> 01:12:53.520
+Felix (Geth): TLS handshake?
+
+566
+01:12:54.500 --> 01:12:59.460
+Felix (Geth): it's, like, the only way this was possible is by layering it into the ALPN.
+
+567
+01:13:00.220 --> 01:13:07.989
+Felix (Geth): Because that's kind of the only thing where we… the only point where we can actually tunnel some information inside of the TLS handshake.
+
+568
+01:13:08.370 --> 01:13:13.580
+Felix (Geth): And, yeah, we just have to see how this… How this develops, but…
+
+569
+01:13:14.520 --> 01:13:18.479
+Felix (Geth): these goals are not related with LibP2P at all.
+
+570
+01:13:23.060 --> 01:13:31.750
+Felix (Geth): I'm… so I'm just more generally curious, so it sounded like most… most people here in the call are, like, kind of okay with this thing proceeding, but…
+
+571
+01:13:32.730 --> 01:13:37.950
+Felix (Geth): We would have to then also, like, once the spec is actually somewhat finished.
+
+572
+01:13:38.370 --> 01:13:45.450
+Felix (Geth): We would create, like, a reference implementation, And then… Beyond that.
+
+573
+01:13:45.990 --> 01:13:54.349
+Felix (Geth): We would then have to see how this can actually be integrated into a client, and how we can run the existing protocols over this.
+
+574
+01:13:54.700 --> 01:13:57.839
+Felix (Geth): So that would also include gossip Sub, for example.
+
+575
+01:14:00.420 --> 01:14:04.969
+Sukun Tarachandani: I understand we need to provide a backwards compatible upgrade path, right?
+
+576
+01:14:09.360 --> 01:14:10.820
+Sukun Tarachandani: with LIP2P.
+
+577
+01:14:11.460 --> 01:14:16.139
+Felix (Geth): Yeah, I mean, I think it's possible, because… at that point…
+
+578
+01:14:16.140 --> 01:14:22.139
+Sukun Tarachandani: Oh, I agree, I agree, that is possible, but I mean, like, we have to write a spec for it, or, like, just give a way to do it.
+
+579
+01:14:22.850 --> 01:14:29.310
+Felix (Geth): I think it's just more like a… there isn't actually all that much, because this thing supports something like Multistream Select.
+
+580
+01:14:29.380 --> 01:14:43.040
+Felix (Geth): that's basically all that's being used from LIPI to P, so it's more like a software question, I feel. In the software, a compatible interface has to be implemented.
+
+581
+01:14:43.240 --> 01:14:44.100
+Felix (Geth): that…
+
+582
+01:14:44.310 --> 01:14:57.089
+Felix (Geth): then can be used to run the protocols. But I understand this can be a bit tricky, also, with things like the peer ID and stuff like that. They… they expect certain things in the gossip sub implementation, I guess.
+
+583
+01:14:57.420 --> 01:14:58.420
+Felix (Geth): So…
+
+584
+01:14:59.520 --> 01:15:05.799
+Felix (Geth): I haven't really looked into this stuff too much, to be honest, so it would be good to hear from the people who are actually working with this.
+
+585
+01:15:06.290 --> 01:15:10.290
+Felix (Geth): Or, I mean, in the case of Lighthouse, for example, you guys have the…
+
+586
+01:15:10.690 --> 01:15:20.239
+Felix (Geth): your own gossip-sub implementation that you are maintaining, so you probably know, like, what would have to change if you wanna switch out the transport to something else.
+
+587
+01:15:23.960 --> 01:15:26.699
+Daniel Knopik: You know what I mean… The transport from
+
+588
+01:15:27.750 --> 01:15:30.949
+Daniel Knopik: a generically P2P stream to that thing.
+
+589
+01:15:32.480 --> 01:15:40.900
+Felix (Geth): Yeah, it's more like you would have to implement some kind of adapter that uses that… runs the…
+
+590
+01:15:42.530 --> 01:15:47.710
+Felix (Geth): basically pretends like it's the P2P, but actually it uses this thing, you know what I mean?
+
+591
+01:15:50.120 --> 01:15:50.790
+Daniel Knopik: Yeah.
+
+592
+01:15:50.790 --> 01:15:54.129
+Felix (Geth): I mean, the difference is very… it's very marginal, but…
+
+593
+01:15:57.820 --> 01:16:01.690
+Daniel Knopik: I mean… Hmm.
+
+594
+01:16:06.610 --> 01:16:08.799
+Daniel Knopik: Let me… let me read that.
+
+595
+01:16:09.420 --> 01:16:21.090
+Daniel Knopik: draft you shared, fully before I… Say anything stupid, but… And, in principle, Sure.
+
+596
+01:16:23.240 --> 01:16:28.610
+Daniel Knopik: Sounds reasonable. And…
+
+597
+01:16:28.930 --> 01:16:39.640
+Felix (Geth): Yeah, I'm just saying this from the experience of looking at, for example, GoLib P2P. So, in GoLib P2P, they have a lot of concepts, like, they have the host, and then they have the peer IDs, and they have, like, all kinds of
+
+598
+01:16:39.950 --> 01:16:41.120
+Felix (Geth): things that…
+
+599
+01:16:42.280 --> 01:16:53.970
+Felix (Geth): like, APIs that are available to integrate these things with each other, and then I think the gossip sub implementation sort of sits on top of this, so it just takes, like, I don't know, like, a P2P host or whatever, and…
+
+600
+01:16:54.090 --> 01:16:57.350
+Felix (Geth): just… Gets mounted in there somehow.
+
+601
+01:16:57.900 --> 01:17:02.080
+Felix (Geth): And… it would have to change…
+
+602
+01:17:02.270 --> 01:17:05.480
+Felix (Geth): A little bit to… to make it possible to just…
+
+603
+01:17:06.510 --> 01:17:19.319
+Felix (Geth): instantiate the gossip sub on top of some other thing that… I don't know, or maybe this transport is just something that you can integrate inside of your lib2P host implementation, or… I really don't know.
+
+604
+01:17:19.480 --> 01:17:21.149
+Daniel Knopik: More reasonable pass.
+
+605
+01:17:21.820 --> 01:17:22.560
+Felix (Geth): Yep.
+
+606
+01:17:24.430 --> 01:17:30.269
+Felix (Geth): I mean, definitely because of the discovery stuff, it will mean that I already found some
+
+607
+01:17:30.490 --> 01:17:44.289
+Felix (Geth): Some issues related to the software side of things with this idea to run the discovery over this as well, because in that case, we have to share the socket at the more fundamental level.
+
+608
+01:17:44.290 --> 01:17:54.230
+Felix (Geth): So at the moment, it's like you… for example, with Goleb P2P, you can instantiate the host, and then this will take care of somehow opening the quick socket, and…
+
+609
+01:17:54.910 --> 01:18:02.450
+Felix (Geth): Then it does its things over the quick socket, but then for the discovery, you have, like, another socket, which…
+
+610
+01:18:03.250 --> 01:18:08.889
+Felix (Geth): yeah, it's, like, used by that. So, if we want to share this, then…
+
+611
+01:18:09.080 --> 01:18:11.579
+Felix (Geth): Kind of means we have to create a common
+
+612
+01:18:12.580 --> 01:18:20.600
+Felix (Geth): some kind of common abstraction over the… over the quick, but if we do this, then the P2Phost stuff doesn't really work anymore, so there are, like, some…
+
+613
+01:18:20.780 --> 01:18:23.470
+Felix (Geth): The deeper ties with this.
+
+614
+01:18:23.930 --> 01:18:30.249
+Felix (Geth): And also, in the sense… one problem with the discovery that I figured out yesterday is going to be that
+
+615
+01:18:30.640 --> 01:18:42.409
+Felix (Geth): in terms of the abstraction layer provided by the Quick Library, they really want to pretend that they are TCPs, so they basically have this object that represents a connection.
+
+616
+01:18:42.720 --> 01:18:53.990
+Felix (Geth): But this connection is actually just a handle into a table that ultimately gets served by the single socket used by the quick listener.
+
+617
+01:18:54.430 --> 01:18:55.390
+Felix (Geth): So…
+
+618
+01:18:55.540 --> 01:19:12.390
+Felix (Geth): in the discovery implementation, we kind of have it different. We have this single socket, and we just send packets on it. But if we convert the discovery to quick, then all of a sudden, we have to maintain these, like, quick connections to each node, and figure out what's the lifetime of this connection, and ensure it doesn't…
+
+619
+01:19:12.440 --> 01:19:20.399
+Felix (Geth): randomly send traffic there just to keep it alive and all of this. Like, there's… there's gonna be some integration issues with this.
+
+620
+01:19:20.820 --> 01:19:33.660
+Felix (Geth): Because it kind of changes the structure. Instead of having just one socket where you can send a packet at any time, we kind of have this, like, every node that you're connected to has, like, a sort of virtual socket that you have to maintain somewhere.
+
+621
+01:19:33.850 --> 01:19:42.240
+Felix (Geth): So these kinds of things. I don't know how this translates into the Rust implementation, but definitely in Go, it's gonna be very annoying.
+
+622
+01:19:47.730 --> 01:19:49.260
+Daniel Knopik: Yeah, I'll look into it.
+
+623
+01:20:00.430 --> 01:20:05.689
+Kamil Salakhiev: I think we have a few minutes left. I think we also wanted to cover, like, whether we want to keep noise, or people just…
+
+624
+01:20:06.210 --> 01:20:10.280
+Kamil Salakhiev: Fine if we start depicating it slowly, because…
+
+625
+01:20:10.380 --> 01:20:16.789
+Kamil Salakhiev: I think the main concern, yeah, we kinda can migrate CLS, or correct me if I'm wrong, like, if there are any other reasons.
+
+626
+01:20:16.990 --> 01:20:26.610
+Kamil Salakhiev: But I think one of them was, yeah, we can migrate TLS to be post-quantum easily, and that's not the thing with noise, if I'm not mistaken.
+
+627
+01:20:27.300 --> 01:20:28.530
+Kamil Salakhiev: Or maybe something else as well.
+
+628
+01:20:28.530 --> 01:20:29.580
+Sukun Tarachandani: Yeah, that's correct.
+
+629
+01:20:30.580 --> 01:20:31.210
+Kamil Salakhiev: Yeah.
+
+630
+01:20:31.490 --> 01:20:42.420
+Sukun Tarachandani: So, I wanted to, like, we had some plans to mandate quick, right? And now I think every EL supports it. We're gonna switch it to sometime around Glamsterdam, I feel?
+
+631
+01:20:43.540 --> 01:20:46.980
+Sukun Tarachandani: This was the conversation last we had.
+
+632
+01:20:46.980 --> 01:20:51.110
+Lucas Saldanha: I think the… the decision was to make it,
+
+633
+01:20:51.750 --> 01:20:59.910
+Lucas Saldanha: support quick mandatory for Glamsterdam, so eventually, in the next fork, we can deprecate
+
+634
+01:21:00.950 --> 01:21:04.649
+Lucas Saldanha: MPLEX, and whatever else.
+
+635
+01:21:05.230 --> 01:21:06.230
+Lucas Saldanha: I think.
+
+636
+01:21:06.410 --> 01:21:13.849
+Lucas Saldanha: Because I think there was a discussion to deprecate, I think, I think it was Lighthouse, maybe, I don't remember, they wanted to deprecate even before Glamsterdam.
+
+637
+01:21:13.970 --> 01:21:18.139
+Lucas Saldanha: But then we had all concerns about, you know, what it would cause and everything, so…
+
+638
+01:21:18.430 --> 01:21:20.399
+Lucas Saldanha: if I remember, we decided to…
+
+639
+01:21:20.660 --> 01:21:27.350
+Lucas Saldanha: hold until you glance at them so we know that all clients support QUIC, and I think we made quick the default for every CL.
+
+640
+01:21:27.710 --> 01:21:30.670
+Lucas Saldanha: And then, with Glamsterdam, everyone upgrades, so we know that
+
+641
+01:21:31.280 --> 01:21:40.670
+Lucas Saldanha: whoever's running the ad, they either support quick, or they have their network configuration wrong, and then they're falling back into TCP, but hopefully that's, like, a minority of people.
+
+642
+01:21:41.230 --> 01:21:52.039
+Lucas Saldanha: each CL working with their users or whatever to kind of make sure that people understand, and etc, so we can eventually deprecate the TCP other things.
+
+643
+01:21:52.340 --> 01:21:54.650
+Lucas Saldanha: That's my recollection from the discussion.
+
+644
+01:22:01.380 --> 01:22:05.689
+Sukun Tarachandani: Yeah, makes sense. So then I guess we just do this after Glamsterdam?
+
+645
+01:22:07.630 --> 01:22:11.009
+Lucas Saldanha: Yeah, I think… yeah, sorry, Daniel, go.
+
+646
+01:22:14.190 --> 01:22:22.660
+Daniel Knopik: were you… I didn't catch one part of what you were saying. Did you say Lighthouse was against
+
+647
+01:22:22.820 --> 01:22:24.910
+Daniel Knopik: TCP or MPLEX?
+
+648
+01:22:25.400 --> 01:22:29.439
+Lucas Saldanha: No, I just remembered that I think you guys were one of the first ones to push
+
+649
+01:22:30.040 --> 01:22:34.749
+Lucas Saldanha: to completely deprecate it, even before Glamsterdam, and then…
+
+650
+01:22:35.090 --> 01:22:42.789
+Lucas Saldanha: We ended up agreeing on waiting for Glamsterdam, so… that's my big collection, I might be wrong. Maybe it was someone else.
+
+651
+01:22:43.080 --> 01:22:47.989
+Daniel Knopik: No, no, it was us. We have been fighting for deprecation of Amplex.
+
+652
+01:22:48.110 --> 01:22:54.510
+Daniel Knopik: Yes. While we actually want to keep EMOX and TCP if… Possibly.
+
+653
+01:22:54.990 --> 01:22:55.320
+Daniel Knopik: Okay.
+
+654
+01:22:55.320 --> 01:22:55.880
+Lucas Saldanha: growth.
+
+655
+01:22:56.140 --> 01:23:02.870
+Daniel Knopik: Or at least, like, while we are still with lip P2P, or if we keep with lip P2P,
+
+656
+01:23:04.620 --> 01:23:07.360
+Daniel Knopik: as Joao also said, like,
+
+657
+01:23:08.270 --> 01:23:15.219
+Daniel Knopik: we get that not everyone wants to unnecessarily maintain TCP.
+
+658
+01:23:16.200 --> 01:23:20.820
+Daniel Knopik: But… We kind of see some value in…
+
+659
+01:23:21.720 --> 01:23:25.810
+Daniel Knopik: TCP with the Amooks, so…
+
+660
+01:23:28.380 --> 01:23:31.720
+Lucas Saldanha: I… Yeah, to be honest.
+
+661
+01:23:31.720 --> 01:23:32.270
+Daniel Knopik: I'm nothing.
+
+662
+01:23:32.270 --> 01:23:37.050
+Lucas Saldanha: Against… I'm not against skipping… a TCP option.
+
+663
+01:23:37.330 --> 01:23:41.379
+Lucas Saldanha: Especially because we've heard from some people that
+
+664
+01:23:41.820 --> 01:23:55.799
+Lucas Saldanha: they have some, yeah, whatever restrictions or configurations or whatever in the network that don't really allow them to… I think even some, depending on some ISPs or whatever, there are some problems using… I don't know. We've heard so many different things, I don't remember now.
+
+665
+01:23:56.010 --> 01:24:11.870
+Lucas Saldanha: I think the problem that we have is that we, at least in Teku, we don't really have Yamooks properly there, so if we were to keep TCP, I would rather just keep MPlex for now, but anyway, we might need to find a solution anyway, but…
+
+666
+01:24:14.140 --> 01:24:17.320
+Felix (Geth): But then the question is, how does the connection setup work?
+
+667
+01:24:17.800 --> 01:24:24.209
+Felix (Geth): With this. So, I mean, this is more about the noise, a question.
+
+668
+01:24:25.010 --> 01:24:26.340
+Lucas Saldanha: Yeah, so,
+
+669
+01:24:26.480 --> 01:24:38.389
+Lucas Saldanha: So, sorry, Felix, to cut you there, just to make it clear, all of this discussion happened, like, I don't know, like, 6 months ago? It wasn't even on the context of post-Quantum or anything, it was just a matter of what we were gonna do with Quick and stuff.
+
+670
+01:24:38.410 --> 01:24:48.860
+Lucas Saldanha: So, of course, now we probably would need to revisit this whole thing, and yeah, with these kind of new lenses of what we do with noise, and all this kind of stuff, and everything else.
+
+671
+01:24:49.230 --> 01:24:51.310
+Lucas Saldanha: Sorry, just… I didn't want to cut you, just…
+
+672
+01:24:51.310 --> 01:25:00.019
+Felix (Geth): No, no, it's fine, this is important. I mean, it's not a big call, you can… we can just figure it out, like, it's okay. So the,
+
+673
+01:25:00.700 --> 01:25:08.569
+Felix (Geth): Regarding the connection setup, definitely it's good if we somehow try to converge either using…
+
+674
+01:25:09.280 --> 01:25:16.460
+Felix (Geth): TLS, also on the TCP side, and then with a similar configuration. I think it will… it's possible.
+
+675
+01:25:16.830 --> 01:25:21.790
+Felix (Geth): We can kind of do the same things for PQ that we want to do on the quick.
+
+676
+01:25:22.340 --> 01:25:27.030
+Felix (Geth): So that part is okay. There is also something like PQ noise, but…
+
+677
+01:25:27.270 --> 01:25:37.580
+Felix (Geth): It's… it kind of means a lot of extra definitions and figuring stuff out, like, because it's a different ecosystem, sort of.
+
+678
+01:25:38.060 --> 01:25:41.230
+Felix (Geth): But it… Yo.
+
+679
+01:25:43.270 --> 01:25:51.220
+Felix (Geth): I just think, Isabel, we… if we can do it on… if we can do the connection setup in a good way, using TLS,
+
+680
+01:25:51.550 --> 01:25:57.550
+Felix (Geth): then we can also use that same technique on the TCP's connection.
+
+681
+01:26:00.180 --> 01:26:06.349
+Sukun Tarachandani: So, TCP does support TLS, and, like, right now, Lighthouse and Prysm nodes do use it.
+
+682
+01:26:07.410 --> 01:26:10.410
+Sukun Tarachandani: But no one else implements it, and the…
+
+683
+01:26:11.140 --> 01:26:15.009
+Sukun Tarachandani: ethereum's, like, consensus aspect only mandates noise.
+
+684
+01:26:16.340 --> 01:26:18.049
+Sukun Tarachandani: But, this part is…
+
+685
+01:26:18.050 --> 01:26:18.720
+Felix (Geth): strange.
+
+686
+01:26:19.490 --> 01:26:22.219
+Sukun Tarachandani: How is this decided is basically…
+
+687
+01:26:22.610 --> 01:26:33.890
+Sukun Tarachandani: one side sends which, handshake it supports, and if… and the server decides which handshake it wants to pick noise or PLS.
+
+688
+01:26:33.890 --> 01:26:47.069
+Felix (Geth): Yeah, but this… this is exactly the thing that we're trying to get rid of. Like, this whole, like, optionality of, like, which… which crypto, scheme are we gonna use to upgrade this connection? I don't even want to…
+
+689
+01:26:47.190 --> 01:26:51.610
+Felix (Geth): to be there. Like, we can just decide it, that…
+
+690
+01:26:52.010 --> 01:26:58.840
+Felix (Geth): it's more… it's actually better if we decide it. Also, this whole thing about, like, running multi-stream select before the handshake.
+
+691
+01:26:59.250 --> 01:27:04.620
+Felix (Geth): I think that just has to go. Like, you can make a… you can just make a TLS connection and…
+
+692
+01:27:04.780 --> 01:27:05.969
+Felix (Geth): And that's it.
+
+693
+01:27:08.360 --> 01:27:16.289
+Felix (Geth): But I agree, I mean, the problem is always that people have existing stuff implemented in a certain structure, and
+
+694
+01:27:16.670 --> 01:27:29.680
+Felix (Geth): we don't necessarily want to cause too much disruption, but at the same time, if we actually have to convert this to PQ, we only really have one shot. And also, with regard to the… to the ENR integration.
+
+695
+01:27:30.360 --> 01:27:39.630
+Felix (Geth): there is only so much stuff you can share inside of ENR, so… in order for noise to work, we would have to pick a handshake pattern, then, that
+
+696
+01:27:39.820 --> 01:27:41.340
+Felix (Geth): that,
+
+697
+01:27:43.040 --> 01:27:51.720
+Felix (Geth): basically doesn't require any kind of pre-shared material, so we have to see how that's going. So we kind of figured out a way with the quick transport.
+
+698
+01:27:52.010 --> 01:28:05.579
+Felix (Geth): how we can bootstrap the connection from just having a… either certificate hash or a public key hash. So you don't really need to do… to have anything else to connect to the node successfully and authenticate it against the ENR.
+
+699
+01:28:05.720 --> 01:28:13.299
+Felix (Geth): I don't know how this works with noise. I know noise is very flexible, it has some patterns that can… that can do this, but it's…
+
+700
+01:28:13.640 --> 01:28:17.859
+Felix (Geth): Basically, we have to redesign it anyway, that's the thing.
+
+701
+01:28:18.730 --> 01:28:26.530
+Sukun Tarachandani: I mean, there is no PQ handshake in noise, right? Like, you can't do the key action… there is no MLKEM sort of thing in noise.
+
+702
+01:28:26.530 --> 01:28:28.129
+Kamil Salakhiev: There is a proposal for that.
+
+703
+01:28:28.130 --> 01:28:45.040
+Felix (Geth): Yeah, yeah, there is something like PQ noise. There are people figuring this out. I mean, this is a… this is a thing we can do, but we then have to look how… because the framework kind of changes with PQ in R a little bit, because previously we had the pre-shared public key of the node.
+
+704
+01:28:45.040 --> 01:28:52.450
+Felix (Geth): inside of the record, but with PQ, we cannot have that anymore. We can only have the hash of the public key. And this is…
+
+705
+01:28:52.450 --> 01:29:00.850
+Felix (Geth): kind of crucial difference, because you cannot do something like Diffie-Hellman against the hash of a public key. So you kind of have to…
+
+706
+01:29:02.520 --> 01:29:13.760
+Felix (Geth): do it a little bit differently, so then it's like we would have to come up with some PQ noise pattern that allows us to negotiate all the keys and then confirm them later.
+
+707
+01:29:13.920 --> 01:29:21.629
+Felix (Geth): But, like I said, this is just, like, work that we have to do to design it, and if we can already figure it out on TLS, we can just use that.
+
+708
+01:29:21.860 --> 01:29:28.690
+Felix (Geth): And it will actually be less code, because you can kind of reuse the same handling, like, same callbacks, maybe even.
+
+709
+01:29:29.630 --> 01:29:30.629
+Felix (Geth): I don't know.
+
+710
+01:29:32.880 --> 01:29:37.389
+Sukun Tarachandani: That's my inclination, too. Like, I don't mind keeping TCP, but…
+
+711
+01:29:37.710 --> 01:29:41.949
+Sukun Tarachandani: As if we can use TLS, like, yeah, that's sort of my inclination.
+
+712
+01:29:44.910 --> 01:29:57.609
+Felix (Geth): I mean, to be very honest, I'm not that happy about it, like, using TLS, like, in this way, because it has kind of high overhead, and it's also somewhat inflexible regarding when things will be shared, so that's one of the things that,
+
+713
+01:29:57.830 --> 01:30:03.330
+Felix (Geth): Bosul figured out in… while building this initial quick transport that
+
+714
+01:30:05.090 --> 01:30:09.299
+Felix (Geth): Maybe, Bosul you just want to mention this, like, with sending the certificate first?
+
+715
+01:30:11.900 --> 01:30:12.900
+Bosul Mun: Bye.
+
+716
+01:30:13.280 --> 01:30:19.659
+Bosul Mun: The… Idea of try understanding the certificate first.
+
+717
+01:30:20.150 --> 01:30:20.710
+Felix (Geth): Yo.
+
+718
+01:30:21.970 --> 01:30:29.190
+Bosul Mun: So, one thing is that in… Pq, weak, PQ, circuit.
+
+719
+01:30:29.530 --> 01:30:39.650
+Bosul Mun: For certificate and signature, server have to send a lot of data in server… after server hello, or in server hello.
+
+720
+01:30:39.760 --> 01:30:52.809
+Bosul Mun: But the problem is CAIC has anti-amplification… anti-amplification mechanism, so the server cannot send
+
+721
+01:30:53.370 --> 01:30:56.739
+Bosul Mun: A lot of data to unverified.
+
+722
+01:30:57.140 --> 01:31:10.830
+Bosul Mun: client directly, they can only send up to 3 times of data, the amount of data they received from the client. So if client sent us, like.
+
+723
+01:31:11.700 --> 01:31:22.399
+Bosul Mun: 1,200 bytes of data, then we can only send up to 306… 3,600 bytes of data.
+
+724
+01:31:22.640 --> 01:31:33.569
+Bosul Mun: But we will anyway. In our case, we will anyway… recast, so… First of all,
+
+725
+01:31:34.350 --> 01:31:41.070
+Bosul Mun: One solution for this problem is, client… Making client.
+
+726
+01:31:42.070 --> 01:31:43.490
+Bosul Mun: to pad…
+
+727
+01:31:43.760 --> 01:31:55.750
+Bosul Mun: empty data, and make the first message, initial message, intentionally bigger, so that it can open the servers,
+
+728
+01:31:56.150 --> 01:32:10.559
+Bosul Mun: Limit, but we… this is, this is a little bit waste, and, we will anyway recast the client, again, big data, which is client certificate.
+
+729
+01:32:10.760 --> 01:32:13.289
+Bosul Mun: So, I was thinking…
+
+730
+01:32:14.280 --> 01:32:27.290
+Bosul Mun: It would be nice if we allow… if we can allow clients to send their certificate in advance or in the middle of receiving server hello right after the…
+
+731
+01:32:27.400 --> 01:32:33.219
+Bosul Mun: Client certificate recast, recast. We're receiving this message.
+
+732
+01:32:33.630 --> 01:32:44.730
+Bosul Mun: So the server can… send a certificate without additional RTT in the middle, or…
+
+733
+01:32:45.060 --> 01:32:48.029
+Bosul Mun: Redundant on the padding on those targets.
+
+734
+01:32:48.430 --> 01:32:56.819
+Bosul Mun: But I researched it, and I think it's… It's not allowed right now.
+
+735
+01:32:59.760 --> 01:33:17.189
+Felix (Geth): Yeah, it's kind of the problem with TLS, that it has this pre-made flow where the server always has to request a certificate from the client. But we all… we know that in all cases, we have to provide a client certificate, so we could just send it, but the standard doesn't allow it.
+
+736
+01:33:26.340 --> 01:33:43.350
+Felix (Geth): anyway, these kinds of problems, that is kind of what I meant. It's like, we have to do this kind of engineering to figure out what's the right way to configure the thing so we can get our… our routine done, but with noise, the advantage is it's more open. They have, like, multiple handshake patterns, and
+
+737
+01:33:43.620 --> 01:33:50.690
+Felix (Geth): We could pick a handshake pattern that allows us to immediately send the right information, But it's…
+
+738
+01:33:50.990 --> 01:33:52.130
+Felix (Geth): I think it's…
+
+739
+01:33:52.650 --> 01:34:00.280
+Felix (Geth): since we want to use QUIC on the UDP, it's… we're kind of locked into the TLS also, so we anyway have to figure out how to make it work with TLS.
+
+740
+01:34:04.820 --> 01:34:09.630
+Kamil Salakhiev: But we also kind of only need to do this once, right? So we don't have to, like…
+
+741
+01:34:10.320 --> 01:34:15.379
+Kamil Salakhiev: Repeatedly, perform these certificate exchanges, so we just…
+
+742
+01:34:17.170 --> 01:34:28.750
+Kamil Salakhiev: yeah, once established a connection, and then we keep it for a long time, and only, like, when we bootstrap the peer again, or we have some new peers, that's the overhead, right? That's the difference between noise and TLS, essentially.
+
+743
+01:34:29.760 --> 01:34:32.310
+Kamil Salakhiev: I mean, does it really work?
+
+744
+01:34:32.310 --> 01:34:32.930
+Felix (Geth): Yo.
+
+745
+01:34:33.470 --> 01:34:46.589
+Felix (Geth): it has the resumption, but the resumption is something like… it's a bit of red herring. Like, yes, we can use resumption if we connect to the same peer again, but we do also connect to new peers all the time, so we will pay this overhead.
+
+746
+01:34:46.620 --> 01:34:56.199
+Felix (Geth): It's not like we will be connected to every peer once, and then, you know, we have all the sessions and we're done. It's like there's always gonna be new peers, so we always have to do this handshake.
+
+747
+01:35:01.730 --> 01:35:04.980
+Kamil Salakhiev: Yeah, but it would be interesting to see maybe some numbers.
+
+748
+01:35:05.350 --> 01:35:08.940
+Kamil Salakhiev: In fact, how often we actually do this, and how costly this would be.
+
+749
+01:35:09.210 --> 01:35:14.879
+Kamil Salakhiev: If we just take maybe the existing node and just see how… How often it disconnects and…
+
+750
+01:35:15.440 --> 01:35:18.219
+Kamil Salakhiev: Discovers new peers and connects again, whatever.
+
+751
+01:35:20.410 --> 01:35:27.899
+Felix (Geth): Yeah, like, intuitively this connect to the same peer again case. It does happen sometimes, but it's not, like, the main…
+
+752
+01:35:28.120 --> 01:35:42.299
+Felix (Geth): flow. But also, this is kind of the reason why I think it's important for the discovery to pick the same… like, basically do the same exact setup as for the quick connections, because then we will already… we will only pay this cost once.
+
+753
+01:35:42.360 --> 01:35:55.880
+Felix (Geth): So we have to… in order to connect to the peer on the discovery, we have to do TLS handshake, but then when we actually decide to connect to this peer, we don't have to do the same handshake again, and most of the traffic will actually disappear.
+
+754
+01:35:57.150 --> 01:36:05.489
+Felix (Geth): So that's the thing, it's like, we have to just figure out how we can… because it's quite significant overhead just to connect to the pier initially.
+
+755
+01:36:22.150 --> 01:36:26.379
+Kamil Salakhiev: Okay, any other thoughts on that? You know, a bit over time, but…
+
+756
+01:36:38.950 --> 01:36:42.230
+Kamil Salakhiev: Okay, if nothing else, I propose to maybe wrap up here.
+
+757
+01:36:43.890 --> 01:36:51.060
+Kamil Salakhiev: I guess… oh, by the way, in two weeks, it's, December 30th. I guess no one is…
+
+758
+01:36:51.810 --> 01:36:55.210
+Kamil Salakhiev: Well, I just, like, just to know, like, I'm most likely not be available.
+
+759
+01:36:55.360 --> 01:36:58.040
+Kamil Salakhiev: Is it okay for everyone if we just keep next call, or…
+
+760
+01:36:58.430 --> 01:37:01.050
+Kamil Salakhiev: People really want to, like, be here.
+
+761
+01:37:01.170 --> 01:37:02.599
+Kamil Salakhiev: On December 30th?
+
+762
+01:37:06.510 --> 01:37:13.160
+Kamil Salakhiev: Yeah, yeah, let's just keep it, I think, yeah, we can always discuss some stuff asynchronously or just here.
+
+763
+01:37:13.360 --> 01:37:15.560
+Kamil Salakhiev: Set up another call if we really need to.
+
+764
+01:37:16.320 --> 01:37:17.030
+Kamil Salakhiev: Who would you?
+
+765
+01:37:17.030 --> 01:37:19.890
+Felix (Geth): I'm gonna make some very important decisions on that one, then.
+
+766
+01:37:20.320 --> 01:37:22.850
+Kamil Salakhiev: With a very few people, right.
+
+767
+01:37:23.240 --> 01:37:29.479
+Felix (Geth): Yeah, I can be the host, it's okay. Let's just decide everything on December 30th, let's just…
+
+768
+01:37:29.910 --> 01:37:35.569
+Kamil Salakhiev: Honestly, then… Daniel wakes up and we suddenly need to deprecate TCP.
+
+769
+01:37:35.880 --> 01:37:39.789
+Kamil Salakhiev: No, no, please not doses.
+
+770
+01:37:41.580 --> 01:37:47.170
+Kamil Salakhiev: Okay, nice. Yeah, thanks everyone for joining then. See you, I guess, in 4 weeks now.
+
+771
+01:37:47.830 --> 01:37:48.750
+Kamil Salakhiev: Yeah, bye.
+
+772
+01:37:48.990 --> 01:37:50.160
+Daniel Knopik: VR…
+
+773
+01:37:51.480 --> 01:37:52.410
+Bosul Mun: I am.
+
