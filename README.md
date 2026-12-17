@@ -59,6 +59,7 @@ This repo is managed by ACD call facilitators.
 
 | Date | Type | № | Issue | Summary | Discussion | Recording | Logs |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 17 Dec 2026 | ACDE | 251 | [#2336](https://github.com/ethereum/pm/issues/2336) | - | [EthMag](https://ethereum-magicians.org/t/30625) | [video](https://youtu.be/5zvvIdZe5fw) | [logs](https://github.com/nixorokish/eth-protocol-transcripts/tree/main/ACDE/Call-251_2026-12-17) |
 | 14 Dec 2026 | ACDT | 107 | [#2342](https://github.com/ethereum/pm/issues/2342) | [forkcast](https://forkcast.org/calls/acdt/107) | [EthMag](https://ethereum-magicians.org/t/30711) | - | [logs](https://github.com/nixorokish/eth-protocol-transcripts/tree/main/ACDT/Call-107_2026-12-14) |
 | 10 Dec 2026 | ACDC | 193 | [#2322](https://github.com/ethereum/pm/issues/2322) | - | [EthMag](https://ethereum-magicians.org/t/30538) | [video](https://youtu.be/iCCCBlbWUVA) | [logs](https://github.com/nixorokish/eth-protocol-transcripts/tree/main/ACDC/Call-193_2026-12-10) |
 | 07 Dec 2026 | ACDT | 106 | [#2328](https://github.com/ethereum/pm/issues/2328) | - | [EthMag](https://ethereum-magicians.org/t/30560) | - | [logs](https://github.com/nixorokish/eth-protocol-transcripts/tree/main/ACDT/Call-106_2026-12-07) |
