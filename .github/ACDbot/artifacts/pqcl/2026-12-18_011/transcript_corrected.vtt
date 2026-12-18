@@ -1,0 +1,3514 @@
+WEBVTT
+
+1
+00:01:51.350 --> 00:01:55.339
+Justin Traglia: Good morning, everyone. Let's wait another minute or so before getting started.
+
+2
+00:02:12.120 --> 00:02:12.940
+danny: No, the…
+
+3
+00:02:17.060 --> 00:02:18.130
+Justin Traglia: Good morning.
+
+4
+00:02:38.770 --> 00:02:42.019
+Justin Traglia: Alright, I guess there's a sufficient number of people here.
+
+5
+00:02:42.250 --> 00:02:59.890
+Justin Traglia: Welcome, everyone, to PQCL Breakout Number 11. Today is December 18th, 2026. Let's get started. The first item on the agenda is a discontinued discussion on whether or not to limit or completely disable slashing,
+
+6
+00:03:00.460 --> 00:03:03.180
+Justin Traglia: in Amsterdam, before Izar.
+
+7
+00:03:03.920 --> 00:03:08.030
+Justin Traglia: Who would like to speak about this?
+
+8
+00:03:08.320 --> 00:03:09.769
+Justin Traglia: What are the two options?
+
+9
+00:03:15.840 --> 00:03:35.479
+Nico Flaig: I think we have 3 options, I guess. One is, we don't do anything, I guess, so we just keep as is and hope there will be no mass slashing. The other option is as the EIP is right now, which is to limit it to one slashing, per tester slashing.
+
+10
+00:03:35.650 --> 00:03:49.539
+Nico Flaig: Which limits the amount of damage an attacker can do, if they are able to correct keys. The other… and that would also assume we keep proposal slashings, because there's no benefit of disabling them.
+
+11
+00:03:49.980 --> 00:04:00.019
+Nico Flaig: And then the last option, is to disable slashing entirely, so we would also get rid of proposal slashings in that case.
+
+12
+00:04:05.420 --> 00:04:06.180
+Justin Traglia: Caspar?
+
+13
+00:04:07.970 --> 00:04:19.550
+Caspar Schwarz-Schilling: Yeah, I mean, I do think, yes, those are the three options, though I would say option one, doing nothing, is not a responsible path, so I would kind of…
+
+14
+00:04:19.680 --> 00:04:21.430
+Caspar Schwarz-Schilling: strongly suggest.
+
+15
+00:04:21.899 --> 00:04:23.810
+Caspar Schwarz-Schilling: Not doing that.
+
+16
+00:04:25.830 --> 00:04:34.080
+Caspar Schwarz-Schilling: I… yeah, I just shared, like, my TLDR of how I'm thinking about this, on Discord. Basically, I think…
+
+17
+00:04:34.320 --> 00:04:40.580
+Caspar Schwarz-Schilling: the current EIP aspect was, like, one attests are slashing and keeping proposals.
+
+18
+00:04:40.770 --> 00:04:46.769
+Caspar Schwarz-Schilling: is… Is… is… is fine, and most importantly, like, we just should do…
+
+19
+00:04:47.020 --> 00:04:51.299
+Caspar Schwarz-Schilling: One thing and commit and be done with it, but…
+
+20
+00:04:51.490 --> 00:04:56.290
+Caspar Schwarz-Schilling: I do think, like, I… I have a preference for basically…
+
+21
+00:04:56.470 --> 00:05:01.420
+Caspar Schwarz-Schilling: Disabling slashings completely, and just be maximally defensive.
+
+22
+00:05:01.670 --> 00:05:09.580
+Caspar Schwarz-Schilling: And not basically rely on any type of scenario of how BLS potentially breaks.
+
+23
+00:05:09.700 --> 00:05:22.499
+Caspar Schwarz-Schilling: And if it's super expensive, I think current version is fine. I think the medium case is a bit more nuanced, basically kind of stockpiling and,
+
+24
+00:05:22.950 --> 00:05:29.539
+Caspar Schwarz-Schilling: Keys, is possible in that world, and then you can just release them at once, and…
+
+25
+00:05:29.810 --> 00:05:44.280
+Caspar Schwarz-Schilling: Yeah, disabling slafing completely just prevents all of that as well. And if it's super cheap, yeah, I guess slushings are bad, but we also have bigger fish to fry in that case. So yeah, I think…
+
+26
+00:05:44.390 --> 00:05:47.829
+Caspar Schwarz-Schilling: preference for disabling both, truly.
+
+27
+00:05:48.180 --> 00:05:52.509
+Caspar Schwarz-Schilling: And, yeah.
+
+28
+00:05:54.870 --> 00:05:55.580
+Justin Traglia: Bot one.
+
+29
+00:05:57.100 --> 00:06:11.470
+Pawan Dhananjay: Yeah, I'd like to advocate to disable attestation slashings. I was looking into this a bit yesterday with limiting it to one validator. It seems like, at least with the Lighthouse slasher.
+
+30
+00:06:11.690 --> 00:06:28.930
+Pawan Dhananjay: like, a malicious adversary can actually send an aggregate with, one more, validator from the same committee, and the Lighthouse… the way the Lighthouse slasher works, at least, is that it will pick up the
+
+31
+00:06:29.000 --> 00:06:36.770
+Pawan Dhananjay: aggregate with most number of validator boots at the end of the epoch. So,
+
+32
+00:06:36.930 --> 00:06:44.479
+Pawan Dhananjay: Like, disabling, limiting it to 1 is actually not useful in slashing an actual
+
+33
+00:06:44.940 --> 00:06:48.519
+Pawan Dhananjay: Motivated malicious adversary is what it seemed like.
+
+34
+00:06:48.710 --> 00:06:56.870
+Pawan Dhananjay: I haven't checked it with Michael yet, but, looking at it, it does seem like It…
+
+35
+00:06:57.130 --> 00:07:04.429
+Pawan Dhananjay: won't be actually useful, so yeah, I'd advocate for just removing Attached to slushings.
+
+36
+00:07:07.040 --> 00:07:09.050
+Justin Traglia: What about proposer slashings?
+
+37
+00:07:10.200 --> 00:07:12.299
+Pawan Dhananjay: Yeah, I think I'm fine with keeping those.
+
+38
+00:07:14.670 --> 00:07:24.189
+Pawan Dhananjay: I just… I just think, like, keeping it to one is not really doing something. Like, the only case it punishes is misconfigurations, which…
+
+39
+00:07:24.510 --> 00:07:27.229
+Pawan Dhananjay: I don't think there's much point in doing that.
+
+40
+00:07:38.280 --> 00:07:40.699
+Justin Traglia: Okay, thanks. Any other thoughts?
+
+41
+00:07:40.990 --> 00:07:42.270
+Justin Traglia: I'm sure there's plenty.
+
+42
+00:07:48.410 --> 00:07:49.050
+ethDreamer (Mark): Yep.
+
+43
+00:07:50.170 --> 00:07:52.320
+ethDreamer (Mark): One kind of does feel like a…
+
+44
+00:07:53.240 --> 00:07:55.629
+ethDreamer (Mark): Like, if we're gonna disable slashings…
+
+45
+00:07:56.020 --> 00:08:02.290
+ethDreamer (Mark): And then it's like, well, let's keep a little bit on to, like, have some… I don't know.
+
+46
+00:08:02.580 --> 00:08:10.029
+ethDreamer (Mark): semblance of security or something. It gets… it's kind of a strange… Attempt to… to keep…
+
+47
+00:08:10.500 --> 00:08:15.810
+ethDreamer (Mark): Some security when it's already, like, we're already severely limiting
+
+48
+00:08:15.970 --> 00:08:17.839
+ethDreamer (Mark): What we can get out of slash eggs.
+
+49
+00:08:19.590 --> 00:08:20.780
+Pawan Dhananjay: That, like, a motor.
+
+50
+00:08:20.780 --> 00:08:25.660
+danny: I mean, it's to keep a norm as well. I mean, similarly, you could just have, like.
+
+51
+00:08:26.360 --> 00:08:32.989
+danny: not do attestations at all and just have, like, round robin, but we're not doing that either.
+
+52
+00:08:35.539 --> 00:08:38.349
+danny: Like, we are trying to find a compromise space.
+
+53
+00:08:40.860 --> 00:08:41.400
+Justin Traglia: Oops.
+
+54
+00:08:49.040 --> 00:08:50.489
+Justin Traglia: Notice you're still muted.
+
+55
+00:08:50.990 --> 00:08:52.519
+Potuz: Oh, I'm sorry.
+
+56
+00:08:52.720 --> 00:09:03.230
+Potuz: So I think we need to distinguish what we are protecting from, and what sort of attacks we enable or we don't enable by, having this different type of slashings.
+
+57
+00:09:03.360 --> 00:09:13.089
+Potuz: we have zero information about how cheap or expensive, or even if it's possible to break, or when it's going to be possible to break keys on BLS.
+
+58
+00:09:13.760 --> 00:09:20.229
+Potuz: I think it's clear that we want to prevent the drastic problem of, like, one key
+
+59
+00:09:20.240 --> 00:09:26.910
+Potuz: finishing off, Consensus. On the other hand, by allowing… to making it very, very cheap.
+
+60
+00:09:26.910 --> 00:09:40.670
+Potuz: to send slashable offenses, we might… we might enable attacks. For example, I'm very worried about trying to play with sending equocating blocks.
+
+61
+00:09:40.670 --> 00:09:56.659
+Potuz: And trying to play on the MEV market, and trying to play with the builders, and dealing with equivocations on the consensus layer is not trivial. So that's why I would be very worried if we make it cheap to send equivocating blocks, consensus blocks.
+
+62
+00:09:56.820 --> 00:10:03.170
+Potuz: So I'm definitely against keeping, against, like, stopping proposer slashings.
+
+63
+00:10:03.320 --> 00:10:12.309
+Potuz: It seems to me that we have zero indication that it's going to be cheap to grieve people, nor rational to grieve proposers.
+
+64
+00:10:12.690 --> 00:10:18.119
+Potuz: Now, between 0 or 1 for the attester slashing, I don't really care much.
+
+65
+00:10:18.310 --> 00:10:23.909
+Potuz: But definitely, the proposer slashing is an attack that I don't want to enable.
+
+66
+00:10:40.620 --> 00:10:49.580
+danny: Yeah, I guess playing games with making multiple blocks is, I think, way bigger erosion of norms than the things that you can do with attestations.
+
+67
+00:10:51.560 --> 00:10:54.060
+danny: At a small tester threshold.
+
+68
+00:11:08.200 --> 00:11:16.669
+Justin Traglia: So it sounds like most people support, option 3 to disable attester slashings and not proposer slashings.
+
+69
+00:11:17.120 --> 00:11:20.979
+Ben Edgington: But, when… Justin, if you…
+
+70
+00:11:21.270 --> 00:11:26.300
+Ben Edgington: taking the results of the poll that's currently on Discord for that, I just want to note that
+
+71
+00:11:26.830 --> 00:11:34.580
+Ben Edgington: as far as I can tell, no client devs have actually voted in that, or… and none for option 3. I'd be very interested in hearing what client teams
+
+72
+00:11:34.790 --> 00:11:37.020
+Ben Edgington: want to do about this.
+
+73
+00:11:38.000 --> 00:11:45.109
+Ben Edgington: So, mostly it's, researchers and others, but, which is not to discount that, but I… but I'd like to hear the voice of the client teams.
+
+74
+00:11:49.930 --> 00:11:50.580
+Justin Traglia: Oh, wow.
+
+75
+00:11:51.660 --> 00:11:52.839
+Pawan Dhananjay: Yeah, I think…
+
+76
+00:11:53.110 --> 00:12:02.099
+Pawan Dhananjay: like I said earlier, from Lighthouse's perspective, at least from our slasher's perspective, in order to, support,
+
+77
+00:12:02.330 --> 00:12:22.729
+Pawan Dhananjay: one attestation, like, the limit to be 1, we would need to accept… we need… we would need to store all unaccinated attestations, single attestations in a database, which would, increase the database size of the slasher by almost 5x, from what I saw yesterday. So…
+
+78
+00:12:22.950 --> 00:12:36.729
+Pawan Dhananjay: by the nive version, otherwise we would need to, like, make some changes to the slasher, which at this point I don't think is safe to do, so I would rather just disable attest-to-slashings altogether.
+
+79
+00:12:48.330 --> 00:12:52.550
+Justin Traglia: I think our client team should speak up, otherwise I'll just call.
+
+80
+00:12:52.740 --> 00:12:53.860
+Justin Traglia: Call your names.
+
+81
+00:12:58.630 --> 00:13:10.920
+Nico Flaig: I mean, so if we keep proposal slashings enabled, then I don't see that it buys us much to completely disable the tester slashings, but I guess we also don't really gain a lot.
+
+82
+00:13:11.420 --> 00:13:15.649
+Nico Flaig: Like, slashing one index in case of a real attack there, so…
+
+83
+00:13:17.040 --> 00:13:23.620
+Nico Flaig: But yeah, it doesn't really, limit the scope of someone cracking keys and slashing the whole Valley dataset.
+
+84
+00:13:24.310 --> 00:13:25.840
+Nico Flaig: Over time, at least.
+
+85
+00:13:50.190 --> 00:13:54.450
+Justin Traglia: From the chat, Enrico from the Taiko team said he's for…
+
+86
+00:13:55.240 --> 00:13:58.389
+Justin Traglia: The option of limiting a tester slash rooms to 1.
+
+87
+00:14:01.710 --> 00:14:05.460
+Justin Traglia: Would someone else from the Tiago team be able to speak on this?
+
+88
+00:14:28.430 --> 00:14:30.869
+Enrico Delfante: So, let me, let me try.
+
+89
+00:14:31.700 --> 00:14:43.080
+Enrico Delfante: to me, there is no real difference between 16, slashing from the spot from the proposer sites.
+
+90
+00:14:43.420 --> 00:14:50.610
+Enrico Delfante: Plus one from the attestation, so if you… if you can crack… keys.
+
+91
+00:14:51.170 --> 00:15:00.519
+Enrico Delfante: Slowly and costly, you won't fill up those places anyway, so… To me, it's just…
+
+92
+00:15:01.550 --> 00:15:04.500
+Enrico Delfante: The rational to maintain the current…
+
+93
+00:15:04.730 --> 00:15:11.429
+Enrico Delfante: Behavior of the network with actually doing… Any, any, any difference?
+
+94
+00:15:12.940 --> 00:15:17.509
+Enrico Delfante: In terms of completely disabling One… one flashing feature.
+
+95
+00:15:24.100 --> 00:15:25.210
+Justin Traglia: Thank you, Enrico.
+
+96
+00:15:28.010 --> 00:15:34.029
+Justin Traglia: So Nico updated the poll to add a fourth option, by the way.
+
+97
+00:15:34.130 --> 00:15:35.619
+Justin Traglia: So now there's 3…
+
+98
+00:15:35.730 --> 00:15:42.700
+Justin Traglia: Disable, all slashings, and four, disable only attests or slashings, if you want to update your vote.
+
+99
+00:15:49.350 --> 00:15:52.150
+Justin Traglia: Are there any other client teams that would like to speak on this?
+
+100
+00:16:11.980 --> 00:16:24.350
+Mikhail Kalinin: Have we did analysis on the correlation penalty case? What if, like, somebody just found a way to crack up keys and will be just feeding one slashing per block? I don't know.
+
+101
+00:16:24.550 --> 00:16:27.230
+Mikhail Kalinin: Or, like, this one slashing.
+
+102
+00:16:27.830 --> 00:16:33.230
+Mikhail Kalinin: Yeah, I mean, it could end up in a pretty significant correlation penalty, I think.
+
+103
+00:16:33.460 --> 00:16:34.330
+Mikhail Kalinin: haven't.
+
+104
+00:16:35.840 --> 00:16:37.350
+Mikhail Kalinin: Look deep into that.
+
+105
+00:16:55.510 --> 00:16:59.030
+Justin Traglia: Alright, it sounds like we need to make a decision fairly soon.
+
+106
+00:16:59.170 --> 00:17:01.860
+Justin Traglia: Just based on what I've heard from,
+
+107
+00:17:02.750 --> 00:17:09.319
+Justin Traglia: devs and researchers here, it seems like there's more preference towards disabling
+
+108
+00:17:09.490 --> 00:17:15.629
+Justin Traglia: Disabling attester slashings. I guess the question now is whether or not to also disable proposer slashings.
+
+109
+00:17:17.440 --> 00:17:19.640
+Justin Traglia: Ben?
+
+110
+00:17:20.700 --> 00:17:23.719
+Ben Edgington: Yeah, I just wanted to make a kind of narrative point,
+
+111
+00:17:23.859 --> 00:17:33.029
+Ben Edgington: that it's more palatable to talk about limiting slashings than to talk about disabling slashing. So, by keeping
+
+112
+00:17:33.280 --> 00:17:37.110
+Ben Edgington: Either, you know, one… a test of slashing per…
+
+113
+00:17:37.300 --> 00:17:49.380
+Ben Edgington: slot, or at least keeping proposer slashings. We can at least, with some integrity, say we've limited slashing, we haven't disabled it. It's, it's, you know, you assign your own level of importance to that.
+
+114
+00:17:56.230 --> 00:17:57.960
+Justin Traglia: Yep, that's a fair point.
+
+115
+00:17:59.380 --> 00:18:02.910
+Justin Traglia: I'm not sure how to make a decision on this, there's too many options.
+
+116
+00:18:03.350 --> 00:18:05.289
+Justin Traglia: I think we need to consolidate.
+
+117
+00:18:07.690 --> 00:18:08.560
+Ben Edgington: So, I think…
+
+118
+00:18:08.730 --> 00:18:27.639
+Ben Edgington: I mean, we… it seems like there's definitely, a will to include something with Glamsterdam, so this softwalk idea is definitely in scope, right? And it's about the details of this, so we can agree that we're going to do this EIP in some form, it's just about whether it's
+
+119
+00:18:27.990 --> 00:18:33.909
+Ben Edgington: proposer slashing and a tester slashing, or a tester slashing, whether we limit to 0, 1, so…
+
+120
+00:18:34.130 --> 00:18:38.009
+Ben Edgington: Is that fair? Has anyone just not want to do this at all?
+
+121
+00:18:38.680 --> 00:18:40.819
+Ben Edgington: Or to do something completely different.
+
+122
+00:18:51.800 --> 00:18:52.720
+Justin Traglia: Jordan?
+
+123
+00:18:53.460 --> 00:19:09.660
+Jordan - Coinbase: Yeah, not saying that I don't want to do this at all, or I want to do something completely different, but on the note of whether or not we do 1 or 0 on the attester side, if this is going to result in major changes to database sizes.
+
+124
+00:19:10.000 --> 00:19:13.110
+Jordan - Coinbase: That we're needing to… support.
+
+125
+00:19:13.230 --> 00:19:20.530
+Jordan - Coinbase: I… I see that as being an issue, which shouldn't be shipped as a difference between current…
+
+126
+00:19:21.370 --> 00:19:24.890
+Jordan - Coinbase: Testnets and mainnet, and then a mainnet deployment.
+
+127
+00:19:25.390 --> 00:19:30.080
+Jordan - Coinbase: Because that's gonna change infrastructure for all validators.
+
+128
+00:19:32.100 --> 00:19:34.350
+Jordan - Coinbase: That operate that infrastructure.
+
+129
+00:19:48.380 --> 00:19:50.899
+Justin Traglia: Alright, Ben, how should we proceed?
+
+130
+00:19:51.320 --> 00:19:52.479
+Justin Traglia: On this. Yeah, I agree.
+
+131
+00:19:52.480 --> 00:19:52.869
+Ben Edgington: I mean, I…
+
+132
+00:19:52.870 --> 00:19:54.660
+Justin Traglia: I do need to make a decision today.
+
+133
+00:19:54.660 --> 00:20:06.249
+Ben Edgington: Yeah, so I think it's clear we can CFI CFI. I mean, we can bless it formally later, but effectively, we're agreed we're gonna do this thing. It's just, on the numbers. I mean.
+
+134
+00:20:06.470 --> 00:20:09.889
+Ben Edgington: And really, the question is how…
+
+135
+00:20:10.810 --> 00:20:16.200
+Ben Edgington: how do we feel about the practicality of a BLS brake that can…
+
+136
+00:20:16.310 --> 00:20:30.730
+Ben Edgington: you know, easily break keys versus it's very difficult to break keys. It's just that, you know, our threat model on that front as to whether we keep or disable proposer slashings, I think. If we keep proposer slashings, we might as well keep one a tester slashing. Doesn't make any difference.
+
+137
+00:20:30.750 --> 00:20:36.929
+Ben Edgington: If we don't keep proposals slashings, then a tester slashing should be zero as well, so…
+
+138
+00:20:37.160 --> 00:20:44.629
+Ben Edgington: I'm hearing good reasons to keep proposer slashings, but it depends on our threat model, you know, whether we believe this is
+
+139
+00:20:44.750 --> 00:20:49.119
+Ben Edgington: An attack that anyone would want to pull off in the near future.
+
+140
+00:20:56.620 --> 00:21:02.739
+Justin Traglia: Would anyone that supported disabling proposer slashings like to change their opinion? Or, like…
+
+141
+00:21:06.270 --> 00:21:09.040
+Justin Traglia: Yeah, sorry, really not sure how to proceed here.
+
+142
+00:21:18.280 --> 00:21:22.379
+ethDreamer (Mark): Did we have… I'm sorry, I didn't see that we had people that…
+
+143
+00:21:22.510 --> 00:21:25.089
+ethDreamer (Mark): wanted to disable proposer slashings, I think.
+
+144
+00:21:26.800 --> 00:21:29.269
+ethDreamer (Mark): Most agreed on?
+
+145
+00:21:29.630 --> 00:21:31.239
+ethDreamer (Mark): Closer selections, at least.
+
+146
+00:21:32.680 --> 00:21:35.740
+Justin Traglia: Sorry, Mark. I mean, at least on Discord and,
+
+147
+00:21:36.190 --> 00:21:39.099
+Justin Traglia: In the chat here, I saw some people talking about
+
+148
+00:21:39.400 --> 00:21:43.100
+Justin Traglia: disabling all slashings. That includes proposer slashings.
+
+149
+00:21:44.940 --> 00:21:45.660
+Caspar Schwarz-Schilling: Seems like…
+
+150
+00:21:45.660 --> 00:21:55.670
+Fredrik: Everyone… Mehdi wants to disable, attesters dashing, and then it's a bit unclear if disable all dashing is…
+
+151
+00:21:56.710 --> 00:22:06.510
+Fredrik: I mean, maybe those who want to… Also… Disable proposer slashings could…
+
+152
+00:22:07.490 --> 00:22:10.680
+Fredrik: Give their reason for wanting to do this.
+
+153
+00:22:13.320 --> 00:22:18.740
+Caspar Schwarz-Schilling: I think it's most important that we decide something, so… Thanks, that helps.
+
+154
+00:22:20.040 --> 00:22:27.040
+ethDreamer (Mark): It… this was on the agenda for today as the first thing. This is necessary for Glamsterdam, so I just feel like if…
+
+155
+00:22:27.760 --> 00:22:33.260
+ethDreamer (Mark): And the decision wasn't made, so I just feel like if you're not here, like, we have to make a decision.
+
+156
+00:22:33.560 --> 00:22:37.910
+ethDreamer (Mark): Now, because we can't make Amsterdam without this, so…
+
+157
+00:22:38.200 --> 00:22:45.210
+ethDreamer (Mark): I don't know, like, if you're in favor of proposer… disabling proposer slashings, and you're not here to talk about it, I don't know what to say.
+
+158
+00:22:52.910 --> 00:22:56.579
+Justin Traglia: Yeah, I think I would also support option 4.
+
+159
+00:22:56.990 --> 00:23:01.699
+Justin Traglia: Which is to disable only the test or slashers, just, like, entirely.
+
+160
+00:23:01.700 --> 00:23:10.330
+Ben Edgington: Yeah. My read is that keeping proposer slashings has the preponderance of client dev support, so…
+
+161
+00:23:10.850 --> 00:23:28.670
+Ben Edgington: you know, again, let's assume that. You can challenge me later if you like. But… and then that just leaves a zero or one question for a tester slashings. You know, I… if we feel like discouraging a tester equivocation is a good thing to do.
+
+162
+00:23:28.760 --> 00:23:37.840
+Ben Edgington: because there's a slight risk that, you might get slashed, then we should keep it at 1. It may be theater, but it's also symbolic.
+
+163
+00:23:37.940 --> 00:23:42.890
+Ben Edgington: But, you know, I don't have a strong opinion, 0 or 1, on,
+
+164
+00:23:43.300 --> 00:23:44.920
+Ben Edgington: A test of slashings.
+
+165
+00:23:48.870 --> 00:23:49.610
+Justin Traglia: Goodness.
+
+166
+00:23:50.180 --> 00:23:58.320
+Potuz: Yeah, just the obvious comment that this also… if we go with this option 4, it has this advantage that we don't need to modify slashers.
+
+167
+00:23:58.400 --> 00:24:15.900
+Potuz: And we need to make clear that we keep attestation some blocks and aggregate some blocks, and we can always slash later on if we decide that this slashing… that there was an attack, and we have the evidence on-chain to prove it, so… so we can always go back and slash you.
+
+168
+00:24:21.690 --> 00:24:30.610
+Ben Edgington: Yeah, I mean, I hear both sides of the argument on 0 and 1. Enrico, I hear you on the optics of it, slashing…
+
+169
+00:24:30.620 --> 00:24:46.500
+Ben Edgington: DB considerations are also a big deal. If it were up to me to call it now, I would say keep proposer slashings and disable, tester slashings, completely, just because that's a clean decision, but, you know,
+
+170
+00:24:48.390 --> 00:24:52.520
+Ben Edgington: Would anyone be deeply unhappy with that as an outcome?
+
+171
+00:25:01.490 --> 00:25:18.560
+danny: I guess to Potus's point, we don't rip out your slasher and slashing database from your client, right? Like, keep the machinery in place across the board. I think that's an obvious statement, but we want the norm there. We want to be gathering the data.
+
+172
+00:25:24.770 --> 00:25:31.190
+Fredrik: I do think it also makes sense, when this is… I mean…
+
+173
+00:25:31.450 --> 00:25:34.629
+Fredrik: When this is mentioned in the release notes and whatnot.
+
+174
+00:25:35.510 --> 00:25:40.490
+Fredrik: To mention that this is… Meant to be a temporary.
+
+175
+00:25:41.530 --> 00:25:46.309
+Fredrik: thing, that will return, so that people are not…
+
+176
+00:25:46.730 --> 00:25:50.080
+Fredrik: Surprised later on, when it does return.
+
+177
+00:25:52.250 --> 00:25:57.110
+Ben Edgington: Yeah, for sure. Temporary. We should… must use the word temporary in all communications.
+
+178
+00:25:58.570 --> 00:26:01.129
+danny: And automated, right? Like, in the releases, like.
+
+179
+00:26:01.130 --> 00:26:01.860
+Ben Edgington: is.
+
+180
+00:26:01.860 --> 00:26:06.679
+danny: Automated slashing is dangerous for a short period of time.
+
+181
+00:26:08.200 --> 00:26:09.030
+Ben Edgington: Potus?
+
+182
+00:26:09.400 --> 00:26:14.079
+Potuz: Yeah, I mean, we're… we can commit right now to enable it back on Izar.
+
+183
+00:26:15.720 --> 00:26:16.709
+Ben Edgington: Yeah, for sure.
+
+184
+00:26:18.020 --> 00:26:18.870
+Ben Edgington: Okay.
+
+185
+00:26:19.190 --> 00:26:20.719
+Ben Edgington: Alright, so…
+
+186
+00:26:20.920 --> 00:26:36.579
+Ben Edgington: If we… if we go with… we will do this soft fork or soft-ish fork, and we will include… We will allow… continue to allow proposer slashings, but we will completely disable our tester slashings.
+
+187
+00:26:37.370 --> 00:26:39.830
+Ben Edgington: Then, can we all live with that?
+
+188
+00:26:48.710 --> 00:26:49.720
+Ben Edgington: Okay.
+
+189
+00:26:50.790 --> 00:26:51.729
+Ben Edgington: Let's do it.
+
+190
+00:26:52.080 --> 00:27:00.180
+Ben Edgington: All right, we'll ratify it next week, but assume that decision is made, and then we'll do the formalities on next week's call.
+
+191
+00:27:01.130 --> 00:27:01.980
+Ben Edgington: Thanks.
+
+192
+00:27:03.090 --> 00:27:04.780
+Justin Traglia: Amazing. Thank you, Ben.
+
+193
+00:27:05.940 --> 00:27:09.980
+Justin Traglia: Okay, moving on, the next agenda item.
+
+194
+00:27:11.510 --> 00:27:22.319
+Justin Traglia: Let's talk about whether or not we should apply regular consolidations before or after, PQ consolidations, or consolidations via the PQ registration.
+
+195
+00:27:23.410 --> 00:27:28.019
+Justin Traglia: I believe Mark… Was the one that wanted to talk about this?
+
+196
+00:27:28.170 --> 00:27:28.920
+Justin Traglia: Mark?
+
+197
+00:27:30.460 --> 00:27:34.939
+ethDreamer (Mark): Yeah, I mean, I originally had brought it up as… as applying…
+
+198
+00:27:35.590 --> 00:27:43.210
+ethDreamer (Mark): like, just the decisions to apply the… all the regular consolidations at the fork, because I didn't know that we had, like, officially made the decision to do that.
+
+199
+00:27:44.850 --> 00:27:53.640
+ethDreamer (Mark): If we have, then that's great. I had brought up a small case that I think it makes… like, if you consolidate
+
+200
+00:27:54.370 --> 00:28:01.539
+ethDreamer (Mark): your Validator regularly from A to B, and then you have a PQ consolidation from B to C.
+
+201
+00:28:01.730 --> 00:28:04.680
+ethDreamer (Mark): If we apply the regular consolidations first.
+
+202
+00:28:05.350 --> 00:28:11.130
+ethDreamer (Mark): then that case is simplified. It doesn't depend on, like, timing of which consolidations apply.
+
+203
+00:28:11.460 --> 00:28:19.919
+ethDreamer (Mark): But you said that there were other complications with applying the consolidations first. I mean, I don't have a strong opinion here. I'm…
+
+204
+00:28:20.300 --> 00:28:22.560
+ethDreamer (Mark): I'm just bringing it up as something worth
+
+205
+00:28:22.680 --> 00:28:28.229
+ethDreamer (Mark): discussing, and how… if it was causing other complications, it's fine, I guess.
+
+206
+00:28:31.410 --> 00:28:32.150
+Justin Traglia: Hey, Kyle?
+
+207
+00:28:33.520 --> 00:28:38.139
+Mikhail Kalinin: Yeah, I think whatever decision we make, we want to process first,
+
+208
+00:28:38.410 --> 00:28:43.429
+Mikhail Kalinin: Yeah, I think it would be fine, because, if, some…
+
+209
+00:28:43.760 --> 00:28:51.499
+Mikhail Kalinin: whether it's just initiated… I don't know, some entity initiated a regular consolidation, and at the same time, the PQ consolidation.
+
+210
+00:28:51.670 --> 00:28:57.969
+Mikhail Kalinin: I would say that it's basically their responsibility, unless I just don't know some such cases where
+
+211
+00:28:58.140 --> 00:29:03.789
+Mikhail Kalinin: Some use cases where it could be… Really legit to do.
+
+212
+00:29:04.470 --> 00:29:10.310
+Mikhail Kalinin: I mean, like, not legit, but, you know, why it would not… it could not be, like,
+
+213
+00:29:11.180 --> 00:29:15.440
+Mikhail Kalinin: Two consolidations via the same mechanism.
+
+214
+00:29:16.480 --> 00:29:24.679
+Mikhail Kalinin: why would, anyone, you know, mix these two mechanisms? Like… Close to the fork.
+
+215
+00:29:30.240 --> 00:29:33.359
+ethDreamer (Mark): Yeah, so I just tried to clarify what I meant by…
+
+216
+00:29:33.930 --> 00:29:44.079
+ethDreamer (Mark): simplify, that's the only observation that I had made, which is, like, a regular intermediate Validator, and then a PQ consolidation to another validator.
+
+217
+00:29:44.310 --> 00:29:48.699
+ethDreamer (Mark): That gets simplified if we do… if we process regular consolidations first.
+
+218
+00:29:48.850 --> 00:29:55.840
+ethDreamer (Mark): Whereas the reverse case, where you do a PQ consolidation and then a regular, is always the same, regardless of which order we put them in.
+
+219
+00:29:56.600 --> 00:30:03.509
+ethDreamer (Mark): So it's… it just removes the, like, depend… dependency that the regular is… is processed before the fork.
+
+220
+00:30:03.720 --> 00:30:05.719
+ethDreamer (Mark): And that's the only upside I'm…
+
+221
+00:30:06.450 --> 00:30:17.180
+ethDreamer (Mark): I'm giving right now, so if that's not worth it, because the processing regular consolidations first makes other things more complicated, then that's fine. I'm only bringing up
+
+222
+00:30:17.860 --> 00:30:22.560
+ethDreamer (Mark): This is just something… Somewhat relevant to user experience.
+
+223
+00:30:25.700 --> 00:30:27.280
+Justin Traglia: Yep, I understand.
+
+224
+00:30:27.900 --> 00:30:35.579
+Justin Traglia: Mark, could you open a PR to the spec for this? And then that would give us something to, like, look at and reason about?
+
+225
+00:30:35.750 --> 00:30:36.560
+ethDreamer (Mark): Sure.
+
+226
+00:30:36.850 --> 00:30:41.940
+ethDreamer (Mark): I think I already have a commit for that, so I could just… Opening.
+
+227
+00:30:43.760 --> 00:30:49.739
+Justin Traglia: Okay, thank you. Client devs, please keep an eye on that, and then we can discuss it more on Discord. Does that sound fine?
+
+228
+00:30:57.790 --> 00:30:58.500
+Justin Traglia: Okay.
+
+229
+00:31:02.700 --> 00:31:07.429
+Justin Traglia: And Potus, to answer your question, Francesco does not appear to be in this.
+
+230
+00:31:07.750 --> 00:31:08.930
+Justin Traglia: Paul, today.
+
+231
+00:31:12.640 --> 00:31:14.060
+Justin Traglia: Alright, let's move on.
+
+232
+00:31:14.370 --> 00:31:19.299
+Justin Traglia: Manu, are you here to talk about, EIP8559?
+
+233
+00:31:19.300 --> 00:31:26.199
+Manu: Yes, I'm here. Please tell me if my mic is not… working correctly. No, you're fine.
+
+234
+00:31:26.310 --> 00:31:38.540
+Manu: Okay, perfect, thanks. So yes, EIP8559, it's an extension of EIP3076, which is a slashing protection internation format.
+
+235
+00:31:39.040 --> 00:31:43.839
+Manu: To avoid flashing when you move a key from one validator client to another one.
+
+236
+00:31:44.250 --> 00:31:59.850
+Manu: Yes, this EIP is quite simple. It's an extension of the previous EIP, and it globally only adds one thing, which is, use leave range. As you know, with XMSS, you cannot sign two times with the same lace.
+
+237
+00:31:59.950 --> 00:32:08.549
+Manu: And so, yes, when you want to move a validator from a client to another, you need to be sure that you don't resign. And so…
+
+238
+00:32:09.250 --> 00:32:13.740
+Manu: use Live Ranch is just a ranch, or list of French.
+
+239
+00:32:14.220 --> 00:32:23.340
+Manu: Stating, which… RANDAOF keys already have signed previously with this Validator… with this Validator.
+
+240
+00:32:23.920 --> 00:32:26.080
+Manu: And… that's all.
+
+241
+00:32:31.050 --> 00:32:33.750
+Manu: Yes, that's all I had to say.
+
+242
+00:32:34.290 --> 00:32:36.580
+Justin Traglia: Amazing, thank you, Manu. Potus?
+
+243
+00:32:36.880 --> 00:32:42.160
+Potuz: What's the format? What are you storing, or how is this database?
+
+244
+00:32:42.860 --> 00:32:50.890
+Manu: Yeah, so I just sent the link in the chat, and just, it takes the same format of EIP3076,
+
+245
+00:32:51.630 --> 00:32:58.620
+Manu: It just, increased the formal version from 5 to 6, and it's basically a JSON file.
+
+246
+00:33:03.010 --> 00:33:10.420
+Potuz: So I am… I'm reading that, and it says something like, first and last, so you're specifying the first leaf that you use, and the last leaf that you use, or…
+
+247
+00:33:10.930 --> 00:33:11.930
+Manu: Yeah, exactly.
+
+248
+00:33:12.070 --> 00:33:28.379
+Manu: It's a list of ranges, actually. So, yes, there is different possibility for doing that. The first one is to list exactly all the leaves you used, and in this case, the file can be quite huge.
+
+249
+00:33:28.630 --> 00:33:38.769
+Manu: The opposite is only to assume that a Validator client actually starts with lift 0, then leave 1, then leave 2, etc, and so you can only just…
+
+250
+00:33:38.910 --> 00:33:42.050
+Manu: Ride the last… the latest.
+
+251
+00:33:42.400 --> 00:33:58.530
+Manu: leaves used, but we cannot ensure that every Validator client or every signer will use leaves sequentially, because it's not specifically specified. It's advised, but it's not monetary. And so here, the compromise is just to
+
+252
+00:33:58.690 --> 00:34:07.180
+Manu: Write a list of ranch And… And yes, that's it.
+
+253
+00:34:07.180 --> 00:34:13.879
+Potuz: So… so this… this goes into why I'm asking this, is because I think it's just a huge mistake
+
+254
+00:34:14.040 --> 00:34:21.800
+Potuz: to not specify a way of, using leaves on the Vanilla client for for duties.
+
+255
+00:34:22.159 --> 00:34:27.499
+Potuz: The reason being that, there's a lot of external software that operators use.
+
+256
+00:34:27.780 --> 00:34:37.560
+Potuz: to perform operations, like depositing, signing things that are off-protocol. These things are regularly done by our operators, so…
+
+257
+00:34:38.030 --> 00:34:53.580
+Potuz: So we… we should be… we should reserve, specifically, leaves to… for the vanilla Validator to use, and to make sure, but then if we reserve them in a particular way, this would affect how this EIP should have a form.
+
+258
+00:34:53.810 --> 00:34:55.190
+Potuz: for the database
+
+259
+00:34:55.639 --> 00:35:05.710
+Potuz: So if we… if we went, for example, with our original plan of, like, having by epochs for attestations or whatnot, then this… the form of this database would be different for the exchange.
+
+260
+00:35:06.070 --> 00:35:14.529
+Potuz: And I feel like ranges might not be a good one if we go back to specifying how to use leaves.
+
+261
+00:35:18.140 --> 00:35:20.880
+Jordan - Coinbase: I'll… I'll note, I… I don't…
+
+262
+00:35:23.130 --> 00:35:27.970
+Jordan - Coinbase: So, so Coinbase has its own custom… signing…
+
+263
+00:35:28.110 --> 00:35:38.320
+Jordan - Coinbase: client, which does everything. And I'm struggling to imagine a world in which we would do anything but a monotonically increasing
+
+264
+00:35:38.530 --> 00:35:41.659
+Jordan - Coinbase: leaf here on the signing client, and I would…
+
+265
+00:35:41.780 --> 00:35:50.490
+Jordan - Coinbase: Really prefer not to need to build a… different… database architecture.
+
+266
+00:35:50.690 --> 00:35:54.570
+Jordan - Coinbase: In order to support that, because it's required by the protocol.
+
+267
+00:35:55.960 --> 00:35:56.830
+Manu: Oh, man.
+
+268
+00:35:57.680 --> 00:36:07.729
+Potuz: No, no, wait, so it's… I'm not saying that the protocol should require something. I'm very against requiring something, but what I want is that we specify what the vanilla client will do.
+
+269
+00:36:08.650 --> 00:36:26.749
+Potuz: So it's fine if you… if you do whatever you want with your signer, and you take care of your signing, not sign… not double signing and leave, that's fine. But what I want is that clients take care of… we specify this usage, and we expect this usage… well, we don't expect. This is what validators would do… will do.
+
+270
+00:36:27.750 --> 00:36:32.690
+Manu: Yes, so actually, the specification, there is a helper in the spec.
+
+271
+00:36:33.280 --> 00:36:43.640
+Manu: Which advice to use, you know, in the order of, leave 1 and leave 2, etc, etc. But, my point is we cannot really…
+
+272
+00:36:43.870 --> 00:36:55.690
+Manu: be sure that everybody will, every signer will do that, and that's why the interchange format, of this EIP should be kind of,
+
+273
+00:36:56.670 --> 00:37:08.249
+Manu: Sorry, sh-should be able to handle, you know, all the possibilities, and that's why listing the range.
+
+274
+00:37:09.460 --> 00:37:11.550
+Manu: Is a good compromise.
+
+275
+00:37:14.860 --> 00:37:21.469
+Manu: And although the ID… the other ID is, is written in the AIP, is every,
+
+276
+00:37:21.590 --> 00:37:28.450
+Manu: tool that sign before signing should, import this, Internation format.
+
+277
+00:37:28.920 --> 00:37:32.299
+Manu: Then sign, in a free lease.
+
+278
+00:37:32.670 --> 00:37:39.150
+Manu: And after signing, should export again this format, which is… this is fine, with,
+
+279
+00:37:40.420 --> 00:37:43.130
+Manu: With adding the new sign leads.
+
+280
+00:37:43.330 --> 00:37:48.850
+Manu: And this way, you… if every… every user respects that.
+
+281
+00:37:49.140 --> 00:37:53.000
+Manu: You are sure that you won't sign twice with the same lease.
+
+282
+00:37:56.440 --> 00:38:03.069
+Manu: And yes, and this file should really be agnostic, in my opinion, of how the Validator client really will choose the Nix.
+
+283
+00:38:04.990 --> 00:38:10.060
+Manu: And that's why the choice of ranges In the file.
+
+284
+00:38:15.410 --> 00:38:16.430
+Justin Traglia: Dima?
+
+285
+00:38:17.440 --> 00:38:26.780
+Dima Gusakov | Lido: Yeah, even though I haven't looked thoroughly at the EIP that Manu is proposing, I do think that it's good to have it.
+
+286
+00:38:26.880 --> 00:38:40.690
+Dima Gusakov | Lido: Because even though you guys will specify how the vanilla client should, like, in which order or how it should use leaves, provided that now Lido all of a sudden has its own signer.
+
+287
+00:38:40.900 --> 00:38:47.469
+Dima Gusakov | Lido: Which is TE Signer, and apparently it will be widely used, at least among Lido operators.
+
+288
+00:38:47.800 --> 00:39:04.450
+Dima Gusakov | Lido: During the initial research, we had some ideas, like, about… not about using the leaves in a sequential way, but maybe somehow deriving, for example, the leaf that will be used from a timestamp, so that would render some of the leaves
+
+289
+00:39:04.540 --> 00:39:18.580
+Dima Gusakov | Lido: Probably unused, so having the way to specify to the other client which range is definitely bad, and it might include some unused leaves, but it will guarantee that the other clients will never step in into this range.
+
+290
+00:39:18.730 --> 00:39:26.660
+Dima Gusakov | Lido: is actually a very good thing, and internally, we were thinking that such an EIP is much needed, and thank you, Manu, for
+
+291
+00:39:27.070 --> 00:39:28.430
+Dima Gusakov | Lido: proposing that.
+
+292
+00:39:28.600 --> 00:39:34.769
+Dima Gusakov | Lido: I do think that working with the rangers is a good option, even though it might make
+
+293
+00:39:35.030 --> 00:39:45.990
+Dima Gusakov | Lido: it might render some of the keys that are actually usable unusable. We are already doing that when we are reserving, for example, a certain amount of leaves for a certain slot.
+
+294
+00:39:46.160 --> 00:40:00.440
+Dima Gusakov | Lido: At least that's what we saw in the client implementations. So, yeah, I do support the CIP, and I think that it's good, and we should not rely on the fact that each and every signer, not just Validator client, but signer, will use the leaves in the same way.
+
+295
+00:40:02.770 --> 00:40:10.859
+Manu: Yeah, I agree with what you said, and I have a specific case in the EIP for that, which I'll just paste into the chat. So, yeah, for example, if you
+
+296
+00:40:11.230 --> 00:40:14.470
+Manu: Reserve some leaves per epoch, and if you miss an epoch.
+
+297
+00:40:14.910 --> 00:40:21.159
+Manu: You just… you can just say, a brighter range which covers the mists.
+
+298
+00:40:21.410 --> 00:40:28.350
+Manu: SLOT, and yes, this, this leap will be lost, but it's better than the contrary, than the opposite.
+
+299
+00:40:41.330 --> 00:40:44.950
+Justin Traglia: Okay. Any other questions or comments, concerns on this?
+
+300
+00:40:47.780 --> 00:41:03.710
+Tom Wambsgans: Yeah, I have a question similar to the… to the ranges. In terms of pruning, because, will the defaults will be to key gen the 2 to the 32, internet runtime signature, which can take about an hour.
+
+301
+00:41:03.960 --> 00:41:13.450
+Tom Wambsgans: Or will the default be to have, I don't know, 2 to the 30 watts being chained? I don't know if it's specified somewhere currently.
+
+302
+00:41:17.890 --> 00:41:22.319
+Manu: I don't specify anything, but I assume that the default will be to…
+
+303
+00:41:23.400 --> 00:41:34.160
+Manu: to use the whole, whole wedge, and I guess the… the… the tool, from,
+
+304
+00:41:34.430 --> 00:41:41.000
+Manu: Sorry, from, east Taker is using the whole range.
+
+305
+00:41:41.470 --> 00:41:43.019
+Manu: When generating the key.
+
+306
+00:41:43.990 --> 00:41:44.760
+Tom Wambsgans: Alright.
+
+307
+00:41:45.000 --> 00:41:50.160
+Tom Wambsgans: Yeah, if one hour key Jian is fine, it's probably the best, the simplest idea, yeah. Okay, nice.
+
+308
+00:41:51.020 --> 00:41:51.960
+Manu: I think so.
+
+309
+00:42:03.820 --> 00:42:05.020
+Justin Traglia: Anything else?
+
+310
+00:42:14.140 --> 00:42:15.740
+Justin Traglia: Alright, let's move on.
+
+311
+00:42:16.160 --> 00:42:21.329
+Justin Traglia: Tao, are you here to give us updates and a temp check on the new Validator deposit contract?
+
+312
+00:42:23.070 --> 00:42:23.910
+Francesco Risitano (Tau): Yep.
+
+313
+00:42:24.890 --> 00:42:27.189
+Francesco Risitano (Tau): Hmm, let me share my screen.
+
+314
+00:42:31.430 --> 00:42:33.110
+Francesco Risitano (Tau): Okay, cool. Can you see this?
+
+315
+00:42:34.140 --> 00:42:35.870
+Justin Traglia: You can see it just fine. Thanks.
+
+316
+00:42:36.560 --> 00:42:53.749
+Francesco Risitano (Tau): Okay, cool. So just to give a bit of context, the main issue we're trying to address in the redesign of the deposit contract is, the front-running problem. So I've been discussing with the Lido team over the past week.
+
+317
+00:42:53.960 --> 00:43:03.989
+Francesco Risitano (Tau): And just to kind of explain as best as I understand it, at least, the issue, effectively, we have a Validator operator.
+
+318
+00:43:04.230 --> 00:43:08.950
+Francesco Risitano (Tau): And they, they essentially provide,
+
+319
+00:43:09.640 --> 00:43:25.460
+Francesco Risitano (Tau): a signature and some pool… some credentials to the staking pool. The staking pool then subsequently fund the deposit, and they submit the deposit, to the deposit contract, with their credentials.
+
+320
+00:43:25.460 --> 00:43:42.709
+Francesco Risitano (Tau): And then, there's effectively, like, a race, front-running opportunity where the Validator operator can, essentially submit a conflicting deposit, and if they're deposit… using their own, credentials, and if their deposit wins.
+
+321
+00:43:42.740 --> 00:43:55.469
+Francesco Risitano (Tau): And it's submitted to the consensus layer first, and when the, the pool's deposit lands on the, on the consensus layer, it will be, credited as a top-up, effectively.
+
+322
+00:43:55.490 --> 00:44:04.679
+Francesco Risitano (Tau): And it will be in the control of the, of the operator, with the operator's cred… credentials. At least as… as I understand it.
+
+323
+00:44:04.980 --> 00:44:10.800
+Francesco Risitano (Tau): Lido or anybody else can jump in and clarify if that's not, if that's not accurate.
+
+324
+00:44:11.480 --> 00:44:17.140
+Francesco Risitano (Tau): So, I'll just, give an overview of the design that we've,
+
+325
+00:44:17.640 --> 00:44:22.230
+Francesco Risitano (Tau): That's the most promising, at the moment.
+
+326
+00:44:22.450 --> 00:44:33.060
+Francesco Risitano (Tau): So, effectively, the idea is, in the deposit contract, we store a registry that maps, public keys, to a word.
+
+327
+00:44:33.200 --> 00:44:38.540
+Francesco Risitano (Tau): And this word has, 3 different states,
+
+328
+00:44:38.820 --> 00:44:41.800
+Francesco Risitano (Tau): Essentially zero, which means it's unoccupied.
+
+329
+00:44:41.930 --> 00:44:49.209
+Francesco Risitano (Tau): One, which means it's occupied, there is a validator that's registered at, for this public key.
+
+330
+00:44:49.480 --> 00:45:03.600
+Francesco Risitano (Tau): Or greater than one. So this is, a message commitment. This will tie into the pre-registration stuff I'll speak on shortly. We use, transaction logs instead of a queue.
+
+331
+00:45:03.650 --> 00:45:18.409
+Francesco Risitano (Tau): With a cap. I'm actually not sure if there's any reason to use a queue in this instance. I didn't see one, so, it's cheaper and probably simpler to just use logs with a… with a deposit and top-up cap.
+
+332
+00:45:18.840 --> 00:45:27.510
+Francesco Risitano (Tau): And then we have, two storage slots for, the running count in a… in the current block.
+
+333
+00:45:27.700 --> 00:45:40.790
+Francesco Risitano (Tau): So, for the deposit, you send the Validator settings, you send the proof of possession, an amount, and a deposit request is emitted as a log.
+
+334
+00:45:40.970 --> 00:45:47.580
+Francesco Risitano (Tau): For the top-up, it's, the public key and, an amount.
+
+335
+00:45:47.940 --> 00:45:54.420
+Francesco Risitano (Tau): And then we have, this pre-registration concept, so…
+
+336
+00:45:54.570 --> 00:46:14.289
+Francesco Risitano (Tau): Pre-registration is essentially when the operator, the validator operator, can, send a pre-registration request with a message to the deposit contract, and in the registry, against the public key of the, of the validator.
+
+337
+00:46:14.690 --> 00:46:18.469
+Francesco Risitano (Tau): We will register the hash of the message.
+
+338
+00:46:18.690 --> 00:46:23.719
+Francesco Risitano (Tau): And then following that, the, the staking pool can submit
+
+339
+00:46:23.830 --> 00:46:36.280
+Francesco Risitano (Tau): Oh, and yeah, just to note that we will also have the proof alongside the preregistration, so, that will be verified, you know, during the preregistration call.
+
+340
+00:46:36.570 --> 00:46:47.610
+Francesco Risitano (Tau): And then, for the finalization, the pool can send a request to finalize the preregistration using the same settings,
+
+341
+00:46:47.880 --> 00:46:53.109
+Francesco Risitano (Tau): that were used in the pre-registration. We will look up the public key.
+
+342
+00:46:53.160 --> 00:47:09.190
+Francesco Risitano (Tau): and assert that the settings, so the message, are equivalent to what was preregistered, and then subsequently, submit the, the request. And then there's just a few helper methods to,
+
+343
+00:47:10.070 --> 00:47:13.139
+Francesco Risitano (Tau): To see the outstanding capacity in the current block.
+
+344
+00:47:14.160 --> 00:47:19.029
+Francesco Risitano (Tau): This is, just an overview of,
+
+345
+00:47:19.140 --> 00:47:21.540
+Francesco Risitano (Tau): Of the flows for the different,
+
+346
+00:47:21.950 --> 00:47:27.200
+Francesco Risitano (Tau): for the different paths. Relatively simple,
+
+347
+00:47:27.510 --> 00:47:38.650
+Francesco Risitano (Tau): there's some initial admission checks, based on fees. We do key lookups, and then, you know, conditional proceed or revert.
+
+348
+00:47:38.830 --> 00:47:43.920
+Francesco Risitano (Tau): and, you know, upon success, we've,
+
+349
+00:47:44.280 --> 00:48:00.330
+Francesco Risitano (Tau): we increment the count and omit an event, depending on what method is being called. Or for the pre-registration, we don't omit an event, but instead we just store the… we store the commitment to the message that is required for the finalization stage.
+
+350
+00:48:00.800 --> 00:48:07.669
+Francesco Risitano (Tau): And in terms of the way that this would work, so we have this complication where
+
+351
+00:48:07.740 --> 00:48:23.289
+Francesco Risitano (Tau): The public keys in 8483 are required to, for the registry. So, it seems a little bit, difficult to make modifications to 8483 at this point in time, so…
+
+352
+00:48:23.480 --> 00:48:39.549
+Francesco Risitano (Tau): one of the proposals is effectively to do it during the system call at the end of the block. So, the way it would work is when the queue for 8483 begins to drain at the H star fork.
+
+353
+00:48:39.660 --> 00:48:44.199
+Francesco Risitano (Tau): We would drain the Validator, registration requests.
+
+354
+00:48:44.420 --> 00:48:59.209
+Francesco Risitano (Tau): And then we would filter out the public keys and forward those public keys to the 8394 contract, so the deposit contract, before we send the requests over to the consensus layer.
+
+355
+00:48:59.470 --> 00:49:06.969
+Francesco Risitano (Tau): And effectively, that allows us to populate all of the public keys which were sent as requests to the CR.
+
+356
+00:49:07.490 --> 00:49:20.420
+Francesco Risitano (Tau): We don't actually know if they're going to be accepted, or if they're overridden, etc, but, the registry is effectively just like a nullifier, let's say, with the exception of the pre-registration behavior.
+
+357
+00:49:20.620 --> 00:49:37.380
+Francesco Risitano (Tau): And then at the Izar, fork, we will stop, forwarding the, PQ registration requests to the CL. We'll also stop forwarding the, legacy deposit requests
+
+358
+00:49:37.560 --> 00:49:49.229
+Francesco Risitano (Tau): And we will, unblock, or we'll clear the inhibitor so that this contract allows, for, for deposits and top-ups, pre-registrations, etc.
+
+359
+00:49:49.400 --> 00:49:52.629
+Francesco Risitano (Tau): That's the current design that we've concluded on.
+
+360
+00:49:53.220 --> 00:50:01.839
+Francesco Risitano (Tau): In terms of… in terms of, open questions, the implications for bowels is, one, because we're draining
+
+361
+00:50:01.920 --> 00:50:12.240
+Francesco Risitano (Tau): requests from the, pre-registration contract, or the 8483 contract, and then we're persisting them into the deposit contract.
+
+362
+00:50:12.240 --> 00:50:23.520
+Francesco Risitano (Tau): So, this could bloat the bowel. We need to do some more analysis here, but that is, you know, an open question we probably need to consult some people on.
+
+363
+00:50:23.660 --> 00:50:27.189
+Francesco Risitano (Tau): So yeah, that's the general design.
+
+364
+00:50:30.790 --> 00:50:35.080
+Francesco Risitano (Tau): I'm not sure if Lido would maybe want to, jump in and say a few words.
+
+365
+00:50:36.670 --> 00:50:41.470
+Dima Gusakov | Lido: Yeah, for sure. So, first of all, we do support the design in general.
+
+366
+00:50:41.710 --> 00:50:50.380
+Dima Gusakov | Lido: However, I have two questions, and the first one might be a little bit more important than I just got right now. So, looking at this diagram.
+
+367
+00:50:50.540 --> 00:50:56.209
+Dima Gusakov | Lido: When we… Drain Validator registration requests.
+
+368
+00:50:57.880 --> 00:51:05.279
+Dima Gusakov | Lido: And then we first send them to 83… to this deposit contract.
+
+369
+00:51:05.480 --> 00:51:09.549
+Dima Gusakov | Lido: Doesn't it open the possibility for…
+
+370
+00:51:11.350 --> 00:51:27.629
+Dima Gusakov | Lido: for the… for a person who does not… So we are only registering… we are only using PQ keys. I'm… I'm just saying that Consensus layer might drop this request, so for example, if it comes not from the, correct, valid withdrawal credentials.
+
+371
+00:51:28.110 --> 00:51:38.470
+Dima Gusakov | Lido: And then we will have a record in the deposit contract about the Linux MSS key that wasn't actually accepted by Consensus layer.
+
+372
+00:51:39.830 --> 00:51:47.979
+Francesco Risitano (Tau): Yes, so that's one of the limitations. We don't actually know if all of the entries are valid, necessarily, but…
+
+373
+00:51:48.020 --> 00:52:00.239
+Francesco Risitano (Tau): You do have a comprehensive record that it's spent, so to speak, so a specific public key has been sent to the, consensus layer, either for a deposit or for a pre-registration.
+
+374
+00:52:00.340 --> 00:52:02.490
+Francesco Risitano (Tau): So in terms of front running.
+
+375
+00:52:02.610 --> 00:52:16.650
+Francesco Risitano (Tau): you already know that, you know, some action has taken place, or at least the public key has been used. It may or may not be in the state of the CL,
+
+376
+00:52:17.020 --> 00:52:26.800
+Francesco Risitano (Tau): But it has been spent, so, yeah, it's not… it's not fresh, effectively. So for any future registrations,
+
+377
+00:52:27.590 --> 00:52:35.779
+Francesco Risitano (Tau): you know, that key is invalid. You cannot re-register against it, you cannot deposit against it, you can't create a new validator against it.
+
+378
+00:52:36.330 --> 00:52:37.240
+Dima Gusakov | Lido: Yeah, I see, so…
+
+379
+00:52:37.240 --> 00:52:37.790
+Francesco Risitano (Tau): Oops.
+
+380
+00:52:38.020 --> 00:52:47.210
+Dima Gusakov | Lido: the only possibility here is basically to, like, to render unusable some PQ keys, but at the cost of paying,
+
+381
+00:52:47.350 --> 00:53:02.430
+Dima Gusakov | Lido: 8483 fee, and actually generating the key, because the 8483 contract will check proof of possession, so you actually need to have this key, or at least, like, generate some part of the tree. Okay, yeah, I see. Yep.
+
+382
+00:53:05.210 --> 00:53:18.969
+Dima Gusakov | Lido: The second question is more about UX. Can we also have a view method to see which hash has been pre-registered? So, can you… if you can scroll back to the very first slide.
+
+383
+00:53:18.980 --> 00:53:32.709
+Dima Gusakov | Lido: the… yeah, this one, not the very first. So, when you do the pre-registration, you assign, I guess, the root of the settings, or whatever, and you actually need to store it to later on match it with whatever will be provided
+
+384
+00:53:33.120 --> 00:53:34.800
+Dima Gusakov | Lido: At the deposit, right?
+
+385
+00:53:36.770 --> 00:53:39.400
+Francesco Risitano (Tau): That's correct, yes. Yes, that's correct.
+
+386
+00:53:39.400 --> 00:53:39.960
+Dima Gusakov | Lido: What?
+
+387
+00:53:40.090 --> 00:53:46.310
+Dima Gusakov | Lido: And the proof field in the deposit, what it is used for, and what this proof is.
+
+388
+00:53:46.870 --> 00:53:48.759
+Francesco Risitano (Tau): So that's the proof of possession.
+
+389
+00:53:50.420 --> 00:53:54.890
+Dima Gusakov | Lido: It's… is it always needed, or only if the validator is not preregistered?
+
+390
+00:53:56.700 --> 00:54:08.419
+Francesco Risitano (Tau): So for finalized pre-registration, it's not needed, but you'd need it for both pre-registration, so when the Validator is, first entering the registry, or for
+
+391
+00:54:08.510 --> 00:54:19.879
+Francesco Risitano (Tau): deposit. That's kind of bypassing this pre-registration step, so in both of those instances, you need the proof of possession to prove that the public key is owned by you effectively.
+
+392
+00:54:20.730 --> 00:54:28.930
+Dima Gusakov | Lido: I see, yeah, and when you call finalized pre-registration, what happens next? Like, do you do top-up just after that, right?
+
+393
+00:54:29.090 --> 00:54:44.390
+Francesco Risitano (Tau): No, so that, that will essentially trigger the deposit event. So this, this is exclusively on the EL, so when you pre-register, it will, verify the proof of possession, and then it will store in the registry.
+
+394
+00:54:44.420 --> 00:54:50.930
+Francesco Risitano (Tau): A map between the public key and the hash of the validator settings, let's say.
+
+395
+00:54:51.000 --> 00:54:54.140
+Francesco Risitano (Tau): And then when you finalize preregistration.
+
+396
+00:54:54.270 --> 00:54:57.090
+Francesco Risitano (Tau): You do not need the proof of possession.
+
+397
+00:54:57.200 --> 00:55:01.109
+Francesco Risitano (Tau): But the validator will exist in the registry.
+
+398
+00:55:01.140 --> 00:55:19.380
+Francesco Risitano (Tau): With the pub key matching to this message. So then the staking pool can send the request, in absence of the proof, and, you can just assert that the validator settings are consistent with the commitment,
+
+399
+00:55:19.510 --> 00:55:21.129
+Francesco Risitano (Tau): Stored in the registry.
+
+400
+00:55:21.310 --> 00:55:27.019
+Francesco Risitano (Tau): for which a proof has already been verified, and then we trigger the deposit to the CL.
+
+401
+00:55:28.130 --> 00:55:29.139
+Dima Gusakov | Lido: Yeah, I see, I see.
+
+402
+00:55:29.140 --> 00:55:30.819
+Francesco Risitano (Tau): credential deposit request.
+
+403
+00:55:31.190 --> 00:55:36.779
+Dima Gusakov | Lido: Yeah, yeah, that works perfectly fine. The only missing bit for me here is the ability to
+
+404
+00:55:36.870 --> 00:55:48.249
+Dima Gusakov | Lido: Ask the contract about what's written in the registry, so that when we want to call finalize pre-registration, or, like, when we accept the key, we can,
+
+405
+00:55:48.250 --> 00:55:50.520
+Dima Gusakov | Lido: Ask Deposit Contract, like.
+
+406
+00:55:50.520 --> 00:56:09.970
+Dima Gusakov | Lido: whether the key that is provided by the node operator to us is first pre-registered, and second, with which settings. So we don't need to look at the actual settings, we only need hash, because we can reconstruct it on our side. So we assume that the validator settings should look like that, we calculate the hash.
+
+407
+00:56:09.970 --> 00:56:20.500
+Dima Gusakov | Lido: And then we compare it to what's written in the deposit contract. That's probably the only missing bit that will make this contract, like, absolutely perfect, in my opinion.
+
+408
+00:56:21.190 --> 00:56:36.609
+Francesco Risitano (Tau): So, yeah, we can certainly do that. So, from the discussions that we had prior, the idea was that, the Validator operator would not directly interact with the deposit contract, and instead, you would provide, on your stake and pool contracts, a method for
+
+409
+00:56:36.610 --> 00:56:45.379
+Francesco Risitano (Tau): The preregistration request to effectively pass through your contract, so you… you would intercept the validator settings.
+
+410
+00:56:45.430 --> 00:56:51.879
+Francesco Risitano (Tau): And then forward… The, forward the call to the pre-register method.
+
+411
+00:56:51.900 --> 00:57:09.320
+Francesco Risitano (Tau): So you effectively, your contract knows that the… the appropriate commitment has been stored in the registry. But in any case, we can, we can, we can provide the… that… that introspection, if that helps. Maybe we can take that discussion offline.
+
+412
+00:57:09.960 --> 00:57:17.860
+Dima Gusakov | Lido: Yeah, sure, thank you so much. And to answer Potuz's question in the chat about why do we even need this for a
+
+413
+00:57:18.300 --> 00:57:30.169
+Dima Gusakov | Lido: like, why do we even need this forwarding of the requests, is because, Potus, imagine the situation, you registered your PQ key, and you're running your key outside the protocol, so you are a solo staker.
+
+414
+00:57:30.420 --> 00:57:43.469
+Dima Gusakov | Lido: you have the key, you've registered it, and it's been used. So if deposit contract knows nothing about this key, then you will be able to pre-register this key successfully.
+
+415
+00:57:44.350 --> 00:57:53.690
+Dima Gusakov | Lido: And then effectively trick the protocol, or if we're not talking about the protocol, if we are talking about non-custodial operator, for example, a node operator will be able to trick
+
+416
+00:57:54.240 --> 00:57:57.329
+Dima Gusakov | Lido: non-custodial operator, and say that, hey.
+
+417
+00:57:58.030 --> 00:58:13.059
+Dima Gusakov | Lido: Take a look, this is the key. It has been pre-registered with the correct data, but then it will fail when the finalized pre-registration is called, because the key is already used on the consensus layer. So the idea is to prevent any ability
+
+418
+00:58:13.060 --> 00:58:23.080
+Dima Gusakov | Lido: to pre-register or make a deposit to a key that is already used on the consensus layer. If I got you right. If I got you wrong, please step in and comment.
+
+419
+00:58:29.330 --> 00:58:30.399
+Justin Traglia: Oisin?
+
+420
+00:58:33.670 --> 00:58:45.090
+Oisín Kyne: Yeah, I kind of want maybe a clarifying question, like Dimitri, because I also am a little unsure of how it works, but I think I might have been looking at, like, a prior spec or Dima Zone or something.
+
+421
+00:58:45.470 --> 00:58:48.970
+Oisín Kyne: Because the question I had that maybe you could clarify a little is.
+
+422
+00:58:49.250 --> 00:59:01.519
+Oisín Kyne: I assume the shape of the deposit contract will look pretty similar, at least, like, I'm hoping and asking that we can do that. I know that, I think, Keva, someone had an EIP to change the data we parsed there.
+
+423
+00:59:01.660 --> 00:59:04.630
+Oisín Kyne: This would be pretty helpful, because it would allow for…
+
+424
+00:59:04.820 --> 00:59:07.809
+Oisín Kyne: Like, all of the smart contracts and a lot of stuff do not have to change.
+
+425
+00:59:07.930 --> 00:59:25.040
+Oisín Kyne: But then on this, like, front-running piece, as I understood it, or when I read it, like, a couple days ago, it said that we wouldn't do any signature and verification on the, like, BLS, or on the deposit step, that we would instead do the proof of possession on the pre-registration, which I get.
+
+426
+00:59:25.110 --> 00:59:43.299
+Oisín Kyne: But the only fear I had, and I think it said it, was that, it basically meant that if you put a straight-up deposit call without the pre-registration step in it, somebody could front-run it, that didn't have a BLS public key, which is, like, the problem the Dima has in this world, and I think anyone could front-run it.
+
+427
+00:59:43.530 --> 00:59:50.290
+Oisín Kyne: And if that's the case, that seems like a big step up in risk versus, like, what it was protecting in terms of
+
+428
+00:59:50.860 --> 01:00:07.019
+Oisín Kyne: when someone who had the VF public key could frontline it, as opposed to anyone that sees, like, an unprotected deposit transaction or a non-pre-registered deposit transaction. I think I probably just have it wrong, like, this… what you presented there looks quite different, so maybe this isn't actually a concern, but…
+
+429
+01:00:07.020 --> 01:00:12.340
+Oisín Kyne: Something that crossed my mind in terms of talking to customers about how to, like, minimally update.
+
+430
+01:00:12.530 --> 01:00:19.569
+Dima Gusakov | Lido: Yeah, I guess you've been looking at the current specs, and this contract is not in the current specs, so I have no idea where the
+
+431
+01:00:19.640 --> 01:00:36.000
+Dima Gusakov | Lido: current spec came from, where, yeah, where indeed there were no checks at the deposit, and you can only guarantee that you are safe by doing pre-registration via EIP-7251-like thing. But given that we are redesigning the deposit contract, today, like.
+
+432
+01:00:36.000 --> 01:00:52.280
+Dima Gusakov | Lido: right now, it's the best time to design it in the best way, and the best way is the way that does not involve this back and forth with Consensus layer and storing anything on Consensus layer. So this approach allows you to do both pre-registration and direct deposit, both with the proof
+
+433
+01:00:52.370 --> 01:00:58.010
+Dima Gusakov | Lido: on the execution layer without ever touching Consensus layer. So, if…
+
+434
+01:00:58.020 --> 01:01:14.169
+Dima Gusakov | Lido: it all done right, you can be 100% sure that whenever you make either a direct deposit or pre-registration and then finalize pre-registration, your deposit would land at the new validator that hasn't been used yet.
+
+435
+01:01:14.530 --> 01:01:26.659
+Dima Gusakov | Lido: and with the correct validator settings that you actually provided. So what you're referring to is the previous thing that currently sits in the specs, I agree, but it's… I guess it's the outdated one.
+
+436
+01:01:29.260 --> 01:01:34.809
+Oisín Kyne: Okay, I'll keep my eyes on the new one, though, and let's not waste time on the still one. Thank you.
+
+437
+01:01:36.820 --> 01:01:37.630
+Justin Traglia: Notice.
+
+438
+01:01:38.170 --> 01:01:49.880
+Potuz: Yeah, so 3 things, quick ones. The first one is what I put in the chat. I definitely do not like the fact that this makes the Heze fork dependent on the Izar fork.
+
+439
+01:01:49.950 --> 01:02:02.859
+Potuz: It kind of already is, but it's in a very mild way, in that we just consume, like, blank data. Now this is going to make it, like, dependent on the contract, on the deposit contract for Izar, and…
+
+440
+01:02:03.080 --> 01:02:10.630
+Potuz: who knows when that's going to be finalized? So, there's… no one on Earth is going to convince me that this is not going to delay Heze.
+
+441
+01:02:11.180 --> 01:02:12.160
+Potuz: Second.
+
+442
+01:02:12.320 --> 01:02:19.179
+Potuz: I get what, sort of, like, the attack would be, that, one of your operators can,
+
+443
+01:02:19.280 --> 01:02:28.329
+Potuz: one of the… your register operators can… can trick you into saying this… this registration is there, but then actually that key existed. However.
+
+444
+01:02:28.570 --> 01:02:35.990
+Potuz: one way of avoiding this, at least making it dependent on Heze, is to just upload
+
+445
+01:02:36.460 --> 01:02:43.000
+Potuz: all of these keys that are existent when we deploy the Izar contract after the fork.
+
+446
+01:02:43.780 --> 01:03:02.640
+Potuz: I understand that this has a cutoff, and I understand that this has a lot of things. We could have a period where no deposits are allowed between the fork and this contract is actually deployed, and the contract is already deployed with the pre-information. That's, for example, one way of not making Heze dependent. But
+
+447
+01:03:02.870 --> 01:03:03.760
+Potuz: even
+
+448
+01:03:03.910 --> 01:03:11.310
+Potuz: what I don't understand is why would we agree even to that. I think this is just a finite number of keys.
+
+449
+01:03:11.440 --> 01:03:20.920
+Potuz: that the pool controller can know what these keys are, so you just wait until finalization of the Izar fork.
+
+450
+01:03:21.050 --> 01:03:31.879
+Potuz: And now you have this finite number of keys that you are not going to send deposits for. And that's it. So that's information that the pool owner can have, and it doesn't need to be in the contract.
+
+451
+01:03:32.360 --> 01:03:47.889
+Potuz: And I understand that this makes things uglier, but on the other hand, this is not related to the front-running problem. This is a completely different problem, which the pool operator can actually take care of, because it's just a finite number of keys that you can hard code.
+
+452
+01:03:49.510 --> 01:03:50.100
+Dima Gusakov | Lido: Yeah.
+
+453
+01:03:50.610 --> 01:04:03.939
+Dima Gusakov | Lido: You are right here. The only thing I would ask, first of all, is whenever Lido raises some concern, stop treating it as Lido only concern. This is a general concern, not only for the polls.
+
+454
+01:04:04.660 --> 01:04:11.480
+Dima Gusakov | Lido: Second, yes, there are, like, first of all, the option when you populate this data later on.
+
+455
+01:04:11.860 --> 01:04:27.450
+Dima Gusakov | Lido: might be a good option, because the result would be effectively the same, other than, you are doing it from… starting from hazard gradually, or you're doing it all at once. I'm not quite sure whether it's possible to deploy a contract with that much of a storage all at once.
+
+456
+01:04:27.450 --> 01:04:35.640
+Dima Gusakov | Lido: But I guess we can find a workaround here. So, both options work for me, personally. If the information is in the deposit contract, and if, for example.
+
+457
+01:04:35.680 --> 01:04:42.690
+Dima Gusakov | Lido: for some period of time after I start, the deposits are not available up until the point we populate the contract, it's fine.
+
+458
+01:04:42.900 --> 01:05:01.590
+Dima Gusakov | Lido: If we populate it basically with the same data that is currently proposed to be used. What I'm highly against is the second… the last thing that you've mentioned, where you are saying, well, we wouldn't… we will just… there is a finite number of validators, blah blah blah, go figure out your shit on your own.
+
+459
+01:05:01.590 --> 01:05:04.849
+Dima Gusakov | Lido: That would render the new deposit contract, like.
+
+460
+01:05:05.070 --> 01:05:21.250
+Dima Gusakov | Lido: only partially consistent, because there would always be a way for anyone… it's not just about pool, it's about delegated stakers, it's about other protocols, it's about even a solo staker, and well, for solo stakers, it might not be that relevant, but for any delegated staker.
+
+461
+01:05:21.370 --> 01:05:35.110
+Dima Gusakov | Lido: there will be a way to pre-register successfully the validator that already exists. And yes, there might be, this registry might live somewhere else, but it will make things super ugly.
+
+462
+01:05:35.200 --> 01:05:47.479
+Dima Gusakov | Lido: So, I would say that, if we want to make deposit contract consistent, we need to have the information about all of the keys that are currently used
+
+463
+01:05:48.030 --> 01:05:54.130
+Dima Gusakov | Lido: on the Consensus layer. So they should have this registry mapping with 1.
+
+464
+01:05:54.460 --> 01:06:08.939
+Dima Gusakov | Lido: And the way we do it, it's an open discussion, and I'm pretty happy to try to help here, but I'm highly against saying that we have a registry which is only partially correct because of the way that we tried to cut the corner here.
+
+465
+01:06:10.850 --> 01:06:19.410
+Francesco Risitano (Tau): Yeah, just to add one more point on that, I do agree that there is potential to, kind of slice this in different ways.
+
+466
+01:06:19.670 --> 01:06:38.909
+Francesco Risitano (Tau): In regards to the pre-existing validators, it really depends if we want to do it to have, kind of, protocol guarantees, of the validity of those validators, because you could have, say, a consortium of staking pools that populate the pre-existing list
+
+467
+01:06:38.910 --> 01:06:42.639
+Francesco Risitano (Tau): In some smart contracts, but it, you know, now you have a split
+
+468
+01:06:42.750 --> 01:06:59.849
+Francesco Risitano (Tau): a split registry, so to speak. But if you were to have, kind of, protocol guarantees, that's effectively like a data migration from the EL back to the EL, and it introduces, a bunch of complexity there.
+
+469
+01:07:00.260 --> 01:07:06.639
+Francesco Risitano (Tau): There is one more option, I guess, which is, the potential of using,
+
+470
+01:07:06.640 --> 01:07:26.400
+Francesco Risitano (Tau): Oh, no, that… we had explored the option of using SSZ proofs, but the problem is you don't have non-inclusion proofs for validators, because you store against the Validator index, so, you know, that's actually not an option, but I guess, like, the protocol guarantee…
+
+471
+01:07:26.560 --> 01:07:33.960
+Francesco Risitano (Tau): Is a date of migration, and that's, that seems to be pretty… pretty…
+
+472
+01:07:34.380 --> 01:07:43.839
+Francesco Risitano (Tau): ugly, in my opinion, and there's a lot of overhead there. But I do agree, there are some, questions to be answered here.
+
+473
+01:07:52.140 --> 01:07:57.640
+Dima Gusakov | Lido: Final note from my side. Potuz you said, that we can deliver has a, like, tomorrow.
+
+474
+01:07:58.250 --> 01:08:01.250
+Dima Gusakov | Lido: This is DR confidence on the level of readiness.
+
+475
+01:08:01.460 --> 01:08:07.119
+Dima Gusakov | Lido: And we still have, like, some time before Haza, so maybe we can squeeze in this thing and…
+
+476
+01:08:07.430 --> 01:08:07.980
+Potuz: But that's…
+
+477
+01:08:07.980 --> 01:08:08.770
+Dima Gusakov | Lido: Do it in the right way.
+
+478
+01:08:08.770 --> 01:08:17.449
+Potuz: We keep adding crap to Heze. Heze is a fork that, from my point of view, if the EL tells me we're not ready to do frames, we can just ship Heze in a week.
+
+479
+01:08:17.960 --> 01:08:23.659
+Potuz: And now we are now starting to add stuff on the CL side. This is just absolutely crazy.
+
+480
+01:08:24.649 --> 01:08:40.590
+Potuz: Like, again, I don't mind if you guys want to add the whole thing on the Izar fork. I mean, pushing things to Izar is not something that worries me that much, because Izar is not ready on the CL. But Heze is a trivial fork on my mind, and I don't want to delay it.
+
+481
+01:08:43.340 --> 01:08:45.919
+Francesco Risitano (Tau): Just, just one question there,
+
+482
+01:08:46.080 --> 01:08:52.680
+Francesco Risitano (Tau): what is the value of shipping Heze, much sooner?
+
+483
+01:08:52.970 --> 01:09:00.559
+Francesco Risitano (Tau): Is it so that Izar work can proceed, or… yeah, what's the… The biggest value add.
+
+484
+01:09:00.560 --> 01:09:11.259
+Potuz: for once is I want to have the pre-registration contract already in place, and already be consuming, and for others, I want to move my ETH into a PQ-safe address.
+
+485
+01:09:14.560 --> 01:09:19.460
+Francesco Risitano (Tau): Right, okay, but I guess that's somewhat dependent on frames, so…
+
+486
+01:09:20.040 --> 01:09:23.050
+Francesco Risitano (Tau): That's valid points. Yep, makes sense.
+
+487
+01:09:31.510 --> 01:09:36.000
+Justin Traglia: Okay, this was a really good discussion. Any other final questions for Tao?
+
+488
+01:09:39.200 --> 01:09:44.830
+Mikhail Kalinin: I have a small one about pop-ups, I saw that it's kind of like a separate request to CL.
+
+489
+01:09:45.010 --> 01:09:46.140
+Mikhail Kalinin: Is that correct?
+
+490
+01:09:49.090 --> 01:09:50.780
+Francesco Risitano (Tau): Sorry, could you repeat the question?
+
+491
+01:09:52.960 --> 01:09:57.210
+Mikhail Kalinin: There is a top-up method, and it seems like it
+
+492
+01:09:57.550 --> 01:10:05.000
+Mikhail Kalinin: And it's a separate, issued a separate request, separate to deposit one. Is that correct?
+
+493
+01:10:05.480 --> 01:10:17.119
+Francesco Risitano (Tau): That's correct, yeah. So there's two new request types. One of them is the, the deposit, and one of them is the top-up, and they're encoded, differently,
+
+494
+01:10:17.380 --> 01:10:32.899
+Francesco Risitano (Tau): seems to be a kind of cleaner way to do things. And then on the consumption side, the CL would enqueue the deposits first, so that, you know, if there are any top-ups in the same block for
+
+495
+01:10:33.000 --> 01:10:39.050
+Francesco Risitano (Tau): A new validator, then, you know, they would… they would be enqueued after the deposits.
+
+496
+01:10:40.130 --> 01:10:41.559
+Francesco Risitano (Tau): That's the design.
+
+497
+01:10:43.440 --> 01:10:50.199
+Mikhail Kalinin: Right, I see. So, but it will be the same request type, from the consumer side, right?
+
+498
+01:10:51.400 --> 01:10:53.400
+Francesco Risitano (Tau): Sorry, what do you mean by that?
+
+499
+01:10:53.810 --> 01:11:02.230
+Mikhail Kalinin: I mean, like, I mean, like, on the CL side, it will be just one request type, with, I don't know, some fields that just zeroed out, or whatever.
+
+500
+01:11:02.980 --> 01:11:03.869
+Mikhail Kalinin: Yeah.
+
+501
+01:11:03.870 --> 01:11:21.070
+Francesco Risitano (Tau): Yes, that's a decision for the CL to make. In terms of the execution requests, they will be in two separate fields, because they've got different encodings, effectively. We could… we could put them both in the same type, but…
+
+502
+01:11:21.200 --> 01:11:29.169
+Francesco Risitano (Tau): You know, that… that… it just seems cleaner to… to have two distinct execution request types.
+
+503
+01:11:30.120 --> 01:11:35.919
+Francesco Risitano (Tau): I'm not strongly opinionated here, but it just seems like a better, kind of, engineering to do that.
+
+504
+01:11:40.620 --> 01:11:42.330
+Justin Traglia: Yeah, we can figure that out later.
+
+505
+01:11:44.020 --> 01:11:51.799
+Justin Traglia: Francesco, one last question for you, where should we discuss this? Like, on Discord? Is there a thread or some topic somewhere?
+
+506
+01:11:52.870 --> 01:11:55.589
+Francesco Risitano (Tau): We do have a thread,
+
+507
+01:11:56.200 --> 01:12:06.269
+Francesco Risitano (Tau): we may want to start a new one. Actually, there is quite a bit of context. I can… I'll post a link in the chat to the… to the existing thread.
+
+508
+01:12:07.540 --> 01:12:08.920
+Justin Traglia: Okay, thank you.
+
+509
+01:12:10.340 --> 01:12:11.190
+Justin Traglia: Mark?
+
+510
+01:12:11.510 --> 01:12:27.499
+ethDreamer (Mark): Maybe I misheard something, but it almost sounded like you were saying… or we were saying, like… there were concerns about delaying the fork, or the Heze fork, based on this deposit contract, and I don't really understand why it delayed the jeze fork, if it's not needed until it's up.
+
+511
+01:12:27.660 --> 01:12:31.480
+ethDreamer (Mark): IR, and it's just the postponement deposit contract.
+
+512
+01:12:34.990 --> 01:12:38.909
+Francesco Risitano (Tau): So the, the, the issue that we had is,
+
+513
+01:12:39.220 --> 01:12:46.130
+Francesco Risitano (Tau): Effectively, we want to register the public keys that are cons… that are registered in 8483.
+
+514
+01:12:46.320 --> 01:13:05.389
+Francesco Risitano (Tau): So when you're registering your post-quantum keys against your BLS keys, we want to populate those public keys as… those post-quantum public keys in the registry as spent. So that's where the… the dependency comes from, effectively.
+
+515
+01:13:07.260 --> 01:13:08.340
+ethDreamer (Mark): I see.
+
+516
+01:13:11.940 --> 01:13:27.519
+Francesco Risitano (Tau): there may be alternatives ways to address this, but it would ultimately require some change to 8483 to persist these public keys in some registry. Yeah, maybe we can discuss that offline.
+
+517
+01:13:34.450 --> 01:13:37.250
+Justin Traglia: Sounds good. Thank you so much, Francesco.
+
+518
+01:13:38.400 --> 01:13:47.330
+Justin Traglia: Let's move on to the next topic. Maria, are you here to lead a discussion on 8384 PQ registration fee mechanism?
+
+519
+01:13:47.970 --> 01:13:51.979
+Maria Silva: Yes, yes. So let me just try to share my screen.
+
+520
+01:13:54.710 --> 01:13:59.969
+Maria Silva: Okay… Okay, can you all see it?
+
+521
+01:14:00.690 --> 01:14:02.060
+Justin Traglia: Yep, SJ's fine.
+
+522
+01:14:02.060 --> 01:14:14.579
+Maria Silva: If there are any questions, please just, let me know, because I won't be able to see the chat. But what I wanted to bring up today, is the EIP8483.
+
+523
+01:14:14.580 --> 01:14:23.460
+Maria Silva: We, have, at this point, a fee that we are charging for each, registration.
+
+524
+01:14:23.500 --> 01:14:28.559
+Maria Silva: And we already had, a previous design that had a dynamic fee.
+
+525
+01:14:28.720 --> 01:14:32.419
+Maria Silva: Then we decided to simplify it to a fixed fee.
+
+526
+01:14:32.910 --> 01:14:36.049
+Maria Silva: And in this analyses, I essentially…
+
+527
+01:14:36.520 --> 01:14:49.090
+Maria Silva: Test all of these options, plus the option of no fee, and also try to get the final, proposal for what this fee should be.
+
+528
+01:14:52.310 --> 01:15:04.189
+Maria Silva: But so before… before going to the final proposal, I just want to give you a bit of context on, how this analysis was done, so that you know what the assumptions are and what are we talking about.
+
+529
+01:15:04.340 --> 01:15:09.779
+Maria Silva: So here I'm focusing on, this concept of exposure window.
+
+530
+01:15:09.900 --> 01:15:25.440
+Maria Silva: And so the idea is that, we can never say that a certain design will protect all validators against an attacker, because if the Validator only registers an hour before the deadline, that… it's very easy to kind of
+
+531
+01:15:25.520 --> 01:15:33.359
+Maria Silva: attack that. And so, instead, what we say is, like, we… we… we measure what is, the maximum
+
+532
+01:15:33.500 --> 01:15:44.929
+Maria Silva: window, or the maximum time that validators need to register before the deadline to make sure they are safe of any attack, right? And so if we say.
+
+533
+01:15:44.940 --> 01:16:04.390
+Maria Silva: okay, we have a validator with a certain budget, and, sorry, an attacker with a certain budget, and with this budget, if a validator registers, more than a week before the deadline, and here this would be the Izar, going to… to mainnet, then
+
+534
+01:16:04.790 --> 01:16:07.790
+Maria Silva: Sure to be safe against, this attacker.
+
+535
+01:16:09.070 --> 01:16:17.820
+Maria Silva: So this is how, sort of, measuring this. And then, we consider, I'm not sure why.
+
+536
+01:16:18.120 --> 01:16:19.910
+Maria Silva: Make sure it's not loading.
+
+537
+01:16:20.870 --> 01:16:21.590
+Maria Silva: Oh.
+
+538
+01:16:23.310 --> 01:16:28.140
+Maria Silva: Well, apologies. Let me see if I can just show this in a different way.
+
+539
+01:16:40.620 --> 01:16:45.780
+Maria Silva: Okay, let me just… Share again.
+
+540
+01:16:47.100 --> 01:16:50.310
+Maria Silva: It won't be as pretty, but at least you can see.
+
+541
+01:16:51.090 --> 01:16:52.369
+Maria Silva: the pictures.
+
+542
+01:16:52.720 --> 01:16:54.659
+Maria Silva: Wait, apologies for this.
+
+543
+01:16:56.500 --> 01:16:57.380
+Justin Traglia: No worries.
+
+544
+01:16:59.160 --> 01:17:00.010
+Maria Silva: Okay.
+
+545
+01:17:02.530 --> 01:17:06.640
+Maria Silva: Okay. So…
+
+546
+01:17:07.280 --> 01:17:08.130
+Justin Traglia: Sorry.
+
+547
+01:17:08.290 --> 01:17:09.630
+Justin Traglia: For me, it's a black screen.
+
+548
+01:17:09.630 --> 01:17:10.170
+Maria Silva: Nope.
+
+549
+01:17:10.520 --> 01:17:11.000
+Justin Traglia: Oh, no.
+
+550
+01:17:11.000 --> 01:17:30.110
+Maria Silva: Can you see it now? Okay, perfect. Okay, so as I was saying, there are, two ways, that, an attacker can attack, the validators. One of them is, what, the analysis calls the rebuild. So the idea is that you just put spam
+
+551
+01:17:30.150 --> 01:17:44.900
+Maria Silva: On top of the queue, and so the bonus Validator that registers, after a certain point will have to wait until this queue, is processed so that, his,
+
+552
+01:17:45.500 --> 01:17:57.420
+Maria Silva: registration gets processed. So, essentially the attack is how long can the attacker… so how long is the spam that the attacker can submit,
+
+553
+01:17:57.950 --> 01:18:02.359
+Maria Silva: And then there's a second one, which is the lockout, so this is essentially
+
+554
+01:18:02.820 --> 01:18:21.469
+Maria Silva: still using spam, the attacker is raising the base fee to just a level, that, prices out validators, and so they essentially have to wait until the base fee comes down again so that they can register. So this is not,
+
+555
+01:18:21.670 --> 01:18:25.149
+Maria Silva: Using the queue, but essentially using the…
+
+556
+01:18:25.310 --> 01:18:35.530
+Maria Silva: the 1559 fee dynamics to kind of price out validators. And here, it's… this is not about just, pushing, like.
+
+557
+01:18:35.530 --> 01:18:49.489
+Maria Silva: submitting full blocks so that the base fee is exponentially higher. It's really about just raising the base fee and then keeping it at the stable point that is high enough that it's more than a validator can pay.
+
+558
+01:18:50.360 --> 01:18:52.270
+Maria Silva: So these are the two attacks.
+
+559
+01:18:52.750 --> 01:18:53.580
+Maria Silva: No.
+
+560
+01:18:53.860 --> 01:19:05.289
+Maria Silva: How does this work? So, here, it's important to know that we have, like, these three times in this point in time, so we have the deployment, which is when the contract is deployed.
+
+561
+01:19:05.290 --> 01:19:14.250
+Maria Silva: Then we have the activation, so this will be when the EIP is activated. Between deployment and activation, we have the pre-registration times.
+
+562
+01:19:14.250 --> 01:19:30.729
+Maria Silva: And then we have the deadline, which would be Izar. So this is when the registrations would stop, and we would reject all validators that haven't registered, or have… their registrations haven't been processed in time. And so what the attacker does is, essentially, he uses
+
+563
+01:19:30.730 --> 01:19:35.589
+Maria Silva: this first pre-registration to prepare. So, essentially, it's creating
+
+564
+01:19:35.630 --> 01:19:39.650
+Maria Silva: Is filling the queue with its own records.
+
+565
+01:19:39.950 --> 01:19:44.979
+Maria Silva: Then he waits until this queue is processed.
+
+566
+01:19:45.190 --> 01:19:51.470
+Maria Silva: And then, closer to the deadline, he will start attacking. And because he already roads.
+
+567
+01:19:51.610 --> 01:19:55.590
+Maria Silva: The slots during the preparation.
+
+568
+01:19:55.830 --> 01:20:03.689
+Maria Silva: can attack very cheaply during this time, and so we can actually, make a worse attack,
+
+569
+01:20:03.930 --> 01:20:05.660
+Maria Silva: the… that is…
+
+570
+01:20:05.880 --> 01:20:15.589
+Maria Silva: worse than if he hadn't had this preparation. So, actually, the timings here are important, so… and I'll discuss that, afterwards as well.
+
+571
+01:20:17.150 --> 01:20:22.209
+Maria Silva: So, which attack queen? So, as I was saying, I kind of tested these three
+
+572
+01:20:22.430 --> 01:20:39.899
+Maria Silva: fee policies, so the constant fee is what we have right now, we just charge a fee of a certain value for every registration. Before that, we had a dynamic fee that would grow if the queue had a certain size, and would
+
+573
+01:20:40.080 --> 01:20:58.360
+Maria Silva: come down as well, so it could be, like, a sort of a $15.59 sort of, like, dynamic. And then I also consider what if the fee was zero? So this is the gas only. So, essentially, no one pays a registration fee, and you only pay the gas cost of submitting the transaction.
+
+574
+01:20:59.290 --> 01:21:09.370
+Maria Silva: And essentially, Because spam is so cheap, especially after we added, consolidations,
+
+575
+01:21:10.370 --> 01:21:27.229
+Maria Silva: only the dynamic fee really stops the attacker from spamming. So, with a dynamic fee, the lockout is the worst attack, so the attack where the attacker essentially prices out validators. For the other two, independently of how
+
+576
+01:21:27.620 --> 01:21:32.190
+Maria Silva: The fees, the rebuild is usually, better.
+
+577
+01:21:32.310 --> 01:21:35.729
+Maria Silva: Because, again, consolidation is so cheap.
+
+578
+01:21:39.050 --> 01:21:40.649
+Maria Silva: And so…
+
+579
+01:21:40.990 --> 01:21:49.110
+Maria Silva: what have we tested? So, I… essentially, I have this assumption that we have 30 days between
+
+580
+01:21:49.210 --> 01:22:04.030
+Maria Silva: deployment and activation, and then I have 90 days between, activation and deadline. So this would be, one month between we deploy the contract and Heze, and then, three months between Heze and Izar.
+
+581
+01:22:04.140 --> 01:22:12.740
+Maria Silva: But then I assume also, a bit more validators than we have today, and I also assume half of them would try to pre-register.
+
+582
+01:22:12.740 --> 01:22:26.209
+Maria Silva: I test a range of attacker budgets, so from 10K EF to 1 million, and for context, this 1 million is 1% of circulating supply, so this would be already, like, a pretty
+
+583
+01:22:26.210 --> 01:22:39.070
+Maria Silva: aggressive attacker, let's say. And then we also have… so we also model block, demand, so I… I had a model that I used for Glamsterdam that already modeled how
+
+584
+01:22:39.530 --> 01:22:53.670
+Maria Silva: block capacity will change with the changes from Glamsterdam, so I'm using that model, so I'm assuming we have the gas costs we have for… for Glamsterdam, and essentially the demand that we essentially have today.
+
+585
+01:22:54.120 --> 01:23:11.159
+Maria Silva: And then I consider the three policies that I told you about, and with the important thing, which is for, most of the results I'll show, I'm considering this fee, which is the 0.0005 ETH, which is what is currently in the EIP.
+
+586
+01:23:11.480 --> 01:23:20.959
+Maria Silva: And then, another very important assumption is what are validators willing to pay, and here I have the scenarios, and essentially they mostly
+
+587
+01:23:21.130 --> 01:23:33.689
+Maria Silva: are taken from what the Validator would lose by not registering time. So essentially, they would lose the rewards between the time that they are rejected, and they can join again.
+
+588
+01:23:36.000 --> 01:23:39.129
+Maria Silva: So why we have, like, these three arrows.
+
+589
+01:23:41.610 --> 01:23:57.239
+Maria Silva: So, what are the key results? So here, I'm showing how the exposure window in days, evolves depending on the attacker budget for the worst attack of that budget, okay? And then for the different,
+
+590
+01:23:57.300 --> 01:23:59.430
+Maria Silva: Qualitate their budgets as well.
+
+591
+01:23:59.490 --> 01:24:04.999
+Maria Silva: And essentially, the key thing is that, first, the dynamic fee
+
+592
+01:24:05.050 --> 01:24:19.630
+Maria Silva: is mostly better, most of the time. The exception is actually the validators with the least amount of money, and the largest attackers. So, in that case, this dynamic fee kind of converges.
+
+593
+01:24:19.810 --> 01:24:38.170
+Maria Silva: And because of this, I do think that simplifying this for a constant fee makes sense, because it's true that the dynamic fee in many cases can shorten the window, because there are these cases that it doesn't really work, and sometimes can even be worse.
+
+594
+01:24:38.210 --> 01:24:44.270
+Maria Silva: the complexity doesn't really pay out, so I think the constant fee was a good change.
+
+595
+01:24:44.430 --> 01:24:54.090
+Maria Silva: And then constant fee is mostly better, or works mostly well, until, 100K ETH.
+
+596
+01:24:54.200 --> 01:25:04.810
+Maria Silva: Budgets for the attacker, where we can, keep In a week, the… The… the lead times?
+
+597
+01:25:04.930 --> 01:25:11.109
+Maria Silva: And then above that, it kind of converges with the gas-only strategy, and
+
+598
+01:25:11.920 --> 01:25:28.399
+Maria Silva: The issue here is, again, because the attacker has so much money, paying the fee is no issue, and so they will just pay the fee, and actually, what limits this attack is not the fee itself, but it's how much preparation during the
+
+599
+01:25:28.510 --> 01:25:39.340
+Maria Silva: pre-registration time, they can do. And this is blocked by block space, not the final cost that the Validator makes.
+
+600
+01:25:40.020 --> 01:25:41.560
+Maria Silva: Or, or has available.
+
+601
+01:25:43.080 --> 01:25:52.889
+Maria Silva: So what is a proposal? So, here, there's two key things. So, first is that, for these attacker budgets and,
+
+602
+01:25:53.610 --> 01:26:04.699
+Maria Silva: ranges of willingness to pay. Seems like the optimal fee would be slightly higher than we have today, so it would be, 0.003 ETH.
+
+603
+01:26:04.980 --> 01:26:16.119
+Maria Silva: So an order of magnitude above. This is still reasonable, I feel, but, it's, it's, it's a bit higher. Another point is that, actually.
+
+604
+01:26:16.540 --> 01:26:30.059
+Maria Silva: increasing the time of pre-registration also helps. So if the attacker has less time to prepare, then the lead times they can generate are much shorter, and this is mostly, like, a linear relationship.
+
+605
+01:26:32.360 --> 01:26:38.609
+Maria Silva: And, so why? So, essentially, it's like each day of preparation.
+
+606
+01:26:38.860 --> 01:26:43.590
+Maria Silva: At around 8.5 hours of,
+
+607
+01:26:44.140 --> 01:27:03.199
+Maria Silva: of spam that the Validator can then leverage during the attack window. This is almost a full day. And so if we shorten the pre-registration time from 30 days to 40 days, this roughly halves the windows at the maximum validator budget.
+
+608
+01:27:03.490 --> 01:27:07.449
+Maria Silva: So this goes from 20 days to 11 days.
+
+609
+01:27:08.310 --> 01:27:13.480
+Maria Silva: And then you could shorten it further, but then you start,
+
+610
+01:27:14.130 --> 01:27:17.869
+Maria Silva: The gains are not as significant, and so,
+
+611
+01:27:18.370 --> 01:27:33.649
+Maria Silva: like, reducing it a bit would help. Reducing it even more would also help, but then there's also other considerations we need to take here that might not allow us to make it much shorter.
+
+612
+01:27:37.390 --> 01:27:41.060
+Maria Silva: And then, based on these, how we derive the optimal fee. So.
+
+613
+01:27:42.000 --> 01:27:51.070
+Maria Silva: There's this interesting relationship, which is… As the fee… goes up.
+
+614
+01:27:51.990 --> 01:28:05.899
+Maria Silva: spam becomes more expensive, and so because the spam becomes more expensive, the lead time decreases. So this is the beginning of the lines that you see here, where you see, like, a decrease in the lead time.
+
+615
+01:28:06.210 --> 01:28:11.079
+Maria Silva: But then you reach a point where actually increasing more the fee
+
+616
+01:28:11.320 --> 01:28:20.709
+Maria Silva: makes the lockout cheaper. So the lockout, remember, is when validators are priced out. So if the fee is too large, actually, it's just the fee
+
+617
+01:28:20.920 --> 01:28:38.309
+Maria Silva: starts pricing out validators, and so the attacker doesn't need to do much work to actually price them out. And so, at this point, there's a swap, and then spam is no longer the best attack, but the lockout is the best attack, and the window goes back up again.
+
+618
+01:28:38.590 --> 01:28:47.949
+Maria Silva: And this happens across all the… all the scenarios. And so you… what you end up is with this U-shape, and you can just get
+
+619
+01:28:48.070 --> 01:28:51.770
+Maria Silva: The optimal fee, which is the kind of minimum.
+
+620
+01:28:51.950 --> 01:29:00.089
+Maria Silva: And in our case, we kind of picked it for the validators that are willing to pay the least. So, if you…
+
+621
+01:29:00.240 --> 01:29:09.759
+Maria Silva: picked another, higher value. Here, the optimal field would also be slightly higher, but I decided this one because I think these are the ones that are more…
+
+622
+01:29:09.890 --> 01:29:18.479
+Maria Silva: prone to the attack, right? Because they are the ones that are, less willing to pay more.
+
+623
+01:29:22.630 --> 01:29:39.679
+Maria Silva: And so, this is how it looks like. So this is just a comparison in lead times between the current fee with 30 days and the new fee with 14 days, and then the dynamic fee as a reference. So you… you can see that with the new fee and a shorter
+
+624
+01:29:39.960 --> 01:29:48.809
+Maria Silva: pre-registration window, we actually get pretty close of the dynamic view, which was much more complex. And,
+
+625
+01:29:49.000 --> 01:29:57.279
+Maria Silva: For the bigger budgets, we still need more than 2 weeks of lead time, but then for smaller budgets, we can get within
+
+626
+01:29:57.470 --> 01:29:58.300
+Maria Silva: In a week.
+
+627
+01:30:01.290 --> 01:30:11.190
+Maria Silva: So yeah, so this is, the… kind of the last slide and a topic of discussion. So, the first one is, I don't think we can…
+
+628
+01:30:11.950 --> 01:30:19.619
+Maria Silva: like, set in the EIP what the pre-registration window is, but we can try to plan a bit
+
+629
+01:30:19.740 --> 01:30:24.910
+Maria Silva: Into how… how many… how much time do… do we target for…
+
+630
+01:30:25.730 --> 01:30:37.349
+Maria Silva: for this, and I do understand that we want to deploy the contract as soon as possible, but then that this also needs to come with a realization that if we make it too long between
+
+631
+01:30:37.480 --> 01:30:42.880
+Maria Silva: the deployment and the activation, actually, that… that opens
+
+632
+01:30:43.220 --> 01:31:00.420
+Maria Silva: the floor for… for attacks. And also, I think, it seems like it would be better to set the fee a bit higher. I think this is still a reasonable number, and would… would reduce the attack factor for many scenarios.
+
+633
+01:31:00.520 --> 01:31:09.549
+Maria Silva: So yeah, so this is the end of my presentation. I don't know if there are comments. I wasn't able to follow the chat.
+
+634
+01:31:09.700 --> 01:31:14.170
+Maria Silva: So, please let me know if there's anything…
+
+635
+01:31:16.180 --> 01:31:20.340
+Justin Traglia: Yeah, thanks, Maria. There were a few comments in the chat which I can try to relay.
+
+636
+01:31:20.590 --> 01:31:29.679
+Justin Traglia: From Dima, he's saying that that fee, 003, is quite a lot. He said it would be 3 ETH for 1,000 validators.
+
+637
+01:31:34.260 --> 01:31:35.219
+Maria Silva: Yeah, so that is…
+
+638
+01:31:35.220 --> 01:31:35.989
+Justin Traglia: agree with him.
+
+639
+01:31:37.240 --> 01:31:39.979
+Maria Silva: So that is, that is the…
+
+640
+01:31:41.080 --> 01:31:46.500
+Maria Silva: Okay. That is, that is the trade-off.
+
+641
+01:31:46.870 --> 01:31:51.170
+Maria Silva: Where we… if we need to,
+
+642
+01:31:51.440 --> 01:31:58.930
+Maria Silva: If we need to, or if you want to protect against these larger
+
+643
+01:31:59.680 --> 01:32:05.610
+Maria Silva: budgets, then we need this sort of fees. So if we… if we, if we have it,
+
+644
+01:32:05.810 --> 01:32:08.630
+Maria Silva: At the current level, we would need…
+
+645
+01:32:08.760 --> 01:32:23.389
+Maria Silva: much more lead time against these types of attackers, but again, this is… at the end of the day, it's like… it's a… it's a choice, that validators will… sorry, that the core devs will need to make.
+
+646
+01:32:24.490 --> 01:32:30.199
+Maria Silva: Yeah, so this is… The… the results of the analysis, if you… if you run through
+
+647
+01:32:30.380 --> 01:32:34.529
+Maria Silva: What are the possible attacks, and also,
+
+648
+01:32:35.160 --> 01:32:41.569
+Maria Silva: What are the possible consequences of a validator losing,
+
+649
+01:32:42.570 --> 01:32:46.129
+Maria Silva: Like, not going through the registration.
+
+650
+01:32:48.740 --> 01:32:49.380
+Justin Traglia: Dima?
+
+651
+01:32:50.640 --> 01:32:52.039
+Dima Gusakov | Lido: Sorry, this…
+
+652
+01:32:52.180 --> 01:33:05.440
+Dima Gusakov | Lido: 0.003 is, for, like, what budget of an attacker we are talking about. Like, all of the numbers here, like 10K, 100K, 500K, and 1 million, seems unreasonably high for me.
+
+653
+01:33:11.050 --> 01:33:20.179
+Jordan - Coinbase: A piece that's not super clear to me… we've talked about a potential attack factor here. When we talk about the budget of what the attacker
+
+654
+01:33:20.420 --> 01:33:21.940
+Jordan - Coinbase: would have.
+
+655
+01:33:22.050 --> 01:33:25.350
+Jordan - Coinbase: That should be in context of what they're…
+
+656
+01:33:25.970 --> 01:33:34.289
+Jordan - Coinbase: I'm just saying, if we're saying an attacker has a 1 million ETH budget, right? That seems extraordinarily high, but in the…
+
+657
+01:33:34.810 --> 01:33:39.730
+Jordan - Coinbase: theoretically, like, if we're actually gonna do the game theory of this, like, what are they gaining for a million ETH?
+
+658
+01:33:42.730 --> 01:33:45.479
+Jordan - Coinbase: People don't attack, usually for no reason.
+
+659
+01:33:46.410 --> 01:33:55.649
+Maria Silva: But I would say this is also true for lower, budgets. So if you look at the 10K ETH attack, it's also… the same point is also
+
+660
+01:33:55.800 --> 01:34:08.729
+Maria Silva: the optimal point, right? Then you can argue, okay, maybe we could go there, maybe at 10K we can still do the 0.005 fee, because we are still within a day of lead time, and that's also a good…
+
+661
+01:34:09.220 --> 01:34:10.870
+Maria Silva: A good argument…
+
+662
+01:34:15.460 --> 01:34:18.579
+Potuz: Did I cut off, or Maria went… went mute?
+
+663
+01:34:19.380 --> 01:34:22.490
+Justin Traglia: Maria cut off. We can't hear you anymore.
+
+664
+01:34:34.730 --> 01:34:38.729
+Justin Traglia: well, she fixes her mic issues.
+
+665
+01:34:39.620 --> 01:34:48.440
+Justin Traglia: I thought the plan was to pretty much delay Izar until we see a sufficient number of PQ registrations. Is that…
+
+666
+01:34:48.550 --> 01:34:50.039
+Justin Traglia: Is that no longer the plan?
+
+667
+01:34:50.150 --> 01:34:50.840
+Justin Traglia: Notice.
+
+668
+01:34:53.170 --> 01:34:59.110
+Potuz: I thought that was our plan, but it also puts us under the hands of operators.
+
+669
+01:34:59.310 --> 01:35:08.870
+Potuz: We must have a way of, like, forcing them. But also, I believe that we will have a long, lead on time.
+
+670
+01:35:09.190 --> 01:35:22.179
+Potuz: So the attacker needs to have a lot of money. We… we can deploy the contract very, very early. We will have a few, like, a couple of months to do this. So I don't see… I don't see this attack as something very worrisome.
+
+671
+01:35:23.570 --> 01:35:24.770
+Justin Traglia: I second that.
+
+672
+01:35:26.360 --> 01:35:33.379
+Justin Traglia: And, to answer Maria's other question about timing, because I personally do not think that 14 days is enough.
+
+673
+01:35:33.490 --> 01:35:36.540
+Justin Traglia: For this, like, I was thinking, like, at least a month or two.
+
+674
+01:35:36.910 --> 01:35:41.800
+Justin Traglia: Because, generally, people are lazy, and they procrastinate.
+
+675
+01:35:43.190 --> 01:35:53.820
+ignacio: Let's just clarify something. This… Windows to protect, operators. So, we can keep increasing this, but this means
+
+676
+01:35:54.320 --> 01:36:04.330
+ignacio: a higher fee, not a lower fee. So, even if we deploy this contract as soon as possible,
+
+677
+01:36:04.500 --> 01:36:11.770
+ignacio: The assumption of that is that operators would do the registration stations as soon as we deploy the contract.
+
+678
+01:36:12.290 --> 01:36:17.829
+ignacio: And we… we don't really know that. So, this window that is defined is protecting
+
+679
+01:36:18.350 --> 01:36:21.979
+ignacio: Then, if all these registrations come very late.
+
+680
+01:36:22.360 --> 01:36:31.350
+ignacio: If they… if they start… if they start registrations as soon as we deposit the contract, we don't have mostly any problem, but we don't know this, right?
+
+681
+01:36:31.580 --> 01:36:33.259
+ignacio: I hope it is the case.
+
+682
+01:36:33.520 --> 01:36:43.309
+Potuz: Yeah, I mean, if validators are not picky registering, then we're gonna be screwed anyways. So we can't solve that problem of validators not registering.
+
+683
+01:36:43.830 --> 01:36:54.489
+Potuz: But, but the point is that there's an asymmetry between how many of these things you can actually put on the EL and how many we can consume on the CL. And we can push that knob as much as we want.
+
+684
+01:36:54.590 --> 01:37:12.530
+Potuz: This is very, very cheap for us, especially with the latest changes on Heze, this is really cheap for us. It's just a matter of, like, how much data you can cram into a block. So if we find ourselves into a situation in which we need to just bump up how many we're gonna consume on the CL, we can do that too.
+
+685
+01:37:12.650 --> 01:37:17.649
+Potuz: So… so the thing is that we can keep the contract live, prehez.
+
+686
+01:37:17.820 --> 01:37:26.069
+Potuz: For a very long time, so from very, very early, and then the attacker, if he wants to cram that entry, is going to have to spend much more money.
+
+687
+01:37:31.070 --> 01:37:38.770
+ignacio: Yeah, yeah, I mean, that's… that's the plan. I'm just saying that the assumption is that operators will register as soon as possible. But, I don't know.
+
+688
+01:37:39.690 --> 01:37:41.010
+ignacio: That's an assumption.
+
+689
+01:37:41.510 --> 01:37:42.180
+ignacio: Yep.
+
+690
+01:37:44.080 --> 01:37:58.059
+Maria Silva: Yeah, so just to… sorry, my… my internet fell down, so I… I don't know if what I was saying passed, but what I was trying to say is that, that, sorry, that optimal point does not depend on the attacker budget.
+
+691
+01:37:58.300 --> 01:38:00.980
+Maria Silva: And,
+
+692
+01:38:01.170 --> 01:38:08.140
+Maria Silva: it is… it is true that, for instance, if you just want to assume lower attacker budgets, like 10K ETH,
+
+693
+01:38:08.250 --> 01:38:21.270
+Maria Silva: Then, for instance, going back to the EIP's original fee, this will still be safe under a day, so I… it's still mostly safe, so what we are saying is, like, every validator that
+
+694
+01:38:21.580 --> 01:38:23.700
+Maria Silva: registers one day.
+
+695
+01:38:24.010 --> 01:38:38.490
+Maria Silva: more than one day before Izar would be fine. The issue is, like, if we start seeing larger budgets, and if we think those are credible, then we are starting to move from one day to, like.
+
+696
+01:38:38.660 --> 01:38:43.790
+Maria Silva: two to three weeks, which is, I think, starts to become a bit…
+
+697
+01:38:44.270 --> 01:38:51.409
+Maria Silva: More worrisome, because this means that if Validators don't register, like.
+
+698
+01:38:51.890 --> 01:39:08.859
+Maria Silva: right away, they're… they could be open to an attack. So, this is kind of the trade-off, like, if we are okay with this, and we just communicate these to validators, then it's fine, we can give… we can make a smaller fee. If we don't want to
+
+699
+01:39:10.270 --> 01:39:19.689
+Maria Silva: If we don't see that… or if you want to protect ourselves against those types of scenarios, then we need a bigger fee and a smaller registration.
+
+700
+01:39:19.830 --> 01:39:22.050
+Maria Silva: Reregistration window.
+
+701
+01:39:24.840 --> 01:39:25.600
+Justin Traglia: Notice.
+
+702
+01:39:27.360 --> 01:39:29.870
+Potuz: No, no, no, I kind of agree with Marie.
+
+703
+01:39:36.920 --> 01:39:39.639
+Justin Traglia: Maria, do we need to make a decision on this today?
+
+704
+01:39:43.350 --> 01:39:46.840
+Maria Silva: I would… I'd say the most important decision is
+
+705
+01:39:47.150 --> 01:39:56.589
+Maria Silva: set the fee, like, if we want to finalize everything and have the final spec, we need to pick a fee. I mean, it's…
+
+706
+01:39:56.720 --> 01:40:01.430
+Maria Silva: it's up to you guys. I guess if you feel like there's,
+
+707
+01:40:02.440 --> 01:40:08.260
+Maria Silva: You need more time to… to think about these, that's also fine.
+
+708
+01:40:11.980 --> 01:40:12.740
+Justin Traglia: Otis?
+
+709
+01:40:13.100 --> 01:40:30.630
+Potuz: Yeah, so I think, I mean, the optimal point, I agree that what this is showing is that the optimal point is a particular fee, like the 3 thousandths of a need. But that optimal point is, again, is for a time window that we're just putting there, we're deciding it there to be just at the order of dates.
+
+710
+01:40:30.950 --> 01:40:40.300
+Potuz: If we give the operators, and if we're willing to bet on operators actually PQ registering early, and we deploy the contract very early.
+
+711
+01:40:40.420 --> 01:40:43.870
+Potuz: Then, we can just make this fee much, much lower.
+
+712
+01:40:44.010 --> 01:40:47.249
+Potuz: And we can potentially react to an attack.
+
+713
+01:40:48.070 --> 01:40:56.629
+Potuz: Because it's still… it's not, it's not a big change for us to just bump how many we're gonna consume later on.
+
+714
+01:40:56.940 --> 01:41:00.530
+Potuz: So I don't… I don't see why we should be worried about this attack.
+
+715
+01:41:00.700 --> 01:41:14.640
+Potuz: The grieving attack, it's even sensorable. I think we have, like, several tools to react to these kind of attacks. Like, bumping the feet does not seem rational to me in these circumstances.
+
+716
+01:41:18.100 --> 01:41:19.680
+Maria Silva: why should, like, I…
+
+717
+01:41:23.430 --> 01:41:27.450
+ignacio: Yeah, I would say, like, what is the right number for…
+
+718
+01:41:27.990 --> 01:41:30.190
+ignacio: What is it, like, the counter-proposal?
+
+719
+01:41:30.600 --> 01:41:31.880
+ignacio: I mean, that we are…
+
+720
+01:41:32.430 --> 01:41:38.159
+ignacio: Assuming that we are okay with some kind of emergency fork, if we see that not enough
+
+721
+01:41:38.550 --> 01:41:41.050
+ignacio: Operators have reacted on time.
+
+722
+01:41:41.050 --> 01:41:41.630
+Maria Silva: Again, I couldn'.
+
+723
+01:41:41.630 --> 01:41:44.340
+ignacio: What is the right, you know, what is the right number?
+
+724
+01:41:46.030 --> 01:41:49.459
+ignacio: Potus, and maybe that was for you.
+
+725
+01:41:49.960 --> 01:41:54.870
+Potuz: I do not know. I mean, for me, the right number to me was zero.
+
+726
+01:41:55.680 --> 01:42:04.830
+Potuz: And just rely on the… so, I think Tony said that we can only include 200 just by counting at gas, a gas limit.
+
+727
+01:42:05.050 --> 01:42:08.800
+Potuz: So even Zero seemed okay to me. So… so I don't know.
+
+728
+01:42:14.910 --> 01:42:17.529
+Justin Traglia: I agree that it should be low as… as low as possible.
+
+729
+01:42:22.040 --> 01:42:40.649
+Maria Silva: Sorry, can I… can I just add, I think, something which is… I think the attack that Tony was considering initially is this attack where you are just trying to make the pre-registration as full as possible, and so you are trying to increase the queue
+
+730
+01:42:40.740 --> 01:42:45.950
+Maria Silva: at the start, he was not considering the more complex attack that I show you, where you are just
+
+731
+01:42:46.340 --> 01:42:56.330
+Maria Silva: filling the pre-registration with… with a spam, and then at the end, you kind of attack. And in that case, actually, the thing that makes the most…
+
+732
+01:42:56.380 --> 01:43:07.239
+Maria Silva: The difference is the time between the pre-res… so, the pre-registration window. So the more pre-registration window the attack has… the attacker has, the more it can
+
+733
+01:43:07.460 --> 01:43:15.439
+Maria Silva: Increase this window, and it can even be, like, a really big window where you would need months to kind of just process everything.
+
+734
+01:43:18.170 --> 01:43:26.009
+Maria Silva: But this is something we would observe. So we would observe, during the pre-registration, we would observe spam happening.
+
+735
+01:43:26.200 --> 01:43:34.750
+Maria Silva: but I'm not sure how we would protect ourselves against it, because then the attack would come.
+
+736
+01:43:35.160 --> 01:43:37.579
+Maria Silva: A bit after,
+
+737
+01:43:45.660 --> 01:43:52.560
+Jordan - Coinbase: In terms of, you know, it's been noted a couple times on the call here that it would be beneficial
+
+738
+01:43:53.180 --> 01:44:02.189
+Jordan - Coinbase: we get this contract out, people register early, ideally as soon as possible. I think this will be true for some number of operators.
+
+739
+01:44:03.090 --> 01:44:04.790
+Jordan - Coinbase: This is a…
+
+740
+01:44:05.310 --> 01:44:14.870
+Jordan - Coinbase: thing we've been doing internally, starting to scope out. I think there are sub-complexities, at least for larger pools and operators.
+
+741
+01:44:14.870 --> 01:44:27.730
+Jordan - Coinbase: In terms of filing preregistrations, where you might be able to get in early, but there… no matter when the end point is, there could be some slate of
+
+742
+01:44:28.870 --> 01:44:39.219
+Jordan - Coinbase: last-minute changes, especially as pools change, validators need to come online, offline, new stake needs to be input.
+
+743
+01:44:40.630 --> 01:44:46.440
+Jordan - Coinbase: I could see some complexities associated with that. I'd have to sit down with the team to do more analysis.
+
+744
+01:44:46.690 --> 01:44:49.460
+Jordan - Coinbase: The other piece is that, as we talk about
+
+745
+01:44:50.460 --> 01:45:01.310
+Jordan - Coinbase: we deploy this contract and people will pre-register ASAP, that does require some degree of other tooling that isn't really quite there yet, in terms of
+
+746
+01:45:02.170 --> 01:45:07.330
+Jordan - Coinbase: quality signing clients, being able to generate all of the signing curves and whatnot, that all…
+
+747
+01:45:07.580 --> 01:45:20.289
+Jordan - Coinbase: finalized, right? Especially at a larger operator, I'm… I'm not going to deploy a signing key that hasn't… isn't the final version and start generating information on it. So, just…
+
+748
+01:45:20.510 --> 01:45:22.550
+Jordan - Coinbase: Things for… for consideration.
+
+749
+01:45:22.940 --> 01:45:25.069
+Jordan - Coinbase: As we think about this, is that it…
+
+750
+01:45:25.250 --> 01:45:40.909
+Jordan - Coinbase: If we deployed the signing contract, the preregistration contract tomorrow, that won't necessarily stop there to be a spam… an amount of spam close to the final point, even if people have pre-registered, and people might not be able to pre-register just yet.
+
+751
+01:45:44.290 --> 01:45:50.390
+Maria Silva: Something that I'm… I'm not sure, and maybe there's, like, a very obvious reason, but…
+
+752
+01:45:50.450 --> 01:46:01.590
+Maria Silva: why can't we give the feedback to the honest validator? So, once the queue processing is done, we can confirm which
+
+753
+01:46:01.590 --> 01:46:12.860
+Maria Silva: registrations are spam and which are valid, would it be too hard to just give back the fee to the honest registrations? Because then, having a bigger fee would
+
+754
+01:46:13.120 --> 01:46:16.120
+Maria Silva: Would stop being such a big issue, right?
+
+755
+01:46:21.300 --> 01:46:24.389
+Justin Traglia: That's an interesting proposal. I mean, it could work.
+
+756
+01:46:25.880 --> 01:46:26.670
+Justin Traglia: But…
+
+757
+01:46:26.900 --> 01:46:36.789
+Dima Gusakov | Lido: I do a… like, it would… sorry for interrupting… it would work for, solo stickers, but it would definitely not work for the pool, because…
+
+758
+01:46:37.140 --> 01:46:43.070
+Dima Gusakov | Lido: if… you, like, it depends on how you return. If you return it to the caller.
+
+759
+01:46:43.430 --> 01:46:53.290
+Dima Gusakov | Lido: Well, if you return it to the withdrawal credentials, or if you return it to the validator, which eventually end up in the withdrawal credentials at the pool level, and yeah, it would mean that
+
+760
+01:46:53.820 --> 01:46:57.989
+Dima Gusakov | Lido: It depends on who is paying for it, first place, and then who gets money back.
+
+761
+01:46:58.400 --> 01:47:00.460
+Dima Gusakov | Lido: And, I mean…
+
+762
+01:47:00.620 --> 01:47:07.840
+Dima Gusakov | Lido: I think it might be complicated, and I would rather go with just the initially proposed fee and be happy with it.
+
+763
+01:47:12.730 --> 01:47:18.669
+Jordan - Coinbase: Yeah, I foresee Dima myself having to work with teams to build custom logic for this one-off refund.
+
+764
+01:47:29.750 --> 01:47:33.989
+Maria Silva: But then, just to clarify, is if we have…
+
+765
+01:47:34.470 --> 01:47:43.979
+Maria Silva: a window, so if we have 30 days between contract deployment and Heze, which I don't think it's crazy.
+
+766
+01:47:44.290 --> 01:48:00.089
+Maria Silva: and we go with the previous fee in the EIP, this essentially means that an attacker with the biggest budget I tested, which is 1 million, and you could argue maybe it's… that's too… too much, this attacker would be able to delay
+
+767
+01:48:00.520 --> 01:48:03.110
+Maria Silva: Validators by 20 days.
+
+768
+01:48:03.400 --> 01:48:05.589
+Maria Silva: So, I mean, we would need…
+
+769
+01:48:05.770 --> 01:48:18.190
+Maria Silva: I mean, you could say, like, if we give 3 months between HSTART and Izar, maybe that's still okay. Like, essentially, Validators just need to make sure they do it in the first, 2 months.
+
+770
+01:48:18.550 --> 01:48:24.659
+Maria Silva: but this is kind of the type of windows we are looking for, just…
+
+771
+01:48:25.780 --> 01:48:27.610
+Maria Silva: Just to make sure everyone is aware.
+
+772
+01:48:28.190 --> 01:48:31.359
+Justin Traglia: Shouldn't the window be the time between,
+
+773
+01:48:31.510 --> 01:48:37.470
+Justin Traglia: when we deploy the contract on the EL and Izar, not between HSTAR and… Hi, sorry.
+
+774
+01:48:41.400 --> 01:48:46.309
+Maria Silva: when I'm saying about the… the… the lead time is the time
+
+775
+01:48:46.580 --> 01:48:55.029
+Maria Silva: Until… so it's the time counting from the deadline. So the deadline is Izar, right? And what I'm saying is, like, an attacker could delay
+
+776
+01:48:55.330 --> 01:48:58.959
+Maria Silva: Validators that don't submit a registration
+
+777
+01:48:59.790 --> 01:49:03.749
+Maria Silva: 10 days… so if they submit the registration 20 days.
+
+778
+01:49:04.860 --> 01:49:11.740
+Maria Silva: before the deadline, they could be attackable. If they submit before, They are fine.
+
+779
+01:49:13.200 --> 01:49:14.660
+Justin Traglia: I see what you're saying, yeah.
+
+780
+01:49:14.660 --> 01:49:15.310
+Maria Silva: Yeah.
+
+781
+01:49:15.810 --> 01:49:21.600
+Maria Silva: So I'm counting always from Izar, so they need to submit 20 days before Izar.
+
+782
+01:49:27.630 --> 01:49:30.000
+Justin Traglia: Yeah, but… yeah, sorry.
+
+783
+01:49:30.170 --> 01:49:38.380
+Justin Traglia: I believe we would only schedule IZAR after we've seen a sufficient number of registrations, though. Like, that number might be, like, 80% or something.
+
+784
+01:49:39.950 --> 01:49:40.910
+Justin Traglia: Like a…
+
+785
+01:49:42.170 --> 01:49:46.600
+Maria Silva: But then, like, Yeah, smaller validators may still be attackable, right?
+
+786
+01:49:49.280 --> 01:49:53.410
+Justin Traglia: Yeah, but… One could say they should have registered sooner.
+
+787
+01:49:55.940 --> 01:49:58.160
+Justin Traglia: I don't know. I get what you're saying.
+
+788
+01:49:59.040 --> 01:50:02.249
+Jordan - Coinbase: As I noted in the chat, like, the most…
+
+789
+01:50:03.580 --> 01:50:15.809
+Jordan - Coinbase: extreme version of what could be done in order to… if this attack is seen, the most crazy version of what could be done is that unless there's a point at which we see
+
+790
+01:50:16.200 --> 01:50:23.279
+Jordan - Coinbase: actual PQ BLS signature breaks, you can push back Izar fork until such a time at which we're happy with it.
+
+791
+01:50:24.880 --> 01:50:27.159
+Jordan - Coinbase: The attack has ended, people can get things in.
+
+792
+01:50:29.800 --> 01:50:41.939
+Maria Silva: But we may… we may actually not have that choice, right? If we have everything ready and we see, like, a cryptographic attack coming, we just need to deploy.
+
+793
+01:50:42.220 --> 01:50:43.360
+Jordan - Coinbase: I don't have that luxury.
+
+794
+01:50:43.810 --> 01:50:44.400
+Maria Silva: Yeah.
+
+795
+01:50:52.310 --> 01:50:53.979
+Justin Traglia: I'm sorry, Protos, please.
+
+796
+01:50:54.270 --> 01:51:04.629
+Potuz: I think the numbers today are that it's much cheaper than just… instead of sending many transactions at 3 thousandths of an ETH, it's just cheaper to buy the full block.
+
+797
+01:51:06.470 --> 01:51:10.499
+Potuz: So… I mean, raising that fear just…
+
+798
+01:51:10.840 --> 01:51:16.760
+Potuz: probably irrational anyway, if you are attacking, just buy the full block on the P2P stack on Glow us, and…
+
+799
+01:51:17.150 --> 01:51:19.149
+Potuz: And just done… done reveal.
+
+800
+01:51:22.720 --> 01:51:32.860
+Potuz: And I understand that the game theory of that is also complicated, because the fee would start, like, increasing, and the bits are going to start increasing. But again, I mean, the point is that
+
+801
+01:51:33.630 --> 01:51:42.870
+Potuz: that fee probably is just irrational for… you're gonna just buy blocks, prevent the blocks from coming in. Once they come in, you start attacking by transactions, and so forth.
+
+802
+01:51:55.460 --> 01:52:00.500
+Justin Traglia: Right, I mean, could we come to a decision on this really quickly, within the next 10 minutes?
+
+803
+01:52:01.000 --> 01:52:03.529
+Justin Traglia: Should we keep the feed the same?
+
+804
+01:52:04.030 --> 01:52:06.970
+Justin Traglia: Like, what it is currently, or raise the fee?
+
+805
+01:52:07.570 --> 01:52:09.099
+Justin Traglia: Oh, Paul, thank you.
+
+806
+01:52:11.970 --> 01:52:23.410
+Justin Traglia: Yeah, so there's… the poll options are, one, no fee, 2 small fee, as in 0 or less than 0.003.
+
+807
+01:52:24.010 --> 01:52:28.410
+Justin Traglia: for example, the current value of .0005 ETH.
+
+808
+01:52:28.870 --> 01:52:34.780
+Justin Traglia: an option 3, higher fee, like what Maria is proposing point.
+
+809
+01:52:34.910 --> 01:52:36.439
+Justin Traglia: 003 ETH.
+
+810
+01:52:51.570 --> 01:52:57.340
+Justin Traglia: And this is in the Breakout December 18th thread in the PQCL channel.
+
+811
+01:53:18.790 --> 01:53:26.330
+Maria Silva: Maybe… maybe just to add something, which is, if we went to… a gas only.
+
+812
+01:53:26.470 --> 01:53:30.789
+Maria Silva: So, no fee, right? And, with the biggest budget.
+
+813
+01:53:30.940 --> 01:53:41.920
+Maria Silva: And a 30-day pre-registration window, then the worst the attacker could do is around… 24 days.
+
+814
+01:53:42.160 --> 01:53:49.850
+Maria Silva: So this would be around a month, so you need to register at least a month before Izart. If we are comfortable with that.
+
+815
+01:53:50.400 --> 01:53:57.960
+Maria Silva: I see a value on just charging no fee. I mean, the contract would be slightly simpler,
+
+816
+01:53:59.510 --> 01:54:05.840
+Maria Silva: And yet… And this would be the window we communicate to validators, like, folks need to…
+
+817
+01:54:05.980 --> 01:54:08.100
+Maria Silva: Register at least a month before.
+
+818
+01:54:22.020 --> 01:54:24.969
+Justin Traglia: Ben, I might need your help with this,
+
+819
+01:54:26.250 --> 01:54:33.370
+Justin Traglia: According to the sentiment check on Discord, it seems like a majority of individuals.
+
+820
+01:54:33.770 --> 01:54:36.600
+Justin Traglia: Prefer option 2, which is a small fee.
+
+821
+01:54:37.230 --> 01:54:39.570
+Justin Traglia: Like, the current fee.
+
+822
+01:54:40.080 --> 01:54:43.860
+Justin Traglia: And there are two individuals which prefer option one.
+
+823
+01:54:44.290 --> 01:54:46.130
+Justin Traglia: And that's Dima and Kyne.
+
+824
+01:54:47.120 --> 01:54:48.850
+Justin Traglia: How should we proceed with this?
+
+825
+01:54:53.160 --> 01:55:00.250
+Ben Edgington: I feel ill-equipped to guide us on this. This is all new to me, and I'm finding it quite hard to process, so,
+
+826
+01:55:00.830 --> 01:55:08.929
+Ben Edgington: I feel, you know, I don't have a guiding opinion I can share. There seems, you know, looking at the…
+
+827
+01:55:10.200 --> 01:55:18.110
+Ben Edgington: constituencies of, of votes, I'd say, you know, there's rough consensus for small fee somewhere,
+
+828
+01:55:18.660 --> 01:55:21.790
+Ben Edgington: between 0 and .003 ETH.
+
+829
+01:55:23.090 --> 01:55:29.189
+Ben Edgington: But, you know, what number is the right one in that range? I mean, it is hard to say.
+
+830
+01:55:29.370 --> 01:55:31.810
+Ben Edgington: I mean, I feel like…
+
+831
+01:55:32.750 --> 01:55:49.269
+Ben Edgington: in terms of attacker modeling and things, we… we've been modeling for a sort of worst-case attacker, which, you know, in normal times is probably the best approach, but we… we're not really in normal times, and we have other threats that we're trying to avert. So, maybe,
+
+832
+01:55:49.710 --> 01:55:51.830
+Ben Edgington: Considering what, what…
+
+833
+01:55:52.250 --> 01:56:04.340
+Ben Edgington: What is a realistic attacker in this scenario, and what the right fee for that would be is, is, you know, would be a more satisfactory, kind of, lead to a more satisfactory answer for me.
+
+834
+01:56:04.450 --> 01:56:07.510
+Ben Edgington: But, but I, you know, I don't know what that looks like.
+
+835
+01:56:14.470 --> 01:56:15.790
+Justin Traglia: Thank you, Ben.
+
+836
+01:56:17.020 --> 01:56:22.849
+Justin Traglia: I mean, from what I've heard, I feel like we just need to keep the small fee, so option 2.
+
+837
+01:56:24.920 --> 01:56:33.759
+Justin Traglia: like Ben was saying, like, what that is exactly, I don't know. I would… I would propose keeping it the exact same as today, the 0.0005 ETH.
+
+838
+01:56:34.520 --> 01:56:40.610
+Maria Silva: I mean, I think if we are keeping a small fee, there's no point in changing, really. Like, there's no other fee that
+
+839
+01:56:40.970 --> 01:56:51.649
+Maria Silva: is better or worse. I think the options on the table is, like, you do no fee, because then you say, I'm willing to accept a delay of one month.
+
+840
+01:56:51.930 --> 01:56:55.980
+Maria Silva: Or you do a beginner fee that actually makes an impact, and then…
+
+841
+01:56:56.610 --> 01:57:04.600
+Maria Silva: you can reduce it. Otherwise, I just say just keep it and Remove the overloads.
+
+842
+01:57:05.120 --> 01:57:06.420
+Maria Silva: of decision.
+
+843
+01:57:08.200 --> 01:57:08.910
+Justin Traglia: Otis?
+
+844
+01:57:09.860 --> 01:57:26.120
+Potuz: I agree with this statement, but I'll add that it's not that we're accepting the delay of one month. We are deciding that we are going to deal with this in a different way. Like, it does not need to be that we need to be in protocol defending about every single attack.
+
+845
+01:57:26.120 --> 01:57:36.739
+Potuz: There are attacks that are attributable, that are, like, clearly happening, that we can just… that we have time to deal with them, and it's fine if we just decide to deal with them socially.
+
+846
+01:57:37.330 --> 01:57:42.649
+Potuz: This is an instance where it's going to be very easy to deploy something that fixes this.
+
+847
+01:57:51.910 --> 01:57:55.040
+Justin Traglia: Okay, so let's just keep the fee as it is currently.
+
+848
+01:57:56.550 --> 01:57:57.050
+Justin Traglia: Yep.
+
+849
+01:57:57.050 --> 01:58:06.249
+Jordan - Coinbase: It's arguably also an instance from, like, a social perspective, right? We could go to Flashbots and say, we see this spam happening, how can we stop it?
+
+850
+01:58:12.690 --> 01:58:24.190
+Ben Edgington: Can I just ask, what is the urgency of a decision on this? From what I'm hearing, we are… there are other blockers to deploying the registration contract in any case.
+
+851
+01:58:24.400 --> 01:58:30.800
+Ben Edgington: So, do we need to decide today, or is it just convenient to decide today?
+
+852
+01:58:33.610 --> 01:58:37.730
+ignacio: I would say it's convenient, but…
+
+853
+01:58:37.870 --> 01:58:42.640
+ignacio: We can wait maybe 1 or 2 or 3 more days, or maybe next week.
+
+854
+01:58:42.640 --> 01:58:43.150
+Ben Edgington: Hmm.
+
+855
+01:58:43.450 --> 01:58:47.100
+ignacio: But we'll be ideal to wrap this up as soon as possible, yes.
+
+856
+01:58:47.810 --> 01:58:49.580
+Justin Traglia: And our audits, like, kind of…
+
+857
+01:58:50.230 --> 01:58:51.440
+Ben Edgington: Sorry, Justin, go.
+
+858
+01:58:52.780 --> 01:58:57.780
+Justin Traglia: I was gonna ask, like, do we have a plan for when the audits will begin? Like, is this influencing the decision?
+
+859
+01:58:59.310 --> 01:59:00.320
+Justin Traglia: Timelines.
+
+860
+01:59:03.270 --> 01:59:06.380
+Justin Traglia: I mean, like, it would be a small piece of the audit, I'm sure.
+
+861
+01:59:09.850 --> 01:59:15.830
+ignacio: No, it's not blocking many audits, because at the end of the day, it's a constant, it's just, like…
+
+862
+01:59:16.040 --> 01:59:25.840
+ignacio: wrapping up the EIP and communicating to operators, which is the final fee, if… just if they want to account for costs or similar.
+
+863
+01:59:26.420 --> 01:59:29.409
+ignacio: It's more like an outreach organization.
+
+864
+01:59:33.700 --> 01:59:42.139
+Ben Edgington: Yeah, I'm happy to sort of revisit this on Tuesday, but only if it's a brief conversation, because I'd like to give more time to
+
+865
+01:59:42.310 --> 01:59:46.849
+Ben Edgington: the, CL, orbit.
+
+866
+01:59:47.010 --> 01:59:50.620
+Ben Edgington: discussion if we can. But,
+
+867
+01:59:50.840 --> 01:59:57.319
+Ben Edgington: So, status quo is to keep things… numbers as they are, but if there's a strong
+
+868
+01:59:57.500 --> 02:00:02.990
+Ben Edgington: Consensus emerges. Otherwise, by Tuesday, we can revisit and, and bless that instead.
+
+869
+02:00:06.280 --> 02:00:07.990
+Justin Traglia: Yep, that sounds good to me, Ben.
+
+870
+02:00:13.240 --> 02:00:17.290
+Justin Traglia: Potus, sorry, what are you saying? I want to call on… Someone to speak.
+
+871
+02:00:17.290 --> 02:00:20.510
+Potuz: There's an interesting comment in the chat, can you… can you explain?
+
+872
+02:00:23.880 --> 02:00:26.569
+Potuz: Okay, so then next caller on Discord.
+
+873
+02:00:31.690 --> 02:00:34.240
+Justin Traglia: And we'll discuss that on Discord, if possible.
+
+874
+02:00:37.150 --> 02:00:44.350
+Justin Traglia: Okay, let's wrap up then. Thank you, everyone, for joining. I'll talk to you guys on Monday. Enjoy your weekends.
+
+875
+02:00:44.350 --> 02:00:45.300
+Potuz: See you guys.
+
+876
+02:00:46.070 --> 02:00:46.959
+Ben Edgington: Thanks, Justin.
+
+877
+02:00:47.920 --> 02:00:49.300
+Mikhail Kalinin: Justin, thanks so much.
+
+878
+02:00:49.300 --> 02:00:50.020
+Kevaundray Wedderburn: Bye.
+

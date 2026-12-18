@@ -1,0 +1,728 @@
+00:02:19	Dima Gusakov | Lido:	gm
+00:02:25	Barnabé Monnot:	gm 🎄
+00:02:25	Gottfried Herold:	I heard that we are considering also deactivating proposer slashings. Can someone quickly give me the rationale for that?
+00:03:05	Caspar Schwarz-Schilling:	Replying to "gm 🎄"
+
+g(x)mss 🎄
+00:03:51	Enrico Delfante:	I’m really sick today sorry. But I’m in the second option camp (limit attester slashing to 1).
+00:04:10	Ben Edgington:	Reacted to "I’m really sick today sorry. But I’m in the second option camp (limit attester slashing to 1)." with 👍
+00:04:14	Gottfried Herold:	Reacted to "I’m really sick today sorry. But I’m in the second option camp (limit attester slashing to 1)." with 👍
+00:04:28	Nico Flaig:	- (1) don't do anything and hope for no mass slashing
+- (2) limit to 1 and keep proposer slashings
+- (3) disable slashings
+00:04:32	Justin Traglia:	Replying to "I’m really sick t..."
+
+Ah hope you feel better. Thanks for the message.
+00:04:40	Enrico Delfante:	Reacted to "Ah hope you feel better. Thanks for the message." with 🙏
+00:04:55	ethDreamer (Mark):	Reacted to "- (1) don't do anything and hope for no mass slashing
+- (2) limit to 1 and keep proposer slashings
+- (3) disable slashings" with 3️
+00:06:02	Gottfried Herold:	I mean if you can pile up keys, you can just break consensus, shlashings or not.
+00:06:16	Caspar Schwarz-Schilling:	Reacted to "- (1) don't do anything and hope for no mass slashing
+- (2) limit to 1 and keep proposer slashings
+- (3) disable slashings" with 3️
+00:06:41	Barnabé Monnot:	Reacted to "- (1) don't do anything and hope for no mass slashing
+- (2) limit to 1 and keep proposer slashings
+- (3) disable slashings" with 3️
+00:06:45	Caspar Schwarz-Schilling:	my tldr: 
+If cracking is super cheap, slashings suck but we have much bigger worries anyways (forged aggregate votes break finality + fork choice).
+If it's super expensive, current 8560 (max one attester + keep proposer slashings) is probably fine.
+Though the optics of even a handful of forged slashings would be very bad.
+The medium case (minutes to hours per key) is nuanced: forged key can be stockpiled: ~1k keys burns ~350k ETH, ~5.9k keys halts finality and burns ~12M ETH. Disabling fully prevents all of that.
+We don't lose much disabling proposer slashings: gossip dedup handles the dos concern, balancing / split views are already possible today very cheaply, and proposer boost still applies. The difference is mostly that equivocators don't get ejected anymore. Marginal for a few months imo and better to just protect against all BLS break scenarios.
+Suggestion: disable both proposer+attester bls slashings fully.
+00:08:05	Nico Flaig:	Replying to "- (1) don't do anyth..."
+
+let's vote here https://discord.com/channels/595666850260713488/1583166380243423407/1583485069820035097
+00:08:41	Maria Silva:	@Justin Traglia,  can we also discuss the registration fee for 8384? I posted on the GitHub issue, but realized now that the agenda was in discord. Apologies for that.
+00:10:58	Justin Traglia:	Replying to "@Justin Traglia,  ..."
+
+Sure. We can talk about that in a bit.
+00:11:10	Ansgar Dietrichs:	idk we can just say a few warning words that we might still slash you manually if you do this
+00:11:15	Ansgar Dietrichs:	that market won’t practically emerge
+00:11:30	Maria Silva:	Reacted to "Sure. We can talk about that in a bit." with 🙏
+00:11:32	Anders Elowsson:	Replying to "that market won’t pr..."
+
+Social slashing in the age of PQAI
+00:12:01	Enrico Delfante:	Where is the poll?
+00:12:11	Nico Flaig:	Replying to "Where is the poll?"
+
+https://discord.com/channels/595666850260713488/1583166380243423407/1583485069820035097
+00:12:17	Justin Traglia:	Replying to "Where is the poll?"
+
+In the "breakout dec 18th" thread.
+00:12:20	Anders Elowsson:	Reacted to "idk we can just say a few warning words that we might still slash you manually if you do this" with 👍
+00:12:33	Potuz:	Replying to "idk we can just say ..."
+
+You can’t really, we can’t identify properly proposers, if it were attester slashing with lots of attesters, we can do this because there’s some economic guarantees, but for proposers this is useless
+00:12:41	Enrico Delfante:	Reacted to "https://discord.com/channels/595666850260713488/1583166380243423407/1583485069820035097" with 🙏
+00:14:20	Pawan Dhananjay:	A real attack can avoid getting slashed by just including an aggregate with another validator for the committee. So 1 doesn’t do anything for a really motivated adversary
+00:15:11	Nico Flaig:	I added (4), which is only disable attester slashings, whereas (3) is all slashings
+00:15:42	Pawan Dhananjay:	Reacted to "I added (4), which is only disable attester slashings, where as (3) is all slashings" with 👍
+00:16:08	Caspar Schwarz-Schilling:	Note on framing for this: would make sure we talk about this as “temporarily bls slashings until pq sigs in Izar”
+00:16:43	Justin Traglia:	Reacted to "Note on framing fo..." with ➕
+00:16:47	Fredrik:	Reacted to "Note on framing for this: would make sure we talk about this as “temporarily bls slashings until pq sigs in Izar”" with ➕
+00:16:51	cayman:	I'm fine disabling attester slashings but keeping proposer slashings
+00:17:01	Pawan Dhananjay:	Reacted to "I'm fine disabling attester slashings but keeping proposer slashings" with 👍
+00:17:11	Gottfried Herold:	Reacted to "I'm fine disabling attester slashings but keeping proposer slashings" with 👍
+00:17:29	Parithosh Jayanthi:	Reacted to "I'm fine disabling attester slashings but keeping proposer slashings" with 👍
+00:18:04	Oisín Kyne:	Drop only the correlation bit?
+00:18:37	Enrico Delfante:	But we don’t have time.
+00:18:44	Nico Flaig:	Reacted to "But we don’t have ti..." with 👍
+00:19:05	Barnabé Monnot:	with one attester slashing per block, isn’t a forged aggregate still super deadly?
+00:19:11	owen:	I don't think we should disable proposer slashing. Builders would then have to reveal payloads later.
+00:19:27	ethDreamer (Mark):	We just need to make a decision now. Otherwise we don’t make glamsterdam
+00:19:36	Nico Flaig:	Replying to "with one attester sl..."
+
+you can slash at most one validator per slashing, breaking an aggregate key doesn't work
+00:19:40	Caspar Schwarz-Schilling:	Reacted to "We just need to make a decision now. Otherwise we don’t make glamsterdam" with ➕
+00:19:45	Fredrik:	Reacted to "We just need to make a decision now. Otherwise we don’t make glamsterdam" with ➕
+00:19:46	Toni Wahrstätter:	Would a proposer equivocation lead to CLs forwarding the committed payload to their ELs or would we not forward a second block when an equivocation is detected?
+Otherwise you can dos the EL.
+00:19:54	cayman:	Replying to "We just need to make..."
+
+yes it would be good for us to make a decision today, we want to cut a release candidate and move on
+00:19:58	Dima Gusakov | Lido:	I guess slashing DB is tiny anyway
+00:20:20	Jordan - Coinbase:	Replying to "I guess slashing D..."
+
+fair point
+00:20:28	ethDreamer (Mark):	Replying to "We just need to make..."
+
+The numbers (0 or 1) inform the design substantially
+00:20:43	Pawan Dhananjay:	Reiterating, keeping the limit to 1 for attester slashing is just security theatre. It only punishes misconfigurations, not an actual attack on consensus
+00:21:12	Ansgar Dietrichs:	simple claude prompt told me that for BLS a break would plausibly involve a lot of costly precomputation but then pretty cheap per-key breaks, is that at all correct? idk I have no cryptography expertise
+00:21:48	Potuz:	Reacted to "Reiterating, keeping the limit to 1 for attester slashing is just security theatre. It only punishes misconfigurations, not an actual attack on consensus" with 👍
+00:22:03	Ansgar Dietrichs:	(I voted for 3 before 4 existed, I am not sure I have a super strong opinion on proposer slashing. I have a strong opinion no fully disabling attester slashing)
+00:22:05	Gottfried Herold:	Replying to "simple claude prompt told me that for BLS a break would plausibly involve a lot of costly precomputation but then pretty cheap per-key breaks, is that at all correct? idk I have no cryptography expertise"
+
+That depends on the attack, I guess and we don't know how they work, no?
+00:22:17	danny:	My vote is keep proposer slashings. Don't have access to discord atm
+00:22:18	Ansgar Dietrichs:	Replying to "simple claude prompt..."
+
+right, but if that is at least an option, we should be ready for that
+00:22:27	Ansgar Dietrichs:	Replying to "simple claude prompt..."
+
+like I am just saying it could happen that way
+00:22:33	Toni Wahrstätter:	Reacted to "My vote is keep proposer slashings. Don't have access to discord atm" with 👍
+00:22:39	Pawan Dhananjay:	Reacted to "My vote is keep proposer slashings. Don't have access to discord atm" with 👍
+00:22:46	Ansgar Dietrichs:	Replying to "simple claude prompt..."
+
+so we can’t just assume if BLS is broken, every incremental key break would be very expensive / slow
+00:23:00	Gottfried Herold:	Replying to "simple claude prompt told me that for BLS a break would plausibly involve a lot of costly precomputation but then pretty cheap per-key breaks, is that at all correct? idk I have no cryptography expertise"
+
+Yes, that is indeed true.
+00:23:06	Barnabé Monnot:	Reacted to "(I voted for 3 before 4 existed, I am not sure I have a super strong opinion on proposer slashing. I have a strong opinion no fully disabling attester slashing)" with ➕
+00:23:11	Nico Flaig:	Reacted to "My vote is keep prop..." with 👍
+00:23:19	Fredrik:	Appears that 4 got most support then
+00:23:21	Ansgar Dietrichs:	sounds like rn we are approaching rough consensus on:
+fully disable attester slashings
+keep proposer slashings
+00:23:26	Pawan Dhananjay:	Reacted to "sounds like rn we are approaching rough consensus on:
+fully disable attester slashings
+keep proposer slashings" with 👍
+00:23:30	Potuz:	Reacted to "sounds like rn we are approaching rough consensus on:
+fully disable attester slashings
+keep proposer slashings" with 👍
+00:23:36	cayman:	Reacted to "sounds like rn we ar..." with 👍
+00:23:36	Fredrik:	Reacted to "sounds like rn we are approaching rough consensus on:
+fully disable attester slashings
+keep proposer slashings" with 👍
+00:23:41	Parithosh Jayanthi:	Reacted to "sounds like rn we are approaching rough consensus on:
+fully disable attester slashings
+keep proposer slashings" with 👍
+00:23:46	Dima Gusakov | Lido:	Replying to "I guess slashing DB ..."
+
+Correction. You can just disable it. This is not required and most clients have it disabled by default
+00:23:47	Justin Traglia:	Reacted to "sounds like rn we ..." with 👍
+00:23:50	Enrico Delfante:	0 is bad Pub perception, with no up side
+00:25:08	Gottfried Herold:	(in fact, a wide variety of approaches to break ECDLP plausibly have precomutation - time-per-key tradeoffs)
+00:25:23	Barnabé Monnot:	Replying to "0 is bad Pub percept..."
+
+i think it’s totally equivalent 0 or 1, we lose automatically-enforced economic security in either case
+00:25:34	Oisín Kyne:	Reacted to "0 is bad Pub perception, with no up side" with 👍
+00:25:52	danny:	Meant to remove the automated slashing
+00:25:58	danny:	Temporarily
+00:25:58	Parithosh Jayanthi:	Reacted to "Meant to remove the automated slashing" with 👍
+00:26:00	Satyajit:	Reacted to "Meant to remove th..." with 👍
+00:26:01	Manu:	Reacted to "Meant to remove the automated slashing" with 👍
+00:26:02	Barnabé Monnot:	Reacted to "Meant to remove the automated slashing" with 👍
+00:26:10	Fredrik:	Reacted to "Meant to remove the automated slashing" with 👍
+00:26:10	Yann Vonlanthen:	Reacted to "Meant to remove the automated slashing" with 👍
+00:26:12	cayman:	Reacted to "Meant to remove the ..." with 👍
+00:26:15	Oisín Kyne:	How credibly can we signal it’s back on at Izar?
+00:26:19	Ansgar Dietrichs:	we don’t really disable slashings, we just temporarily choose to not enforce them :-)
+00:26:27	Barnabé Monnot:	Replying to "How credibly can we ..."
+
+very imo
+00:26:50	Caspar Schwarz-Schilling:	Reacted to "very imo" with 💯
+00:26:54	Parithosh Jayanthi:	Reacted to "very imo" with 💯
+00:27:11	cayman:	Reacted to "very imo" with 💯
+00:27:23	Potuz:	If we tomorrow hear that breaking BLS costs 10 cents we can always disable proposer slashings again
+00:27:30	Ben Edgington:	Reacted to "If we tomorrow hear that breaking BLS costs 10 cents we can always disable proposer slashings again" with 👍
+00:27:31	Mikhail Kalinin:	Reacted to "If we tomorrow hear that breaking BLS costs 10 cents we can always disable proposer slashings again" with 👍
+00:27:40	Parithosh Jayanthi:	Reacted to "If we tomorrow hear that breaking BLS costs 10 cents we can always disable proposer slashings again" with 👍
+00:27:44	Justin Traglia:	Reacted to "If we tomorrow hea..." with 👍
+00:28:17	Barnabé Monnot:	Replying to "If we tomorrow hear ..."
+
+we’re gonna need to do much more than that in that case lol
+00:28:24	Potuz:	Reacted to "we’re gonna need to do much more than that in that case lol" with 😂
+00:28:27	Gottfried Herold:	Reacted to "we’re gonna need to do much more than that in that case lol" with 😂
+00:28:43	Satyajit:	Reacted to "we’re gonna need ..." with 😂
+00:29:13	ethDreamer (Mark):	This is simplified with applying regular first
+
+A-regular->B-PQ->C
+00:29:19	Kalo | Obol:	Reacted to "we’re gonna need to ..." with 😂
+00:29:30	ethDreamer (Mark):	Replying to "This is simplified w..."
+
+The reverse picture is always the same regardless of order
+00:29:37	Parithosh Jayanthi:	Reacted to "we’re gonna need to do much more than that in that case lol" with 😂
+00:30:51	Potuz:	Is Francesco not in this meeting?
+00:30:56	Jordan - Coinbase:	Replying to "0 is bad Pub perce..."
+
+hot take: I don't think pub perception cares much about slashing except by avoiding it. See the many networks that have no slashing and vague promises to do it "eventually".
+
+I think this is more an eth community and research concern than one that affects major public perception
+00:31:14	Ben Edgington:	Replying to "Is Francesco not in this meeting?"
+
+He couldn't make it today
+00:31:17	Manu:	https://eips.ethereum.org/EIPS/eip-8559
+00:34:02	Oisín Kyne:	Replying to "https://eips.ethereum.org/EIPS/eip-8559"
+
+Looks good for us on distributed validators, we’re using this format currently
+00:35:36	Justin Traglia:	Yeah idk. I'm not really a fan of reserved sections for leaves.
+00:36:10	Justin Traglia:	Yep. I strongly agree with a simple counter design.
+00:36:32	Pawan Dhananjay:	Reacted to "Yep. I strongly agree with a simple counter design." with 👍
+00:36:38	Mikhail Kalinin:	Reacted to "Yep. I strongly agree with a simple counter design." with 👍
+00:36:40	Pawan Dhananjay:	Replying to "Yep. I strongly agre..."
+
+Strongly agree
+00:36:43	cayman:	Reacted to "Yep. I strongly agre..." with 👍
+00:36:44	Francesco Risitano (Tau):	Standard not a protocol rule
+00:36:45	Potuz:	I don’t, I think it’s a gun to our feet
+00:37:07	Luca | Vero:	Replying to "https://eips.ethereum.org/EIPS/eip-8559"
+
+Makes sense to me too. Simple yet flexible
+00:37:13	Oisín Kyne:	Replying to "Yep. I strongly agree with a simple counter design."
+
+What about interleaving different types? Or when a re-org goes through an epoch?
+00:37:14	Potuz:	Replying to "Yep. I strongly agre..."
+
+It’s a big mistake, we will see double signing or complicated interaction with ethstaker’s deposit cli and similar
+00:37:29	Potuz:	Replying to "Yep. I strongly agre..."
+
+AUTH mechanisms for contacting builders, etc
+00:38:00	Potuz:	Reacted to "Standard not a protocol rule" with 👍
+00:38:20	Francesco Risitano (Tau):	Ideally the standard should be usable without communication
+00:38:28	cayman:	Replying to "I don’t, I think it’..."
+
+is the issue using one key with different tooling? eg using the key for a deposit (via some cli), validator client, etc
+00:38:56	Potuz:	Replying to "I don’t, I think it’..."
+
+Yes, the problem is if you use a different tool to sign something and you just forget
+00:39:05	Potuz:	Replying to "I don’t, I think it’..."
+
+And then you spin up your validator and sign again
+00:39:59	Manu:	@Dima Gusakov | Lido :
+
+A range may contain leaves at which the key never signed: every leaf in a range is treated as used. For example, a client signs the attestation of target epoch e at leaf 32768 + e. Its validator attested to target epochs 3,006 and 3,008, at leaves 35,774 and 35,776, but skipped target epoch 3,007. Leaf 35,775 is unused, yet the client exports a single range for all its attestations, from leaf 32,768 to leaf 35,776, as in the example. An importer never signs at leaf 35,775.
+00:40:42	Jordan - Coinbase:	Replying to "I don’t, I think ..."
+
+I'd argue signing with multiple pieces of client software with the same key is generally an antipattern and certainly with stateful keys.
+
+It's a poorly enforceable protection that requires some agreement between all signers which cannot be enforced.
+00:40:43	Potuz:	I think people are misinterpreting what I said: I don’t want to ever rely on what validators will do, but I think we need to specify a way to use leaves for vanilla clients, that can’t be “sequential”
+00:41:18	Potuz:	Reacted to "Ideally the standard should be usable without communication" with 👍
+00:42:14	Tom Wambsgans:	Reacted to "I think people are misinterpreting what I said: I don’t want to ever rely on what validators will do, but I think we need to specify a way to use leaves for vanilla clients, that can’t be “sequential”" with 👍
+00:42:16	Oisín Kyne:	Reacted to "I think people are misinterpreting what I said: I don’t want to ever rely on what validators will do, but I think we need to specify a way to use leaves for vanilla clients, that can’t be “sequential”" with 👍
+00:42:17	Francesco Risitano (Tau):	Reacted to "I think people are misinterpreting what I said: I don’t want to ever rely on what validators will do, but I think we need to specify a way to use leaves for vanilla clients, that can’t be “sequential”" with 👍
+00:42:26	Francesco Risitano (Tau):	https://frisitano.github.io/slides/decks/eip-8394-cl-breakout/index.html#1 
+
+https://github.com/ethereum/EIPs/pull/12968
+00:42:33	Pawan Dhananjay:	Replying to "I think people are m..."
+
+You’re saying people are gonna misuse this by signing arbitrary stuff so we need to way to prevent them from shooting themselves in the foot?
+00:42:41	Potuz:	Replying to "I think people are m..."
+
+yes
+00:42:45	Potuz:	Replying to "I think people are m..."
+
+They will surely do
+00:43:01	Pawan Dhananjay:	Replying to "I think people are m..."
+
+How common are these off chain signings?
+00:43:01	Potuz:	Replying to "I think people are m..."
+
+Or we will need to have things like the ethstaker cli and so coordinate with the slashing db
+00:43:14	Potuz:	Replying to "I think people are m..."
+
+Very, you sign with an off protocol tool to deposit for example
+00:43:17	Oisín Kyne:	Replying to "https://frisitano.github.io/slides/decks/eip-8394-cl-breakout/index.html#1 
+
+https://github.com/ethereum/EIPs/pull/12968"
+
+Great I’ve been meaning to dm about front running in the new spec
+00:43:21	Potuz:	Replying to "I think people are m..."
+
+So you are fucked before you even start your validator
+00:43:29	Pawan Dhananjay:	Replying to "I think people are m..."
+
+Okay then I agree. We need this
+00:44:40	Nico Flaig:	Reacted to "sounds like rn we ar..." with 👍
+00:44:44	Manu:	Replying to "I think people are m..."
+
+The ethstaker cli currently outputs this EIP-8559 file when, for example, signing a pre-reg
+00:44:50	Manu:	Replying to "I think people are m..."
+
+(With the leaf it used.)
+00:45:05	Pawan Dhananjay:	Reacted to "The ethstaker cli currently outputs this EIP-8559 file when, for example, signing a pre-reg" with 👍
+00:45:40	Potuz:	Replying to "I think people are m..."
+
+That’s my problem, that we will need to make all tools conformant one way or another. 
+
+I think at the very least we need to make sure that no vanilla client uses a particular range, so that tooling can use in that range
+00:45:46	Toni Wahrstätter:	If the cap is reached the contract reverts?
+00:45:55	Potuz:	Replying to "I think people are m..."
+
+But even that is not sufficient
+00:46:28	Dima Gusakov | Lido:	Replying to "If the cap is reache..."
+
+yes
+00:46:38	Toni Wahrstätter:	Replying to "If the cap is reache..." 
+
+ Great!
+00:46:43	Toni Wahrstätter:	Replying to "If the cap is reache..." 
+
+ Thanks
+00:47:16	Oisín Kyne:	Replying to "https://frisitano.github.io/slides/decks/eip-8394-cl-breakout/index.html#1 
+
+https://github.com/ethereum/EIPs/pull/12968"
+
+Typing my q cause can’t really talk rn: the latest spec skips verifying the second deposit() call. I think that opens up anyone can front run deposit theft if they send to the mempool? I think it could also cause chain head instability and reorg to steal these visible deposits?
+
+Do I have that right or am I wrong somewhere about zero auth deposits? (This is using deposit without pre-reg and the public mempool)
+00:47:24	Dima Gusakov | Lido:	Can we have a view to get the hash of what was pre-registered as well?
+00:47:59	Dima Gusakov | Lido:	Replying to "Can we have a view t..."
+
+So that we can check on other side that there is not just pre-registration, but also that it is correct
+00:49:07	cayman:	Replying to "I think people are m..."
+
+why is it not sufficient to reserve some indices, eg 0-50k?
+00:49:15	Potuz:	Why can’t this start being used only in Izar and disregard any existing 8483 deposits?
+00:49:16	Manu:	There is multiple levels of protections.
+
+One level (the last level actually) is to ensure every signing tool imports this file before signing, signs with a free leaf (according to this file) and then outputs the updated file.
+
+Orthogonally to that, we can think about recommended ways to use leaves, as it was done in previous versions of the spec.
+
+But, because we cannot ensure all signers will respect that (it is not enforced at the protocol level), we need this kind of interchange signing protections file.
+00:49:24	Kevaundray Wedderburn:	Reacted to "Why can’t this start being used only in Izar and disregard any existing 8483 deposits?" with 👍
+00:49:54	Dima Gusakov | Lido:	Replying to "Why can’t this start..."
+
+Because it will allow to pre-register existing key
+00:50:22	Potuz:	Replying to "Why can’t this start..."
+
+What’s the problem? You won’t be able to top it up?
+00:51:31	Jordan - Coinbase:	Replying to "I think people are..."
+
+I see this as a fundamental difficulty in using a stateful key. The only way to safely use the key in more than one place is for both to have access to the state of the key, assurances on the ACIDity of that state. Which could be something like this file format and neither signing.
+
+Something like this format exported after last sign with no other ongoing signings is a loose version of that.
+
+Using a single remote signer provides enforcement on that.
+
+A leaf based reservation rule feels like a fundamentally fragile design that enables an anti-pattern
+00:51:34	Potuz:	I do not like at all that this will make Hegota dependent on the Izar deposit contract, no one will convince me that this doesn’t delay Heze
+00:51:52	Mikhail Kalinin:	Reacted to "I do not like at all that this will make Hegota dependent on the Izar deposit contract, no one will convince me that this doesn’t delay Heze" with 👍
+00:53:06	Potuz:	Replying to "Why can’t this start..."
+
+How can you pre-register without PoP? So your own operator will be able to stop top ups ?
+00:53:26	cayman:	Yeah def agree using a single signer process across the key lifetime is better - robust against misuse. maybe thats the direction standardization should go
+00:53:51	Potuz:	Reacted to "I see this as a fundamental difficulty in using a stateful key. The only way to safely use the key in more than one place is for both to have access to the state of the key, assurances on the ACIDity of that state. Which could be something like this file format and neither signing.
+
+Something like this format exported after last sign with no other ongoing signings is a loose version of that.
+
+Using a single remote signer provides enforcement on that.
+
+A leaf based reservation rule feels like a fundamentally fragile design that enables an anti-pattern" with 👍
+00:55:31	Potuz:	Replying to "I think people are m..."
+
+With this at least I agree, it does make sense also that the staking cli already outputs this format so that the VC will start by importing the file directly, together with the keystore
+00:56:45	Oisín Kyne:	Are we keeping the shape of the existing deposit contract for the second step? (And just changing parsing?) would mean less edited solidity and just off chain changes
+00:59:36	ignacio:	What is the reason why CL can detect the topup withdrawal address doesn't match the origina ldeposit, and have a CL->EL mechanism to refund?
+01:00:10	Justin Traglia:	@Maria Silva Let's talk about 8384 after we wrap up this topic, whenever that is.
+01:00:39	Maria Silva:	Reacted to "@Maria Silva Let's talk about 8384 after we wrap up this topic, whenever that is." with 👍
+01:00:45	ignacio:	Replying to "What is the reason..."
+
+This solution is manly trying to simplify only the life of the CL layer, and put all the machinery in the EL?
+01:01:36	Mikhail Kalinin:	Is topUp requests surfaced to CL as a separate type of request?
+01:02:49	Mikhail Kalinin:	i guess if keys aren't there top-ups won't just work
+01:03:09	Justin Traglia:	How would we deal with validators that do not register PQ material? They would be exited, but I'm concerned that you'd be able to preregister & deposit to one of those pubkeys. Would it just fail in the CL? Could this be abused in someway? Maybe the POP check prevents this.
+01:05:27	Potuz:	No, it would solve the problem of front-running completely which is the main problem to solve
+01:06:40	ignacio:	Replying to "What is the reason..."
+
+@Potuz  ?
+01:06:57	Dima Gusakov | Lido:	Replying to "How would we deal wi..."
+
+If there is no registration there is no leanXMSS key, right?
+01:07:11	Potuz:	Replying to "What is the reason w..."
+
+This doesn’t solve the front-running issue
+01:07:15	Dima Gusakov | Lido:	Replying to "How would we deal wi..."
+
+For the derived one you will never get valid PoP
+01:07:23	ignacio:	Replying to "What is the reason..."
+
+Why not? The topup would be invalid and we refund.
+01:07:31	Justin Traglia:	Replying to "How would we deal ..."
+
+Yeah there's a derived xmss pubkey.
+01:07:53	Mikhail Kalinin:	Reacted to "For the derived one you will never get valid PoP" with 👍
+01:07:54	Potuz:	Replying to "What is the reason w..."
+
+But topups don’t even specify withdrawal credentials.
+01:08:09	Justin Traglia:	Replying to "How would we deal ..."
+
+Okay not a concern then, cool.
+01:08:33	ignacio:	Replying to "What is the reason..."
+
+Isn't the problem that deposit are interpreted as topups if the deposit for the bls key already happened?
+01:08:37	Mikhail Kalinin:	we don't want to rush a new deposit contract either
+01:08:40	Dima Gusakov | Lido:	Let’s try to find a way to populate it on Izar
+01:08:49	Justin Traglia:	Reacted to "Let’s try to find..." with 👍
+01:08:49	Dima Gusakov | Lido:	I’m not against it
+01:08:53	Barnabé Monnot:	agree with keeping heze as light as possible
+01:08:53	ignacio:	Replying to "What is the reason..."
+
+That deposit had another withdrawal address than the frotnrunned one, no?
+01:08:57	Nico Flaig:	cl side heze doesn't buy us anything timing wise? the fork does nothing, we can even ship it few hours before izar theoretically
+01:09:04	ethDreamer (Mark):	Preregistration
+01:09:08	Ben Edgington:	Reacted to "Preregistration" with 👍
+01:09:12	Dima Gusakov | Lido:	Reacted to "Preregistration" with 👍
+01:09:15	Justin Traglia:	Reacted to "Preregistration" with 👍
+01:09:17	Satyajit:	Reacted to "Preregistration" with 👍
+01:09:18	Greg K:	Reacted to "cl side heze doesn't buy us anything timing wise? the fork does nothing, we can even ship it few hours before izar theoretically" with 👍
+01:09:31	Dima Gusakov | Lido:	Reacted to "cl side heze doesn't buy us anything timing wise? the fork does nothing, we can even ship it few hours before izar theoretically" with 🙅‍♀️
+01:10:03	ethDreamer (Mark):	I don’t understand why a deposit contract that isn’t needed until Izar will delay heze..
+01:10:21	Nico Flaig:	Replying to "Preregistration"
+
+you only need to deploy the contract for that, the cl side dequeing doesn't matter?
+01:10:36	Dima Gusakov | Lido:	Replying to "Preregistration"
+
+It does a bit
+01:10:40	Potuz:	Replying to "What is the reason w..."
+
+Yes, and there is a way of doing this on the CL, which is @Dima Gusakov | Lido ’s original EIP, but now we can do it correctly on the EL it is much cleaner
+01:10:42	Potuz:	Replying to "What is the reason w..."
+
+For everyone
+01:10:50	Dima Gusakov | Lido:	Like, you need enough time to read them
+01:10:54	Potuz:	Replying to "What is the reason w..."
+
+My only problem with this proposal is Heze, not the proposal itself
+01:10:55	ethDreamer (Mark):	Replying to "Preregistration"
+
+We do have to rely on BLS to load the keys
+01:10:57	ignacio:	Replying to "What is the reason..."
+
+Not sure agree is cleaner. Semes quite complex in EL
+01:11:18	Potuz:	Replying to "What is the reason w..."
+
+It is also a pain to do cross messages, specially CL-> EL messages
+01:11:23	ethDreamer (Mark):	Replying to "Preregistration"
+
+So if it was a break glass situation with no XMSS keys loaded yet, it would be really bad
+01:11:23	Potuz:	Replying to "What is the reason w..."
+
+This is Muuuuuuch cleaner
+01:11:30	Dima Gusakov | Lido:	Reacted to "Yes, and there is a way of doing this on the CL, which is @Dima Gusakov | Lido ’s original EIP, but now we can do it correctly on the EL it is much cleaner" with 👍
+01:11:35	Oisín Kyne:	Any chance we can get a practical api on the EL for reading beacon state while we’re changing things? Validator balance, state, maybe?
+01:11:37	Jordan - Coinbase:	Replying to "Preregistration"
+
+You can deploy the contract but preprocessing them is still needed basically?
+01:11:45	Potuz:	Replying to "What is the reason w..."
+
+But we seem to disagree on this frequently, the same thing is with PQ-registration consolidations
+01:11:50	Potuz:	Replying to "What is the reason w..."
+
+It’s muuuch easier to do this on the EL
+01:11:57	Dima Gusakov | Lido:	Reacted to "So if it was a break glass situation with no XMSS keys loaded yet, it would be really bad" with 👍
+01:12:02	ignacio:	Replying to "What is the reason..."
+
+Coming from an CL developer 😆
+01:12:16	Nico Flaig:	Replying to "Preregistration"
+
+it takes ~15 epochs to read them all on the cl side, it's very fast
+01:12:22	Dima Gusakov | Lido:	Replying to "Any chance we can ge..."
+
+This had never been done I guess
+01:12:25	Potuz:	Replying to "What is the reason w..."
+
+Well, I know how hard it is to deal with withdrawals and how to sync both layers every single block
+01:13:03	Dima Gusakov | Lido:	Reacted to "It’s muuuch easier to do this on the EL" with 👍
+01:13:13	Dima Gusakov | Lido:	Reacted to "Well, I know how hard it is to deal with withdrawals and how to sync both layers every single block" with 😂
+01:13:31	Potuz:	Replying to "Any chance we can ge..."
+
+You want to do this on the EVM or just on an API in the node?
+01:13:47	Oisín Kyne:	Replying to "Any chance we can get a practical api on the EL for reading beacon state while we’re changing things? Validator balance, state, maybe?"
+
+EVM
+01:13:57	Potuz:	Replying to "Any chance we can ge..."
+
+holy
+01:14:12	ignacio:	Replying to "What is the reason..."
+
+Potuz is the goat :D
+01:14:14	Oisín Kyne:	Couldn’t hurt to ask 😂 this is why I’d consider izar just squeezes into the old contract new processing and we do all the nice things at DC
+01:14:26	Jordan - Coinbase:	Reacted to "Couldn’t hurt to ..." with 😆
+01:14:34	Potuz:	Replying to "Any chance we can ge..."
+
+It shouldn’t be hard to do, but please don’t do it for Heze 🙂
+01:15:07	Francesco Risitano (Tau):	Deposit contract discord:
+https://discord.com/channels/595666850260713488/1580720584789327943
+01:15:22	Mikhail Kalinin:	Replying to "Any chance we can ge..."
+
+how this may not be hard?
+01:15:39	Potuz:	Replying to "Any chance we can ge..."
+
+We can send this via a request
+01:15:43	Potuz:	Replying to "Any chance we can ge..."
+
+Just like withdrawals
+01:15:46	Oisín Kyne:	Replying to "Any chance we can get a practical api on the EL for reading beacon state while we’re changing things? Validator balance, state, maybe?"
+
+A new deposit contract will be a big PITA and on the critical path for a lot of products. (Same as exits)
+01:16:24	Mikhail Kalinin:	Replying to "Any chance we can ge..."
+
+send all balances? i might be missing something
+01:17:05	Potuz:	Replying to "Any chance we can ge..."
+
+No, you request balances for a validator in a tx, when it lands the CL emits it, so you send those requests in payload attributes for building
+01:18:33	Mikhail Kalinin:	Replying to "Any chance we can ge..."
+
+this sounds very limited in its usage
+01:18:48	Dima Gusakov | Lido:	Reacted to "Deposit contract discord:
+https://discord.com/channels/595666850260713488/1580720584789327943" with ❤️
+01:19:15	Potuz:	Replying to "Any chance we can ge..."
+
+This is the general mechanism to communicate between layers: 
+
+EL sending info to the CL, EL -> CL is immediate: the tx triggers a request that it’s put in the CL block. 
+
+EL requesting info from the CL, CL -> EL:  the request from the EL is included and consumed in the CL and triggers a reply in the next payload.
+01:19:17	Mikhail Kalinin:	Replying to "Any chance we can ge..."
+
+reading beacon state with proofs to its root might even be more practical
+01:20:11	Potuz:	Replying to "Any chance we can ge..."
+
+I would expect users for this, like all pools for example surely would move to such a system and read on the EVM directly rather than rely on proofs… but the pros are in this meeting we can ask
+01:20:26	Mikhail Kalinin:	Replying to "Any chance we can ge..."
+
+yes, but then in order to use this mechanism you will have to wait in the queue
+01:20:41	Mikhail Kalinin:	Replying to "Any chance we can ge..."
+
+the time you get a response is barely predictable
+01:20:46	Potuz:	Replying to "Any chance we can ge..."
+
+There may not even be a queue, it’s gated by gas fee
+01:20:59	Potuz:	Replying to "Any chance we can ge..."
+
+And the time is as soon as your tx is included
+01:21:14	Potuz:	Replying to "Any chance we can ge..."
+
+The very next payload has to have an answer or is not valid
+01:21:39	Mikhail Kalinin:	Replying to "Any chance we can ge..."
+
+then what about the size of the requested data? it should have some limitations on that
+01:22:15	Potuz:	Replying to "Any chance we can ge..."
+
+Sure, but again is enforced by gas fee, if you request a balance the gas fee is minor cause the reply is small, if you request a full beacon state, we charge you a lot
+01:25:16	Mikhail Kalinin:	Replying to "Any chance we can ge..."
+
+not sure i am fine with this mechanism in the core protocol, if it were simple probably yes, but this doesn't sound like that
+01:26:02	Merlini:	Question, i had to leave for a bit sorry if it was talked already... for app-layer verifiers of leanSPHINCS: which parameter set should we treat as canonical right now? leanVM's current one has a 40-byte key and a 6,772-byte signature, while EIP-8504 still pins the older 32-byte / 7,740-byte set. Is there a frozen release or a known-answer set we can pin to?
+01:26:58	Dima Gusakov | Lido:	0.003 is A LOT!
+01:27:20	Dima Gusakov | Lido:	It’s 3 ETH for a 1000 validators...
+01:28:07	Nico Flaig:	Replying to "It’s 3 ETH for a 100..."
+
+more incentive to consolidate
+01:28:44	Justin Traglia:	Reacted to "Deposit contract d..." with ❤️
+01:28:48	Dima Gusakov | Lido:	Replying to "It’s 3 ETH for a 100..."
+
+Ahahaha
+01:28:50	Oisín Kyne:	Replying to "It’s 3 ETH for a 1000 validators..."
+
+More incentive to go custodial
+01:29:04	Dima Gusakov | Lido:	Replying to "It’s 3 ETH for a 100..."
+
+What about Home Stakers we can’t consolidate without 8148?
+01:29:10	Dima Gusakov | Lido:	Reacted to "More incentive to go custodial" with 😂
+01:29:13	Oisín Kyne:	Reacted to "What about Home Stakers we can’t consolidate without 8148?" with ➕
+01:29:16	Justin Traglia:	I'm not sure if 14 days is enough...
+01:29:22	ignacio:	Reacted to "I'm not sure if 14..." with 👍
+01:29:28	Nico Flaig:	Reacted to "More incentive to go..." with 😂
+01:29:50	Dima Gusakov | Lido:	Attacked budget is nuts
+01:30:10	Mikhail Kalinin:	Reacted to "I'm not sure if 14 days is enough..." with 👍
+01:30:26	Oisín Kyne:	Is this pq-preregistration or deposit preregistration? This would be quite punitive to distributed key generation… I guess we can start key gen early but this seems like it’ll drop so many people from the network
+01:30:33	Dima Gusakov | Lido:	Replying to "Is this pq-preregist..."
+
+PQ
+01:30:36	Justin Traglia:	Reacted to "PQ" with 👍
+01:30:39	Oisín Kyne:	Reacted to "PQ" with 👍
+01:30:56	Oisín Kyne:	Reacted to "It’s 3 ETH for a 1000 validators..." with ➕
+01:31:01	Nico Flaig:	Reacted to "I'm not sure if 14 d..." with 👍
+01:31:18	Francesco Risitano (Tau):	Wouldn’t it be better to just wait until we have a bit more time and have pub key addressing of validators in a merkle tree instead of the validator ID? Then consumers can use merkle proofs.
+01:32:46	ignacio:	The fixed-fee conclusion comes from an attacker model; so the counter-argument can't be "I don't like the math" but propose which initial setup of the attacker model we want to change.
+01:33:06	Potuz:	100K ETH
+01:33:13	Barnabé Monnot:	Reacted to "The fixed-fee conclusion comes from an attacker model; so the counter-argument can't be "I don't like the math" but propose which initial setup of the attacker model we want to change." with 👍
+01:33:13	Francesco Risitano (Tau):	Replying to "Any chance we can ge..."
+
+This would also allow for non-inclusion proofs if it ever comes necessary. This also improves the ability for us to prove the full beacon state transition in a zkVM.
+01:33:15	Mikhail Kalinin:	Replying to "Any chance we can ge..."
+
+(pubkey, index) mapping can be proven today with an additional merkle proof
+01:33:17	Potuz:	If you get to short ETH to 0 it may be worth it
+01:33:24	Dima Gusakov | Lido:	Replying to "100K ETH"
+
+No one will spend it
+01:33:25	Oisín Kyne:	Replying to "Any chance we can get a practical api on the EL for reading beacon state while we’re changing things? Validator balance, state, maybe?"
+
+What was the downside of the proposal to shoehorn pq deposits into the existing deposit contract? 
+
+The cost of changing ‘the money flow’ code is huge for the ecosystem, I think we should get a complete api when we do it, and for that reason I think it makes most sense at pq-dc not a rushed izar
+01:33:30	Dima Gusakov | Lido:	Replying to "100K ETH"
+
+This is crazy
+01:33:57	Francesco Risitano (Tau):	Replying to "Any chance we can ge..."
+
+@Mikhail Kalinin that would require changes to the beacon state?
+01:34:34	Jordan - Coinbase:	For context when processing consolidations internally in the current dynamic consolidation fee we cap the fee we will pay at 9000 gwei
+01:34:58	Mikhail Kalinin:	Replying to "Any chance we can ge..."
+
+you mean proving pubkey?
+01:35:02	Merlini:	What exactly gets registered: the full PQ public key, or a hash commitment to it? And which scheme?
+01:35:28	Dima Gusakov | Lido:	Replying to "For context when pro..."
+
+More of less the same for Lido
+01:36:09	Francesco Risitano (Tau):	Replying to "Any chance we can ge..."
+
+I mean for having a merkle tree commitment of pubkey -> validator instead of using ssz in the beacon state for validator commitments
+01:36:15	Maria Silva:	Sorry, my internet went down
+01:36:42	Francesco Risitano (Tau):	Replying to "Any chance we can ge..."
+
+Kind of similar to the accounts mpt on the EL
+01:37:49	Dima Gusakov | Lido:	Keep the fee low and give us moar time
+01:37:50	Mikhail Kalinin:	Replying to "Any chance we can ge..."
+
+yeah, I see. will require the state change, i think. let's discuss
+01:38:06	Oisín Kyne:	As late as possible is much more likely an assumption 😅
+01:38:17	ignacio:	Replying to "As late as possibl..."
+
+what do you mean?
+01:38:27	Barnabé Monnot:	should we just bump up to 2048 requests processed per block already then? why keep that parameter open and depending on how much preregistrations happen by heze?
+01:38:34	Oisín Kyne:	Reacted to "yeah, I see. will require the state change, i think. let's discuss" with 🙌
+01:38:35	Francesco Risitano (Tau):	Replying to "Any chance we can ge..."
+
+@Oisín Kyne I don’t think that’s practical as you need proof of possession? Maybe if you don’t care about proof of possession it might work.
+01:38:39	Francesco Risitano (Tau):	Reacted to "yeah, I see. will require the state change, i think. let's discuss" with 🙌
+01:38:52	Francesco Risitano (Tau):	Reacted to "yeah, I see. will require the state change, i think. let's discuss" with 🫡
+01:38:53	Potuz:	Replying to "should we just bump ..."
+
+I don’t think we need to worry about this attack
+01:39:04	Potuz:	Replying to "should we just bump ..."
+
+And raising the worst case block is a bad idea IMO
+01:39:28	Barnabé Monnot:	Reacted to "And raising the worst case block is a bad idea IMO" with 👍
+01:40:36	Francesco Risitano (Tau):	Replying to "Any chance we can ge..."
+
+@Oisín Kyne If you have feedback please join us in the conversation on discord https://discord.com/channels/595666850260713488/1580720584789327943
+01:41:12	Oisín Kyne:	And the problem being that PoP doesn’t come close to fitting in the existing unchecked BLS sig field?
+
+Can we use a leanVM proof it’s valid from Heze? (I suppose cl doesn’t want the vm that soon)
+01:41:40	Potuz:	Maria you’re cutting again
+01:41:43	Jordan - Coinbase:	Replying to "should we just bum..."
+
+Theoretically, if such an attack were to occur... delaying izar as late as needed to have enough validators is kinda free until such a point as its NEEDED. Right?
+
+Like PQ BLS hasn't occured, can push?
+01:41:47	Francesco Risitano (Tau):	Replying to "Any chance we can ge..."
+
+Correct the PoP is on the order of 2KiB
+01:41:47	Dima Gusakov | Lido:	Reacted to "Maria you’re cutting again" with 💯
+01:42:55	Francesco Risitano (Tau):	Replying to "Any chance we can ge..."
+
+This would require leanVM on the EL with Xmss support in 8288 which is not an active work stream.
+01:43:14	Francesco Risitano (Tau):	Replying to "Any chance we can ge..."
+
+And even still it would require a different contract
+01:43:31	Anders:	Analysis could be a little probabilistic perhaps. Incorporate the likelihood of certain attacks etc, finding the optimal balance.
+01:46:23	Jordan - Coinbase:	How do you define honest?
+01:46:40	Francesco Risitano (Tau):	I don’t you can determine honest vs spam?
+01:46:41	Justin Traglia:	Ah yeah
+01:47:13	Potuz:	I think we should deploy the contract only when the tooling is ready and we have some large shakers ready to register
+01:47:30	Francesco Risitano (Tau):	The “refund” would just be crediting the validator
+01:47:46	Potuz:	Replying to "The “refund” would j..."
+
+Yeah but the validator is not who pays the tx
+01:47:59	Dima Gusakov | Lido:	My feeling is that only crazy people will attack that
+01:48:20	Francesco Risitano (Tau):	Replying to "The “refund” would j..."
+
+Who pays?
+01:48:33	Dima Gusakov | Lido:	With the current gas you can attack EL for cheeper just by taking all of the block space
+01:48:36	Potuz:	I’d take that 1M ETH burnt, fork off that contract and start again, every ETH holder will be happy ;)
+01:48:47	Dima Gusakov | Lido:	Reacted to "I’d take that 1M ETH burnt, fork off that contract and start again, every ETH holder will be happy ;)" with 😂
+01:48:50	Francesco Risitano (Tau):	Replying to "The “refund” would j..."
+
+Whoever owns the WC has ownerships of the funds?
+01:49:17	Potuz:	Replying to "The “refund” would j..."
+
+Yes, but pools socialize withdrawals
+01:49:17	ignacio:	going ultrasound again
+01:49:27	Jordan - Coinbase:	Reacted to "Analysis could be ..." with 👍
+01:49:28	Potuz:	Replying to "The “refund” would j..."
+
+So if you are paying your operator x%, you just lost that from the fee
+01:49:32	Francesco Risitano (Tau):	Replying to "The “refund” would j..."
+
+I see
+01:49:37	Potuz:	Reacted to "going ultrasound again" with 😂
+01:50:12	Barnabé Monnot:	might not have the luxury of time in some scenarios
+01:50:41	Francesco Risitano (Tau):	Reacted to "going ultrasound again" with 😂
+01:51:07	Justin Traglia:	Then we fork as soon as 66% of validators are registered
+01:52:02	Barnabé Monnot:	https://discord.com/channels/595666850260713488/1583166380243423407/1583511803969929270
+01:52:07	Barnabé Monnot:	Replying to "https://discord.com/..."
+
+^^^ poll
+01:52:09	Dima Gusakov | Lido:	Keep the fee pls
+01:52:34	Potuz:	I thought you’d say less than 0
+01:52:40	Potuz:	Then I was applying for a job at Lido
+01:52:54	Mikhail Kalinin:	Reacted to "Then I was applying for a job at Lido" with 😂
+01:53:17	Barnabé Monnot:	Reacted to "Then I was applying for a job at Lido" with 😆
+01:55:19	Oisín Kyne:	Not a strong preference from me. Flat fee just feels punitive to small stakers, so at least better if it’s small/zero
+01:55:39	Barnabé Monnot:	Replying to "Not a strong prefere..."
+
+0.0005 is like 4 hours of rewards
+01:55:49	Mikhail Kalinin:	Replying to "Not a strong prefere..."
+
+isn't a small fee option still a flat fee?
+01:55:50	Potuz:	I’d tend to side on Maria’s number on this one, but otoh I believe under such an attack we should be ready to react socially rather than making this in-protocol
+01:56:23	Dima Gusakov | Lido:	Reacted to "Then I was applying for a job at Lido" with 😂
+01:56:26	Kevaundray Wedderburn:	Maybe keep it as it is currently?
+01:56:34	Francesco Risitano (Tau):	Replying to "What exactly gets re..."
+
+If you are asking about the deposit contract. A commitment to it. keccak(pub key) but we need to explore the implications here as the keccak digest is 32 bytes but the pub key is 40 bytes. See collision resistance question here: https://github.com/ethereum/EIPs/pull/12968#issuecomment-7838092808
+01:56:36	Dima Gusakov | Lido:	Reacted to "Maybe keep it as it is currently?" with 💯
+01:56:37	Justin Traglia:	Reacted to "Maybe keep it as i..." with 💯
+01:57:54	ignacio:	OK, let's keep the current EIP number then.
+01:57:55	Oisín Kyne:	4 hours of rewards
+
+For someone with a $60k validator maybe,
+I think you don’t account often enough that like 95%+ of stake are not running their own eth :)
+
+Edit: $40k 😭
+01:58:09	Justin Traglia:	Reacted to "OK, let's keep the..." with 👍
+01:58:25	Potuz:	I mentioned “censorable” but did not want to make it so explicit 🙂
+01:58:58	Merlini:	Would the pre-registration contract accept a key commitment made earlier, say a hash of the PQ key signed by the withdrawal address and timestamped on chain, so operators can commit now at today's cost and complete the registration once the contract is live? It would also give you the early-adoption data you said you don't have.
+01:59:55	Potuz:	I want to call Merlini on the call to speak up, there’s 2 minutes left
+02:00:19	Merlini:	im not on the mic but happy to go on discord dont have invite
+02:00:27	Merlini:	8373
+02:00:32	Merlini:	bindings before

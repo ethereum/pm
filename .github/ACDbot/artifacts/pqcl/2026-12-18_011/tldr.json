@@ -1,0 +1,109 @@
+{
+  "meeting": "PQ-CL Breakout #11 - December 18, 2026",
+  "highlights": {
+    "slashing_policy_glamsterdam": [
+      {
+        "timestamp": "00:02:42",
+        "highlight": "Three options debated: do nothing, limit attester slashing to 1, or disable attester/all slashings"
+      },
+      {
+        "timestamp": "00:06:29",
+        "highlight": "Pawan (Lighthouse): limiting to 1 attester slash is security theater; a motivated adversary sends aggregates with extra validators to avoid it; slasher DB would grow 5x to support it"
+      },
+      {
+        "timestamp": "00:09:56",
+        "highlight": "Potuz: keep proposer slashings to prevent equivocating-block MEV games; attester slashing limit (0 vs 1) is secondary concern"
+      },
+      {
+        "timestamp": "00:23:50",
+        "highlight": "Rough consensus: fully disable attester slashings, keep proposer slashings; framed as temporary until PQ sigs land in Izar; slasher machinery retained to gather data"
+      }
+    ],
+    "eip8559_xmss_key_interchange": [
+      {
+        "timestamp": "00:31:14",
+        "highlight": "EIP-8559: extends EIP-3076 slashing-protection interchange format to add used-leaf ranges for XMSS; version bump 5\u21926, JSON format"
+      },
+      {
+        "timestamp": "00:33:54",
+        "highlight": "Potuz: vanilla clients must specify a canonical leaf-usage scheme so external tooling (deposit CLI, builder auth) can reserve non-overlapping ranges; ranges alone are insufficient without this"
+      },
+      {
+        "timestamp": "00:38:17",
+        "highlight": "Lido (Dima): supports EIP-8559; TE Signer may derive leaves from timestamps (non-sequential), making range-based interchange necessary"
+      }
+    ],
+    "eip8394_new_deposit_contract": [
+      {
+        "timestamp": "00:42:16",
+        "highlight": "New deposit contract (EIP-8394) redesign: registry maps PQ pubkeys to state (unoccupied/occupied/pre-registered hash); pre-registration flow lets operator commit PoP on-chain before pool finalizes deposit, eliminating front-running"
+      },
+      {
+        "timestamp": "00:48:23",
+        "highlight": "During Hegota system call, PQ pubkeys from EIP-8483 drain are forwarded to deposit contract registry as 'spent' nullifiers before forwarding to CL; prevents re-registration of live validators"
+      },
+      {
+        "timestamp": "01:01:38",
+        "highlight": "Potuz: making Hegota consume from the new deposit contract creates a hard dependency on the Izar deposit contract design, which will delay Hegota; strongly opposed"
+      },
+      {
+        "timestamp": "01:03:50",
+        "highlight": "Potuz alternative: populate existing-validator pubkeys into registry at Izar deploy time (possibly with a brief deposit pause); avoids Hegota dependency"
+      },
+      {
+        "timestamp": "01:06:19",
+        "highlight": "Dima: registry must be fully consistent (all CL-active keys marked spent) at launch; partial registry breaks pre-registration guarantees for all delegated stakers, not just Lido"
+      }
+    ],
+    "eip8483_pq_registration_fee": [
+      {
+        "timestamp": "01:13:47",
+        "highlight": "Maria's analysis: dynamic fee mostly better but complexity not worth it; constant fee is correct approach"
+      },
+      {
+        "timestamp": "01:23:59",
+        "highlight": "Optimal fee is 0.003 ETH (6\u00d7 current 0.0005 ETH); shorter pre-registration window (14 days vs 30) halves attacker exposure window; together they approximate dynamic-fee protection"
+      },
+      {
+        "timestamp": "01:30:10",
+        "highlight": "Pushback: 0.003 ETH = 3 ETH per 1,000 validators; attacker budgets of 100K\u20131M ETH deemed unrealistic; Potuz argues attack is censorable/attributable and can be handled socially"
+      },
+      {
+        "timestamp": "01:51:55",
+        "highlight": "Rough consensus: keep current fee (0.0005 ETH) unchanged; revisit Tuesday if stronger counter-consensus emerges on Discord"
+      }
+    ]
+  },
+  "action_items": [
+    {
+      "timestamp": "00:30:35",
+      "action": "Open spec PR to apply regular consolidations before PQ consolidations at fork boundary",
+      "owner": "ethDreamer (Mark)"
+    },
+    {
+      "timestamp": "01:11:44",
+      "action": "Continue deposit contract registry design discussion in Discord thread (link posted by Francesco)",
+      "owner": "Francesco Risitano (Tau) + Lido + CL/EL teams"
+    }
+  ],
+  "decisions": [
+    {
+      "timestamp": "00:26:50",
+      "decision": "Fully disable attester slashings in Glamsterdam; keep proposer slashings; re-enable both at Izar. Framing: 'temporarily removing automated BLS slashing.' To be ratified on next week's call."
+    },
+    {
+      "timestamp": "01:51:55",
+      "decision": "EIP-8483 PQ registration fee kept at current value (0.0005 ETH); no change pending Discord discussion before Tuesday's call"
+    }
+  ],
+  "targets": [
+    {
+      "timestamp": "00:26:52",
+      "target": "Attester/proposer slashing decision ratified \u2014 next weekly call (~ Dec 25 / early Jan)"
+    },
+    {
+      "timestamp": "01:58:47",
+      "target": "Fee decision revisited \u2014 Tuesday's call if Discord consensus shifts"
+    }
+  ]
+}
