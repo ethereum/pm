@@ -111,6 +111,21 @@ def get_call_series_config(series_key: str) -> Optional[dict]:
     return config.get("call_series", {}).get(series_key)
 
 
+def get_forkcast_type(series_key: str) -> str:
+    """
+    Get the series name Forkcast uses in its call URLs.
+
+    Args:
+        series_key: The call series key (e.g., "pqinterop")
+
+    Returns:
+        The configured forkcast_type (e.g., "pqi"), or the series key itself
+        when Forkcast uses the same name.
+    """
+    series_config = get_call_series_config(series_key) or {}
+    return series_config.get("forkcast_type") or series_key
+
+
 def reload_config():
     """Force reload of configuration (useful for testing)."""
     global _config_cache
