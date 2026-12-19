@@ -564,10 +564,15 @@ def upload_recording(meeting_id, occurrence_issue_number=None, error_collector=N
     if occurrence_issue_number is None:
         # Try to find the most recent occurrence if not specified (best effort)
         if series_entry.get("occurrences"):
-            matched_occurrence = series_entry["occurrences"][-1] # Assume last is latest
-            occurrence_index = len(series_entry["occurrences"]) - 1
+            occurrences = series_entry["occurrences"]
+            # Occurrences are appended before the meeting, so the last one may not have happened yet
+            matched_occurrence = get_latest_past_occurrence(occurrences)
+            if matched_occurrence is None:
+                print(f"[ERROR] No past occurrences found for meeting {meeting_id} and occurrence_issue_number not specified.")
+                return False
+            occurrence_index = next(i for i, occ in enumerate(occurrences) if occ is matched_occurrence)
             occurrence_issue_number = matched_occurrence.get("issue_number", "[Unknown]")
-            print(f"[WARN] occurrence_issue_number not provided, attempting upload for latest occurrence: Issue #{occurrence_issue_number}")
+            print(f"[WARN] occurrence_issue_number not provided, attempting upload for latest past occurrence: Issue #{occurrence_issue_number}")
         else:
             print(f"[ERROR] No occurrences found for meeting {meeting_id} and occurrence_issue_number not specified.")
             return False
