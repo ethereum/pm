@@ -1,0 +1,343 @@
+00:00:32	Dima Gusakov | Lido:	I’m always struggling with this split format
+00:00:34	Dima Gusakov | Lido:	Sorry
+00:01:54	Potuz:	Same here. @Dima Gusakov | Lido : your proposal will push an allocation of about 256MB extra at the fork transition, copying of all roots and hash them, this is a non-trivial overhead in the already complicated fork. Is this really justified?
+00:02:26	Potuz:	We could hash slower but without the allocation
+00:02:30	Potuz:	So it’s a tradeoff
+00:02:53	Stefan Bratanov:	we haven't done the release yet for Teku
+00:02:53	Nico Flaig:	lodestar has it in the next release
+00:03:14	Potuz:	Prysm will have it in the release as well
+00:03:45	Potuz:	Yes it’s at Gloas and there’s a danger that this causes a split in Hoodi
+00:03:50	Potuz:	But not in mainnet
+00:03:58	Dmitrii Shmatko:	In teku only on glamsterdam
+00:04:25	Dmitrii Shmatko:	Replying to "In teku only on glam..."
+
+G and H only forks as of EIP too
+00:04:50	Nico Flaig:	we can do some NFT testing on hoodi in the worst case
+00:04:57	Potuz:	Reacted to "we can do some NFT testing on hoodi in the worst case" with 👍
+00:05:08	Potuz:	Sounds good to me
+00:05:44	Potuz:	yes
+00:06:39	Nico Flaig:	that's pretty ugly
+00:06:45	Dustin:	no
+00:07:22	Justin Traglia:	Yep alright. Sounds good to me.
+00:08:38	Potuz:	I think either unupgraded or upgraded nodes will happily sync from any finalized checkpoint with or without slashings so it’s fine either way
+00:10:33	Potuz:	Could you explain the numbers in your table @Nico Flaig ?
+00:10:46	Potuz:	The percentages in your columns
+00:11:01	Dustin:	yes, I responded to this one, it's a bit of a risk to get right, probably not aiming for this for mainnet release
+00:12:37	Kalo | Obol:	It would be really useful on our side for DVs
+00:13:17	Dustin:	I don't care if there's "value", Nimbus was burned by connection pooling going wrong before, and it's the kind of thing we don't do near the end of a release cycle
+00:13:42	Kalo | Obol:	We’ve been trying to promote client diversity in a DV cluster but if a client X is having 1000ms and another 500ms, the 1000ms will usually be the more profitable so naturally more operators will steer towards it, rather than the 500ms one
+00:15:30	Potuz:	I think every client is shipping already PRs for this
+00:15:36	Potuz:	Except Nimbus
+00:15:39	ethDreamer (Mark):	Sorry joined a bit late
+00:15:44	Luca | Vero:	Would be good for everyone to agree on the default (500ms fine by me) and ideally also make it configurable
+00:15:47	ethDreamer (Mark):	We talking about builder timeout?
+00:15:56	Potuz:	yes
+00:16:01	ethDreamer (Mark):	Reacted to "yes" with 👍
+00:16:24	Kalo | Obol:	Reacted to "Would be good for ev..." with ➕
+00:16:47	Justin Traglia:	Reacted to "yes" with 👍
+00:17:18	Nico Flaig:	Reacted to "We’ve been trying to..." with 👍
+00:17:33	Nico Flaig:	Reacted to "Would be good for ev..." with ➕
+00:19:34	Kevaundray Wedderburn:	I’m not sure I understand why this is necessary
+00:20:11	Justin Traglia:	Reacted to "Would be good for ..." with ➕
+00:21:25	Justin Traglia:	Could we just htr(pre_state.validators)?
+00:25:37	Kevaundray Wedderburn:	The root would have to be trusted
+00:26:09	Kevaundray Wedderburn:	Right, though we can do the same with the beacon root
+00:26:11	Potuz:	Replying to "Could we just htr(pr..."
+
+Just to leave this on the written: this we can provide at essentially no cost IMO. 
+
+What I don’t understand is what this saves other than just a few roots from this root to the top container’s root
+00:26:24	ethDreamer (Mark):	I’m very confused why this needs to be on the consensus layer at all.. the root of the merle tree of all BLS keys at the fork is deterministic.. so can’t you just post it on the execution layer and treat it as a kind of weak-subjectivity checkpoint?
+00:26:49	Potuz:	Reacted to "I’m very confused why this needs to be on the consensus layer at all.. the root of the merle tree of all BLS keys at the fork is deterministic.. so can’t you just post it on the execution layer and treat it as a kind of weak-subjectivity checkpoint?" with 👍
+00:26:56	Justin Traglia:	Reacted to "I’m very confused..." with 👍
+00:30:02	Mikhail Kalinin:	it's not hard, it's doesn't seem to fit into the core protocol that already has generalized mechanisms to access historical data
+00:30:19	Justin Traglia:	Reacted to "it's not hard, it'..." with ➕
+00:30:35	Potuz:	It’s not hard at all, just don’t really see what do you save other than log of 44
+00:30:49	Potuz:	So you save about 7 roots I believe
+00:30:49	pk910:	it can still be stored in a contract slot,  not hard coded.
+after activation a transaction sets the root and at the same time prooves that it was the  pre-activation state.   A bit more complex,  but fully solveable on contract side?
+00:30:56	ethDreamer (Mark):	Sorry for interrupting @Mikhail Kalinin
+00:31:07	Mikhail Kalinin:	Replying to "Sorry for interrupti..."
+
+no probs!
+00:31:30	Potuz:	Replying to "it's not hard, it's ..."
+
+But the point is that they can’t even avoid accessing the historical data by posting this root only fixed at the Izar fork
+00:31:53	Potuz:	Replying to "it's not hard, it's ..."
+
+So even with this root, if they needed historical state before, they’ll continue needing it, this is what I don’t understand
+00:32:43	Potuz:	Reacted to "it can still be stored in a contract slot,  not hard coded.
+after activation a transaction sets the root and at the same time prooves that it was the  pre-activation state.   A bit more complex,  but fully solveable on contract side?" with 👍
+00:33:09	Potuz:	You better give a longer description of the problem Misha
+00:33:18	ignacio:	What is a TL;DR?
+00:33:43	Kevaundray Wedderburn:	Replying to "it's not hard, it's ..."
+
+Yeah to me, the natural way would be to use the beacon root at the Izar fork (we agree to this upfront anyways), then the proof will go from the beacon root, to the root committing to the validator slice, then one can prove membership of a particular validator at some index
+00:33:47	Mega | ethlambda:	Replying to "What is a TL;DR?"
+
+Too Long; Didn’t Read
+00:33:53	Dima Gusakov | Lido:	Reacted to "Too Long; Didn’t Read" with 😂
+00:34:13	Potuz:	Replying to "it's not hard, it's ..."
+
+Yes, this saves them about 7 roots I believe and nothing else
+00:35:37	Kalo | Obol:	Reacted to "Too Long; Didn’t Rea..." with 😂
+00:35:38	Justin Traglia:	What if we didn't allow updates/overwrites?
+00:35:43	ignacio:	Thanks for the context!
+00:36:06	Francesco Risitano (Tau):	Replying to "What if we didn't al..."
+
+Isn’t this dangerous if they made a mistake?
+00:36:12	Mikhail Kalinin:	Replying to "What if we didn't al..."
+
+then we don't allow to update registrations
+00:36:25	Justin Traglia:	Replying to "What if we didn't ..."
+
+If they messed up, they'd just exit.
+00:36:32	Justin Traglia:	Replying to "What if we didn't ..."
+
+And re-deposit later.
+00:36:48	Francesco Risitano (Tau):	Reacted to "And re-deposit later." with 👍
+00:36:57	Parithosh Jayanthi:	Reacted to "Too Long; Didn’t Read" with 😂
+00:37:16	Mikhail Kalinin:	Replying to "What if we didn't al..."
+
+then it won't help as one branch may have pq registration finalized and another one may not
+00:37:22	Mikhail Kalinin:	Replying to "What if we didn't al..."
+
+then we still have two different pubkeys
+00:37:46	Justin Traglia:	Replying to "What if we didn't ..."
+
+Hmm okay
+00:38:00	ethDreamer (Mark):	So Heze has a constant like PQ_REGISTRATION_FREEZE_FORK_EPOCH
+that is unset initially, but will be set once we set
+IZAR_FORK_EPOCH
+00:38:17	Mikhail Kalinin:	Replying to "So Heze has a consta..."
+
+exactly this I have in mind
+00:38:31	Nico Flaig:	Replying to "What if we didn't al..."
+
+how can you have different finalized data on two branches?
+00:38:36	Mikhail Kalinin:	Replying to "So Heze has a consta..."
+
+there is PQ_REGISTRATION_FREEZE_EPOCH  in my local branch
+00:38:52	ethDreamer (Mark):	Replying to "So Heze has a consta..."
+
+I see no problem with this
+00:39:11	Justin Traglia:	Replying to "So Heze has a cons..."
+
+I also sort of like it
+00:39:53	Parithosh Jayanthi:	Reacted to "I also sort of like it" with 🫡
+00:41:35	Greg K:	Why 3 forks?
+00:41:36	Dustin:	it seems like effectively 3 forks anyway, planningwise?
+00:41:39	Satyajit:	whats the problem with 3 forks?
+00:43:40	Potuz:	Yes, that’s the agreed way to set the cutoff, but the place where we differ is on the other part: what to accept by default
+00:43:56	Dustin:	if the bet goes wrong, that's dubiously enough time
+00:43:58	Mega | ethlambda:	That would be the same as adding a fork between Heze and Izar, right?
+00:44:17	Potuz:	Yes, they all are like 3 forks, the point is avoiding the different releases and coordination
+00:44:22	Justin Traglia:	Reacted to "Yes, they all are ..." with 👍
+00:44:23	ethDreamer (Mark):	It’s not a full fork.. it’s a coordination point
+00:44:25	Dima Gusakov | Lido:	Make it 14 days before Izar then
+00:45:09	Potuz:	yes
+00:45:14	Dustin:	so it's like a fork
+00:45:29	Mikhail Kalinin:	Replying to "so it's like a fork"
+
+in that respect, yes
+00:45:32	Greg K:	Reacted to "so it's like a fork" with 👍
+00:46:02	Greg K:	Replying to "so it's like a fork"
+
+yep, it's a fork with a setup that makes it not look like one I guess
+00:46:07	Justin Traglia:	I'd prefer not to give this a proper fork name btw. It's like a fork, but not an official one.
+00:46:09	Mikhail Kalinin:	if you don't follow PQ regs and the way they are happening then you won't upgrade your validator and be offboarded
+00:46:25	Mega | ethlambda:	Replying to "so it's like a fork"
+
+I understand the difference is mainly it’s being packaged along another fork release, and doesn’t have some stuff forks have, like changing fork-ids and stuff
+00:46:39	Greg K:	Reacted to "I'd prefer not to give this a proper fork name btw. It's like a fork, but not an official one." with 🤔
+00:46:49	Greg K:	Replying to "I'd prefer not to give this a proper fork name btw. It's like a fork, but not an official one."
+
+technically it is though..
+00:47:05	Justin Traglia:	Replying to "I'd prefer not to ..."
+
+Yeah it's definitely a fork.
+00:47:24	Justin Traglia:	Replying to "I'd prefer not to ..."
+
+Maybe I should say that it's not an "upgrade"
+00:48:04	Nico Flaig:	did we explore the pending registartions queue? similar to how we do it for deposits?
+00:48:28	Mikhail Kalinin:	Replying to "did we explore the p..."
+
+yes, can share on it
+00:48:34	Justin Traglia:	Reacted to "yes, can share on ..." with 🙏
+00:48:51	Nico Flaig:	Reacted to "yes, can share on it" with 🙏
+00:49:58	Parithosh Jayanthi:	Once every 27h
+00:50:08	Ben Edgington:	256 Epochs
+00:51:07	Kevaundray Wedderburn:	Why not just make the cutoff be between 2-3 weeks?
+
+If we aren’t finalising for 2-3 weeks, then I think we have another problem
+00:51:17	Kalo | Obol:	Replying to "I'd prefer not to gi..."
+
+So we need something between BPO and hard fork ^^?
+00:51:23	Parithosh Jayanthi:	Reacted to "Why not just make the cutoff be between 2-3 weeks?
+
+If we aren’t finalising for 2-3 weeks, then I think we have another problem" with 🫡
+00:51:29	Yann Vonlanthen:	Reacted to "Why not just make the cutoff be between 2-3 weeks?
+
+If we aren’t finalising for 2-3 weeks, then I think we have another problem" with 👍
+00:51:39	Mikhail Kalinin:	Replying to "I'd prefer not to gi..."
+
+it is similar to BPO
+00:51:40	Greg K:	Reacted to "Maybe I should say that it's not an "upgrade"" with 👍
+00:51:42	Justin Traglia:	Reacted to "Why not just make ..." with 👍
+00:51:44	Greg K:	Reacted to "it is similar to BPO" with 👍
+00:51:46	Satyajit:	Reacted to "Why not just make ..." with 👍
+00:52:00	Kalo | Obol:	Reacted to "it is similar to BPO" with 👍
+00:52:16	Justin Traglia:	Reacted to "it is similar to B..." with 👍
+00:52:22	Potuz:	That’s going to be a fork anyway
+00:52:27	Potuz:	They need to upgrade
+00:52:33	Potuz:	That’s the whole point of having a fork
+00:52:42	Dustin:	yes, this is a new thing, that there's an epoch before which the upgrade needs to happen. that's usually defined as a hardfork
+00:52:51	Dustin:	we're trying to not define this as a hardfork, so whatever
+00:52:54	Dustin:	good luck with that
+00:52:59	ethDreamer (Mark):	It happened in the merge
+00:53:13	Potuz:	It is a hard fork Dustin, we’re just trying to avoid the whole overhead of the regular fork cadence
+00:53:16	ethDreamer (Mark):	It happened at beacon chain launch
+00:53:22	Justin Traglia:	Reacted to "It is a hard fork ..." with 👍
+00:53:23	Nico Flaig:	we also need to cut releases way earlier then, like 3-4 weeks before the freeze epoch
+00:53:33	Mikhail Kalinin:	Replying to "we also need to cut ..."
+
+yes, maybe
+00:53:39	Francesco D'Amato:	About PQ_REGISTRATION_FREEZE_FORK_EPOCH, I don’t really get what we are buying with putting this cutoff in Heze but bundled with Izar releases, versus just having the cutoff retroactively be applied at the Izar fork. It seems like it buys not having to deal with overwriting, but is that really worth it? It doesn’t seem all that complicated to deal with that
+00:53:58	Francesco D'Amato:	Replying to "About PQ_REGISTRATIO..."
+
+(To be clear, this is not about the finality/nonfinality issue that is being discussed right now)
+00:54:01	Potuz:	Yes, that’s why I’m saying that it’s fine to just put this in the Izar releases
+00:54:09	Potuz:	I see zero reasons to specify this constant in Heze
+00:54:15	Mikhail Kalinin:	me too
+00:54:23	Justin Traglia:	Yeah I think it can/should be introduced with the Izar releases too.
+00:54:32	Luca | Vero:	We need to really stress it in the comms (upgrade by date XXX)
+00:54:35	Mikhail Kalinin:	Introduce param in Heze, assign value at the same time as Izar fork epoch
+00:55:50	Mikhail Kalinin:	Replying to "I'd prefer not to gi..."
+
+but it is bundled with IZAR_FORK_EPOCH
+00:55:58	Francesco D'Amato:	Why would the param be in Heze at that point? It’s too late to stop registrations, we can only retroactively look at what we have with that epoch in mind
+00:56:14	Mikhail Kalinin:	Replying to "Introduce param in H..."
+
+param is set to FAR_FUTURE_EPOCH
+00:56:32	Francesco D'Amato:	Replying to "Introduce param in H..."
+
+What is the parameter doing, in the case where it’s set at the same time as izar fork epoch?
+00:56:44	Mikhail Kalinin:	Replying to "Introduce param in H..."
+
+it stop processing registrations
+00:56:54	Francesco D'Amato:	Replying to "Introduce param in H..."
+
+But how does it help if it happens at izar fork epoch?
+00:57:03	Dustin:	3 weeks seems fine yeah
+00:57:13	Mikhail Kalinin:	Replying to "Introduce param in H..."
+
+it doesn't happen at Izar, it's bundled with Izar release
+00:57:40	Potuz:	It doesn’t solve the problem
+00:58:01	Francesco D'Amato:	Replying to "Introduce param in H..."
+
+Ok, I don’t really see why this makes sense still. It seems easier to deal with overwriting than do this
+00:58:10	Potuz:	Replying to "Introduce param in H..."
+
+There’s no need to have this parameter in Heze at all
+00:58:13	Potuz:	Replying to "Introduce param in H..."
+
+It’s not part of consensus
+01:00:31	Potuz:	Yeah this works
+01:00:43	Potuz:	I still rather not allow PQ-regs and that’s all
+01:01:47	Dustin:	Replying to "I still rather not..."
+
+as in, before the izar fork? I guess the idea is that without preregistrations there simply aren't going to be validators in Izar? or?
+01:02:07	Potuz:	Replying to "I still rather not a..."
+
+No, stop processing regs before Izar, say a couple of days before
+01:02:45	Potuz:	We don’t remove them, that’s the biggest change
+01:03:04	ethDreamer (Mark):	Can update the snapshot every finalized checkpoint?
+01:03:34	Mikhail Kalinin:	Replying to "Can update the snaps..."
+
+then two branches with different finalities will potentially have different registrations
+01:04:57	Dima Gusakov | Lido:	We do!
+01:05:04	Dima Gusakov | Lido:	We need re-registration
+01:05:09	Dima Gusakov | Lido:	Without a limit
+01:05:11	Justin Traglia:	Is two enough?
+01:05:16	Dima Gusakov | Lido:	No
+01:05:32	Greg K:	Reacted to "We need re-registration" with 👍
+01:07:32	Potuz:	I think cutoff and not accepting more PQ-regs after that it should be very simple
+01:08:00	Francesco D'Amato:	https://github.com/ethlabs-org/consensus-specs/commit/8693502bea4f2b20188917cdffebf5369e34b58e
+
+This keeps at most two records per validator and allows unlimited re-registrations:
+periods of X epochs
+overwrite the oldest registration if we already have 2 and there's no registration in the current period
+At Izar fork use the latest registration prior the current period
+
+The previous period is assumed to be finalized at Izar, and new registrations during the current period wouldn’t affect the latest registration prior to it
+01:10:15	Justin Traglia:	I know we're in overtime right now. I think it would be good to wrap up this discussion; it's a good one.
+01:10:20	Mikhail Kalinin:	Replying to "https://github.com/e..."
+
+i guess this puts the constraint on how do we select IZAR_FORK_EPOCH so it will be in the mid of the period
+01:10:29	ethDreamer (Mark):	1024 epochs :p
+01:10:35	Mikhail Kalinin:	Replying to "https://github.com/e..."
+
+it's similar to snapshots or even semantically the same
+01:10:42	Francesco D'Amato:	Replying to "https://github.com/e..."
+
+Yes it’s very similar to snapshots
+01:10:43	Potuz:	Reacted to "1024 epochs :p" with 😂
+01:10:54	Dima Gusakov | Lido:	Reacted to "1024 epochs :p" with 😂
+01:11:03	Francesco D'Amato:	Replying to "https://github.com/e..."
+
+The main difference is we only get two registrations per validator when there’s actually two, rather than keeping copies I guess
+01:11:04	Satyajit:	Reacted to "1024 epochs :p" with 😂
+01:11:17	Francesco D'Amato:	Replying to "https://github.com/e..."
+
+But either way seems fine to me in principle
+01:12:22	Greg K:	Reacted to "I know we're in overtime right now. I think it would be good to wrap up this discussion; it's a good one." with 👍
+01:12:44	Mikhail Kalinin:	Replying to "https://github.com/e..."
+
+it's actually: pq_validator_registrations + pending_pq_registrations
+01:13:31	Potuz:	Yes this is my biggest fear
+01:13:39	Potuz:	Not having to rely on coordination to cancel something
+01:13:42	Dima Gusakov | Lido:	And we now need to deal with the new try
+01:13:55	Francesco D'Amato:	Replying to "https://github.com/e..."
+
+Ah I see, makes sense
+01:14:30	Caleb:	Reacted to "Not having to rely..." with 👍
+01:14:39	Dima Gusakov | Lido:	Reacted to "Not having to rely on coordination to cancel something" with 👍
+01:14:47	Greg K:	Reacted to "Not having to rely on coordination to cancel something" with 👍
+01:15:05	Satyajit:	Reacted to "Not having to rely..." with 👍
+01:15:48	Francesco D'Amato:	I don’t think we should worry too much about the “exactly at the cutoff” problem
+01:15:54	Justin Traglia:	Reacted to "I don’t think we ..." with 👍
+01:16:05	Potuz:	Reacted to "I don’t think we should worry too much about the “exactly at the cutoff” problem" with 👍
+01:16:06	Francesco D'Amato:	I mean, the only way that happens pretty much is an attack
+01:16:12	Potuz:	Reacted to "I mean, the only way that happens pretty much is an attack" with 👍
+01:16:19	Justin Traglia:	Reacted to "I mean, the only w..." with 👍
+01:16:51	Dima Gusakov | Lido:	Reacted to "I mean, the only way that happens pretty much is an attack" with 👍
+01:17:36	Greg K:	If we had a whiteboard the discussion would have been settled
+01:17:42	Potuz:	lol
+01:17:48	Justin Traglia:	Reacted to "If we had a whiteb..." with 😂
+01:17:51	Satyajit:	Reacted to "If we had a whiteb..." with 😂
+01:17:53	Dima Gusakov | Lido:	Reacted to "If we had a whiteboard the discussion would have been settled" with 😂
+01:17:56	Mega | ethlambda:	Reacted to "If we had a whiteboard the discussion would have been settled" with 😂
+01:18:18	Caleb:	Reacted to "If we had a whiteb..." with 😂
+01:18:28	Parithosh Jayanthi:	Reacted to "If we had a whiteboard the discussion would have been settled" with 😂
+01:18:32	Francesco D'Amato:	Goddamn distributed systems
+01:18:38	Greg K:	Reacted to "Goddamn distributed systems" with 💯
+01:18:38	Potuz:	lol
+01:18:40	Ben Edgington:	Reacted to "Goddamn distributed systems" with 💯
+01:18:44	Kevaundray Wedderburn:	Reacted to "Goddamn distributed systems" with 💯
+01:18:44	ethDreamer (Mark):	Reacted to "Goddamn distributed systems" with 💯
+01:18:44	Parithosh Jayanthi:	Replying to "If we had a whiteboa..."
+
+We love to reinvent offices from first principles
+01:18:45	Yann Vonlanthen:	Reacted to "Goddamn distributed systems" with 🥸
+01:18:47	Parithosh Jayanthi:	Reacted to "Goddamn distributed systems" with 💯
+01:18:51	Francesco D'Amato:	@Mikhail Kalinin do you have a branch with the snapshot approach?
+01:18:54	Francesco D'Amato:	(Not sure if I missed it)
+01:19:05	Mikhail Kalinin:	Replying to "(Not sure if I misse..."
+
+not published yet
+01:19:09	Francesco D'Amato:	Reacted to "not published yet" with 👍
+01:19:11	Mikhail Kalinin:	Replying to "(Not sure if I misse..."
+
+gonna share it tomorrow
+01:19:23	Potuz:	The snapshot approach is complicated cause it complicates Heze
+01:19:27	Potuz:	That’s why I don’t like it

@@ -1,0 +1,409 @@
+00:07:24	Sawa meeting - Shirasawa's Bot - transcribing:	Grok Bot has joined the meeting and is taking notes
+
+If you feel uncomfortable with me staying here, you can call my name and ask me to leave.
+00:07:42	jochem-brouwer:	gm gm
+00:07:49	jochem-brouwer:	wew new zoom ui
+00:08:06	Justin Traglia:	Reacted to "wew new zoom ui" with 👍
+00:08:09	ignacio:	Reacted to "wew new zoom ui" with 👍
+00:08:10	Francesco Risitano (Tau):	Reacted to "wew new zoom ui" with 👍
+00:08:17	Sirius:	QM
+00:08:22	ignacio:	Replying to "wew new zoom ui"
+
+thought was the only one using web one
+00:08:33	Justin Traglia:	Replying to "wew new zoom ui"
+
+I also use the browser :)
+00:08:42	Iván | ethrex:	gm
+00:08:57	Justin Traglia:	https://github.com/ethereum/pm/issues/2348
+00:09:18	lightclient:	gm
+00:09:21	Sirius:	Winter is coming.
+00:09:25	Parithosh Jayanthi:	gm
+00:12:01	ignacio:	25
+00:12:16	Dustin:	leanVM doesn't really seem to be part of hegota-devnet-0 or -1, or?
+00:12:27	Potuz:	I don’t think there’s any difference for Hegota devnets
+00:12:31	Iván | ethrex:	Replying to "25"
+
+Should we target 26 instead?
+00:12:49	Dustin:	the one thing they use is leanSPHINCS, but that's on a separate track
+00:12:54	Toni Wahrstätter:	Replying to "leanVM doesn't reall..." 
+
+ Yeah, was wondering the same. Maybe bc of preconfs and leanxmss?
+00:12:56	Potuz:	Replying to "leanVM doesn't reall..."
+
+The API does form part of how the signature is consumed in the registration contract
+00:13:07	Toni Wahrstätter:	Replying to "leanVM doesn't reall..." 
+
+ Thanks!
+00:13:14	Potuz:	Replying to "leanVM doesn't reall..."
+
+Not part of VM part but since it’s the library that’s what matters
+00:13:16	Mario Vega:	Reacted to "the one thing they use is leanSPHINCS, but that's on a separate track" with 👍
+00:14:56	Mega | ethlambda:	Ethlambda has an image ready
+00:15:54	ignacio:	Replying to "25"
+
+pingin Emile -- but i would say to stick to v25 as planned for now.
+00:16:12	Iván | ethrex:	Reacted to "pingin Emile -- but i would say to stick to v25 as planned for now." with 👍
+00:16:40	Parithosh Jayanthi:	Minor issue noticed on orb-devnet-0 for teku: https://github.com/Consensys-Incorporated/teku/issues/12058 
+
+(We didnt spend much time breaking stuff on devnet-0 yet, mostly spent time on collecting data and analyzing)
+00:16:50	Justin Traglia:	Reacted to "Minor issue notice..." with 🙏
+00:17:19	Dmitrii Shmatko:	Replying to "Minor issue noticed ..."
+
+I will look into it today, thank you
+00:17:43	danceratopz:	Merged in the meantime: EIP-8565 - VOUCH Instruction for ecRecover
+https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8565.md 
+
+Diff to 8151:
+https://github.com/ethereum/EIPs/pull/12983/changes#diff-9bfdcdf6db5344d93e76e6a3e8e96d1a483a8d1763acab9b5c14d779d52593a4
+00:18:24	Parithosh Jayanthi:	And found the hood early data from Andrew: pre-gloas was ~1.1% reorgs at slot 0, after gloas is ~3.6% reorgs at slot 0. Most of the variance seems to be from nimbus, but yet to dig into exactly where and how. Missed block rate didnt change pre/post gloas.
+00:19:00	Parithosh Jayanthi:	https://lab.ethpandaops.io/ethereum/consensus/epoch-boundary?network=hoodi 
+
+(More tweaks to that page coming in the next day)
+00:19:05	Dima Gusakov | Lido:	gm
+00:19:07	Francesco Risitano (Tau):	Can we set an address range or a single address reserved for temporary account(s)? Any changes to said address is dropped at tx end.
+00:19:11	Dima Gusakov | Lido:	Sorry, I’m late
+00:19:19	Ben Edgington:	Reacted to "And found the hood early data from Andrew: pre-gloas was ~1.1% reorgs at slot 0, after gloas is ~3.6% reorgs at slot 0. Most of the variance seems to be from nimbus, but yet to dig into exactly where and how. Missed block rate didnt change pre/post gloas." with 👍
+00:19:58	Ben Edgington:	Reacted to "https://lab.ethpandaops.io/ethereum/consensus/epoch-boundary?network=hoodi 
+
+(More tweaks to that page coming in the next day)" with 👀
+00:20:27	Marius Van Der Wijden (M):	Yes, its very hacky
+00:20:34	jochem-brouwer:	Heeft gereageerd op "Yes, its very hacky" met 👍
+00:20:41	Potuz:	Reacted to "Yes, its very hacky" with 👍
+00:21:08	lightclient:	what is the issue?
+00:21:25	lightclient:	TSTORE behavior is absolutely regarded as is
+00:21:36	Ben Adams:	can batch txs; so TSTORE is expected to die at end of a prior tx type (i.e. frame is tx)
+00:21:55	lightclient:	Reacted to "can batch txs; so TSTORE is expected to die at end of a prior tx type (i.e. frame is tx)" with 👍
+00:22:39	jochem-brouwer:	Antwoord verzenden naar "can batch txs; so ..."
+
+this mental model maps a tx to a frame, but this does not directly map (access lists are persistent, so information leaks). i think it is dangerous to assume "frame is a tx" because this is not completely true
+00:22:40	Ansgar Dietrichs:	I am too distant to the specifics of this, but I do share Pawel’s sentiment from afar. but if this was discussed in depth at the in-person event last week of course, then it might be fine.
+
+I separately still would prefer a mechanism that doesn’t rely on frames at all, to be compatible with other chains (and we don’t need to build a frames specific mechanism)
+00:22:50	frangio:	Reacted to "this mental model ..." with 👍
+00:23:05	jochem-brouwer:	Antwoord verzenden naar "can batch txs; so ..."
+
+(access lists = warm storage/accounts map)
+00:24:03	Sirius:	From an EIP-8151 + EIP-8141 wallet migration angle:
+
+whatever storage mechanism VOUCH uses, it needs to survive from the VERIFY frame into the execution frame within the same frame tx and still clear cleanly at tx end, otherwise cross-frame onboarding breaks
+00:24:07	Ben Adams:	Replying to "can batch txs; so TSTORE is expected to die at end of a prior tx type (i.e. frame is tx)"
+
+Is because existing contracts might not clean up their TSTORE at end of tx as they didn't have to; but batching by frames now means not clean up is dangerous
+00:25:17	frangio:	at the time it was debated whether to scope transient storage to the call and people argued otherwise. has anything changed or have we learned anything new about why that was a bad idea?
+00:25:49	Ansgar Dietrichs:	I would say yes
+00:25:53	jochem-brouwer:	Heeft gereageerd op "I would say yes" met 👍
+00:25:55	Francesco D'Amato:	Reacted to "I would say yes" with 👍
+00:25:59	Iván | ethrex:	Reacted to "I would say yes" with 👍
+00:26:01	Lea Na:	Reacted to "I would say yes" with 👍
+00:26:11	Ansgar Dietrichs:	Replying to "I would say yes"
+
+we really need to get to final specs asap, ideally by next week (might not quite be realistic)
+00:26:12	Sirius:	Reacted to "I would say yes" with 👍
+00:26:14	spencer:	Reacted to "I would say yes" with 👍
+00:26:19	jochem-brouwer:	Heeft gereageerd op "we really need to ..." met 🚀
+00:26:20	spencer:	Reacted to "we really need to ..." with 🚀
+00:26:22	Potuz:	Replying to "I would say yes"
+
+You mean for H right?
+00:26:27	danceratopz:	Reacted to "we really need to ge..." with 🚀
+00:26:27	Ben Edgington:	ACDC tomorrow :)
+00:26:30	danceratopz:	Replying to "I would say yes"
+
+i can host next Monday!
+00:26:30	Ansgar Dietrichs:	Replying to "I would say yes"
+
+yes
+00:26:30	Iván | ethrex:	Reacted to "we really need to get to final specs asap, ideally by next week (might not quite be realistic)" with 🚢
+00:26:31	Sirius:	Reacted to "ACDC tomorrow :)" with 👏
+00:26:35	Iván | ethrex:	Reacted to "ACDC tomorrow :)" with 👏
+00:26:35	Potuz:	Reacted to "yes" with 🤝
+00:26:35	Fredrik:	Reacted to "You mean for H right?" with 👍
+00:26:39	Nico Flaig:	Reacted to "ACDC tomorrow :)" with 👏
+00:26:40	Caspar Schwarz-Schilling:	Reacted to "I would say yes" with 👍
+00:26:41	Greg K:	Reacted to "I am too distant to the specifics of this, but I do share Pawel’s sentiment from afar. but if this was discussed in depth at the in-person event last week of course, then it might be fine.
+
+I separately still would prefer a mechanism that doesn’t rely on frames at all, to be compatible with other chains (and we don’t need to build a frames specific mechanism)" with 👍
+00:26:41	ignacio:	Replying to "25"
+
+Emile confirmed it is NOT compatible; so we should stick to v25
+00:26:45	Caspar Schwarz-Schilling:	Reacted to "ACDC tomorrow :)" with 👏
+00:26:46	spencer:	Reminder that ACDE is on 29th! :D
+00:26:51	spencer:	Reacted to "ACDC tomorrow :)" with 👏
+00:26:53	Iván | ethrex:	Reacted to "Emile confirmed it is NOT compatible; so we should stick to v25" with 🙏
+00:27:05	Sirius:	Too late I believe hm
+00:27:10	Potuz:	Jan 1st don’t expect me to be sober in any form
+00:27:16	Dmitrii Shmatko:	Reacted to "Jan 1st don’t expect me to be sober in any form" with 😂
+00:27:18	Mario Vega:	Reacted to "Jan 1st don’t expect me to be sober in any form" with 😂
+00:27:25	matus:	Reacted to "Jan 1st don’t expect me to be sober in any form" with 😂
+00:27:27	jochem-brouwer:	Heeft gereageerd op "Jan 1st don’t exp..." met 😂
+00:27:27	Parithosh Jayanthi:	Reacted to "Jan 1st don’t expect me to be sober in any form" with 😂
+00:27:28	Sirius:	1
+00:27:30	Justin Traglia:	Reacted to "Jan 1st don’t exp..." with 😂
+00:27:31	Ben Adams:	Reacted to "Jan 1st don’t expect me to be sober in any form" with 😂
+00:27:34	Mikhail Kalinin:	Reacted to "Jan 1st don’t expect me to be sober in any form" with 😂
+00:27:36	Parithosh Jayanthi:	Reacted to "Emile confirmed it is NOT compatible; so we should stick to v25" with 🙏
+00:27:45	Marius Van Der Wijden (M):	Replying to "Jan 1st don’t expect..." 
+
+ We never expect you to, in any call 😜
+00:27:54	spencer:	Reacted to "Jan 1st don’t exp..." with 😂
+00:28:05	Sirius:	Ahead of Hegota devnet-1, I opened EIP-7851 (0xef0101) txpool fixes in Besu (PR 12359) and Nimbus (PR 5363) so clients reject ECDSA admission and evict all parked ECDSA transactions after SETSELFDELEGATE transitions while preserving EIP-8141 frame transactions
+
+Also flagging a TXPARAM selector mismatch before devnet-1: 
+
+execution-specs PR 4209 uses 0x08 while EIP-8141 master uses 0x10
+00:28:20	ignacio:	Reacted to "ACDC tomorrow :)" with 👏
+00:29:10	Mikhail Kalinin:	i would have this discussion at CL breakout
+00:29:15	Francesco D'Amato:	Reacted to "i would have this discussion at CL breakout" with 👍
+00:29:20	Justin Traglia:	Reacted to "i would have this ..." with 👍
+00:29:38	Potuz:	Is this just extra 64 bytes in a Merkle proof only?
+00:29:45	Potuz:	Probably 3 more roots?
+00:29:45	Justin Traglia:	https://ethereumfoundation.zoom.us/j/89441658268?pwd=yjqf4TheEb1R7ZSuesCdOAy5tdyVk7.1
+00:31:53	frangio:	how does it work to have multiple users in the same transaction? isnt there a single sender fixed for the tx?
+00:32:35	Ansgar Dietrichs:	I personally would prefer we pick a much dumber mechanism. a canonical contract that anyone can call into to store a particular ecdsa sig as valid from the caller account. and ecrecover looks it up there
+00:32:43	Ansgar Dietrichs:	Replying to "I personally would p..."
+
+or something like that
+00:32:57	jochem-brouwer:	Antwoord verzenden naar "how does it work t..."
+
+I would see this as a batch contract which multi-sends these calls from same sender. Except now frame txs allow it as top-level call
+00:32:59	Ansgar Dietrichs:	Replying to "I personally would p..."
+
+benefit works across all chains, no new machinery, etc
+00:33:06	Maria Silva:	Replying to "I personally would p..."
+
+That would grow state 😢
+00:33:42	Mario Vega:	Reacted to "That would grow state 😢" with 👍
+00:33:48	frangio:	Reacted to "I would see this a..." with 👍
+00:34:26	Ansgar Dietrichs:	Replying to "I personally would p..."
+
+right but we are talking about a tiny amount of workarounds for old contracts
+00:34:53	Ansgar Dietrichs:	Replying to "I personally would p..."
+
+like other chains will anyway now have to build something like that
+00:35:07	Ben Adams:	Replying to "I personally would prefer we pick a much dumber mechanism. a canonical contract that anyone can call into to store a particular ecdsa sig as valid from the caller account. and ecrecover looks it up there"
+
+more than doubles ecrecover gas to make it work via storage?
+00:35:46	Marius Van Der Wijden (M):	I think its a pretty horrible hack that will bite us at some point, but I don't see a better way atm
+00:35:59	matus:	Reacted to "I think its a pretty horrible hack that will bite us at some point, but I don't see a better way atm" with 👍
+00:38:10	jochem-brouwer:	Antwoord verzenden naar "I think its a pret..."
+
+we introduce new journaling type here. but i also dont see an alternative. it feels almost like overkill to me, this carries these vouches across frames and this specific reason (carries vouches across frames) is why we need this escape/recovery mechanism
+
+ecrecovery recovery 😅
+00:39:10	Ansgar Dietrichs:	but I agree that we can’t just wait and bikeshed, so we need to keep default momentum: let’s add it to devnet for now and keep moving
+00:39:24	jochem-brouwer:	Heeft gereageerd op "but I agree that w..." met 👍
+00:39:31	Sirius:	Agree w @Toni Wahrstätter … and my perspective: 80% done is better than to postpone.
+00:39:34	spencer:	is there a downside to add it to the spec now and those worried can look in parallel for alternatives or changes?
+00:39:39	Ansgar Dietrichs:	Replying to "but I agree that we ..."
+
+but I think we really might need an extra week of review before locking all of this fully in imo
+00:39:40	spencer:	just to keep us moving
+00:39:49	Ben Adams:	Reacted to "is there a downside to add it to the spec now and those worried can look in parallel for alternatives or changes?" with 👍
+00:40:08	Sirius:	Replying to "but I agree that we ..."
+
+1w could be ok
+00:41:54	danceratopz:	Reacted to "is there a downside ..." with 👍
+00:42:17	frangio:	Reacted to "is there a downsid..." with 👍
+00:44:45	spencer:	Reacted to "Screenshot2026_12_..." with 😀
+00:50:56	Marius Van Der Wijden (M):	I don't think its destructive, given that there is still the possibility to use selfdestruct via non frame transactions. I would prefer not to have selfdestruct in frames and instead (later) ship the pay opcode
+00:51:09	Ben Adams:	Reacted to "I don't think its destructive, given that there is still the possibility to use selfdestruct via non frame transactions. I would prefer not to have selfdestruct in frames and instead (later) ship the pay opcode" with 👍
+00:53:00	Iván | ethrex:	Deactivate selfdestruct is already part of hegota-devnet-0, right?
+00:53:24	Mario Vega:	Replying to "Deactivate selfdestr..."
+
+It was part of the bogota devnets, but afaik removed from hegota devnets
+00:53:29	danceratopz:	Reacted to "It was part of the b..." with 👍
+00:54:01	milos | enso.build:	Reacted to "It was part of the..." with 👍
+00:54:02	Iván | ethrex:	Reacted to "It was part of the bogota devnets, but afaik removed from hegota devnets" with 👍
+00:55:15	milos | enso.build:	is tcrete really a no go for hegota? I feel is a need fix from the breacking change from glamsterdam
+00:55:36	Iván | ethrex:	Some feedback from builders on EIP-4758:
+
+Builders rely extensively on SELFDESTRUCT for proposer payments and bundle refunds. The key property they depend on is the ability to transfer ETH to an arbitrary address without executing the recipient’s code. Losing this property would introduce significant overhead in the bidding process.
+
+They have no dependency on contract deletion, so SENDALL should fully satisfy this use case without requiring a separate PAY opcode.
+00:55:47	jochem-brouwer:	btw, my footnotes refer to the analysis which i want to share here: https://gist.github.com/jochem-brouwer/e0e5bd0a23b48b72f1414cfe82b5e782
+"EIP-8141: the SELFDESTRUCT ban in frame transactions — app-layer impact and blast radius"
+00:55:55	spencer:	Reacted to "It was part of the..." with 👍
+00:55:59	Mario Vega:	Reacted to "Some feedback from builders on EIP-4758:
+
+Builders rely extensively on SELFDESTRUCT for proposer payments and bundle refunds. The key property they depend on is the ability to transfer ETH to an arbitrary address without executing the recipient’s code. Losing this property would introduce significant overhead in the bidding process.
+
+They have no dependency on contract deletion, so SENDALL should fully satisfy this use case without requiring a separate PAY opcode." with 👀
+00:55:59	jochem-brouwer:	Antwoord verzenden naar "btw, my footnotes ..."
+
+will also share in acdt agenda
+00:56:18	milos | enso.build:	Reacted to "Some feedback from..." with 💯
+00:56:42	Gary:	已使用👀回应"Some feedback from..."
+00:57:13	jochem-brouwer:	EIP-8037 will make this very expensive. you have to create account 180k+ gas and pay code deposit gas cost (1530/byte) and will not get the refund if you selfdestruct the account at the end
+00:58:49	milos | enso.build:	8037 it's at the point of making this flow non viable
+00:58:59	milos | enso.build:	and we'll have to switch to a fully custodial approach
+00:59:08	milos | enso.build:	which the point of spending addresses in blockchain is
+00:59:29	Ben Adams:	Have longer to think about it (say TCREATE) and design in next fork
+00:59:36	spencer:	Reacted to "Have longer to thi..." with 👍
+01:00:24	Maria Silva:	Reacted to "Have longer to think about it (say TCREATE) and design in next fork" with 👍
+01:00:28	Iván | ethrex:	AFAIK there are 2 use cases of SELFDESTRUCT right now:
+The ones that use it as a proxy for the PAY opcode
+The ones that use ephemeral contracts
+
+I don’t think it’d be possible to save all the use cases, but we can for the first one by doing only SENDALL (EIP-4758)
+01:01:04	milos | enso.build:	this is having a big impact, basically a year without ephimeral contracts. is it really no viable to add tcreate now?
+01:01:38	Iván | ethrex:	It’d be 1 + 2 right?
+01:01:42	jochem-brouwer:	Antwoord verzenden naar "It’d be 1 + 2 rig..."
+
+yes
+01:01:47	Ben Adams:	Replying to "this is having a big impact, basically a year without ephimeral contracts. is it really no viable to add tcreate now?"
+
+Hope its not a year for the follow up fork
+01:01:58	Iván | ethrex:	Reacted to "Hope its not a year for the follow up fork" with 🙏
+01:02:07	Iván | ethrex:	Reacted to "yes" with 👍
+01:02:10	milos | enso.build:	Replying to "this is having a b..."
+
+well, we are champioing this since august
+01:02:24	Ben Adams:	Replying to "this is having a big impact, basically a year without ephimeral contracts. is it really no viable to add tcreate now?"
+
+Strange times
+01:02:26	jochem-brouwer:	Antwoord verzenden naar "this is having a b..."
+
+tcreate is technically possible on a same account if you create runtime code and then delegatecall from existing account in it
+01:02:33	milos | enso.build:	Replying to "this is having a b..."
+
+it will be another 6 months after hegota
+01:02:37	Mario Vega:	Replying to "It’d be 1 + 2 right?"
+
+2 should be decided in ACD-E but yes I see people leaning already towards that
+01:02:41	Sirius:	+1 to @Maria Silva  and @Iván | ethrex  point: 
+
+from implementing one-time stealth sweep accounts on EIP-8141 frames, deposit-sweep apps do not need same-address SELFDESTRUCT recycling anymore, since fresh single-use addresses sweep cleanly in one frame tx
+
+Preserving SENDALL (or shipping PAY alongside frames) is the piece that actually matters once PQ pushes all txs through frames..,.,
+01:02:59	Marius Van Der Wijden (M):	I don't see a good reason for ephemeral contracts at all.
+01:03:12	Iván | ethrex:	Reacted to "2 should be decided in ACD-E but yes I see people leaning already towards that" with 👍
+01:03:17	milos | enso.build:	Replying to "I don't see a good..."
+
+what is not clear?
+01:03:29	Maria Silva:	I think we should do 1+2
+01:03:39	Maria Silva:	Doing just 1 does not make sense
+01:03:48	Marius Van Der Wijden (M):	Replying to "I don't see a good r..." 
+
+ Why do you need them? Pay opcode is all you need
+01:03:52	jochem-brouwer:	decision should be 1+2 yes
+01:03:57	Sirius:	Reacted to "decision should be 1+2 yes" with 👍
+01:03:59	matus:	Reacted to "decision should be 1+2 yes" with 👍
+01:04:06	Iván | ethrex:	Reacted to "I think we should do 1+2" with ➕
+01:04:10	Iván | ethrex:	Reacted to "Doing just 1 does not make sense" with ➕
+01:04:11	Iván | ethrex:	Reacted to "decision should be 1+2 yes" with 👍
+01:04:12	spencer:	Replying to "I don't see a good..."
+
+i thought frames was all you need :P
+01:04:13	Iván | ethrex:	Reacted to "decision should be 1+2 yes" with ➕
+01:04:35	Iván | ethrex:	Reacted to "i thought frames was all you need :P" with 🚢
+01:04:56	Mario Vega:	Reacted to "decision should be 1+2 yes" with 👍
+01:05:14	Ansgar Dietrichs:	to be clear, we are aiming to have I* arrive around the time we were planning to ship H* initially / maybe slightly later. so any such features in I* will not really be much delayer vs the original full feature H* plans
+01:05:24	Toni Wahrstätter:	I* would follow much faster and can restore features. 
+Hegota should be the minimum viable for pqai.
+01:05:37	Iván | ethrex:	Could we add (2) to the devnet now?
+01:05:46	danceratopz:	Reacted to "Could we add (2) to ..." with 👍
+01:06:41	milos | enso.build:	Replying to "I don't see a good..."
+
+No. PAY does not cover these case.
+01:06:57	Toni Wahrstätter:	1 + 2, consider 3 for I*
+01:07:00	spencer:	So vouch opcode and SENDALL in devnet 1 so far today?
+01:07:01	jochem-brouwer:	I should put 1 and 2 together. Ask:
+Remove the frame-transaction SELFDESTRUCT ban from EIP-8141. Move EIP-4758 from PFI to SFI for Hegotá - same fork as frames.
+01:07:16	Iván | ethrex:	Reacted to "1 + 2, consider 3 for I* " with 👍
+01:07:17	spencer:	Reacted to "1 + 2, consider 3 ..." with 👍
+01:07:24	Iván | ethrex:	Reacted to "1 + 2, consider 3 for I* " with ➕
+01:07:27	Iván | ethrex:	Reacted to "1 + 2, consider 3 for I* " with 🚢
+01:07:48	Iván | ethrex:	Reacted to "So vouch opcode and SENDALL in devnet 1 so far today?" with 🚢
+01:07:50	danceratopz:	Reacted to "1 + 2, consider 3 fo..." with 🚢
+01:07:56	Marius Van Der Wijden (M):	Replying to "I don't see a good r..." 
+
+ Why not? You can just create a better contract
+01:08:08	jochem-brouwer:	for the transcript: https://eips.ethereum.org/EIPS/eip-4758
+01:08:35	jochem-brouwer:	https://github.com/ethereum/EIPs/pull/12981
+01:10:27	Marius Van Der Wijden (M):	We have these two evms already with frames
+01:10:42	Marius Van Der Wijden (M):	Regardless of selfdestruct or not
+01:10:57	Gary:	you can still inspect the state gas left in frame, no?
+01:11:29	Toni Wahrstätter:	Replying to "you can still inspec..." 
+
+ One never could right?
+01:12:18	Marius Van Der Wijden (M):	Reacted to "https://github.com/ethereum/EIPs/pull/12981" with 👍
+01:14:08	milos | enso.build:	Replying to "I don't see a good..."
+
+Because a lot of thse flows are basically disposable, e.g. a payment with a receipt. Pay opcode you will stay pay once
+01:14:46	spencer:	can we announce legacy deprecations with H*?
+with an exact time frame, 1 or 2 years? maybe add this to the 8141 EIP
+01:17:50	Maria Silva:	I agree
+01:18:07	danceratopz:	Replying to "can we announce lega..."
+
+If that's the plan (and I think we cou get rough consensus that it is), I think it'd be better as a separate, informational EIP
+01:18:12	Maria Silva:	It makes sense to make it consistent across everything: gas accounting, temporal storage, etc
+01:18:30	jochem-brouwer:	Antwoord verzenden naar "you can still insp..."
+
+TXPARAM_STATE_GAS_LEFT, 0x0b
+01:19:02	jochem-brouwer:	Heeft gereageerd op "It makes sense to ..." met 👍
+01:19:24	Etan (Nimbus):	https://github.com/ethereum/EIPs/pull/12845#issuecomment-7893564092
+01:19:28	Maria Silva:	Replying to "you can still inspec..."
+
+Yes, but the issue is that you need to deal to two different behaviors, depending on the transaction type
+01:19:36	Etan (Nimbus):	https://github.com/etan-status/EIPs/blob/dev/etan/8141-treehash/assets/eip-8141/frame_tx_hashes.py
+01:19:43	Maria Silva:	Replying to "you can still inspec..."
+
+I don’t think gas inspection solves it
+01:19:56	Mario Vega:	Reacted to "https://github.com/etan-status/EIPs/blob/dev/etan/8141-treehash/assets/eip-8141/frame_tx_hashes.py" with ❤️
+01:19:59	Gary:	已使用❤️回应"https://github.com..."
+01:20:46	Iván | ethrex:	Replying to "https://github.com/e..."
+
+Already working on the impl!
+01:21:20	Etan (Nimbus):	Reacted to "Already working on the impl!" with ❤️
+01:21:23	jochem-brouwer:	Antwoord verzenden naar "It makes sense to ..."
+
+exactly, but this will depend on how we think about frames. i dont know because at this point they look like individual transactions (SENDER frames) but there is information leakage (inspecting previous receipts). so it depends on how we view these frames as this decides what we should shape it for
+01:22:01	Etan (Nimbus):	I mean, decision is ACDE next week 🙂
+01:23:43	spencer:	Just want to link our tracker: https://github.com/ethereum/execution-specs/issues/4191
+
+Just updated it now. Including 4758 :)
+01:24:26	danceratopz:	Reacted to "Just want to link ou..." with 💙
+01:24:35	jochem-brouwer:	As final comment I want to revisit the state gas "move" to reservoir gas https://github.com/ethereum/EIPs/pull/12981
+next week again in ACDT so we can decide on it next week.
+So please take a look and leave your thoughts
+01:24:48	jochem-brouwer:	Antwoord verzenden naar "As final comment I..."
+
+intended to be shipped in hegota-devnet-2
+01:25:24	danceratopz:	Replying to "As final comment I w..."
+
+https://github.com/ethereum/pm/issues/2354
+01:26:18	spencer:	I think this was the timeline proposed by Stefan on the EL
+01:27:00	spencer:	^^devnet 2 is planned for 14th Jan here
+01:27:33	Ansgar Dietrichs:	I would strongly say that we need to be in a position to make decisions next week if necessary.
+01:27:39	Etan (Nimbus):	Reacted to "I would strongly say that we need to be in a position to make decisions next week if necessary." with 👍
+01:27:59	Etan (Nimbus):	Replying to "I would strongly say..."
+
+yes. hence, the kurtosis, the ref impl, etc., so that one can prepare
+01:28:05	Ben Adams:	Reacted to "I would strongly say that we need to be in a position to make decisions next week if necessary." with 👍
+01:28:06	Ansgar Dietrichs:	Replying to "I would strongly say..."
+
+right
+01:28:14	Mario Vega:	Reacted to "yes. hence, the kurtosis, the ref impl, etc., so that one can prepare" with 👍
+01:28:14	Ansgar Dietrichs:	Replying to "I would strongly say..."
+
+we can still try to be cautious
+01:28:28	Iván | ethrex:	Reacted to "I would strongly say that we need to be in a position to make decisions next week if necessary." with 👍
+01:29:15	danceratopz:	Reacted to "yes. hence, the kurt..." with 💙
+01:30:31	Ben Adams:	Replying to "I would strongly say that we need to be in a position to make decisions next week if necessary."
+
+Switch to SETCODEFROM confirmed next week? 😉
+01:30:36	danceratopz:	Reacted to "Switch to SETCODEFRO..." with 😂
+01:30:38	Iván | ethrex:	We are ready for today’s specs, will work on today’s additions today
+01:30:44	danceratopz:	Reacted to "We are ready for tod..." with 💙
+01:30:47	spencer:	I thought xmas was cancelled this year?
+01:30:58	Sirius:	Replying to "I thought xmas was c..."
+
+yes
+01:31:11	spencer:	Reacted to "We are ready for t..." with 💙
+01:31:39	spencer:	Clients should work on spec changes in parallel today tmo, and then align with our release I think
+01:31:50	spencer:	It is a fair few changes tbh!
+01:31:54	Iván | ethrex:	Reacted to "Clients should work on spec changes in parallel today tmo, and then align with our release I think" with 👍
+01:32:00	Iván | ethrex:	Reacted to "It is a fair few changes tbh!" with 👍
+01:32:32	Ansgar Dietrichs:	I think if we wait another week there is still a risk it’s not final - let’s bias against waiting imo
+01:35:28	Radek | solidity:	Happy Holidays to everyone 🎅
+01:35:35	Sirius:	Happy holidays

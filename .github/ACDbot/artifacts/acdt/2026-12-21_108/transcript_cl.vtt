@@ -1,0 +1,2502 @@
+WEBVTT
+
+1
+00:00:16.930 --> 00:00:20.690
+Justin Traglia: Hello again, and let's wait another 30 seconds or so.
+
+2
+00:00:37.600 --> 00:00:40.159
+Justin Traglia: Yeah, I… no, it's all good, Dima.
+
+3
+00:00:44.750 --> 00:00:47.649
+Justin Traglia: Okay, let's get started, I think everyone's here.
+
+4
+00:00:47.970 --> 00:00:55.119
+Justin Traglia: The first item on the agenda is a testing plan for EIP8560, which is, like, the…
+
+5
+00:00:55.390 --> 00:00:57.320
+Justin Traglia: The attests or slashing change.
+
+6
+00:00:57.520 --> 00:00:59.200
+Justin Traglia: Ben, would you like to lead this?
+
+7
+00:00:59.910 --> 00:01:09.269
+Ben Edgington: Yeah, I mean, I'm just asking a question, really. So we have basically agreed to insert this into Glamsterdam, this kind of soft fork to disable.
+
+8
+00:01:09.560 --> 00:01:11.400
+Ben Edgington: Attest to slashings.
+
+9
+00:01:13.170 --> 00:01:32.210
+Ben Edgington: I haven't seen any kind of, sort of, test plan or any indication what we might do with Sepolia or Hoodi with regard to this. I may have just missed it, but I just wanted to make sure that this hasn't dropped off the, dropped off the radar with everything else that's going on. Yeah, has anyone
+
+10
+00:01:32.260 --> 00:01:33.850
+Ben Edgington: Feel equipped to speak to that.
+
+11
+00:01:35.220 --> 00:01:54.849
+Parithosh Jayanthi: Yeah, at least for Sepolia, I'm not overly worried, because most of… all the validators are known entities, so it should be relatively easy to… to get the upgrade rolled out. And even if… since it's a soft fork, as long as there are no slashings before all of the nodes upgrade, nothing realistically happens.
+
+12
+00:01:55.290 --> 00:02:01.520
+Parithosh Jayanthi: With Hoodi, it'll be a bit more tricky, in the last round, when we pulled the release, or when we pulled the fork.
+
+13
+00:02:01.980 --> 00:02:17.359
+Parithosh Jayanthi: I think we were able to get something like 80% of the network to update within a day, so we'd probably push for a similar version. So once all the clients have releases, especially, like, Amsterdam releases, we'll do a bunch of tests on our side, and then push them to upgrade on Hoodi ASAP.
+
+14
+00:02:19.500 --> 00:02:27.449
+Ben Edgington: Thanks, Perry. So, we need to flag to clients that this behavior needs to be applied on all networks.
+
+15
+00:02:28.050 --> 00:02:36.419
+Ben Edgington: I mean, I think Teku have already done their mainnet Amsterdam release, and I don't know if it includes this on all networks and so on, so it would be…
+
+16
+00:02:36.550 --> 00:02:41.869
+Ben Edgington: Good just to have quick confirmation that everyone's on board with that, and then we can schedule that.
+
+17
+00:02:43.810 --> 00:02:50.550
+Ben Edgington: Yeah, I… yeah, because it has to be somewhat coordinated, it's kind of… kind of hard. This is why I'm asking the question.
+
+18
+00:02:55.880 --> 00:03:00.760
+Justin Traglia: Stefan from the chat says that we haven't done the release yet for Teku.
+
+19
+00:03:01.160 --> 00:03:02.690
+Ben Edgington: Oh, okay. Something was wrong.
+
+20
+00:03:02.690 --> 00:03:03.099
+Justin Traglia: Oh my god.
+
+21
+00:03:03.290 --> 00:03:03.950
+Ben Edgington: That's true.
+
+22
+00:03:03.950 --> 00:03:07.850
+Justin Traglia: Nico says… That, Lodestar has it in the next releases.
+
+23
+00:03:07.850 --> 00:03:08.530
+Ben Edgington: Okay.
+
+24
+00:03:10.040 --> 00:03:17.679
+Ben Edgington: Yeah, so if releases are going to come out which cover the testnets as well as mainnets with this behavior, then…
+
+25
+00:03:18.180 --> 00:03:19.070
+Ben Edgington: then…
+
+26
+00:03:20.320 --> 00:03:29.690
+Ben Edgington: Are we activating it at… is it set to activate on mainnet at the Glamsterdam fork epoch? Is there a danger that… that…
+
+27
+00:03:29.850 --> 00:03:44.589
+Ben Edgington: that stakers update ahead of Glamsterdam, and this, software becomes active earlier, because then it might be disorderly, or is it being hardwired into clients that it becomes active at that epoch?
+
+28
+00:03:47.870 --> 00:03:49.649
+Nico Flaig: So at least on the…
+
+29
+00:03:50.230 --> 00:04:00.410
+Nico Flaig: Yes, sir. At least on the Lodestar side, it's the fork EPOC, so on mainnet, it would be coordinated, I guess. It's also noted in the EIP.
+
+30
+00:04:00.790 --> 00:04:01.940
+Ben Edgington: Good. Okay.
+
+31
+00:04:01.940 --> 00:04:04.160
+Nico Flaig: deactivates at ISAR.
+
+32
+00:04:05.100 --> 00:04:06.350
+Nico Flaig: Automatically.
+
+33
+00:04:09.780 --> 00:04:14.870
+Ben Edgington: Okay, so the testnets then… yeah, go on, Potus.
+
+34
+00:04:15.700 --> 00:04:23.280
+Potuz: Well, I think it's what… personally, what you were going to say. It becomes sort of, like, very cheap to cause a split on Hoodi.
+
+35
+00:04:23.460 --> 00:04:28.280
+Potuz: And we didn't really care about, like, casing this by testnet.
+
+36
+00:04:36.520 --> 00:04:42.669
+Parithosh Jayanthi: Yeah, but I'm not overly worried about having Hoodi operators upgrade in a short time frame.
+
+37
+00:04:44.260 --> 00:04:47.650
+Parithosh Jayanthi: But yeah, it is easy to mess with Hoodi, I guess.
+
+38
+00:04:53.190 --> 00:04:54.100
+Ben Edgington: Dustin?
+
+39
+00:04:55.310 --> 00:05:00.430
+Justin Traglia: Are we gonna test this with the slashing on Sepolia and Hoodi? Like, after a certain…
+
+40
+00:05:00.560 --> 00:05:03.109
+Justin Traglia: After we're confident that most of the network is updated.
+
+41
+00:05:06.610 --> 00:05:08.749
+Parithosh Jayanthi: Yeah, I don't see any reason not to.
+
+42
+00:05:12.560 --> 00:05:23.640
+Ben Edgington: So, just to clarify, just to make sure I've covered all the bases. So, if I am running a Hoodi validator today, and I upgrade to a Glamsterdam-supporting
+
+43
+00:05:24.350 --> 00:05:29.069
+Ben Edgington: release, or an X release, that includes this soft fork of my client.
+
+44
+00:05:29.150 --> 00:05:33.289
+Ben Edgington: Then it will become active immediately in my clients.
+
+45
+00:05:33.360 --> 00:05:52.010
+Ben Edgington: Because the fork data is in the past, right? Whereas on mainnet, if I update today, it will become active at the Glamsterdam fork Epoch. Is… is that the correct understanding? Okay. So there is… there is some risk of a disorderly transition on… on Hoodi in particular,
+
+46
+00:05:52.560 --> 00:05:58.800
+Ben Edgington: And the question is, how much do we care about that? And is there something we can do to manage that?
+
+47
+00:05:59.360 --> 00:06:06.130
+Ben Edgington: And it would be good to get that done before mainnet gets upgraded, so we can do… do these, you know, check that it actually works.
+
+48
+00:06:17.080 --> 00:06:18.349
+Ben Edgington: Yeah, go on, Dustin.
+
+49
+00:06:19.740 --> 00:06:27.460
+Justin Traglia: Maybe we could just agree on an epoch in which… sorry, at which point it becomes active. Maybe, like…
+
+50
+00:06:28.370 --> 00:06:32.699
+Justin Traglia: January 12th or something, like, 2 weeks before meeting that.
+
+51
+00:06:33.890 --> 00:06:37.630
+Potuz: Why? I'm sorry, where? On mainnet?
+
+52
+00:06:38.350 --> 00:06:40.870
+Justin Traglia: No, on Hoodi, just for Hoodi.
+
+53
+00:06:40.870 --> 00:06:45.950
+Potuz: No, no, that's… casing it by testnets is just… I think it's out of the question for clients.
+
+54
+00:06:48.320 --> 00:06:51.449
+Justin Traglia: So I assume that means we just don't care. Or, like,
+
+55
+00:06:51.570 --> 00:06:53.680
+Justin Traglia: We accept the risk on Hoodi.
+
+56
+00:06:54.090 --> 00:07:02.629
+Ben Edgington: Or we coordinate informally to make sure that, you know, the majority of the stake is upgraded, you know, within a few hours.
+
+57
+00:07:03.360 --> 00:07:04.990
+Ben Edgington: To minimize any risk.
+
+58
+00:07:05.280 --> 00:07:12.269
+Potuz: If there's a split, it would be probably good, as long as the slashing doesn't get finalized immediately.
+
+59
+00:07:18.730 --> 00:07:27.789
+Parithosh Jayanthi: Yeah, I don't know if it would actually get finalized as long as we make sure that, like, PandaOps nodes and maybe one other client is done, then we're already over 33%.
+
+60
+00:07:28.320 --> 00:07:43.530
+Potuz: But also, Pari, if it does get triggered on Hoodi, and let's say that we finalize this because some slashings actually landed, it's fine. We just, like, restart the nodes with checkpoints synced out of that final checkpoint, and nothing's gonna be… nothing's gonna be broken.
+
+61
+00:07:43.890 --> 00:07:44.900
+Parithosh Jayanthi: Yeah, agreed.
+
+62
+00:07:50.940 --> 00:07:56.720
+Ben Edgington: Okay, so are we… are we okay to decide, maybe in the first meeting in January, agree a…
+
+63
+00:07:56.950 --> 00:08:02.489
+Ben Edgington: an upgrade date for the sort of majority of nodes that are under our control on Hoodi.
+
+64
+00:08:02.680 --> 00:08:07.280
+Ben Edgington: To get us over the sort of majority barrier, and take it from there.
+
+65
+00:08:12.330 --> 00:08:26.839
+Parithosh Jayanthi: Yeah, I think once we have either Prism Lodestar… sorry, Prism Lighthouse, or a majority of clients with mainnet releases that have this feature active, we can just push it out, because I don't think there's a version in which all the…
+
+66
+00:08:27.010 --> 00:08:37.799
+Parithosh Jayanthi: plant releases are there, and then we start coordinating an update. A lot of node operators might just have, like, auto-releases, auto-updates and stuff like that.
+
+67
+00:08:39.289 --> 00:08:40.950
+Ben Edgington: Yeah, yeah.
+
+68
+00:08:40.950 --> 00:08:46.669
+Parithosh Jayanthi: Yeah, but I agree with Potus. I don't think there's a massive risk, it's probably okay.
+
+69
+00:08:47.060 --> 00:08:47.800
+Ben Edgington: Yep.
+
+70
+00:08:48.550 --> 00:09:04.999
+Ben Edgington: All right, got it. Is there somebody who would be happy to kind of own this and just do the comms and coordination to make sure it happens? Hopefully it's not heavy duty, but just to make sure that it's somewhat coordinated and people know what they need to do.
+
+71
+00:09:05.930 --> 00:09:09.140
+Parithosh Jayanthi: Yeah, Pando Ops can take this on, that's fine.
+
+72
+00:09:09.690 --> 00:09:15.570
+Ben Edgington: Wonderful. Alright, thanks, Berry. Okay, I think, Justin, we can probably close that one, move on.
+
+73
+00:09:16.370 --> 00:09:18.460
+Justin Traglia: Okay. Sounds good. Thanks, Ben.
+
+74
+00:09:18.790 --> 00:09:25.880
+Justin Traglia: Next on the agenda is to discuss and agree on a default bid timeout. I have Nico,
+
+75
+00:09:26.780 --> 00:09:28.050
+Justin Traglia: Leaving this one.
+
+76
+00:09:28.590 --> 00:09:43.820
+Nico Flaig: Yeah, I already linked this in the EPBS channel. I also collected some data over the weekend on Hoodi to see what kind of bid timeouts there are. The worst case, I guess, would be, like, Sydney.
+
+77
+00:09:44.390 --> 00:09:50.040
+Nico Flaig: Or New Zealand, and even there, the 500MS easily fits.
+
+78
+00:09:50.040 --> 00:10:08.049
+Nico Flaig: there was one observation I had, when taking TCP dumps, which was that some clients basically start the bid request on a cold connection, which means they always pay the TLS handshake and stuff, so it's a lot slower than it needs to be, in the hot path.
+
+79
+00:10:08.860 --> 00:10:20.959
+Nico Flaig: So I think once clients fix this, and they make sure the connection to the builder is established beforehand, then I think we can go with the 500.
+
+80
+00:10:21.140 --> 00:10:23.700
+Nico Flaig: And that just clarifies it on the spec.
+
+81
+00:10:24.220 --> 00:10:32.339
+Nico Flaig: I think, yeah, like, it seems like Prism already has it, and Teku as well, so…
+
+82
+00:10:32.440 --> 00:10:37.269
+Nico Flaig: Just need Lighthouse and Nimbus to follow, and Grandine, I guess.
+
+83
+00:10:41.820 --> 00:10:45.749
+Nico Flaig: The numbers in the table. You mean the first table, Potus?
+
+84
+00:10:46.410 --> 00:11:01.530
+Potuz: So the second table, it has some percentages that I assume is, like, how many nodes are actually connected before, like, pre-warmed the connection to the builders? Like, there's, like, a 2% for Prism and a 0% for Lodestar. I'd like to understand what these percentages mean.
+
+85
+00:11:02.150 --> 00:11:10.200
+Nico Flaig: So I think in Bratom case, it's a bit random, because you do the status pulse every, 5 to 35 seconds.
+
+86
+00:11:10.550 --> 00:11:26.440
+Nico Flaig: So I think there's some random chance where, like, the socket is not established. And Lodestar case, what I added a while ago was just, I called the status API to check if the builder's healthy, and also, to make sure the socket is warm and…
+
+87
+00:11:26.550 --> 00:11:30.799
+Nico Flaig: Like in the hot path, I don't pay the time, the extra handshake.
+
+88
+00:11:36.210 --> 00:11:49.079
+Nico Flaig: I mean, there's… there's also, like, if the builder has… so in my setup, specifically, it was from the Cloudflare Edge, to… to my server, which was sometimes not established, but I guess…
+
+89
+00:11:49.520 --> 00:11:59.769
+Nico Flaig: Like, builders should probably handle this well, to make sure they have, tunnels open to each of the edge, networks, or edge gateways.
+
+90
+00:11:59.930 --> 00:12:11.059
+Nico Flaig: whatever service they use, but I think just calling the status is probably the most reliable, because you don't really know where in the middle connection could be closed, so…
+
+91
+00:12:23.670 --> 00:12:29.670
+Justin Traglia: Is there value in having all clients agree on this, in their initial mainnet releases?
+
+92
+00:12:34.890 --> 00:12:40.290
+Nico Flaig: Yeah, I personally think it's really bad if we have different timeouts, to be honest.
+
+93
+00:12:40.410 --> 00:12:50.789
+Nico Flaig: Like, it means one client basically is playing timing games compared to others, and then we also kind of can't make good decisions on the attestation deadline, and
+
+94
+00:12:51.070 --> 00:13:03.300
+Nico Flaig: Also, with, with the PQ fork, the blocks become a lot larger, so we really shouldn't spend a lot of time with the bit timeout. I think we need more time for block propagation.
+
+95
+00:13:08.320 --> 00:13:09.000
+Justin Traglia: What is?
+
+96
+00:13:09.840 --> 00:13:27.690
+Potuz: I agree with Nico that this is much better if it's… at least if we default to the same numbers, but on the other hand, given what Dustin is saying, I completely agree that if I am in their feet, there's no way I'm putting a change to pre-warm the socket right before mainnet release.
+
+97
+00:13:27.760 --> 00:13:31.759
+Potuz: So I think it's fine if just Nimbus has a different default at this time.
+
+98
+00:13:35.060 --> 00:13:46.820
+Dustin: Yeah, I'm not going to necessarily disagree that it's a good idea, abstractly. It would be a good idea for Nimbus. It would be good for Nimbus for this pre-warming to work. But yeah,
+
+99
+00:13:47.600 --> 00:13:50.899
+Dustin: This was a whole issue in our…
+
+100
+00:13:51.680 --> 00:14:09.390
+Dustin: I'm just thinking about it now, and it's like, there's… we're absolutely not doing it for the mainnet release, I'm just saying this. The timing, we can… whether it's 500 milliseconds or whether we adjust it around that, that's a different question. But as far as the pre-warming, that's not gonna happen.
+
+101
+00:14:15.090 --> 00:14:22.049
+Justin Traglia: I was thinking more just, like, the 500 millisecond timeout, and then you could fix pre-warming later.
+
+102
+00:14:22.300 --> 00:14:30.899
+Potuz: Well, but that's… that doesn't work, right? If you're not pre-warming, then you're going to just not serve any bits if you default to 500 milliseconds.
+
+103
+00:14:34.820 --> 00:14:35.480
+Justin Traglia: Whoa.
+
+104
+00:14:36.070 --> 00:14:37.640
+Justin Traglia: Maybe, yeah.
+
+105
+00:14:37.880 --> 00:14:40.710
+Justin Traglia: They would have… yeah, yes.
+
+106
+00:14:41.140 --> 00:14:51.730
+Potuz: No, no, it's not a maybe. Like, I tested this on DevNet before, when I adjusted to 600 milliseconds, and I added the pre-warming immediately, because it just… they could be easily seconds.
+
+107
+00:14:53.820 --> 00:14:54.490
+Justin Traglia: Okay.
+
+108
+00:14:56.650 --> 00:14:58.850
+Justin Traglia: Yeah, I understand, it's like,
+
+109
+00:14:59.050 --> 00:15:02.519
+Justin Traglia: This isn't super urgent. It's okay to fix it later.
+
+110
+00:15:10.140 --> 00:15:17.219
+Justin Traglia: Nico, do you believe that we've agreed to 500 milliseconds, or is there anyone against that?
+
+111
+00:15:22.670 --> 00:15:26.220
+Nico Flaig: Yeah, I think, it's mostly Lighthouse.
+
+112
+00:15:26.430 --> 00:15:28.219
+Nico Flaig: If they are fine with it, too.
+
+113
+00:15:33.670 --> 00:15:40.869
+Nico Flaig: I think they went back and forth also, I think they had, like, 400, and now they have, like, 1 second or something?
+
+114
+00:15:40.870 --> 00:15:41.590
+Eitan Seri-Levi: Yeah, we…
+
+115
+00:15:41.620 --> 00:15:42.580
+Nico Flaig: That's… yeah.
+
+116
+00:15:42.580 --> 00:15:49.359
+Eitan Seri-Levi: Sorry, we did have 400 milliseconds, we moved to 1 second, but we're gonna move back to 500, for our mainnet release.
+
+117
+00:15:56.390 --> 00:15:58.680
+Justin Traglia: Okay, great. It does sound like there's,
+
+118
+00:15:59.430 --> 00:16:03.320
+Justin Traglia: Consensus around 500 milliseconds, so that's… that's easy.
+
+119
+00:16:04.050 --> 00:16:07.100
+Justin Traglia: On this topic, Nico, anything else?
+
+120
+00:16:09.730 --> 00:16:10.730
+Nico Flaig: Nope.
+
+121
+00:16:11.700 --> 00:16:19.310
+Nico Flaig: But yeah, if someone wants to take a closer look at the data, I shared the full data dump on the EPBS channel.
+
+122
+00:16:23.420 --> 00:16:24.840
+Justin Traglia: Okay, thank you.
+
+123
+00:16:25.260 --> 00:16:27.410
+Justin Traglia: Let's move on.
+
+124
+00:16:27.930 --> 00:16:33.729
+Justin Traglia: Dima, are you here to discuss adding a BLS keys route to the post-IsLR Beacon state?
+
+125
+00:16:34.900 --> 00:16:35.860
+Dima Gusakov | Lido: Yes, I am.
+
+126
+00:16:36.440 --> 00:16:44.899
+Dima Gusakov | Lido: So, as I said, the ask is very simple. We've been thinking a lot about what we're gonna do with the protocol.
+
+127
+00:16:47.410 --> 00:16:54.060
+Dima Gusakov | Lido: right after ISAR transition. So, before ISAR, we can only registered PQ material.
+
+128
+00:16:54.180 --> 00:17:01.320
+Dima Gusakov | Lido: But there is no guarantee that this material will eventually end up Being used for the Validator.
+
+129
+00:17:03.110 --> 00:17:17.019
+Dima Gusakov | Lido: Because, for example, the Validator might initiate exit, or the Validator might be in some other state, so on and so forth. So we cannot store this information, this Linux MSS key, when we register it.
+
+130
+00:17:17.079 --> 00:17:36.530
+Dima Gusakov | Lido: We can only store it when we are 100% sure that this key is indeed attached to the Validator, because if it hasn't been and the Validator exited last minute, then we will somehow need to prove the exit of this validator, and to do that, we will need to use a derived BLS key, so if we will lose the BLS key, that's going to be a trouble, blah blah blah blah blah.
+
+131
+00:17:36.750 --> 00:17:46.270
+Dima Gusakov | Lido: the simplest solution that we see for both Ethereum and protocols, well, maybe for Ethereum it's not that needed, but for protocols, it will be very useful.
+
+132
+00:17:46.300 --> 00:18:02.380
+Dima Gusakov | Lido: is to have one additional field in the Beacon state after Izar, which would store the root of the Merkle tree built upon a list of the legacy public keys with the indices matching Validator indices, so that you can
+
+133
+00:18:02.520 --> 00:18:07.520
+Dima Gusakov | Lido: At any moment in time, you can take the latest state.
+
+134
+00:18:07.560 --> 00:18:13.710
+Dima Gusakov | Lido: prove that a given BLS key was attached to a given index.
+
+135
+00:18:13.710 --> 00:18:32.750
+Dima Gusakov | Lido: and then prove the validator using this in this, in the recent, like, in the current validator structure, and then, like, update all of the mappings, all of the shit you need, or match proofs if you need them for legacy validators, and so on and so forth. So my ask is to add this route to the Beacon state.
+
+136
+00:18:34.520 --> 00:18:35.290
+Justin Traglia: Kyle?
+
+137
+00:18:41.510 --> 00:18:43.280
+Justin Traglia: I'm Mikhail is still muted.
+
+138
+00:18:45.870 --> 00:18:58.420
+Mikhail Kalinin: My question, like, before we go into discussion, you mentioned that this Validator had a PQ registration, right, and it might exit and do whatever else, like…
+
+139
+00:18:58.730 --> 00:19:07.630
+Mikhail Kalinin: If, we are currently… before, sorry, before there was, this condition, that PQ registration is not…
+
+140
+00:19:08.100 --> 00:19:12.819
+Mikhail Kalinin: The queue upgrade is not happening for the… for an exited Validator, but now we're discussing that.
+
+141
+00:19:12.920 --> 00:19:18.970
+Mikhail Kalinin: Option, a version of the transition where, regardless of exiting or whatever else.
+
+142
+00:19:19.540 --> 00:19:23.950
+Mikhail Kalinin: The valid data will be updated to PQ Signature.
+
+143
+00:19:24.140 --> 00:19:28.069
+Mikhail Kalinin: And we'll get Linux MSS Kia. So…
+
+144
+00:19:28.340 --> 00:19:33.609
+Mikhail Kalinin: I'm just asking, given that, is this still gonna be a problem for you, too?
+
+145
+00:19:37.260 --> 00:19:53.040
+Dima Gusakov | Lido: I think it would… it still might be. It's very hard to do, like, a very thorough analysis of all of the stuff that might be affected and might be not, especially given the pace at which specs are changing. So if we will have this route, which I…
+
+146
+00:19:53.560 --> 00:19:55.710
+Dima Gusakov | Lido: Unless, to my knowledge, does not…
+
+147
+00:19:55.940 --> 00:20:12.850
+Dima Gusakov | Lido: see as… do not see as something extremely complicated. We can rely on that and build our proof system around that, and that will make life, like, orders of magnitude easier for us, and likely for the other protocols as well, because they will have this anchor.
+
+148
+00:20:13.270 --> 00:20:16.299
+Dima Gusakov | Lido: And it will… yeah, it will be great.
+
+149
+00:20:21.210 --> 00:20:21.930
+Justin Traglia: Notice.
+
+150
+00:20:24.050 --> 00:20:41.000
+Potuz: Yeah, so I mentioned in the chat, if you were to do this naively, but also in the most performant way, which is something that you want to do at the fork transition, then this will require about 320 megabytes, actually, of allocations, per fork.
+
+151
+00:20:41.330 --> 00:20:45.570
+Potuz: So if you happen to have a reorg also, you get to pay that cost
+
+152
+00:20:45.890 --> 00:20:51.340
+Potuz: on the slot, because you need to just copy every single pub key
+
+153
+00:20:51.650 --> 00:21:04.389
+Potuz: and allocate for the full Miracle tree, and then compute it, and hash it. You can reduce allocations by, by copying just on the same place, but then that also makes the hashing much slower.
+
+154
+00:21:04.860 --> 00:21:13.869
+Potuz: So, it's not something that is critical, and it's not something that would kill this, but again, allocating 320 megabytes
+
+155
+00:21:14.180 --> 00:21:16.740
+Potuz: To be able to hash this properly.
+
+156
+00:21:16.930 --> 00:21:26.439
+Potuz: It's not something that I'm looking forward to, and you could, in principle, just prove with the previous state transition, so it would only make the proof a little bit longer.
+
+157
+00:21:26.560 --> 00:21:37.630
+Potuz: With the previous state root, I'm sorry, that is committed. So it would make the proof a little bit longer, because you need to prove also into the Validator structure. But it does… it seems to me that it's only, like, 3 routes, probably, the difference?
+
+158
+00:21:38.900 --> 00:21:45.810
+Dima Gusakov | Lido: Yeah, that would work. What Justin also mentioned in the chat, if you will just leave a hash tree root of
+
+159
+00:21:45.940 --> 00:21:50.509
+Dima Gusakov | Lido: Like, the whole Validator contains… how it's called?
+
+160
+00:21:50.780 --> 00:21:54.499
+Dima Gusakov | Lido: Progressive list, yeah, of all this thing, that would also work.
+
+161
+00:21:54.500 --> 00:22:03.610
+Potuz: Okay, so that one is one that we're doing already, so it's fine. This one, I believe we all would need to do it one way or another, so it's fine.
+
+162
+00:22:03.740 --> 00:22:15.849
+Potuz: So that one would not cost us in performance, but then again, then you're only talking about what you save is per transaction, the length of routes from that route up to the root of the container, correct?
+
+163
+00:22:16.110 --> 00:22:17.770
+Potuz: How many roots is that?
+
+164
+00:22:21.010 --> 00:22:24.630
+Dima Gusakov | Lido: I'm not sure I got your question. Could you repeat it a little bit slower?
+
+165
+00:22:24.630 --> 00:22:40.500
+Potuz: Well, I agree that if I give you the root of the validator slice, that's something that we're already computing anyways when we're hashing the state, so it's something that is fine to give. That one would not affect the fork transition itself in the computation.
+
+166
+00:22:40.890 --> 00:22:45.210
+Potuz: But if we do that, then it seems to me that we're saving you only
+
+167
+00:22:45.490 --> 00:23:01.939
+Potuz: the Merkle path between that root and the root of the containing Beacon state, which… how many… how many fields do we have? It's the logarithm of that number, essentially, what you're saying, right? So it's probably… how many roots is that? Like, 4 routes maximum? I don't know how many.
+
+168
+00:23:02.650 --> 00:23:05.460
+Dima Gusakov | Lido: I'm not quite sure about the exact number of routes, though.
+
+169
+00:23:05.460 --> 00:23:07.089
+Potuz: Oh, no, no, there's many more, actually.
+
+170
+00:23:07.670 --> 00:23:12.450
+Dima Gusakov | Lido: What you are definitely saving us is that this, is…
+
+171
+00:23:13.410 --> 00:23:20.970
+Dima Gusakov | Lido: actually building the path towards the corresponding historical accumulator. So we first of all need to…
+
+172
+00:23:21.200 --> 00:23:30.140
+Dima Gusakov | Lido: At deployment, we need to know the exact number of the state, the slot, Corresponding to the state, where
+
+173
+00:23:30.870 --> 00:23:42.560
+Dima Gusakov | Lido: this validator structure was last used, so we need to also go there… always go there. And then there's always, like, a derivation path, like, where this container is.
+
+174
+00:23:42.810 --> 00:23:53.500
+Potuz: No, no, no, that I believe it cannot be true, Dima. So, if you only care about, like, proving this BLS key belongs to this validator or not, you can just take any Beacon state.
+
+175
+00:23:53.990 --> 00:24:01.649
+Potuz: So you don't need to look into any historical state, you can just look at the pre-state before either, and just prove against that state.
+
+176
+00:24:02.100 --> 00:24:08.929
+Potuz: And… and that… that would work. And if we provide that route on the ISR,
+
+177
+00:24:09.070 --> 00:24:21.070
+Potuz: we provide the slice of that, of the full Validator slice root, you would only save a few, a few routes in the transaction, in the proof. That's it.
+
+178
+00:24:21.670 --> 00:24:22.540
+Potuz: It seems to me that.
+
+179
+00:24:22.540 --> 00:24:23.020
+Dima Gusakov | Lido: And I'll…
+
+180
+00:24:23.020 --> 00:24:26.939
+Potuz: The only request is just to save a few routes in the Merkle path.
+
+181
+00:24:27.790 --> 00:24:37.800
+Dima Gusakov | Lido: And a little bit of a code complexity, that we are always referring the… and we are not bringing, like, this historical proof at all, so we can use multi-proof for the same state.
+
+182
+00:24:39.400 --> 00:24:48.659
+Potuz: Okay, so I'm not understanding this last statement. I don't see how this saves you complexity if I'm giving you just the same route.
+
+183
+00:24:48.780 --> 00:24:52.749
+Potuz: or an ancestor of that root in the Merkle tree.
+
+184
+00:24:57.710 --> 00:25:01.610
+Mikhail Kalinin: How can you prove anything with, like,
+
+185
+00:25:02.200 --> 00:25:05.910
+Mikhail Kalinin: I know, like, so if you don't have this,
+
+186
+00:25:06.980 --> 00:25:18.199
+Mikhail Kalinin: this field, which is, like, hash to root of, I don't know, all the Validis before the fork, I mean, like, all the legacy versions of those Validreas, how would you then prove,
+
+187
+00:25:18.480 --> 00:25:29.920
+Mikhail Kalinin: against the current, most recent BeaconBlock route, that any pop key, any BLS pop key, belong to that Validator, without, going through the historical summary.
+
+188
+00:25:31.480 --> 00:25:39.900
+Dima Gusakov | Lido: Yeah, so the answer is simple, because this, pre-stage validators, like the last SLOD before Izar, would never change.
+
+189
+00:25:40.630 --> 00:25:46.260
+Dima Gusakov | Lido: We just keep this… This information about the validators in memory.
+
+190
+00:25:46.960 --> 00:25:58.999
+Dima Gusakov | Lido: And then we always use this… we always build the proof against this tree. So we don't need to go back in history, we just snapshot it, and then we know that we can build a proof from it.
+
+191
+00:25:59.650 --> 00:26:07.939
+Mikhail Kalinin: Oh, but… but… but will you… will you anyway prove that this… this route is, like, I don't know, is from the finalized,
+
+192
+00:26:08.440 --> 00:26:10.319
+Mikhail Kalinin: We can block root or whatever.
+
+193
+00:26:10.900 --> 00:26:23.170
+Dima Gusakov | Lido: No, we don't need that, because if it's not finalized, and it will later on be reorged, it will have no effect on execution layer, so it means nothing for us. It means any effects applied on the execution layer will also be reorged.
+
+194
+00:26:23.710 --> 00:26:33.180
+Mikhail Kalinin: Right, but so you want to prove that this is a real, I don't know, this is a route from a real Beacon state, right? Anyway, this check must be done.
+
+195
+00:26:33.180 --> 00:26:33.500
+Dima Gusakov | Lido: Yes, sir.
+
+196
+00:26:33.500 --> 00:26:34.050
+Mikhail Kalinin: side.
+
+197
+00:26:34.180 --> 00:26:43.239
+Dima Gusakov | Lido: Yeah, yeah. We just need to have an easy-to-access anchor against which we can prove that this validator in this
+
+198
+00:26:43.430 --> 00:26:50.849
+Dima Gusakov | Lido: corresponds to this BLS key, Through this anchor, and then through the Validator's container.
+
+199
+00:26:51.380 --> 00:26:58.510
+Dima Gusakov | Lido: We prove that, okay, for this, in this, here is… here is the Linux MSS key and the rest of the stuff, and then we update the record.
+
+200
+00:26:59.490 --> 00:27:00.240
+Dima Gusakov | Lido: Right.
+
+201
+00:27:00.240 --> 00:27:07.150
+Mikhail Kalinin: Yeah, so this proof, will be different for different, Beacon states.
+
+202
+00:27:07.320 --> 00:27:18.209
+Mikhail Kalinin: I mean, the whole proof. And, given that, I don't see a big difference, of, you know, comparing to if you rely on the historical summary to build that proof.
+
+203
+00:27:18.540 --> 00:27:26.149
+Mikhail Kalinin: Honestly. I mean, like, it sounds… it might save you something in terms of the size of the proof, but…
+
+204
+00:27:28.930 --> 00:27:36.970
+Mikhail Kalinin: It will not allow you to build anything, like, static for, I don't know, for a long period of time that you will be able to use.
+
+205
+00:27:36.970 --> 00:27:37.810
+ethDreamer (Mark): I'm just…
+
+206
+00:27:37.810 --> 00:27:39.150
+Mikhail Kalinin: Sorry, Mark, go ahead.
+
+207
+00:27:39.150 --> 00:27:45.609
+ethDreamer (Mark): Yeah, go ahead, sorry, I didn't mean… but, like, why are we wanting this to be on the ex… like, consensus layer at all? Like.
+
+208
+00:27:47.230 --> 00:27:55.560
+ethDreamer (Mark): you know, the Validator set with the BLS keys is frozen at the fork, effectively, there's gonna be no more BLS deposits, and
+
+209
+00:27:58.100 --> 00:27:59.520
+ethDreamer (Mark): And,
+
+210
+00:27:59.630 --> 00:28:07.749
+ethDreamer (Mark): So, I mean, if you just post the root up on the execution layer, you can make proofs against it. It would just be a kind of weak subjectivity
+
+211
+00:28:08.190 --> 00:28:12.079
+ethDreamer (Mark): thing, like, I guess if you… if you make all nodes calculated, then…
+
+212
+00:28:13.840 --> 00:28:23.000
+ethDreamer (Mark): I guess that would make it, like, consensus-breaking if there was a disagreement, but at the same time, like…
+
+213
+00:28:23.680 --> 00:28:31.320
+ethDreamer (Mark): Yeah, can't you just calculate it deterministically, and just have a kind of checkpoint at that point, and just say that we trust this?
+
+214
+00:28:31.780 --> 00:28:32.370
+ethDreamer (Mark): Similar?
+
+215
+00:28:32.370 --> 00:28:36.380
+Dima Gusakov | Lido: You mean… yeah, so you mean just put it in the contracts?
+
+216
+00:28:36.380 --> 00:28:37.300
+ethDreamer (Mark): Yeah.
+
+217
+00:28:38.220 --> 00:28:48.820
+Dima Gusakov | Lido: Yeah, everything… like, all of the stuff that you're proposing is doable. I'm not saying that it's not reachable by any other means, though, again, fixing the slot.
+
+218
+00:28:49.360 --> 00:29:01.049
+Dima Gusakov | Lido: Okay, the prover would need to know the ISR slot, fair enough. So, we can always go to historical summaries. Fixing it in the contract would mean that we can only deploy this contract after ISR,
+
+219
+00:29:01.160 --> 00:29:06.310
+Dima Gusakov | Lido: Which would be some sort of a delay, from operational perspective, not feasible.
+
+220
+00:29:06.750 --> 00:29:10.869
+Dima Gusakov | Lido: If, again, if it's hard to do, Let's not do it.
+
+221
+00:29:11.200 --> 00:29:19.230
+Dima Gusakov | Lido: I, like, I'm not dying on the hill for it. I just asked for a small shortcut, if it's possible. If it's not, okay, forget about it.
+
+222
+00:29:19.700 --> 00:29:30.160
+ethDreamer (Mark): Well, I mean, I don't even know that it… because, at the very least, this… this thing would need to be pre-computed, just because of the sheer… we're already doing a whole bunch of work at the Izar transition.
+
+223
+00:29:30.280 --> 00:29:33.270
+ethDreamer (Mark): So… I guess my point is, like.
+
+224
+00:29:34.390 --> 00:29:45.399
+ethDreamer (Mark): there's already gonna be a race to compute this thing right at the transition. If you need… if you need, like, continuous operation from one slot to the next, that, like…
+
+225
+00:29:46.130 --> 00:29:58.100
+ethDreamer (Mark): that race to compute and deploy is already a thing. It's just the difference between putting it in your deployment infrastructure and putting it into all nodes.
+
+226
+00:30:03.370 --> 00:30:13.800
+Dima Gusakov | Lido: I'm not quite sure I follow about our infrastructure, but, like, any part of the protocol that you deploy, then you need… and you need to somehow attach it to the protocol requires a 10-day DAO vote.
+
+227
+00:30:14.060 --> 00:30:16.360
+Dima Gusakov | Lido: But maybe we're talking different things. Anyway…
+
+228
+00:30:16.880 --> 00:30:25.929
+Dima Gusakov | Lido: I got your input. I'll leave the decision up to you. If it's problematic to have this, like, anchor in the Beacon state, let's not have it.
+
+229
+00:30:26.070 --> 00:30:30.190
+Dima Gusakov | Lido: If it's not a problem, please edit. I'll be happy.
+
+230
+00:30:34.540 --> 00:30:37.020
+Justin Traglia: Okay. Thank you, Dima.
+
+231
+00:30:37.210 --> 00:30:38.830
+Justin Traglia: Sorry, someone else?
+
+232
+00:30:40.460 --> 00:30:41.010
+Mikhail Kalinin: Yep.
+
+233
+00:30:41.420 --> 00:30:43.649
+Mikhail Kalinin: Sorry, no, there's move on.
+
+234
+00:30:46.980 --> 00:30:47.640
+Justin Traglia: Okay.
+
+235
+00:30:47.760 --> 00:30:52.270
+Justin Traglia: I was gonna say, it doesn't seem like there's much support for adding this to the Consensus layer.
+
+236
+00:30:52.820 --> 00:30:57.619
+Justin Traglia: So I would suggest, looking into other solutions and come back to us if…
+
+237
+00:30:58.780 --> 00:31:01.549
+Justin Traglia: They're not, feasible, or whatever.
+
+238
+00:31:02.130 --> 00:31:04.769
+Justin Traglia: And we can discuss it… discuss it again.
+
+239
+00:31:05.620 --> 00:31:08.460
+Justin Traglia: Does that sound fine, Dima? Okay, thank you.
+
+240
+00:31:10.300 --> 00:31:17.080
+Justin Traglia: Okay, let's move on to the next topic, I guess. I have, like, a…
+
+241
+00:31:17.440 --> 00:31:25.179
+Justin Traglia: a catch-all for PQ registration processing in Hagota. I have been busy this weekend, I haven't been paying attention to Discord, but I've seen
+
+242
+00:31:25.460 --> 00:31:28.240
+Justin Traglia: A lot of chatter on, like, this.
+
+243
+00:31:28.810 --> 00:31:36.939
+Justin Traglia: What is the current status of processing PQ registrations and consolidations in Hagota?
+
+244
+00:31:41.480 --> 00:31:42.370
+Justin Traglia: Mikhail?
+
+245
+00:31:44.260 --> 00:31:47.229
+Mikhail Kalinin: I want to share that I'm currently working on
+
+246
+00:31:47.880 --> 00:31:56.570
+Mikhail Kalinin: I don't know how to say that. Is it a refactor or simplification, or both, of the fork at the ISAR of the transition itself?
+
+247
+00:31:56.750 --> 00:32:03.919
+Mikhail Kalinin: It has certain properties. I tried to preserve, most of the properties that the original transition was
+
+248
+00:32:04.550 --> 00:32:21.210
+Mikhail Kalinin: imposing. And, yeah, I'm kind of finalizing this part now, and, want to open EPR. Maybe we can briefly discuss it on tomorrow's call. One of the things that we have been recently discussing is that we need
+
+249
+00:32:21.700 --> 00:32:32.399
+Mikhail Kalinin: we need to do a PQ registration freeze before the eyes are fork, and we were debating on how to better do this, and we have, at least two,
+
+250
+00:32:33.290 --> 00:32:37.160
+Mikhail Kalinin: Suggestions to proposals, how to move forward with that.
+
+251
+00:32:37.480 --> 00:32:42.259
+Mikhail Kalinin: And, yeah, I don't know if we want to have this discussion, right now, or…
+
+252
+00:32:43.540 --> 00:32:55.740
+Mikhail Kalinin: maybe have it tomorrow as well. I mean, like, yeah, this part may affect Heze, and this is why we want, I guess, to make a decision as soon as possible.
+
+253
+00:32:58.320 --> 00:33:02.149
+Justin Traglia: I think it would be okay to discuss it here, and to just use the time we have.
+
+254
+00:33:02.360 --> 00:33:05.449
+Justin Traglia: I don't know how much the… I don't know how much time we'll have tomorrow.
+
+255
+00:33:07.210 --> 00:33:08.140
+Mikhail Kalinin: Okay.
+
+256
+00:33:10.610 --> 00:33:11.210
+Justin Traglia: protot.
+
+257
+00:33:11.210 --> 00:33:17.979
+Mikhail Kalinin: Longer description. Right, yes, I'll try. So, what… in the…
+
+258
+00:33:20.960 --> 00:33:36.449
+Mikhail Kalinin: longer description or a TLDR. All right, so, the problem we have with the PQ registrations at the transition bit is that, currently, when the same validator registers a new PQ
+
+259
+00:33:36.670 --> 00:33:43.770
+Mikhail Kalinin: key. It will be overwritten in the state. This is how HESA is currently designed.
+
+260
+00:33:44.350 --> 00:33:48.830
+Mikhail Kalinin: And, this overrides,
+
+261
+00:33:49.300 --> 00:34:03.369
+Mikhail Kalinin: actually makes us to lose information, and even if we rely on the finalized checkpoint, finalized state for the transition to pull off those registrations.
+
+262
+00:34:04.270 --> 00:34:14.120
+Mikhail Kalinin: there can be the case where it's overwritten after, actually, the finalized checkpoint, so the most recent state will not contain
+
+263
+00:34:14.489 --> 00:34:20.119
+Mikhail Kalinin: the PQ… the PQ material that has been actually finalized, because of that.
+
+264
+00:34:20.850 --> 00:34:22.570
+Mikhail Kalinin: feature.
+
+265
+00:34:22.830 --> 00:34:28.840
+Mikhail Kalinin: And, the problem is that, is that the CL has this
+
+266
+00:34:28.960 --> 00:34:36.780
+Mikhail Kalinin: pop key index, invariant for For the validators, so basically.
+
+267
+00:34:37.150 --> 00:34:45.320
+Mikhail Kalinin: The environment is that the pop key index mapping never changes, and we rely on the finality in the deposit processing.
+
+268
+00:34:45.760 --> 00:34:55.310
+Mikhail Kalinin: And this invariant is in many places in the code, I guess, and it would be complicated to compromise this invariant, even, like, just once for the fork.
+
+269
+00:34:55.610 --> 00:35:00.760
+Mikhail Kalinin: And, the other… Approach to that, to prevent this.
+
+270
+00:35:01.590 --> 00:35:08.220
+Mikhail Kalinin: As long as we cannot rely on finality, for the reason I described before.
+
+271
+00:35:08.280 --> 00:35:23.179
+Mikhail Kalinin: I would not go into detail why it's overwritten, but yeah, it's just, like, let's just take it as a given. So, the other approach would be to just stop accepting PQ… stop processing PQ registrations.
+
+272
+00:35:23.400 --> 00:35:25.619
+Mikhail Kalinin: in advance to the ISAR fork.
+
+273
+00:35:26.460 --> 00:35:28.670
+Mikhail Kalinin: And, yeah.
+
+274
+00:35:30.000 --> 00:35:39.220
+Mikhail Kalinin: that's what we have been discussing recently. That's the, like, the whole context, and I don't know, Potos, if you want to speak on the…
+
+275
+00:35:40.280 --> 00:35:41.410
+Mikhail Kalinin: Proposals.
+
+276
+00:35:42.790 --> 00:35:44.269
+Mikhail Kalinin: That we have been discussing.
+
+277
+00:35:44.270 --> 00:35:58.589
+Potuz: I can give what I believe. There is some sort of consensus. I'm not sure if that is… if what I'm saying is true, but it seems to me that people more or less have agreed that we need 3 different points
+
+278
+00:35:58.990 --> 00:36:05.400
+Potuz: to go to PQ. One is a point in which we start consuming PQ registrations.
+
+279
+00:36:05.740 --> 00:36:14.669
+Potuz: And we agree that it's going to be hazy. One is a point in which we'd start using those PQ registrations, and that's ISAR. And the question is.
+
+280
+00:36:14.930 --> 00:36:22.580
+Potuz: to make sure that we don't have these different branches on Izar that have a different set of keys
+
+281
+00:36:22.680 --> 00:36:38.769
+Potuz: for, Validator indices, that, like, creeps everywhere in the code. So to avoid that situation, then we need a point in the middle in which we stop consuming PQ registrations. We don't accept them at all. And the question is, how do we do these three things
+
+282
+00:36:38.940 --> 00:36:40.220
+Potuz: in two forts.
+
+283
+00:36:42.210 --> 00:37:01.719
+Potuz: it seems that we kind of agreed that it's… the best way would be just to have a cutoff time. We can schedule such a cut-off time when we put up releases for either. It's easier than to do it by HEZ. I think that's also something people agree. Otherwise, we would need to now agree on a time when we deploy HEZ.
+
+284
+00:37:02.190 --> 00:37:07.039
+Potuz: And then the question is, how do we fork later?
+
+285
+00:37:07.190 --> 00:37:11.590
+Potuz: And there's one mechanism which is very simple, which is… which is…
+
+286
+00:37:12.520 --> 00:37:19.680
+Potuz: pick up our ISR releases, we say we are going to fork at epoch 10,000 plus 10,
+
+287
+00:37:19.710 --> 00:37:27.610
+Potuz: or let's say 10… 11,000, and then at EPOC 10,000, we stopped taking any PQ registrations.
+
+288
+00:37:27.640 --> 00:37:42.690
+Potuz: So that's essentially a fork, in which we don't allow any PQ registrations, we just ignore them, and that's the only change on the state registration function that happens at epoch 10,000. And then at EPOC 11000, we just go ahead and we do the rest of the fork.
+
+289
+00:37:43.280 --> 00:37:56.980
+Potuz: The problem with this approach is that it may happen that we are not finalizing at EPOC 10,000, and we continue not finalizing for a while, and this will require manual intervention and say, we… just… let's roll back the fork.
+
+290
+00:37:57.010 --> 00:38:05.589
+Potuz: Or let's just do something about it. Like, change your call operators to, like, upgrade their clients to roll back the fork.
+
+291
+00:38:06.970 --> 00:38:25.840
+Potuz: I believe that it's safer to do the other way around, to default the other way around, in which we, at Epoch 10,000, we check… this is… we stop taking, registrations, and if by Epoch 1005, that checkpoint at Epoch 10,000 is not final, then we just
+
+292
+00:38:25.860 --> 00:38:31.360
+Potuz: Cancel the fork automatically in the clients, which is set the fork epoch to be infinity.
+
+293
+00:38:31.450 --> 00:38:45.640
+Potuz: And that should take care of everything for the clients. So it seems to me that it's easier just to default to canceling the fork automatically for not finalizing the checkpoint a thousand epochs in advance than to rely on operators upgrading in that situation.
+
+294
+00:38:49.850 --> 00:38:53.059
+Dima Gusakov | Lido: Even though Greg is doing a thumbs up.
+
+295
+00:38:53.830 --> 00:39:08.750
+Dima Gusakov | Lido: I mean… What if… protocols, by Glido, and maybe others, Have deployed something beforehand, with some fork.
+
+296
+00:39:09.010 --> 00:39:13.479
+Dima Gusakov | Lido: Slot in mind, like, how the rollback would look like for them.
+
+297
+00:39:19.960 --> 00:39:30.309
+Potuz: I don't know, but that's unavoidable, right? If we're not finalizing and we cannot deal with different branches, then that's something that will happen, no matter which system we use.
+
+298
+00:39:30.310 --> 00:39:36.480
+ethDreamer (Mark): This is the same question as what happens if the fork triggers earlier than you wanted, is it not?
+
+299
+00:39:37.040 --> 00:39:39.050
+Dima Gusakov | Lido: It is exactly that.
+
+300
+00:39:39.270 --> 00:39:44.589
+Dima Gusakov | Lido: This is why we always rely on the predictable, set-in-stone date beforehand for the fork.
+
+301
+00:39:44.840 --> 00:40:02.129
+Potuz: Yes, we can, but the thing is that… and we will have a predictable set-in-stone date for the fork, but if we just can't handle the fork because the chain is not healthy and we cannot, then we have no other way than to cancel it, and that's going to happen no matter which system we use.
+
+302
+00:40:02.200 --> 00:40:04.570
+Potuz: So, in none of the…
+
+303
+00:40:04.640 --> 00:40:23.909
+Potuz: in none of the proposals that I've mentioned, this doesn't happen. Like, if we are in a situation in which we have different branches with different validator sets on each branch, or different set of keys for each branch, we just cannot handle that situation. So, in that situation, we will cancel the proposal.
+
+304
+00:40:24.680 --> 00:40:33.059
+Dima Gusakov | Lido: Yeah, I see that. What if we preset the date at which we stopped consuming PQ registrations.
+
+305
+00:40:34.450 --> 00:40:38.950
+Dima Gusakov | Lido: And then… We… and only then we…
+
+306
+00:40:39.420 --> 00:40:42.130
+Dima Gusakov | Lido: Do an upgrade for the nodes.
+
+307
+00:40:42.610 --> 00:40:45.249
+Dima Gusakov | Lido: That would actually schedule the hard fork.
+
+308
+00:40:45.470 --> 00:40:59.279
+Dima Gusakov | Lido: So we already know that, for example, we've stopped accepting pre-registrations, and the block at which we stopped accepting pre-registrations has been finalized, and only after that, we schedule a fork.
+
+309
+00:40:59.510 --> 00:41:03.179
+Potuz: Yeah, so that's… that's having two forks. So that's the way.
+
+310
+00:41:03.180 --> 00:41:03.670
+ethDreamer (Mark): Same thing.
+
+311
+00:41:03.670 --> 00:41:18.790
+Potuz: forks and having with the releases for two different separate forks, so that would put three forks instead of two, which is the original problem we wanted to solve, is how to make three forks instead of two… how to make two forks instead of three, and your suggestion, let's just do three forks.
+
+312
+00:41:19.180 --> 00:41:23.120
+Dima Gusakov | Lido: Yeah, but why would this date be a third fork?
+
+313
+00:41:24.100 --> 00:41:31.559
+Dima Gusakov | Lido: like, if we just stop accepting pre… like, at Haze, we say that, okay, from now on, we are accepting pre-registrations for…
+
+314
+00:41:31.560 --> 00:41:36.579
+Potuz: this is a consensus fork, right? It is a consensus… it is a consensus-breaking change.
+
+315
+00:41:38.220 --> 00:41:44.430
+Dima Gusakov | Lido: Sorry, which one? If you agree beforehand, like, again, at Heze, hear me out.
+
+316
+00:41:44.430 --> 00:41:47.310
+Potuz: Oh, it has that you want to put the deadline. Okay, so this is.
+
+317
+00:41:47.310 --> 00:41:47.690
+Dima Gusakov | Lido: It's the.
+
+318
+00:41:47.690 --> 00:41:59.550
+Potuz: this is much more complicated. Like, now we're not in a situation in which we can put a deadline for eyes are at Helsing. I believe that we just are not able to put that deadline now.
+
+319
+00:42:00.410 --> 00:42:05.690
+Dima Gusakov | Lido: Yeah, but we are not putting a deadline for ISAR, we are putting a deadline for PQ registrations.
+
+320
+00:42:06.590 --> 00:42:13.159
+Potuz: I understand, but that's something that we cannot do without knowing how operators are actually going to act.
+
+321
+00:42:21.690 --> 00:42:27.259
+Dima Gusakov | Lido: Yeah, I wish I heard this argument more when people were talking about delivering Izar in March.
+
+322
+00:42:27.400 --> 00:42:28.680
+Dima Gusakov | Lido: But that's fair.
+
+323
+00:42:29.760 --> 00:42:30.680
+Justin Traglia: Mikhail?
+
+324
+00:42:31.590 --> 00:42:47.449
+Mikhail Kalinin: Yeah, I just wanted to say that what Mark actually wrote in the chat, and I'm, like, inclined into this solution, is that we define a config… configurable parameter at HESA, include this parameter into
+
+325
+00:42:47.580 --> 00:42:51.179
+Mikhail Kalinin: The PQ registration processing flow.
+
+326
+00:42:51.310 --> 00:42:59.430
+Mikhail Kalinin: And, initially, this RAM will be set to Far Future Ebook, and, once we schedule the ISAR fork.
+
+327
+00:42:59.670 --> 00:43:06.929
+Mikhail Kalinin: The ISR4 key book is set. We will set this parameter to, I don't know, some…
+
+328
+00:43:07.730 --> 00:43:18.730
+Mikhail Kalinin: some large number of ebooks in advance to the ISR fork ebook, which will disable the EIPQ registrations for, starting from that ebook.
+
+329
+00:43:19.030 --> 00:43:28.910
+Mikhail Kalinin: And we'll give enough time to consider that this checkpoint where we stopped accepting, stopped consuming PQ registrations is safe enough.
+
+330
+00:43:29.260 --> 00:43:48.929
+Mikhail Kalinin: Like, I don't know, if it's 7 days prior, the eyes are fork, I think it should be fine. We'll see that. You know, this checkpoint is finalized, the network is healthy, everyone, every node in the network is share… sharing the, the same history.
+
+331
+00:43:49.160 --> 00:43:54.179
+Mikhail Kalinin: I think it's gonna be fine. 7 days should also be enough to cancel the fork.
+
+332
+00:43:54.360 --> 00:43:59.460
+Mikhail Kalinin: And make this decision if any kind of emergency happens, and we are not sure of that.
+
+333
+00:44:00.240 --> 00:44:04.740
+Mikhail Kalinin: we can finalize, or whatever. So I think that's the…
+
+334
+00:44:05.970 --> 00:44:08.300
+Mikhail Kalinin: Kind of, like, the middle ground between
+
+335
+00:44:08.630 --> 00:44:21.130
+Mikhail Kalinin: that in something in Haza, like, saying that we are limiting PQ registrations up until this epoch, even before we deploy Haza, and having a…
+
+336
+00:44:21.540 --> 00:44:25.300
+Mikhail Kalinin: This middle fork, that's, what was mentioned.
+
+337
+00:44:29.050 --> 00:44:33.859
+Mikhail Kalinin: And it's not like a… like a third fork, because the,
+
+338
+00:44:34.340 --> 00:44:42.459
+Mikhail Kalinin: The effort on coordinating releases, and all these kind of things, will anyway happen for… to… to…
+
+339
+00:44:42.770 --> 00:44:44.330
+Mikhail Kalinin: Deploy Izar.
+
+340
+00:44:44.480 --> 00:44:49.749
+Mikhail Kalinin: And this just, you know, bundling this parameter with the ISRK epoch might make sense to me.
+
+341
+00:44:50.760 --> 00:44:54.130
+Mikhail Kalinin: Does not cost any other coordination efforts.
+
+342
+00:44:55.860 --> 00:44:58.749
+Justin Traglia: But if you don't update your node,
+
+343
+00:44:58.890 --> 00:45:02.880
+Justin Traglia: If you wait until, like, the last 3 days to update your node to ISAR,
+
+344
+00:45:03.040 --> 00:45:04.670
+Justin Traglia: You will fork away.
+
+345
+00:45:04.820 --> 00:45:05.339
+Justin Traglia: At the question.
+
+346
+00:45:05.340 --> 00:45:05.760
+Mikhail Kalinin: Yes.
+
+347
+00:45:05.760 --> 00:45:06.270
+Justin Traglia: point.
+
+348
+00:45:06.520 --> 00:45:09.450
+Mikhail Kalinin: You, you can fork away, yes, that's true.
+
+349
+00:45:12.220 --> 00:45:15.490
+Justin Traglia: Okay, sorry, Mark, did you want to say something?
+
+350
+00:45:16.290 --> 00:45:20.939
+ethDreamer (Mark): I think… I think we got it. I mean, the main issues…
+
+351
+00:45:21.450 --> 00:45:28.220
+ethDreamer (Mark): It seems like making sure that The chain finalizes in between the,
+
+352
+00:45:29.060 --> 00:45:44.989
+ethDreamer (Mark): in between freezing the deposits and when the ISR fork happens. I know, like, we've done this before, obviously, the precedent would be the launch of the Beacon chamber. We had two conditions. One was a time condition, and one was whether or not we had enough signatures
+
+353
+00:45:45.460 --> 00:45:52.750
+ethDreamer (Mark): Like, I don't know, I… this is… maybe… maybe this is just too complex, but… you could…
+
+354
+00:45:52.980 --> 00:45:55.070
+ethDreamer (Mark): Envision a kind of…
+
+355
+00:45:55.450 --> 00:46:06.680
+ethDreamer (Mark): similar thing where there's conditions on launching the ISR fork, like it has to be past a certain epoch, you have to have a certain number of pre-registrations, and it has to have finalized past this other point.
+
+356
+00:46:06.820 --> 00:46:09.210
+ethDreamer (Mark): And if all of those are…
+
+357
+00:46:09.610 --> 00:46:12.000
+ethDreamer (Mark): Good, then the chain will launch.
+
+358
+00:46:12.620 --> 00:46:17.009
+ethDreamer (Mark): or, like, you know, changed to the ISAR fork, but it… it's also…
+
+359
+00:46:17.820 --> 00:46:20.310
+ethDreamer (Mark): Possible that coding that is very…
+
+360
+00:46:20.810 --> 00:46:24.850
+ethDreamer (Mark): Difficult in that it's maybe just easier to manually set the…
+
+361
+00:46:25.030 --> 00:46:30.650
+ethDreamer (Mark): Stopping point far enough ahead that you can be reasonably sure that all those things will happen.
+
+362
+00:46:34.150 --> 00:46:36.879
+Justin Traglia: Yeah, okay, thank you. Potus?
+
+363
+00:46:38.930 --> 00:46:55.020
+Potuz: Yeah, so… I think we're having two different discussions in parallel that… in points that we shouldn't even disagree. I think it's clear what is the mechanism to set a cutoff, and yes, you can put this parameter in HESA, or you could just, like, simply just
+
+364
+00:46:55.100 --> 00:47:07.180
+Potuz: not even talk about this parameter, because it doesn't even need to be in the spec, and we just, like, ship clients to, whenever we set when the cutoff will be. So implementing a cutoff is not an issue.
+
+365
+00:47:07.370 --> 00:47:25.840
+Potuz: And yes, it will be some sort of a fork, but the whole point is that we will only release clients for ISAR when we know when the cutoff is that we want to have. Yes, we can put this cutoff several days before the ISAR fork happens. There's no contention there.
+
+366
+00:47:25.930 --> 00:47:40.399
+Potuz: The question is, what happens if we ship clients with a cutoff date by whatever system? For example, putting this constant in the HESA spec. We put a cutoff date for, like, Thursday.
+
+367
+00:47:40.400 --> 00:47:47.829
+Potuz: And by Friday night, the chain is not finalizing that Thursday fork. That's Thursday checkpoint.
+
+368
+00:47:47.920 --> 00:47:49.180
+Potuz: So what do we do?
+
+369
+00:47:49.640 --> 00:47:56.110
+Potuz: And… As far as I can see, there's two proposals here. One is to
+
+370
+00:47:56.800 --> 00:48:03.419
+Potuz: get to ACD, call operators, say, go back, guys, the chain is not finalizing, we're gonna have to abort the fork.
+
+371
+00:48:03.650 --> 00:48:09.639
+Potuz: Put up new releases and deal with this, or we automate this rollback of the fork.
+
+372
+00:48:09.670 --> 00:48:26.869
+Potuz: And I believe we need to automate the rollback of the fork. The third option is what Mark said… just said now, which is just make the fork contingent to external data. For example, it could be finalized in the checkpoint, which is something we discussed before, but it seems that it's quite complex.
+
+373
+00:48:26.890 --> 00:48:36.009
+Potuz: The Beacon… the start of a Beacon chain did not have this problem, because we didn't care about forks before, before the start of a Beacon chain.
+
+374
+00:48:36.680 --> 00:48:47.009
+Potuz: But now we have this live chain that we need to deal with, and it can have different branches and different views, and we will have, like, these different dynamical data on where to fork on each one of the branches.
+
+375
+00:48:50.260 --> 00:48:51.020
+Justin Traglia: Mikhail?
+
+376
+00:48:52.980 --> 00:48:56.950
+Mikhail Kalinin: What do you mean by dynamical data on each of the branches?
+
+377
+00:48:57.370 --> 00:49:12.069
+Potuz: So, Terrence said that it was quite complicated to, like, be dealing with, for example, like, registering to P2P subnets, like, the fork digests, all of these things are changing according to when… what is the wall… the wall clock of the… of the fork.
+
+378
+00:49:12.070 --> 00:49:18.580
+Potuz: And if we're, like, making it the four-time dynamic, then we're going to be registering in different ways.
+
+379
+00:49:18.700 --> 00:49:20.529
+Potuz: And this could cause, like, a split
+
+380
+00:49:22.250 --> 00:49:27.320
+Potuz: It does become more complicated to deal with this thing being dynamic.
+
+381
+00:49:27.320 --> 00:49:28.879
+ethDreamer (Mark): I mean, I mean… That's why I'm suggesting you just…
+
+382
+00:49:28.880 --> 00:49:29.830
+Potuz: Set a date.
+
+383
+00:49:30.260 --> 00:49:36.859
+ethDreamer (Mark): I could be wrong here, but… yeah, I think, like, those fork digests and that kind of stuff, like.
+
+384
+00:49:37.680 --> 00:49:49.310
+ethDreamer (Mark): every time we schedule a fork, there's… there seems to be, like, you know, a few good candidate epochs, but those epochs come around in, like, a deterministic manner, like, I don't…
+
+385
+00:49:49.520 --> 00:49:59.520
+ethDreamer (Mark): I don't know exactly what the number is between them, but I think it's a power of 2. And so, it doesn't seem, in principle, that hard to have code that says.
+
+386
+00:49:59.900 --> 00:50:06.319
+ethDreamer (Mark): You know, the… the freeze epoch has happened.
+
+387
+00:50:06.430 --> 00:50:10.009
+ethDreamer (Mark): It's… the finalized checkpoint is greater than that epoch.
+
+388
+00:50:10.200 --> 00:50:20.500
+ethDreamer (Mark): And the earliest power of 2 after that epoch, where those conditions are met, is the fork epoch. Yeah, 256. So…
+
+389
+00:50:20.640 --> 00:50:25.969
+ethDreamer (Mark): Because that would actually give us the fastest release, if we did it automatically like that, where…
+
+390
+00:50:26.730 --> 00:50:29.960
+ethDreamer (Mark): It's just the… the earliest… Epoch.
+
+391
+00:50:29.960 --> 00:50:38.689
+Potuz: Even that statement might be false, right? So you can have the check… let's say that you decide that finalizing the checkpoint works.
+
+392
+00:50:38.890 --> 00:50:52.159
+Potuz: And then you can have branching immediately after you finalize that checkpoint, and then one branch has the checkpoint finalized, the other one has the checkpoint as canonical, but it's not final, and therefore the conditions for that fork hasn't triggered.
+
+393
+00:50:52.370 --> 00:50:55.330
+Potuz: And then suddenly you have a P2P split because of this.
+
+394
+00:50:59.990 --> 00:51:06.229
+Potuz: It's much safer, I think, what Mikhail is suggesting, which is, like, have a very long window, let's say days.
+
+395
+00:51:06.760 --> 00:51:14.480
+Potuz: And then that's absolutely fine, but then we don't… we don't need to make it dynamic, which is say this… at this epoch, we are going to fork.
+
+396
+00:51:14.540 --> 00:51:27.680
+Potuz: And that's fine. I think in my mind, the only discussion is, what do we default? Do we default off, like, agreeing to rolling back the fork off-chain, or we default to automating the rollback of the fork if everything fails?
+
+397
+00:51:31.050 --> 00:51:36.530
+Kevaundray Wedderburn: Yeah, I think if we make it long enough, I don't think we need to automate it.
+
+398
+00:51:37.370 --> 00:51:40.279
+Kevaundray Wedderburn: Like, if it's between 2-3 weeks, it seems like.
+
+399
+00:51:40.400 --> 00:51:44.409
+Kevaundray Wedderburn: And you're not finalizing, it seems like there's bigger issues there.
+
+400
+00:51:49.970 --> 00:52:02.940
+Mikhail Kalinin: Yeah, I agree. One concern I'm hearing about, like, parameterizing it at the end parameter it has a… which will be initialized with ISAR, is basically that
+
+401
+00:52:03.140 --> 00:52:06.870
+Mikhail Kalinin: Some node operators will not upgrade.
+
+402
+00:52:07.220 --> 00:52:10.940
+Mikhail Kalinin: Before, the freeze epoch.
+
+403
+00:52:11.390 --> 00:52:14.450
+Mikhail Kalinin: And, they, yeah, they will basically
+
+404
+00:52:15.310 --> 00:52:22.889
+Mikhail Kalinin: face a consensus break, after… if there will be PQ registrations that are not processed by other nodes.
+
+405
+00:52:23.050 --> 00:52:24.670
+Mikhail Kalinin: I don't know if it's a problem.
+
+406
+00:52:26.280 --> 00:52:34.839
+Mikhail Kalinin: And, yeah, for this special case, I mean, like, for the case we are trying to solve here, I think it's just fine.
+
+407
+00:52:35.510 --> 00:52:50.469
+Mikhail Kalinin: And whoever is not going to upgrade there. I don't know, I guess this fork is going to be followed by many operators pretty closely, and it will be described pretty well in terms of how to do this and when to upgrade.
+
+408
+00:52:50.730 --> 00:52:54.619
+Mikhail Kalinin: Because, like, PQ registration is a non-trivial process, I guess.
+
+409
+00:52:55.180 --> 00:53:06.310
+Mikhail Kalinin: People will pay attention to, you know, to… to the fact that they, need to upgrade nodes, not, before the ISR fork epoch, but before this freeze epoch.
+
+410
+00:53:08.330 --> 00:53:13.890
+Mikhail Kalinin: If that's an issue, we should explore some… Other ways of, you know.
+
+411
+00:53:14.610 --> 00:53:23.349
+Mikhail Kalinin: Overcome this problem without introducing a fork or something like a fork? Something like any solution that we have discussed here.
+
+412
+00:53:28.510 --> 00:53:35.560
+Kevaundray Wedderburn: Yeah, I guess my framing is that if the cutoff is 2-3 weeks in advance, that's…
+
+413
+00:53:35.790 --> 00:53:38.219
+Kevaundray Wedderburn: Roughly when the fork starts.
+
+414
+00:53:38.390 --> 00:53:41.909
+Kevaundray Wedderburn: I don't know if that's the right framing, but it seems like…
+
+415
+00:53:42.730 --> 00:53:45.439
+Kevaundray Wedderburn: Everyone needs to have the upgrades by that time.
+
+416
+00:53:45.870 --> 00:53:48.480
+Kevaundray Wedderburn: Instead of having it at the ISR folk.
+
+417
+00:53:48.750 --> 00:53:54.549
+ethDreamer (Mark): I just… feel like 2-3 weeks, like… I feel like the overwhelming…
+
+418
+00:53:54.930 --> 00:54:04.590
+ethDreamer (Mark): The overwhelming, like, odds are that the fork epoch… that the freeze fork is gonna happen, and it's gonna finalize two epochs later.
+
+419
+00:54:04.710 --> 00:54:08.280
+ethDreamer (Mark): And everything's gonna go just totally fine.
+
+420
+00:54:08.620 --> 00:54:20.079
+ethDreamer (Mark): And so, really what we're concerned with is, like, this tiny chance that nothing finalizes after, and then we have to go on this cancel-release thing.
+
+421
+00:54:20.400 --> 00:54:24.580
+ethDreamer (Mark): And… We're adding, like, a 3-week,
+
+422
+00:54:25.260 --> 00:54:30.649
+ethDreamer (Mark): I don't know, delay in between… Like, which, you know, that…
+
+423
+00:54:30.920 --> 00:54:43.640
+ethDreamer (Mark): we already have a time period where clients… like, we just have to give people time to upgrade their nodes and things like that, and now we're adding three weeks into there. That seems like a long thing, like, are we…
+
+424
+00:54:44.840 --> 00:54:49.690
+ethDreamer (Mark): Because to me, it feels like if this was possible to automate.
+
+425
+00:54:50.200 --> 00:54:56.609
+ethDreamer (Mark): Then that's the fastest we could… we could put out one release, It, you know, it would…
+
+426
+00:54:56.760 --> 00:55:00.489
+ethDreamer (Mark): Fork, if those conditions are met as soon as that's possible.
+
+427
+00:55:00.790 --> 00:55:04.349
+ethDreamer (Mark): Which is, at the earliest point, 256 epochs after.
+
+428
+00:55:04.570 --> 00:55:11.559
+ethDreamer (Mark): And it would… Cancel that fork if you don't finalize within a certain time automatically.
+
+429
+00:55:11.760 --> 00:55:17.359
+ethDreamer (Mark): and this is all one release. How difficult is that, really? Because it seems like the…
+
+430
+00:55:17.540 --> 00:55:21.010
+Potuz: So, but you're saying two different things, so…
+
+431
+00:55:21.230 --> 00:55:25.609
+Potuz: Like, one thing is, we are going to fork at this epoch.
+
+432
+00:55:26.320 --> 00:55:37.250
+Potuz: if everything is fine, and we don't fork at all if everything is not fine, that's one thing. And I believe that automating that is trivial, and it removes the condition of, like, having weeks
+
+433
+00:55:37.510 --> 00:55:39.940
+Potuz: To wait between the cutoff and not.
+
+434
+00:55:40.220 --> 00:55:42.680
+Potuz: But then the other part that you're saying is.
+
+435
+00:55:43.100 --> 00:55:52.690
+Potuz: We are going to fork, but not at this particular time. We are going to fork at the first time that this set of things happens, and I believe that one is harder, and it's unnecessarily harder.
+
+436
+00:55:52.690 --> 00:55:53.380
+ethDreamer (Mark): Well, then that's fine.
+
+437
+00:55:53.380 --> 00:55:54.630
+Potuz: We only need to finalize.
+
+438
+00:55:54.630 --> 00:56:00.899
+ethDreamer (Mark): I'd love… we will fork at this epoch if everything is fine. Otherwise not. That's totally good with me.
+
+439
+00:56:00.900 --> 00:56:20.019
+Potuz: to me, the natural default is absolutely trivial to implement, and Terrence has raised questions about what happens if you spin up a node when you're not finalizing, your checkpoints sync out of an unfinalized checkpoint, and the cut of time has already passed. That's really just an edge case.
+
+440
+00:56:20.070 --> 00:56:24.140
+Potuz: You can always checkpoint sync from the finalized checkpoint.
+
+441
+00:56:25.470 --> 00:56:28.490
+ethDreamer (Mark): Yeah, that seems fine to me. I would…
+
+442
+00:56:29.040 --> 00:56:33.889
+ethDreamer (Mark): I would prefer to do it that way, rather than introduce 3 weeks of extra…
+
+443
+00:56:34.380 --> 00:56:40.040
+ethDreamer (Mark): Like, latency in between this when we're trying to be on an accelerated timeline.
+
+444
+00:56:49.770 --> 00:57:01.280
+Potuz: The three weeks work for me, though. I agree with Kev. If we have 3 weeks, I believe we can pull up node… we can trust node operators to upgrade if we find problems within 3 weeks.
+
+445
+00:57:01.500 --> 00:57:06.689
+Potuz: It's just that 1,000 epochs, like, 10 days, I think it's already pushing it.
+
+446
+00:57:11.200 --> 00:57:12.849
+Potuz: 1,000 inputs is 4 days.
+
+447
+00:57:17.200 --> 00:57:25.760
+Justin Traglia: So in the chat, Nico had a question about why don't we have pending registrations, like we have pending deposits. Maybe Mikhail could speak to that?
+
+448
+00:57:29.400 --> 00:57:30.410
+Justin Traglia: Or similar.
+
+449
+00:57:30.410 --> 00:57:37.929
+Mikhail Kalinin: Yeah, it's actually… yeah, if we want to, to make these PQ registrations upgradeable, it actually doesn't solve
+
+450
+00:57:38.720 --> 00:57:39.840
+Mikhail Kalinin: an issue.
+
+451
+00:57:40.180 --> 00:57:49.570
+Mikhail Kalinin: Because you can, lose the information that was finalized, and even with pending pending registrations.
+
+452
+00:57:49.760 --> 00:57:54.409
+Mikhail Kalinin: I guess if we… if we have, this pending registration queue.
+
+453
+00:57:54.510 --> 00:58:02.459
+Mikhail Kalinin: In a way that there are no destructive updates, so we… we keep up all the history.
+
+454
+00:58:02.930 --> 00:58:10.820
+Mikhail Kalinin: Then this might work, but the problem here is that the data complexity can be… Huge.
+
+455
+00:58:16.830 --> 00:58:19.020
+Justin Traglia: Okay, got it. Francesco?
+
+456
+00:58:20.730 --> 00:58:33.650
+Francesco D'Amato: Yeah, about this issue with, destructive updates and so on, which, as far as I understand, is kind of the only reason why we would want to have this, cut-off set in, like, this cut-off point where we stop processing registrations, that set
+
+457
+00:58:33.830 --> 00:58:42.879
+Francesco D'Amato: in Eze, or at least, like, the parameter exists in Eze, and then it's bundled with the Heiser releases. I really think there's approaches that don't have such
+
+458
+00:58:43.020 --> 00:58:53.919
+Francesco D'Amato: bad, even kind of worst-case data complexity we can take, that are okay and still allow for, people to re-register. Like, for example, we could just allow a single registration
+
+459
+00:58:53.920 --> 00:59:11.210
+Francesco D'Amato: per Validator, so at most two per Validator, or I don't know, Mikhail had this snapshot approach. I think there's other ways that you could do this, where you still have, basically, at most, two per Validator, and you don't have this issue of disrupting updates. So, yeah, I don't really see why we would want to do this.
+
+460
+00:59:11.320 --> 00:59:16.490
+Francesco D'Amato: Bundling the… this, like… Thought off with the hazard release, like, it seems…
+
+461
+00:59:16.700 --> 00:59:30.050
+Francesco D'Amato: quite messy to me. Also, like, especially if we have to… if we have this problem of people, maybe, upgrading in time for Hyzar, but not in time for this earlier cutoff, that just seems like a new problem that we're creating.
+
+462
+00:59:30.400 --> 00:59:32.870
+Francesco D'Amato: To solve something that actually isn't maybe that hard to solve.
+
+463
+00:59:32.870 --> 00:59:41.759
+Potuz: the two registrations. How does the two registrations solve the… doesn't have the same exact problem? Like, you need a cutoff, at which point
+
+464
+00:59:41.930 --> 00:59:47.859
+Potuz: In one branch, you can have the second registration, or in the other branch, you can… you may not have the second registration.
+
+465
+00:59:48.570 --> 00:59:58.530
+Francesco D'Amato: well, just if you… I mean, it doesn't solve the finality problem. Like, you still need a cutoff, and you'll need to finalize that epoch, but it solves the problem of…
+
+466
+00:59:58.550 --> 01:00:10.909
+Francesco D'Amato: like, if you set a cutoff, but you're allowed to have destructive updates afterwards, then it doesn't matter that you finalize that epoch, you can still have inconsistencies across branches. So these are, like, two different problems.
+
+467
+01:00:11.450 --> 01:00:12.529
+Francesco D'Amato: This is a different dad.
+
+468
+01:00:12.530 --> 01:00:18.580
+Potuz: a different problem. So the cutoff is just a cutoff in time, it doesn't mean that we need to stop processing anything. That's…
+
+469
+01:00:18.580 --> 01:00:34.680
+Francesco D'Amato: Yeah, this is this, like, kind of, I guess, retroactive cutoff, just, you look at the list retroactively, and you know that everything is fine, because there's no disruptive updates afterwards. And yeah, I think the only problem there is still allowing for registrations, if we think that that's a
+
+470
+01:00:34.730 --> 01:00:46.369
+Francesco D'Amato: valuable enough thing to do. Otherwise, we could just not allow for registrations, and it removes that whole problem. But anyway, I don't think it's much of a problem. Like, at worst, we can just allow for one registration, and I think that's kind of okay.
+
+471
+01:00:48.620 --> 01:00:52.000
+Mikhail Kalinin: Yep, we're fine with just one registration done.
+
+472
+01:00:52.480 --> 01:00:54.440
+Mikhail Kalinin: We, we, yeah, we could…
+
+473
+01:00:54.900 --> 01:01:00.579
+Mikhail Kalinin: you know, we could just process the EIP registration stuff until the eyes are fork.
+
+474
+01:01:01.170 --> 01:01:10.880
+Mikhail Kalinin: I honestly don't see a big problem of, introducing this parameter in Haza, yeah, but that's obviously arguable, so…
+
+475
+01:01:11.130 --> 01:01:16.739
+Mikhail Kalinin: And, the snapshot thing could work as well, but the snapshots, having two snapshots.
+
+476
+01:01:16.860 --> 01:01:30.060
+Mikhail Kalinin: also imposes some constraints on the ISAR fork, although it does not gonna lead to any problem with, like, not upgrading in advance to ISAR, as with this additional parameter.
+
+477
+01:01:30.530 --> 01:01:35.069
+Mikhail Kalinin: And the other thing is that, yeah, as you mentioned.
+
+478
+01:01:35.290 --> 01:01:40.560
+Mikhail Kalinin: It does not solve the finality problem, so the finality problem still exists.
+
+479
+01:01:41.370 --> 01:01:49.769
+Mikhail Kalinin: We could use… yeah, if we don't have a destructive updates, we could probably use, like, I don't know, double finality thing, or whatever.
+
+480
+01:01:49.930 --> 01:01:53.789
+Mikhail Kalinin: So, something like that.
+
+481
+01:01:57.040 --> 01:02:09.439
+Mikhail Kalinin: So if, yeah, if introducing this parameter, it has a… is a pro… is really a problem from many perspectives, and, yeah, from the view of many people, let's just try to find something else.
+
+482
+01:02:15.180 --> 01:02:28.720
+Justin Traglia: I think I understand what you guys are proposing, like, what Francesco proposed, but could you summarize it really quickly? Like, we continue processing PQ registrations, but we just take a snapshot at a certain point in time.
+
+483
+01:02:28.950 --> 01:02:31.670
+Justin Traglia: And don't use those in Izar, or…
+
+484
+01:02:32.650 --> 01:02:40.669
+Francesco D'Amato: Yeah, basically, I think there's two, at least, well, at least two problems that we've been dealing with. One is this issue of
+
+485
+01:02:40.780 --> 01:03:00.090
+Francesco D'Amato: However we somehow get to a cutoff, there's… potentially branches might diverge, and if they diverge before that cutoff, we have issues, and that's the problem of, like, making sure that the cutoff is finalized, and what do we do if we're not finalizing? And I think there's no way around this, like, this we have to deal with, and it's probably the most, you know.
+
+486
+01:03:00.180 --> 01:03:13.040
+Francesco D'Amato: fundamental thing here. Then there's this other issue of, even if we do have a cutoff, and even if everything is finalized at that cutoff, so whatever the history of the chain, we have until then, everyone agrees with.
+
+487
+01:03:13.040 --> 01:03:28.219
+Francesco D'Amato: we can still change things afterwards. Like, literally right now in the spec, we still overwrite registrations afterward, and so even if everyone agrees until the cutoff, things can still change on branches that diverge afterwards. Like, even right before the fork, things could be overwritten.
+
+488
+01:03:28.220 --> 01:03:35.330
+Francesco D'Amato: And so, if we do want to allow overriding, or just generally, I guess, what we've been calling destructive updates.
+
+489
+01:03:35.970 --> 01:03:43.969
+Francesco D'Amato: then we need to somehow deal with that. And I think what Mikhail was proposing, or anything that looks like,
+
+490
+01:03:43.970 --> 01:03:57.530
+Francesco D'Amato: finding a way to stop processing registrations entirely, is one way of dealing with this. Like, at some point, we just stop processing any updates of any kind. Another way of dealing with this is that we…
+
+491
+01:03:57.940 --> 01:04:08.690
+Francesco D'Amato: find a different way of making sure that there cannot be, basically, fully disruptive updates, and yeah, it could be what Mikhail was proposing as well, like, a snapshot that you do
+
+492
+01:04:08.720 --> 01:04:21.940
+Francesco D'Amato: Every so many epox, or it could be that you only allow, two updates per… sorry, two registrations per Validator, and you… you don't overwrite anything, you just, write at most two, so it's append only, but up to two.
+
+493
+01:04:21.940 --> 01:04:40.959
+Francesco D'Amato: And so you can then retroactively decide which ones to apply, basically, based on the slot. There's other ways to do… to do this that still ensure the most super Validator, and can even allow for more re-registrations. I don't think they're that complicated, but it's also just probably not even worth, like, going there. I think, yeah.
+
+494
+01:04:40.960 --> 01:04:54.189
+Francesco D'Amato: probably… we should just decide, I think, first of all, like, do we really care about allowing re-registrations? And that's, like, decision number one. If we do, is 2 fine? And if two is fine, I think we have, like, a pretty easy solution.
+
+495
+01:04:56.620 --> 01:04:58.939
+Justin Traglia: Okay, thank you, Francesco Protos.
+
+496
+01:05:01.160 --> 01:05:20.170
+Potuz: Oh, I was typing the answer. So, well, for the last question, I think we do care about, like, allowing re-registrations, because if we need to change the signature scheme for whatever reason, then everyone that is already registered will need to exit, and that could be dramatic. Now.
+
+497
+01:05:20.330 --> 01:05:40.160
+Potuz: Okay, so I think, without a limit is what, the Lido people is asking, so I'm not going to get into… even into that. I just want to say the trivial, obvious thing, which is, even if we go with the cutoff, then the cutoff needs to be far in advance from… or much in advance from the time in which we stop processing
+
+498
+01:05:40.160 --> 01:05:52.409
+Potuz: the request. Otherwise, let's say you have a cutoff at slot 10, and… and then at that time, you start… you stop processing the
+
+499
+01:05:52.600 --> 01:06:08.840
+Potuz: requests, but then… I mean, between… between your checkpoint and the last time that you stopped processing, you stop processing requests, you… you have, you can have requests that are still landing, and you only find out that you finalized something later, so…
+
+500
+01:06:09.000 --> 01:06:13.000
+Potuz: So, yeah, so that these two things should be at different times, perhaps.
+
+501
+01:06:15.600 --> 01:06:16.210
+Justin Traglia: Dima?
+
+502
+01:06:17.560 --> 01:06:22.119
+Dima Gusakov | Lido: Yeah, I just want to say out loud that limiting the number of registrations
+
+503
+01:06:22.740 --> 01:06:25.809
+Dima Gusakov | Lido: Well, at least with the numbers, like, 1 or 2.
+
+504
+01:06:25.930 --> 01:06:28.280
+Dima Gusakov | Lido: Is definitely a bad option.
+
+505
+01:06:28.540 --> 01:06:39.040
+Dima Gusakov | Lido: because of two things. First of all, people tend to make mistakes, and trust me, node operators tend to do them more than regular people, especially when it comes to something very important.
+
+506
+01:06:39.230 --> 01:06:53.249
+Dima Gusakov | Lido: So they will definitely screw up, and they will have to re-register, likely more than two times for some of them, take my word. The second thing is that, if you limit the number of pre-registrations, like, how then would you deal with this
+
+507
+01:06:53.540 --> 01:07:06.500
+Dima Gusakov | Lido: consolidation thing. So we mentioned a Validator registered PQ material, then they decided, well, instead of doing that, we want to consolidate. But then later on, they changed their mind.
+
+508
+01:07:06.610 --> 01:07:12.090
+Dima Gusakov | Lido: And since they already lost their previous PQ material, they need to register back.
+
+509
+01:07:12.410 --> 01:07:17.780
+Dima Gusakov | Lido: Which means that by limiting it to 2, you never leave the escape path.
+
+510
+01:07:18.770 --> 01:07:23.839
+Dima Gusakov | Lido: So, I would support any option that does not involve limiting the thing.
+
+511
+01:07:23.950 --> 01:07:28.800
+Dima Gusakov | Lido: I thought about, This doing or not doing fork.
+
+512
+01:07:29.460 --> 01:07:32.389
+Dima Gusakov | Lido: And again.
+
+513
+01:07:33.020 --> 01:07:40.509
+Dima Gusakov | Lido: that's… that's kind of problematic. I would… I would likely go for some deterministic option, because even if we have this…
+
+514
+01:07:40.760 --> 01:07:43.319
+Dima Gusakov | Lido: Like, cancel, upgrade thing.
+
+515
+01:07:43.550 --> 01:07:48.290
+Dima Gusakov | Lido: We need to know sometime in advance before the planned fork
+
+516
+01:07:48.730 --> 01:08:01.019
+Dima Gusakov | Lido: timestamp, so imagine, like, I don't know, one day before, that the fork is definitely not happening, so that we have this one-day window to cancel the upgrade. This is doable. This we can do.
+
+517
+01:08:01.210 --> 01:08:11.560
+Dima Gusakov | Lido: Deciding, like, up to the very last slot, whether the required checkpoint is finalized or not, and making, like, the last-minute decision, will leave no room for us.
+
+518
+01:08:11.600 --> 01:08:25.020
+Dima Gusakov | Lido: to execute an upgrade. And since we cannot roll back something, so this decision on whether to fork or not can be added, but my ask here is that this decision is made
+
+519
+01:08:25.410 --> 01:08:30.700
+Dima Gusakov | Lido: sometime in advance, so there is a reaction time for the protocols, like Lido.
+
+520
+01:08:30.890 --> 01:08:40.360
+Dima Gusakov | Lido: to make a decision not to execute an upgrade, and in this case, we are good. If we're making it till the very last slot, it's definitely not good.
+
+521
+01:08:41.660 --> 01:08:45.009
+Potuz: But even in the automated case, you get this information immediately.
+
+522
+01:08:45.260 --> 01:08:51.289
+Potuz: Right? So, say, say, even if you don't automate it, like, we agree we're going to fork at this epoch.
+
+523
+01:08:51.290 --> 01:09:06.429
+Potuz: if the cutoff that happened, like, 10 days before or 2 days before is final. So, as soon as you see the cutoff, and that cutoff is final, let's say in the usual case, the chain will finalize it in 6 minutes, then at that point, you know you're forking at the prescribed time.
+
+524
+01:09:07.180 --> 01:09:11.379
+Potuz: And if it's not final, then you can just count that we're not going to fork.
+
+525
+01:09:11.790 --> 01:09:14.759
+Potuz: I have more, more, more advanced time than this.
+
+526
+01:09:16.310 --> 01:09:17.689
+Dima Gusakov | Lido: No,
+
+527
+01:09:18.210 --> 01:09:29.040
+Dima Gusakov | Lido: probably I was speaking too vague. So, with… with the decision that the fork is happening, everything is clear. You have, some checkpoint in the past.
+
+528
+01:09:29.040 --> 01:09:40.540
+Dima Gusakov | Lido: and you see that it's finalized, and you click, yes, let's upgrade, because the network will upgrade. I'm speaking about the opposite case. What if, right now, there's, like, 5 minutes before the fork.
+
+529
+01:09:40.640 --> 01:09:45.150
+Dima Gusakov | Lido: And the epoch, this target epoch, is not finalized yet.
+
+530
+01:09:45.390 --> 01:09:49.290
+Potuz: No, no, so the decision is made… the decision is made
+
+531
+01:09:49.479 --> 01:10:04.510
+Potuz: very, very much in advance. Let's say that you put a thousand epochs between the checkpoint, the cutoff, and the fork, you can make the decision on nodes 998 epochs before the time.
+
+532
+01:10:05.830 --> 01:10:10.940
+Potuz: So, two epochs after the cutoff. If the cutoff is not final, then we just abort.
+
+533
+01:10:11.340 --> 01:10:14.319
+Potuz: Let's say, or three e-books, if you want to have some lenience.
+
+534
+01:10:16.360 --> 01:10:30.080
+Dima Gusakov | Lido: Okay, and if, like this, you have a cutoff of a thousand epochs, let's call it this way, then, like, 3 epochs after, if the target epoch is not finalized, then the decision is final, then the fork is not happening. Do I get it right?
+
+535
+01:10:30.400 --> 01:10:31.150
+Potuz: Yes.
+
+536
+01:10:31.930 --> 01:10:33.479
+Dima Gusakov | Lido: Okay, yeah, that would work.
+
+537
+01:10:36.880 --> 01:10:41.170
+ethDreamer (Mark): The only issue I see with this is that it would be…
+
+538
+01:10:41.600 --> 01:10:45.019
+ethDreamer (Mark): A little bit tricky, because oftentimes we,
+
+539
+01:10:45.510 --> 01:10:51.000
+ethDreamer (Mark): You know, we check what epoch we're in by, like, what the latest like…
+
+540
+01:10:51.670 --> 01:10:54.699
+ethDreamer (Mark): Like, what epoch we are relative to the…
+
+541
+01:10:55.150 --> 01:11:00.269
+ethDreamer (Mark): has a fork epoch, or ISR fork Epoch, or whatever, but then that code is going to need to…
+
+542
+01:11:00.740 --> 01:11:07.849
+ethDreamer (Mark): Say, what fork are we in relative to not just what epoch you're in, but whether or not that condition happens?
+
+543
+01:11:10.930 --> 01:11:14.299
+Potuz: It could be just an absolute number, that's not a problem. The…
+
+544
+01:11:14.480 --> 01:11:26.560
+Potuz: The problem for me would be that if we just set up as… as finalizing a checkpoint as the trigger to make a decision, then again, we are in the situation in which this trigger might happen in a branch and not in another.
+
+545
+01:11:31.590 --> 01:11:40.900
+ethDreamer (Mark): I guess I'm saying that, at least in Lighthouse, there's a lot of places in the code where, when you ask the question, what fork am I in? It's just a… it's just a function of epoch.
+
+546
+01:11:41.660 --> 01:11:44.779
+ethDreamer (Mark): And if we have the clients abort a fork.
+
+547
+01:11:45.790 --> 01:11:47.480
+ethDreamer (Mark): Then it's a function of not just…
+
+548
+01:11:47.480 --> 01:12:01.150
+Potuz: change that epoch. So the way I would implement this in PRISM is just change a number that is scheduled to be a number. As soon as I realize that the cutoff that I have is not final at the time that I wanted it to be final, I just change the epoch number to infinity.
+
+549
+01:12:02.210 --> 01:12:09.600
+ethDreamer (Mark): Oh, sure, okay, yeah, so if… okay, I see, so if the decision is… yeah, if the finalized checkpoint is not after the cutoff point…
+
+550
+01:12:10.000 --> 01:12:14.830
+ethDreamer (Mark): then… All the clients, like, manually set the epoch
+
+551
+01:12:15.010 --> 01:12:17.590
+ethDreamer (Mark): time to, like, infinity. Alright, that makes sense.
+
+552
+01:12:18.330 --> 01:12:19.940
+ethDreamer (Mark): Yeah, that makes it easy.
+
+553
+01:12:21.760 --> 01:12:23.049
+ethDreamer (Mark): Yeah, I think we should do that.
+
+554
+01:12:25.820 --> 01:12:26.990
+ethDreamer (Mark): just so…
+
+555
+01:12:26.990 --> 01:12:28.400
+Mikhail Kalinin: Can you summarize?
+
+556
+01:12:29.050 --> 01:12:41.999
+ethDreamer (Mark): Okay, so we have two constants. We have a cutoff epoch constant, maybe it's like 1024 epochs before, and then we have a… before the Izar fork epoch constant. And then…
+
+557
+01:12:43.210 --> 01:12:54.479
+ethDreamer (Mark): I don't know, say 32 epochs before, the actual ISR fork epoch, we check our finalized checkpoint, and if it's not after the cutoff epoch.
+
+558
+01:12:54.780 --> 01:13:03.400
+ethDreamer (Mark): Then, clients will all… just abort the fork by setting the ISAR fork epoch to Far Future Epoch.
+
+559
+01:13:09.380 --> 01:13:11.530
+ethDreamer (Mark): And that'll all happen automatically.
+
+560
+01:13:15.330 --> 01:13:19.299
+ethDreamer (Mark): And that way… that way, like, Nobody has to upgrade
+
+561
+01:13:19.570 --> 01:13:26.319
+ethDreamer (Mark): client releases to cancel the fork. We don't have to have a super huge, you know, delay in between these things.
+
+562
+01:13:27.120 --> 01:13:31.119
+ethDreamer (Mark): And we could just… Act like it was never scheduled.
+
+563
+01:13:33.560 --> 01:13:39.340
+Mikhail Kalinin: Yeah, so it is a third mechanism, right, to automatically abort the fork.
+
+564
+01:13:42.120 --> 01:13:45.700
+Mikhail Kalinin: It's not… it does not solve the original pain.
+
+565
+01:13:46.200 --> 01:13:51.529
+Mikhail Kalinin: It's just all the thing that if you don't finalize the cutoff, we just aborted fork.
+
+566
+01:13:51.780 --> 01:13:53.919
+Mikhail Kalinin: Which we would otherwise do manually.
+
+567
+01:13:55.000 --> 01:13:58.000
+Mikhail Kalinin: Well, I mean, the problem is that, yeah.
+
+568
+01:13:58.210 --> 01:14:04.139
+ethDreamer (Mark): I think it… at least it solves the… a massive delay between these freeze and…
+
+569
+01:14:05.040 --> 01:14:12.330
+ethDreamer (Mark): And, the Izar fork epoch, just so that we have time to do it manually. We don't have to have, like, a huge…
+
+570
+01:14:13.310 --> 01:14:17.630
+ethDreamer (Mark): A huge difference between them, but what do you mean it doesn't solve the original problem?
+
+571
+01:14:18.570 --> 01:14:28.360
+Mikhail Kalinin: I mean, yeah, so this, this, this thing has a potential problem that… We… we lose finality, right?
+
+572
+01:14:29.150 --> 01:14:31.109
+Mikhail Kalinin: I don't know if you have discussed these.
+
+573
+01:14:31.350 --> 01:14:37.029
+Mikhail Kalinin: And, you don't know where these, how far these most recent finalized people.
+
+574
+01:14:37.800 --> 01:14:43.730
+Mikhail Kalinin: from… From the cutoff. If it's close to cutoff, then we are good.
+
+575
+01:14:44.010 --> 01:14:46.310
+Mikhail Kalinin: If it's close to the eyes are fork.
+
+576
+01:14:46.770 --> 01:14:50.240
+Mikhail Kalinin: I mean, like, if we have finalized the cutoff, like, I don't know.
+
+577
+01:14:50.390 --> 01:14:51.679
+Mikhail Kalinin: A few eight books ago.
+
+578
+01:14:51.890 --> 01:14:53.890
+Mikhail Kalinin: Can that be a problem? I don't know.
+
+579
+01:14:54.670 --> 01:15:00.989
+Mikhail Kalinin: Potentially, yes, but if we are not finalizing for that long, we'll probably just cancel the fork manually. I mean, like, so these.
+
+580
+01:15:00.990 --> 01:15:01.660
+ethDreamer (Mark): does not get…
+
+581
+01:15:01.660 --> 01:15:06.280
+Mikhail Kalinin: read completely from the manual intervention, for all of the cases.
+
+582
+01:15:06.280 --> 01:15:06.810
+ethDreamer (Mark): Well…
+
+583
+01:15:06.810 --> 01:15:07.680
+Potuz: No, it doesn't.
+
+584
+01:15:07.680 --> 01:15:15.630
+ethDreamer (Mark): Okay, maybe we can count the number of finalized epochs, or, like, count the number of finalizations since… since the fork epoch, and then…
+
+585
+01:15:15.630 --> 01:15:31.409
+Potuz: Not even that, it's just, like, just required to be finalized immediately after the cutoff. We can require to be in a healthy network, and that's fine. The problem that it doesn't solve is what happens if we stop finalizing exactly at the cutoff.
+
+586
+01:15:31.860 --> 01:15:47.670
+Potuz: So this is the only problem in which we will need to fall back to manual intervention, because if it happens that the chain is finalizing perfectly, and exactly at the cutoff, some nodes have the cutoff final, and some other nodes don't have the cutoff final, and we continue this way.
+
+587
+01:15:47.670 --> 01:15:58.980
+Potuz: Then, in those two branches, ones will have the trigger to cancel the fork, and others will not have the trigger to cancel the fork. And then those that are not canceling the fork will need to manually upgrade to cancel the fork.
+
+588
+01:16:04.060 --> 01:16:09.690
+ethDreamer (Mark): Okay, dumb question, but why can't we do something like, there needs to be… I don't know.
+
+589
+01:16:09.840 --> 01:16:16.629
+ethDreamer (Mark): 12 finalizations in between the… The cutoff epoch and the fork epoch.
+
+590
+01:16:22.150 --> 01:16:28.340
+Potuz: Because now we need to count finalizations. Do you count finalizations at any place, for example, that… I don't know.
+
+591
+01:16:29.400 --> 01:16:44.009
+Potuz: And even that seems to me that you can have that… you can still have… even that can be tricked. You can have n-1 on one branch, and n on the other branch. It doesn't matter which sort of, like, which mechanism you put, this can be fork.
+
+592
+01:16:44.220 --> 01:16:51.459
+Potuz: by an attack, and Francesco is saying correctly that this is just really an attack, and in that case, we're going to have to react anyways manually.
+
+593
+01:16:56.440 --> 01:16:57.350
+ethDreamer (Mark): Okay.
+
+594
+01:17:00.090 --> 01:17:09.020
+Dima Gusakov | Lido: I think we've spent, like, a shit ton of time discussing the loss of finality problem that actually happened on Maynard, like, in my memory.
+
+595
+01:17:09.200 --> 01:17:11.170
+Dima Gusakov | Lido: Once, at least after Merge.
+
+596
+01:17:11.330 --> 01:17:14.289
+Dima Gusakov | Lido: Or a… significant time.
+
+597
+01:17:15.000 --> 01:17:21.129
+Dima Gusakov | Lido: So I do think that we can go with this automatic cancellation if the finality is not happening.
+
+598
+01:17:21.550 --> 01:17:23.410
+Dima Gusakov | Lido: leave the checkpoint.
+
+599
+01:17:24.100 --> 01:17:35.139
+Dima Gusakov | Lido: like, far enough from the fork so that if, in this weird case, manual intervention is needed, we can intervene. But by default, in most of the cases, we are fine.
+
+600
+01:17:35.370 --> 01:17:43.769
+Dima Gusakov | Lido: And, yes, we will… it will not solve the problem like what we do after that if we cancel the fork. Well, we give it another try, and just hope for the best.
+
+601
+01:17:46.190 --> 01:17:53.250
+ethDreamer (Mark): How about… There's one other… if we have the finalization.
+
+602
+01:17:54.160 --> 01:17:57.530
+ethDreamer (Mark): Point, and then could we put the vote in the block?
+
+603
+01:17:58.580 --> 01:17:59.659
+ethDreamer (Mark): In the blocks.
+
+604
+01:18:00.440 --> 01:18:05.019
+ethDreamer (Mark): like… And then require a certain quorum on the vote.
+
+605
+01:18:08.470 --> 01:18:12.419
+Potuz: Again, there can be a split view. Okay. You're not going to find the.
+
+606
+01:18:12.420 --> 01:18:14.230
+ethDreamer (Mark): There's no way.
+
+607
+01:18:14.230 --> 01:18:17.849
+Potuz: That's just part of the consens of Byzantine algorithms.
+
+608
+01:18:23.240 --> 01:18:23.600
+ethDreamer (Mark): Listen out.
+
+609
+01:18:23.600 --> 01:18:24.500
+Justin Traglia: I mean, it sounds like.
+
+610
+01:18:25.230 --> 01:18:25.590
+ethDreamer (Mark): Kiss.
+
+611
+01:18:25.950 --> 01:18:28.750
+Justin Traglia: Sounds like we have a good solution here, correct?
+
+612
+01:18:29.830 --> 01:18:37.780
+Justin Traglia: like, the cancellation of Izar if, like, a thousand epochs before we aren't finalized at whatever snapshot.
+
+613
+01:18:39.120 --> 01:18:39.930
+Justin Traglia: Okay.
+
+614
+01:18:40.430 --> 01:18:44.539
+Justin Traglia: Let's try to go with this, and we can discuss it more.
+
+615
+01:18:44.650 --> 01:18:51.380
+Justin Traglia: on Discord, or in the PQCL breakout call, if, like, this turns out to not work. Is that fine?
+
+616
+01:18:57.480 --> 01:18:59.700
+Justin Traglia: Okay, let's do it.
+
+617
+01:19:00.330 --> 01:19:04.920
+Justin Traglia: Alright, I'm just gonna call… sorry, I'm getting… Ugh.
+
+618
+01:19:05.300 --> 01:19:12.039
+Justin Traglia: Let's end the call. We're already, like, 11 minutes past. I will talk to you guys tomorrow at ACDC.
+
+619
+01:19:12.220 --> 01:19:16.450
+Justin Traglia: Please come prepared to talk about PQ Gasper versus PQ orbit.
+
+620
+01:19:20.400 --> 01:19:21.140
+Ben Edgington: Thanks, Tristan.
+
+621
+01:19:21.140 --> 01:19:21.820
+Justin Traglia: Hi, everyone.
+
+622
+01:19:21.820 --> 01:19:22.540
+Kevaundray Wedderburn: Dustin…
+
+623
+01:19:22.540 --> 01:19:23.650
+ethDreamer (Mark): This carries.
+
+624
+01:19:23.920 --> 01:19:24.460
+Mega | ethlambda: you know.
+
+625
+01:19:24.460 --> 01:19:25.090
+Mikhail Kalinin: Bye.
+
