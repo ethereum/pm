@@ -37,6 +37,8 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v6
+        with:
+          persist-credentials: false
 
       - name: Set up ACDbot
         uses: ./.github/actions/setup-acdbot
@@ -173,6 +175,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
+          git remote set-url --push origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 
           # Generate manifest
           cd "${GITHUB_WORKSPACE}/.github/ACDbot/scripts/asset_pipeline"
@@ -206,3 +209,7 @@ jobs:
               repo: 'forkcast',
               event_type: 'pm-assets-updated'
             });
+
+permissions:
+  contents: write # commits the mapping, artifacts and manifest
+  issues: write # call issues: the summaries read them, the Forkcast links of #2330 comment on them

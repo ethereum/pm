@@ -13,9 +13,14 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v6
+        with:
+          persist-credentials: false
 
       - name: Set up ACDbot
         uses: ./.github/actions/setup-acdbot
 
       - name: Run tests
         run: uv run --project "${GITHUB_WORKSPACE}/.github/ACDbot" --locked pytest "${GITHUB_WORKSPACE}/.github/ACDbot/tests"
+
+permissions:
+  contents: read

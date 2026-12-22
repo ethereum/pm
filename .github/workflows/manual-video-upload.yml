@@ -37,6 +37,8 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v6
+        with:
+          persist-credentials: false
 
       - name: Set up ACDbot
         uses: ./.github/actions/setup-acdbot
@@ -116,11 +118,13 @@ jobs:
       - name: Commit mapping update
         if: always()
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SERIES: ${{ inputs.SERIES }}
           NUMBER: ${{ inputs.NUMBER }}
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
+          git remote set-url --push origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 
           git add .github/ACDbot/meeting_topic_mapping.json
           if git diff --cached --quiet; then

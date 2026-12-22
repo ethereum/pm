@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v6
+        with:
+          persist-credentials: false
 
       - name: Set up ACDbot
         uses: ./.github/actions/setup-acdbot
@@ -47,9 +49,12 @@ jobs:
           SMTP_SERVER: ${{ secrets.SMTP_SERVER }}
 
       - name: Commit and push RSS feed
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config --global user.name "GitHub Actions"
           git config --global user.email "actions@github.com"
+          git remote set-url --push origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git add .github/ACDbot/rss/meetings.xml
           git commit -m "Update RSS feed" || echo "No changes to commit"
           git push
