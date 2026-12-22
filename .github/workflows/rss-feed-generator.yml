@@ -20,12 +20,12 @@ jobs:
     
     steps:
       - name: Check out code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v6.1.0
         with:
           persist-credentials: false
 
       - name: Set up ACDbot
-        uses: ./.github/actions/setup-acdbot
+        uses: $/.github/actions/setup-acdbot
 
       - name: Generate RSS feed
         run: |
@@ -62,7 +62,7 @@ jobs:
       # Deploy to GitHub Pages if not update-only
       - name: Deploy to GitHub Pages
         if: ${{ !inputs.UPDATE_ONLY }}
-        uses: JamesIves/github-pages-deploy-action@v4
+        uses: JamesIves/github-pages-deploy-action@v4.9.0
         with:
           folder: .github/ACDbot/rss
           branch: gh-pages
