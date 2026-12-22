@@ -77,6 +77,15 @@ Run a specific test file:
 uv run --project .github/ACDbot pytest .github/ACDbot/tests/unit/test_mapping_utils.py
 ```
 
+### Workflow actions
+
+The actions used by the workflows and by `.github/actions/setup-acdbot` are locked in `.github/workflows/actions.lock`, GitHub's [workflow dependency lockfile](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles). After adding a workflow or changing a `uses:` line, run the [`gh actions-lock`](https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies) extension at the repository root and commit the updated lockfile with the change:
+
+```bash
+gh extension install github/gh-actions-lock
+gh actions-lock
+```
+
 ### Configuration
 
 The bot in this repository is configured with existing accounts that facilitate Ethereum protocol meetings but can be customized for other use cases.
