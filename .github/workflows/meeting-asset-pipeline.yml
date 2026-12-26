@@ -36,10 +36,12 @@ jobs:
 
     steps:
       - name: Check out code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v6.1.0
+        with:
+          persist-credentials: false
 
       - name: Set up ACDbot
-        uses: ./.github/actions/setup-acdbot
+        uses: $/.github/actions/setup-acdbot
 
       - name: Resolve forced meeting
         if: env.INPUT_FORCE_SERIES != '' && env.INPUT_FORCE_NUMBER != ''
@@ -173,6 +175,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
+          git remote set-url --push origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 
           # Generate manifest
           cd "${GITHUB_WORKSPACE}/.github/ACDbot/scripts/asset_pipeline"
@@ -197,7 +200,7 @@ jobs:
       - name: Notify Forkcast
         if: steps.commit.outputs.has_changes == 'true'
         continue-on-error: true
-        uses: actions/github-script@v8
+        uses: actions/github-script@v8.0.0
         with:
           github-token: ${{ secrets.FORKCAST_DISPATCH_TOKEN }}
           script: |
@@ -206,3 +209,7 @@ jobs:
               repo: 'forkcast',
               event_type: 'pm-assets-updated'
             });
+
+permissions:
+  contents: write # commits the mapping, artifacts and manifest
+  issues: write # call issues: the summaries read them, the Forkcast links of #2330 comment on them

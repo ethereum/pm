@@ -32,7 +32,7 @@ jobs:
     steps:
       - name: Check Organization Membership
         id: check_org_membership
-        uses: actions/github-script@v8
+        uses: actions/github-script@v8.0.0
         with:
           github-token: ${{ secrets.ORG_READ_TOKEN }}
           script: |
@@ -182,10 +182,12 @@ jobs:
     if: needs.check_membership.outputs.is_member == 'true'
     steps:
       - name: Check out code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v6.1.0
+        with:
+          persist-credentials: false
 
       - name: Set up ACDbot
-        uses: ./.github/actions/setup-acdbot
+        uses: $/.github/actions/setup-acdbot
 
       - name: Log protocol call processing
         env:
@@ -234,6 +236,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
+          git remote set-url --push origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 
           if git diff --quiet .github/ACDbot/meeting_topic_mapping.json; then
             echo "No changes to mapping file"
