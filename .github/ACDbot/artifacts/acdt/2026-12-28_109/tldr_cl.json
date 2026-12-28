@@ -1,0 +1,75 @@
+{
+  "meeting": "ACDT #109 (CL Breakout) - December 28, 2026",
+  "highlights": {
+    "izar_cache_invalidation_at_fork": [
+      {
+        "timestamp": "00:02:35",
+        "highlight": "Dependent root invariant breaks at Izar fork boundary; risks peer-scoring splits if clients drop invalid attestations"
+      },
+      {
+        "timestamp": "00:06:04",
+        "highlight": "Proposal: special-case the fork epoch's dependent root to use last slot of previous fork rather than two epochs back"
+      },
+      {
+        "timestamp": "00:13:05",
+        "highlight": "Consensus: absorb complexity in client implementations, not spec; tests required to cover fork-boundary cache invalidation"
+      }
+    ],
+    "izar_late_registrations_vs_deposit_contract": [
+      {
+        "timestamp": "00:29:26",
+        "highlight": "Lido opposes late registrations: reviving exited validators breaks validator lifecycle assumptions across oracles and infra"
+      },
+      {
+        "timestamp": "00:40:35",
+        "highlight": "Preferred path: ship Izar without deposit contract; populate EL registry post-fork once validator set is fixed; deploy contract ~1 month later"
+      },
+      {
+        "timestamp": "01:09:54",
+        "highlight": "Leaning toward dropping late registrations (PR 6104); need Coinbase and other large operator input before final decision"
+      }
+    ],
+    "izar_deposit_contract_api": [
+      {
+        "timestamp": "01:13:11",
+        "highlight": "CL request type for new deposit contract is trivial; freeze interface in Izar so post-fork contract deployment requires only an EL fork, not a full CL fork"
+      },
+      {
+        "timestamp": "01:26:11",
+        "highlight": "Draft request struct: pubkey (XMSSPubkey), vrf_root, execution_address, sweep_threshold (not Uint16), amount; is_topup field dropped"
+      }
+    ]
+  },
+  "action_items": [
+    {
+      "timestamp": "00:16:13",
+      "action": "Add consensus-spec tests for fork-boundary cache/dependent-root edge cases",
+      "owner": "Justin Traglia / CL teams"
+    },
+    {
+      "timestamp": "01:12:45",
+      "action": "Open PR to Izar consensus-specs with CL deposit request type (no is_topup, correct sweep_threshold field)",
+      "owner": "ethDreamer (Mark)"
+    }
+  ],
+  "decisions": [
+    {
+      "timestamp": "00:13:05",
+      "decision": "Dependent-root / cache breakage at Izar fork handled in client implementations, not spec"
+    },
+    {
+      "timestamp": "00:30:37",
+      "decision": "No pre-registration cutoff mini-fork before Izar; clients handle cache invalidation instead"
+    },
+    {
+      "timestamp": "01:09:54",
+      "decision": "Late registrations (PR 6104) will not be merged; deposit contract route preferred post-Izar"
+    }
+  ],
+  "targets": [
+    {
+      "timestamp": "01:04:40",
+      "target": "PQ deposit contract to launch ~1 month after Izar fork (Lido confirmed acceptable)"
+    }
+  ]
+}

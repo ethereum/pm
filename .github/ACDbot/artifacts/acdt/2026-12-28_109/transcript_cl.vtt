@@ -1,0 +1,3014 @@
+WEBVTT
+
+1
+00:00:29.380 --> 00:00:33.380
+Parithosh Jayanthi: Hello, everyone. Let's give people another minute or two to join.
+
+2
+00:01:01.710 --> 00:01:12.279
+Parithosh Jayanthi: Okay, let's get started. I think we have a busy month ahead of us. Dan sent over two consensus-spec issues we should probably align on.
+
+3
+00:01:12.620 --> 00:01:22.839
+Parithosh Jayanthi: The first one is ESA upgrade, EPOC breaks the shuffling dependent route rule. Does someone have context, and what decision needs to be made there?
+
+4
+00:01:30.330 --> 00:01:36.050
+Parithosh Jayanthi: I don't see dapplion on the call, but I don't know, Francesco, have you had a chance to look at it?
+
+5
+00:01:41.090 --> 00:01:42.889
+ethDreamer (Mark): We did look at it a little bit.
+
+6
+00:01:44.160 --> 00:01:50.989
+ethDreamer (Mark): I don't know that we fully reached a decision, like… Yeah, there's a couple of…
+
+7
+00:01:51.180 --> 00:01:53.639
+ethDreamer (Mark): Things that are like this, where…
+
+8
+00:01:54.880 --> 00:02:00.040
+ethDreamer (Mark): things kind of change across the fork boundary, and I'm not sure, like, this is one of them…
+
+9
+00:02:00.370 --> 00:02:05.790
+ethDreamer (Mark): But then there's, like, the duties… Is that… Also, I'll change.
+
+10
+00:02:06.070 --> 00:02:13.210
+ethDreamer (Mark): So, like… Tentatively, what we kind of considered doing, at least for duties, was… like…
+
+11
+00:02:13.730 --> 00:02:19.039
+ethDreamer (Mark): Just having our validators invalidate the caches at the fork, and having to, like, recheck the…
+
+12
+00:02:19.400 --> 00:02:23.960
+ethDreamer (Mark): their duties, and basically the CL will lie about what your duties are.
+
+13
+00:02:24.850 --> 00:02:27.680
+ethDreamer (Mark): Before the fork, and then you'll have to recheck,
+
+14
+00:02:29.770 --> 00:02:33.229
+ethDreamer (Mark): But yeah, in terms of the dependent route, I don't know that we've reached a decision there.
+
+15
+00:02:34.090 --> 00:02:35.180
+ethDreamer (Mark): Potus.
+
+16
+00:02:35.690 --> 00:02:42.209
+Potuz: The problem with this one is that it risks being an actual, like, permanent split at the fork.
+
+17
+00:02:42.490 --> 00:02:45.099
+Potuz: By banning peers quickly.
+
+18
+00:02:45.530 --> 00:02:55.140
+Potuz: we… I was raising this on a chat, but this is a common problem that we have. We want to use the head state to validate things over gossip.
+
+19
+00:02:55.340 --> 00:03:06.850
+Potuz: And we use the dependent route to check that our head state is good. Otherwise, we drop, we ignore, or we regenerate a state to validate the object.
+
+20
+00:03:07.270 --> 00:03:10.880
+Potuz: And we make… we can make that decision more or less freely now.
+
+21
+00:03:11.300 --> 00:03:24.060
+Potuz: But, with this problem is that, if we are… if we see a reorg across the fork, and then the dependent route is not good, then we either regenerate for anything that we get.
+
+22
+00:03:24.670 --> 00:03:27.729
+Potuz: Or we drop everything that we get.
+
+23
+00:03:36.760 --> 00:03:48.320
+Mikhail Kalinin: I have a question, what's the differences will then be between two, I don't know, two branches? Why do you think that you will be rejecting every message from any other
+
+24
+00:03:48.500 --> 00:03:53.620
+Mikhail Kalinin: I don't know, like, say, attestation or a proposal from a product?
+
+25
+00:03:53.620 --> 00:03:54.250
+Potuz: Again, attestation.
+
+26
+00:03:54.250 --> 00:03:56.010
+Mikhail Kalinin: Why would this happen?
+
+27
+00:03:56.010 --> 00:04:00.919
+Potuz: Because you're gonna get attestation where the attestation index is not in the committee, for example.
+
+28
+00:04:01.310 --> 00:04:01.890
+Potuz: And…
+
+29
+00:04:01.890 --> 00:04:05.480
+Mikhail Kalinin: But, yeah, I get that, but it's…
+
+30
+00:04:06.690 --> 00:04:13.359
+Mikhail Kalinin: I don't think it will diverge that much, to be honest. I mean, like, some validators will not be active on one branch.
+
+31
+00:04:13.620 --> 00:04:19.989
+Mikhail Kalinin: But we'll be active on another one, because they have the PQ registration, right? But on the other branch, they don't have it.
+
+32
+00:04:20.160 --> 00:04:23.669
+Mikhail Kalinin: But why would this broke, this thing entirely?
+
+33
+00:04:24.810 --> 00:04:30.240
+Potuz: Well, because if I downscore you because you're sending me invalid data, then you're no longer my peer.
+
+34
+00:04:30.730 --> 00:04:43.039
+Potuz: And then, if this causes a split, because, like, all of the nodes that did… I mean, that I just blacklisted you for just a few epochs, that already causes a split.
+
+35
+00:04:43.710 --> 00:04:47.700
+Potuz: We are seeing this kind of issues in DevNets constantly.
+
+36
+00:04:49.960 --> 00:04:55.760
+Mikhail Kalinin: Okay, so kind of, like, one message would be enough to the score appear that much that you just drop it.
+
+37
+00:04:55.760 --> 00:05:03.060
+Potuz: Not one, but but it's been happening quite often, and oftentimes it's… it's a trade-off that
+
+38
+00:05:03.380 --> 00:05:09.379
+Potuz: either you're… we are aggressive in downscoring you, or we are subjecting ourselves to DOS.
+
+39
+00:05:20.470 --> 00:05:31.479
+terence: But I thought this was fixed, that we changed the committee cache from before it was the seed only, but now we added a block root to it. Is… is there still a bug here?
+
+40
+00:05:31.910 --> 00:05:42.000
+Potuz: Yeah, so the problem is that the dependent route is no longer valid. It's no longer what pins the duties.
+
+41
+00:05:43.120 --> 00:05:45.249
+Potuz: So we need to find another invariant.
+
+42
+00:05:45.250 --> 00:05:52.410
+terence: Oh, yeah, yeah, yeah, I know that already, so I thought we have to fix that. I guess it's still not fixed, okay, you're right, yeah, yeah.
+
+43
+00:05:52.800 --> 00:06:04.349
+Potuz: I… we can… we can use, like, the latest block root before the fork, and just, like, special case the fork. This is something that we can do at the implementation level.
+
+44
+00:06:04.530 --> 00:06:05.420
+Potuz: And…
+
+45
+00:06:06.000 --> 00:06:14.610
+Potuz: Dustin, I don't know if Dustin is in the call, he's one of the people that typically would say, let's fix this on the spec and not on implementations.
+
+46
+00:06:15.580 --> 00:06:16.160
+terence: Yeah.
+
+47
+00:06:16.160 --> 00:06:22.549
+Potuz: I believe that this is going to delay the spec a bit if we fix it on the spec. I'm not even sure if it's possible to fix it in the spec.
+
+48
+00:06:22.920 --> 00:06:28.639
+ethDreamer (Mark): Well, to fix it in the spec, wouldn't you have to take the F-1…
+
+49
+00:06:29.010 --> 00:06:42.200
+ethDreamer (Mark): or you'd have to take the F-2… end of F-2 block, that state, run it through the fork transition, which is an extremely expensive operation, and then try to calculate a Validator set. Like, I don't even know…
+
+50
+00:06:44.010 --> 00:06:47.370
+ethDreamer (Mark): Yeah, I don't know how that would be possible, because…
+
+51
+00:06:48.660 --> 00:06:51.859
+ethDreamer (Mark): Can you get a different core set from…
+
+52
+00:06:52.340 --> 00:06:54.000
+ethDreamer (Mark): Running the state transition, I don't know.
+
+53
+00:06:54.000 --> 00:06:57.620
+Potuz: You can fix it on the spec by having an extra fork, which is what we were doing.
+
+54
+00:07:01.630 --> 00:07:06.279
+Mikhail Kalinin: Oh, it's just basically, no, it's just, it's, it's, it's gonna be a two-step work.
+
+55
+00:07:07.250 --> 00:07:11.590
+ethDreamer (Mark): Well, that's already… the preregistrations will be frozen, so…
+
+56
+00:07:11.590 --> 00:07:13.690
+Potuz: No, no, they are not.
+
+57
+00:07:13.690 --> 00:07:14.490
+ethDreamer (Mark): Oh, what?
+
+58
+00:07:14.490 --> 00:07:20.730
+Potuz: So that's the thing. So if we do… this is not an issue if the registrations are frozen much earlier.
+
+59
+00:07:21.410 --> 00:07:22.080
+ethDreamer (Mark): I thought we were already.
+
+60
+00:07:22.080 --> 00:07:22.820
+Mikhail Kalinin: Already?
+
+61
+00:07:22.820 --> 00:07:23.849
+ethDreamer (Mark): Plan to do that.
+
+62
+00:07:25.190 --> 00:07:29.340
+Potuz: I think this is not an issue if the registrations are earlier, earlier.
+
+63
+00:07:29.340 --> 00:07:29.959
+ethDreamer (Mark): No, but even…
+
+64
+00:07:30.340 --> 00:07:43.010
+ethDreamer (Mark): I mean, I'm not clear on this, but I even was operating under the assumption that they would be frozen, and then in that case, like, even if you do know the preregistrations, you would still have to run the, like, epoch
+
+65
+00:07:43.150 --> 00:07:47.459
+ethDreamer (Mark): Or the epoch before the fork transition epoch, you'd have to run that through the.
+
+66
+00:07:47.460 --> 00:07:55.809
+Potuz: Oh, just to get the… yeah, that's true, but that's fine, we can… we can actually do this, I mean, you can start computing these things earlier.
+
+67
+00:07:55.970 --> 00:08:04.500
+ethDreamer (Mark): You can, but would you get the same validator set, like, the same core set, and things like that, by running that on the Epoch before?
+
+68
+00:08:04.500 --> 00:08:19.669
+Potuz: Oh, no, the way you do this is you just… as said before, instead of using the… instead of using the dependent route right after you cross the fork, you just use the… sort of like the analog of the dependent route, but for the fork epoch.
+
+69
+00:08:22.090 --> 00:08:25.280
+Potuz: And you just have a lower retention window at the fork.
+
+70
+00:08:28.610 --> 00:08:29.679
+Mikhail Kalinin: Is this even gonna…
+
+71
+00:08:29.680 --> 00:08:30.020
+ethDreamer (Mark): Not sure.
+
+72
+00:08:30.020 --> 00:08:39.470
+Mikhail Kalinin: Yeah, is this even gonna be fine? If you're in a client, change the dependent route just for the fork EBOC to be, like, basically
+
+73
+00:08:39.590 --> 00:08:46.690
+Mikhail Kalinin: from the previous slot, not from, I don't know, from an epoch ago, and then switch back to that, all the mechanism.
+
+74
+00:08:46.850 --> 00:08:50.500
+Potuz: Yeah, that's what I would… that's what I would implement if I was implementing this.
+
+75
+00:08:51.500 --> 00:08:59.390
+Potuz: Just use at the fork, like, right before… the slot right before the fork, and then your… your visibility is much lower, it's much smaller.
+
+76
+00:09:06.610 --> 00:09:11.439
+Mikhail Kalinin: Okay, I see. Yeah, and about the PQ registration fees, we are not…
+
+77
+00:09:12.080 --> 00:09:16.770
+Mikhail Kalinin: If we, if we are, yeah, we're not probably gonna have this one.
+
+78
+00:09:18.000 --> 00:09:21.630
+ethDreamer (Mark): You would just use one slot earlier?
+
+79
+00:09:23.440 --> 00:09:27.710
+Potuz: Just use… just… you can validate with the head state.
+
+80
+00:09:28.090 --> 00:09:32.760
+Potuz: As long as the dependent route Not for the…
+
+81
+00:09:32.880 --> 00:09:37.470
+Potuz: The right epoch, but for the fork epoch.
+
+82
+00:09:37.770 --> 00:09:41.639
+Potuz: is… it agrees with your head. And otherwise, you need to regenerate.
+
+83
+00:09:56.780 --> 00:10:04.020
+Potuz: So, just to make it clear, Mark, I might not be in clear, and Nico can tell me if Loadstart does more or less the same.
+
+84
+00:10:04.370 --> 00:10:17.750
+Potuz: But today, you get some object, you look at your head, and you could have computed duty, say, two epochs ago, so you check that the dependent route for the given object
+
+85
+00:10:17.970 --> 00:10:20.570
+Potuz: Two epochs ago, so this last lot
+
+86
+00:10:20.850 --> 00:10:25.410
+Potuz: Less than two epochs ago, look, like, right before, 2 epochs ago.
+
+87
+00:10:25.750 --> 00:10:30.399
+Potuz: Agrees with the head state. And then you know that the head state has the information to validate.
+
+88
+00:10:30.750 --> 00:10:34.149
+Potuz: So, what can be changed is that
+
+89
+00:10:34.520 --> 00:10:43.739
+Potuz: When your head state is, say, in slot 4 of the fork epoch, of the new fork, instead of using two epochs ago, you just use the last epoch.
+
+90
+00:10:44.480 --> 00:10:52.320
+Potuz: And if there was a reorg across the last epoch, which is across the fork, then you need to keep the cache
+
+91
+00:10:52.650 --> 00:10:58.900
+Potuz: Keyed by the last route of the previous fork.
+
+92
+00:10:59.180 --> 00:11:01.739
+Potuz: Or, if you don't cache, just regenerate.
+
+93
+00:11:03.090 --> 00:11:07.879
+ethDreamer (Mark): I think we'd have to cash, but… Yeah, so you're saying that…
+
+94
+00:11:09.230 --> 00:11:11.569
+ethDreamer (Mark): Like, cause right now, the… the…
+
+95
+00:11:11.830 --> 00:11:16.540
+ethDreamer (Mark): usually it's two epochs back, I think, to avoid a lot of recalculation.
+
+96
+00:11:16.540 --> 00:11:31.100
+Potuz: Right, and now you're gonna have to do it for… at the fork, you're gonna have to, like, cache at the last block of the e-book. So whenever you do a… whenever you do cross-boundary regeneration, because you imported a block.
+
+97
+00:11:31.730 --> 00:11:35.690
+Potuz: And you realize that now you have a new last…
+
+98
+00:11:35.890 --> 00:11:39.919
+Potuz: root of the previous fork, right? Because you just did a reorg.
+
+99
+00:11:40.200 --> 00:11:42.560
+Potuz: Then in that case… Yeah.
+
+100
+00:11:43.890 --> 00:11:49.459
+ethDreamer (Mark): Yeah, I… I mean… That works, it's just that the fork transition for…
+
+101
+00:11:50.310 --> 00:11:56.290
+ethDreamer (Mark): But this is a particularly nasty one, but… Yeah.
+
+102
+00:11:56.290 --> 00:12:08.579
+Mikhail Kalinin: And another option, I don't think if it makes sense to do, but probably could be simpler, is just not doing any duties, one epoch after the fork.
+
+103
+00:12:09.200 --> 00:12:16.889
+Mikhail Kalinin: then we will not need to recompute the dependent route and make it depend on the fork EBOC, so it will kind of, like, be…
+
+104
+00:12:18.090 --> 00:12:25.670
+Mikhail Kalinin: unnatural in that respect, but I'm not sure if it's fine to have no attestations, no blocks, like, for any book.
+
+105
+00:12:40.090 --> 00:12:54.460
+Mikhail Kalinin: And I would say that even, like, if we have the PQ registration freeze before the fork and advance to the fork, fixing this on the spec level is going to be still kind of a hack or messy, so I…
+
+106
+00:12:54.620 --> 00:13:00.869
+Mikhail Kalinin: I'm pretty much sure it's gonna be, like, a… Implementation engineering work, anyway.
+
+107
+00:13:05.000 --> 00:13:25.230
+terence: I think in general, I think the takeaway here is that, like, even more than this, like, a lot of cash may be broken at the fork because of this invariant. I look at the present code, for example, we also have this total active balance cache that's also broken in a similar way because of a consolidation request that's happening across the fork.
+
+108
+00:13:25.310 --> 00:13:36.270
+terence: And because of that, we got a different state route at the first block, so it's really probably worth looking into more, like, caches, that's, like, yeah, and do some deep study on this.
+
+109
+00:13:40.440 --> 00:13:44.120
+Potuz: I think a good news regarding this is that
+
+110
+00:13:44.580 --> 00:13:57.979
+Potuz: When we test across forks, most reorgs are on the first, or two, or whatever number of slots within the fork, but they are based on the same latest block on the previous fork.
+
+111
+00:13:58.940 --> 00:14:03.429
+Potuz: So, most reorgs do not really need a new,
+
+112
+00:14:03.610 --> 00:14:07.579
+Potuz: a new, like, upgrade to Izar.
+
+113
+00:14:22.500 --> 00:14:31.639
+Potuz: I agree, Dustin, that it does matter that we need to plan it, but the thing is that we are going to need to plan for most of this cache being invalidated.
+
+114
+00:14:32.050 --> 00:14:37.520
+Potuz: And the good news is that we might not be broken.
+
+115
+00:14:45.260 --> 00:14:48.449
+Dustin: I mean, I guess this is part of the…
+
+116
+00:14:49.520 --> 00:14:58.469
+Dustin: there's a… the point, I think, that's been made a couple of times, both in this call and also Lion makes it in his,
+
+117
+00:14:59.460 --> 00:15:01.720
+Dustin: I have to say, about it…
+
+118
+00:15:01.930 --> 00:15:10.430
+Dustin: feels awfully LLM-y, but whatever. About 13 touchpoints across cache, fork choice, the state transition, etc, etc.
+
+119
+00:15:11.970 --> 00:15:21.049
+Dustin: liveness bug if missed, test crossing, etc, etc, fails at each step until ORN. Okay, LLM speak aside, I mean, it…
+
+120
+00:15:21.180 --> 00:15:27.300
+Dustin: breaking these baseline assumptions is… this is a risk. And I… and I guess part of what I want to…
+
+121
+00:15:27.520 --> 00:15:43.629
+Dustin: do here is frame this as a… I mean, because obviously the background, the baseline, as people are, you know, people are all talking about how to move faster, how to, you know, save a week or a day here and there,
+
+122
+00:15:43.760 --> 00:15:48.069
+Dustin: And this is exactly the kind of thing that could absolutely blow up.
+
+123
+00:15:48.420 --> 00:15:49.520
+Dustin: Absolutely.
+
+124
+00:15:49.750 --> 00:16:00.050
+Dustin: In a way, that's gonna be a little hard to predict. And these are edge cases, and especially, especially POTUS, if most Bjorcs don't do… don't,
+
+125
+00:16:00.900 --> 00:16:07.099
+Dustin: rely on anything but the last block of the previous fork. If something does, and that's not tested, oops!
+
+126
+00:16:07.810 --> 00:16:11.389
+Dustin: I guess we find out. So, I mean…
+
+127
+00:16:11.680 --> 00:16:24.650
+Dustin: this is the kind of thing where the… one of the reasons, so to say, for Solvit and Spec, which I understand as a slogan has its trade-offs, and as an implementation practice has its trade-offs.
+
+128
+00:16:24.800 --> 00:16:39.180
+Dustin: Is to reduce the variance, is to say, well, like, we can spend a certain amount of time, but we know that if it's done this way, that the edge cases are mostly, removed.
+
+129
+00:17:08.040 --> 00:17:11.290
+Parithosh Jayanthi: What's the decision that's gonna be made here? Are we…
+
+130
+00:17:11.589 --> 00:17:14.259
+Parithosh Jayanthi: Modifying the spec or client code?
+
+131
+00:17:17.339 --> 00:17:20.260
+Parithosh Jayanthi: How do we, I guess, reach rough consensus?
+
+132
+00:17:23.680 --> 00:17:30.329
+ethDreamer (Mark): I… can I just ask the dumb question of whether it's even possible, like, if we were to freeze preregistrations?
+
+133
+00:17:30.950 --> 00:17:36.240
+ethDreamer (Mark): Could we still make it dependent… the dependent route on the…
+
+134
+00:17:36.640 --> 00:17:42.939
+ethDreamer (Mark): Epoch before the fork transition by running the epoch before, pre…
+
+135
+00:17:43.470 --> 00:17:48.569
+ethDreamer (Mark): prematurely through the Azar fork transition to get the…
+
+136
+00:17:48.730 --> 00:17:53.099
+ethDreamer (Mark): Tentative is our Validator set, or something like that? Or is that just, like…
+
+137
+00:17:53.400 --> 00:17:57.889
+ethDreamer (Mark): Totally broken and not even a possibility to give this any more confidence.
+
+138
+00:18:40.280 --> 00:18:48.819
+Parithosh Jayanthi: Okay, I think if we're not gonna be doing this on the spec, we could have to write some Osato tests and, go with that.
+
+139
+00:18:49.580 --> 00:18:54.470
+Parithosh Jayanthi: Is there still anything left to discuss on this topic, or…
+
+140
+00:18:55.110 --> 00:18:58.100
+Parithosh Jayanthi: Do we move on to the next one, or continue discussing here?
+
+141
+00:18:58.360 --> 00:19:04.310
+Potuz: But there's the issue of the proposer boost, in particular. I don't know if we want to deal it. It's on the same issue.
+
+142
+00:19:05.120 --> 00:19:06.250
+Parithosh Jayanthi: Yeah, go for it.
+
+143
+00:19:06.680 --> 00:19:17.679
+Potuz: No, no, no, it's just that it's the same issue, the dapplion… it's on the same issue that dapplion opened. So one thing is how to deal with duties, which we can do at the implementation level.
+
+144
+00:19:17.820 --> 00:19:22.259
+Potuz: Then there's the issue of a proposer boost, that the spec explicitly uses the dependent route.
+
+145
+00:19:23.100 --> 00:19:26.149
+Potuz: I don't know.
+
+146
+00:19:29.530 --> 00:19:33.590
+Parithosh Jayanthi: That Lion or Francesco, have you guys looked into this yet?
+
+147
+00:19:38.930 --> 00:19:44.139
+Francesco D'Amato: I have not been able to look into this, so I don't know, dapplion if you have?
+
+148
+00:19:48.990 --> 00:19:49.919
+Lion dapplion: I don't know.
+
+149
+00:19:52.830 --> 00:19:55.390
+ethDreamer (Mark): We briefly discussed the idea that
+
+150
+00:19:56.820 --> 00:20:06.360
+ethDreamer (Mark): perhaps the CL will just lie about duties the epoch before, meaning it… meaning no change. Like, if we don't do anything now.
+
+151
+00:20:06.410 --> 00:20:17.739
+ethDreamer (Mark): What will happen is that if you're in the epoch before the fork, and you're a Validator, and you're asking what your duties will be in the next epoch, you'll get an answer. And then when that epoch comes, and you ask again, you'll get a different answer.
+
+152
+00:20:17.910 --> 00:20:19.250
+ethDreamer (Mark): So we can just…
+
+153
+00:20:21.180 --> 00:20:25.959
+ethDreamer (Mark): If we don't do anything extra code to handle this, like, that's… that's the case, and…
+
+154
+00:20:27.740 --> 00:20:32.310
+ethDreamer (Mark): Like, things like, for example, the…
+
+155
+00:20:32.910 --> 00:20:40.680
+ethDreamer (Mark): the proposed a look-ahead array would lie. It would, like, temporarily be incorrect.
+
+156
+00:20:41.830 --> 00:20:44.319
+ethDreamer (Mark): If that's not acceptable, then we have to…
+
+157
+00:20:47.460 --> 00:20:49.180
+ethDreamer (Mark): I guess…
+
+158
+00:20:49.400 --> 00:20:59.139
+ethDreamer (Mark): The only way around that is to, again, prematurely run the state… the epoch before the fork transition, through the expensive fork transition, and…
+
+159
+00:21:00.610 --> 00:21:09.049
+Potuz: calculated. I think, Mark, there's two issues there at once in dappliance issue. One is validity of objects.
+
+160
+00:21:09.290 --> 00:21:18.079
+Potuz: And that one, I… I claim we can handle, and I agree with Dustin it comes with a lot of complexity that we haven't tested.
+
+161
+00:21:18.290 --> 00:21:19.490
+Potuz: And we need to test.
+
+162
+00:21:19.760 --> 00:21:29.110
+Potuz: But then there's this other one, which is fork choice. Whether clients will be applying Proposal Booster on a dependent route, which might be relevant.
+
+163
+00:21:29.710 --> 00:21:36.900
+Potuz: I don't know. I tend to think that we can just ignore this issue of the proposer boost.
+
+164
+00:21:37.400 --> 00:21:40.070
+Potuz: Being applied or not by a dependent route?
+
+165
+00:21:59.290 --> 00:22:07.999
+ethDreamer (Mark): I mean, do we think that… it doesn't kind of… it sounds like we don't have a lot of people across this particular topic at the moment. Do we want to, like, table it for now, and…
+
+166
+00:22:09.040 --> 00:22:10.489
+ethDreamer (Mark): Talk about it in Berlin.
+
+167
+00:22:14.220 --> 00:22:16.769
+ethDreamer (Mark): Or do we want to make a decision now?
+
+168
+00:22:23.370 --> 00:22:28.019
+Parithosh Jayanthi: I guess… yeah, I guess this makes sense to meet in person and figure out.
+
+169
+00:22:32.730 --> 00:22:36.950
+Parithosh Jayanthi: In itself, it's not a blocker to launch any ESA.Net Zero, or…
+
+170
+00:22:37.370 --> 00:22:40.349
+Parithosh Jayanthi: Right. Actually, moving on, yeah, we can always…
+
+171
+00:22:40.550 --> 00:22:44.190
+Parithosh Jayanthi: pick stuff retroactively. It's not locking us into a design.
+
+172
+00:22:48.420 --> 00:22:49.030
+ethDreamer (Mark): Yeah.
+
+173
+00:22:50.420 --> 00:22:53.789
+Francesco D'Amato: I don't know, is it too late to… I mean, Berlin is, like…
+
+174
+00:22:54.140 --> 00:23:04.109
+Francesco D'Amato: 5 days from now, or so, like, end next week. We maybe cannot decide on things like doing late registrations or not. Until then, it's maybe a bit too late.
+
+175
+00:23:11.720 --> 00:23:18.990
+ethDreamer (Mark): I don't know that the… Does late registrations, like, like, depend on this dependent route?
+
+176
+00:23:19.260 --> 00:23:20.380
+ethDreamer (Mark): Discussion?
+
+177
+00:23:22.880 --> 00:23:24.679
+Francesco D'Amato: I, I, I think maybe…
+
+178
+00:23:24.820 --> 00:23:31.160
+Francesco D'Amato: depends on it a bit, in the sense that I think if we go down the route of trying to…
+
+179
+00:23:33.300 --> 00:23:48.510
+Francesco D'Amato: fix things in the spec as much as possible, then we would probably want to do things like the registration pause, for example. But, I mean, yeah, not everything is… yeah, there's multiple issues, and not all of them are directly related, I guess.
+
+180
+00:23:48.620 --> 00:23:53.040
+Francesco D'Amato: But, yeah, I guess generally the, like.
+
+181
+00:23:53.660 --> 00:24:03.959
+Francesco D'Amato: route where we try to handle everything in the spec just looks a bit different, and I think implies certain different decisions on other things, like late registrations as well.
+
+182
+00:24:14.360 --> 00:24:18.889
+ethDreamer (Mark): Is this the soonest we can… I mean, it's Monday.
+
+183
+00:24:20.370 --> 00:24:24.310
+ethDreamer (Mark): I don't know, when's the next time we're meeting? I think maybe we should just…
+
+184
+00:24:27.380 --> 00:24:33.759
+Francesco D'Amato: Yeah, I mean, to be clear, I'm not saying we should decide now, like, clearly there seems to be some, some, you know, thing that needs to happen, just, yeah.
+
+185
+00:24:33.980 --> 00:24:41.020
+Francesco D'Amato: It seems to me like maybe this should be, like, a priority to try to get, you know, for multiple people to try to get
+
+186
+00:24:41.160 --> 00:24:44.489
+Francesco D'Amato: More information on and inform an opinion on.
+
+187
+00:24:47.480 --> 00:24:51.100
+ethDreamer (Mark): Yeah, and then I suppose now would be a good time to talk about the…
+
+188
+00:24:52.100 --> 00:24:57.840
+ethDreamer (Mark): Like, the… how we plan to do, potentially, letting people register after the fork.
+
+189
+00:24:58.000 --> 00:25:00.829
+ethDreamer (Mark): And what that implies, and how it affects this question.
+
+190
+00:25:03.610 --> 00:25:05.650
+ethDreamer (Mark): Then we can have all the information.
+
+191
+00:25:05.930 --> 00:25:08.200
+Parithosh Jayanthi: Is that this PR of 6104?
+
+192
+00:25:10.870 --> 00:25:23.860
+terence: So what's the, like… help me understand, what's the blocker of merging 6104? Is the… are we just deciding whether we want to, like, have, like, a cutoff pulse or not? Or, yeah, what's the blocker?
+
+193
+00:25:25.460 --> 00:25:30.240
+Francesco D'Amato: I mean, I guess one question is just, do we want to have late registrations at all, as opposed to just
+
+194
+00:25:30.400 --> 00:25:33.410
+Francesco D'Amato: Wait until the deposit contract is ready.
+
+195
+00:25:33.540 --> 00:25:39.409
+Francesco D'Amato: Or, I guess, even more optimistically, just try to aim for the deposit contract to be,
+
+196
+00:25:39.640 --> 00:25:43.419
+Francesco D'Amato: ready for Izer, but I think that, I mean, ideally, we wouldn't do that.
+
+197
+00:25:43.600 --> 00:25:52.640
+Francesco D'Amato: So that's one thing, and then the other thing is, yeah, the cutoff decision, like, if we have a cutoff, then we also then need to restart the registrations at ISAR.
+
+198
+00:25:52.960 --> 00:25:56.390
+Francesco D'Amato: So, yeah, I don't know. I mean, that's…
+
+199
+00:25:56.740 --> 00:26:07.280
+Francesco D'Amato: kind of… there's a little bit of dependency between these two things. So ideally, if we do have late registrations, that we don't have a cutoff. I mean, it's not… we could have the cutoff and then restart them, but…
+
+200
+00:26:07.670 --> 00:26:10.219
+Francesco D'Amato: That's, yeah, that's another thing.
+
+201
+00:26:11.420 --> 00:26:19.340
+Francesco D'Amato: And other than that, I don't know, not sure. I… I guess there's also things in there, like, not having deposits at all after the fork.
+
+202
+00:26:19.500 --> 00:26:31.629
+Francesco D'Amato: But I think those are, like, to some extent… I mean, we can also treat them later, like, if people still want to have refunds, as opposed to just fully cutting off deposits, like, these we can… we can figure out.
+
+203
+00:26:32.450 --> 00:26:41.139
+Francesco D'Amato: And, beyond that, yeah, there's just a question of, like, how you actually do refunds for the pending deposits that you processed at the fork, and there's a… this…
+
+204
+00:26:41.280 --> 00:26:48.949
+Francesco D'Amato: proposal of doing them through builder withdrawals, as opposed to, actually creating new validators, but again, this is more…
+
+205
+00:26:49.330 --> 00:27:00.119
+Francesco D'Amato: like, details, I would say the main decision is just, do we want late registrations, at all, and are we willing to give up the whole registration cutoff thing in order to have this?
+
+206
+00:27:05.940 --> 00:27:11.860
+Potuz: I think we're… Not going to avoid the general cash breakage at the fork.
+
+207
+00:27:12.190 --> 00:27:17.629
+Potuz: We're not going to avoid it even, like, doing the cutoff and the extra fork.
+
+208
+00:27:18.160 --> 00:27:25.419
+Potuz: So, I think this is just independent of, like, having this, late registrations or not, re-registrations or not.
+
+209
+00:27:26.180 --> 00:27:30.320
+Potuz: So I wouldn't… I wouldn't consider that a blocker.
+
+210
+00:27:30.620 --> 00:27:38.599
+Potuz: And I think we just need to bite the bullet and keep the late registrations, so as to enable this if we want.
+
+211
+00:27:38.900 --> 00:27:45.260
+Potuz: But not worry about this… well, or worry about the issue of the cache invalidations, but we're gonna have them anyways.
+
+212
+00:27:59.520 --> 00:28:12.449
+terence: Does it make sense to merge, like, 6104s, but have the cutoff be, like, a separate PR after it's merged? Assuming one late pre-registration?
+
+213
+00:28:12.630 --> 00:28:15.480
+terence: So we can kind of make incremental progress.
+
+214
+00:28:15.770 --> 00:28:22.719
+Potuz: No way, the cutoff doesn't… 6104, like, requires that there is no cutoff.
+
+215
+00:28:24.130 --> 00:28:27.619
+Potuz: Is that right? Or we're gonna cut it off and then re-enable it later?
+
+216
+00:28:28.390 --> 00:28:34.520
+Francesco D'Amato: Yeah, at least personally, I would prefer that this is a decision on not having the cutoff, it just seems like…
+
+217
+00:28:34.670 --> 00:28:38.280
+Francesco D'Amato: Yeah, it just overcomplicates the whole thing if you have to cut off and then restarting.
+
+218
+00:28:38.280 --> 00:28:40.949
+Potuz: Yeah, yeah, it doesn't make sense to me either.
+
+219
+00:28:41.320 --> 00:28:51.540
+ethDreamer (Mark): I mean, there is a very simple way to do the cutoff, where the contract owner just has a function that disables it, but I feel like that's…
+
+220
+00:28:52.810 --> 00:28:56.099
+ethDreamer (Mark): And then you could re-enable it, but I don't know.
+
+221
+00:28:56.510 --> 00:28:58.069
+ethDreamer (Mark): People probably hate that.
+
+222
+00:28:58.970 --> 00:29:00.719
+Potuz: That's… that's an extra fork.
+
+223
+00:29:01.220 --> 00:29:05.729
+ethDreamer (Mark): No, it's… it's… It's a centralized key.
+
+224
+00:29:05.960 --> 00:29:12.639
+Potuz: Oh, so you want to have Vitalik, for example, be the owner of the PQ contract, yeah. Let's make it upgradeable, too.
+
+225
+00:29:13.100 --> 00:29:14.639
+ethDreamer (Mark): Yeah, there we go.
+
+226
+00:29:18.980 --> 00:29:34.400
+Potuz: As far as I know, I think I am the only one who's… who prefers, going with the deposit contract route. So I'd say that it's pretty safe to merge the late registrations, since I am the only one that wanted to go the other route.
+
+227
+00:29:45.780 --> 00:29:47.220
+Justin Traglia: Alright, let's merge it then.
+
+228
+00:29:56.650 --> 00:29:57.470
+Justin Traglia: Ben?
+
+229
+00:29:59.250 --> 00:30:07.340
+Ben Edgington: Oh, yeah, yeah, kind of dumb question, because, I mean, I probably missed some context here. This, so we decided on last ACDC we would…
+
+230
+00:30:07.450 --> 00:30:16.540
+Ben Edgington: cut off registrations, processing, like, 4 days, 1,000 epochs before the ISAR upgrade.
+
+231
+00:30:16.700 --> 00:30:23.419
+Ben Edgington: This seems like we're moving away from that. Is that the correct understanding, or have I completely missed the point here?
+
+232
+00:30:31.940 --> 00:30:37.030
+Justin Traglia: Oh, no, your understanding is correct. We've… Gone a different direction.
+
+233
+00:30:38.990 --> 00:30:46.430
+Ben Edgington: Okay, okay, so we won't do a mini-fork before Izar. It will be handled.
+
+234
+00:30:46.630 --> 00:30:48.210
+Ben Edgington: by clients.
+
+235
+00:30:48.460 --> 00:30:52.930
+Ben Edgington: Figuring out their caching, or whatever, or whatever conclusion we come to here.
+
+236
+00:30:53.630 --> 00:30:54.410
+Ben Edgington: Excellent.
+
+237
+00:30:54.410 --> 00:30:55.510
+Justin Traglia: Exactly, yeah.
+
+238
+00:30:56.110 --> 00:30:56.710
+Ben Edgington: Alright.
+
+239
+00:30:56.880 --> 00:30:57.640
+Ben Edgington: Thanks.
+
+240
+00:31:00.910 --> 00:31:05.870
+ethDreamer (Mark): wanting… I will say is… I don't know.
+
+241
+00:31:06.140 --> 00:31:07.510
+ethDreamer (Mark): In the event that…
+
+242
+00:31:08.040 --> 00:31:15.300
+ethDreamer (Mark): Does anybody ever think that the fork will be triggered by, like, observed Consensus layer instability? Because that would, like…
+
+243
+00:31:15.850 --> 00:31:21.880
+ethDreamer (Mark): This solution basically rules that out, because… This fork is gonna be…
+
+244
+00:31:22.210 --> 00:31:24.980
+ethDreamer (Mark): Rough if the network is in rough shape.
+
+245
+00:31:27.210 --> 00:31:29.540
+Justin Traglia: Personally, I think it's a very low likelihood.
+
+246
+00:31:29.740 --> 00:31:32.140
+Justin Traglia: That will observe an attack before.
+
+247
+00:31:32.510 --> 00:31:33.860
+Justin Traglia: We ship Iceland.
+
+248
+00:31:37.890 --> 00:31:49.459
+Potuz: I also don't think so, but one problem of this… of not doing the cutoff, is that in the happy case, we're very likely to see these late registrations.
+
+249
+00:31:49.900 --> 00:31:54.120
+Potuz: Operators are going to be late. This is going to happen.
+
+250
+00:31:54.580 --> 00:32:02.510
+Potuz: So we're putting the stress on the happy kids. That's why my preferred method was the deposit contract, and just have it ready.
+
+251
+00:32:18.370 --> 00:32:19.819
+ethDreamer (Mark): Dumb question.
+
+252
+00:32:22.230 --> 00:32:30.940
+ethDreamer (Mark): Is it just impossible for the EL to ship a fork where they have an execution layer operation to… for a contract that is yet to be deployed?
+
+253
+00:32:31.600 --> 00:32:45.259
+Potuz: But that's… that's… that's… that is my… my only proposal. Just, like, have the deposit contract API be now frozen, and we ship the fork. If the contract is ready, fine, and if it's not, we just deploy it later.
+
+254
+00:32:47.010 --> 00:32:50.650
+ethDreamer (Mark): Yeah, I don't know, like, that seems… Great.
+
+255
+00:32:52.190 --> 00:32:53.950
+ethDreamer (Mark): I don't know why we wouldn't do that.
+
+256
+00:32:53.950 --> 00:32:58.109
+Potuz: It seems absolutely trivial to me, I don't understand why we're not doing that either.
+
+257
+00:33:03.760 --> 00:33:06.929
+Parithosh Jayanthi: Maybe… Kev has someone said there?
+
+258
+00:33:10.100 --> 00:33:29.929
+Kevaundray Wedderburn: Yeah, I'm just reading Francesco's, points. It seems like late registrations and deposit contracts are serving two different purposes. Like, if you read the chat, if we only care about getting the exited validators back in, then the deposit contract is a solution to this, but…
+
+259
+00:33:30.010 --> 00:33:34.440
+Kevaundray Wedderburn: And just having the slate registration mechanism seems…
+
+260
+00:33:35.740 --> 00:33:41.370
+Kevaundray Wedderburn: I mean, it does seem a bit hacky, but it does seem like… It's potentially okay.
+
+261
+00:33:44.140 --> 00:33:53.719
+ethDreamer (Mark): You're talking about allowing validators to just never have exited in the first place, but to go… I mean, it's still weird, because they're, like, in a weird case where they're…
+
+262
+00:33:55.070 --> 00:33:59.880
+ethDreamer (Mark): Their funds are sitting there, they're exited, and then they get put on a time limit.
+
+263
+00:34:00.360 --> 00:34:03.919
+ethDreamer (Mark): Because they have to do the preregistration before they get exited.
+
+264
+00:34:04.980 --> 00:34:09.770
+ethDreamer (Mark): Like, all of this… yeah, this is to save them the hassle of, I guess…
+
+265
+00:34:11.020 --> 00:34:19.130
+ethDreamer (Mark): Having to wait the withdrawal queue, and having to wait the… the, like, the week subjectivity deposit queue?
+
+266
+00:34:19.810 --> 00:34:26.780
+ethDreamer (Mark): Basically, and as long as they can get this stuff in before they get… Withdrawn.
+
+267
+00:34:27.110 --> 00:34:42.179
+Kevaundray Wedderburn: So my understanding is that the main thing we want to guard against is that, let's say a large percentage of validators do not register, in time, and then they get automatically exited, and you want to get them back into
+
+268
+00:34:42.340 --> 00:34:51.559
+Kevaundray Wedderburn: the Validator set as quickly as possible. So the deposit contract is one way to do it, but we'd need it to be ready fairly quickly, right?
+
+269
+00:34:52.409 --> 00:35:01.539
+ethDreamer (Mark): No, we don't. Like, that's the thing, is we can launch the fork, and the deposit contract can be launched later, so we don't have that on the critical path.
+
+270
+00:35:01.939 --> 00:35:04.899
+ethDreamer (Mark): As long as we have enough validators in the original set.
+
+271
+00:35:05.800 --> 00:35:15.460
+Justin Traglia: But that's what Kev is saying. Like, if we delay how long it… sorry, if we don't have the deposit… the new deposit contract ready, like, those validators that are exited will not be able to rejoin.
+
+272
+00:35:15.460 --> 00:35:16.540
+ethDreamer (Mark): Okay.
+
+273
+00:35:18.060 --> 00:35:19.160
+ethDreamer (Mark): Yeah, yeah.
+
+274
+00:35:21.080 --> 00:35:31.139
+ethDreamer (Mark): By the same token, if we don't do it this way, like, people won't be able to join the set unless they were already in and got a pre-registration in before their…
+
+275
+00:35:31.930 --> 00:35:32.510
+Kevaundray Wedderburn: Right.
+
+276
+00:35:32.690 --> 00:35:35.600
+ethDreamer (Mark): Like, it puts pressure on the next fork.
+
+277
+00:35:36.640 --> 00:35:45.270
+Justin Traglia: And even if we exit and set the withdrawable epoch to be, like, the next epoch, the deposit queue will probably be insanely long, and…
+
+278
+00:35:45.900 --> 00:35:47.869
+Justin Traglia: Like, several months, at least.
+
+279
+00:35:49.270 --> 00:35:53.789
+ethDreamer (Mark): I mean, that's… That's a good thing, though.
+
+280
+00:35:54.490 --> 00:36:00.540
+ethDreamer (Mark): I mean, we're fine if the deposit key was long and validators are flooding in to add more security to the PQ side.
+
+281
+00:36:01.910 --> 00:36:07.810
+Justin Traglia: No, I mean, we could just keep that security by allowing late registrations, right? Which would be almost instant.
+
+282
+00:36:12.860 --> 00:36:14.100
+Justin Traglia: Does that make sense?
+
+283
+00:36:15.120 --> 00:36:16.170
+ethDreamer (Mark): I suppose.
+
+284
+00:36:21.380 --> 00:36:25.560
+ethDreamer (Mark): I suppose we should let the… the one operator speak, hey?
+
+285
+00:36:26.870 --> 00:36:32.949
+Dima Gusakov | Lido: Yeah, hello there. So this thing with late registrations is actually very weird.
+
+286
+00:36:33.030 --> 00:36:48.110
+Dima Gusakov | Lido: Because, first of all, we… like, the Validator lifecycle was always a one-way thing, never going back, so most of the accounting and, like, oracles and stuff like that is built around this fact, like.
+
+287
+00:36:48.280 --> 00:37:00.660
+Dima Gusakov | Lido: Within our systems, if we have permissionless proofs, so we will have to drop them, because once the Validator has been proven as exited, you can never revive it back, because that was never the case.
+
+288
+00:37:01.010 --> 00:37:02.210
+Dima Gusakov | Lido: So…
+
+289
+00:37:02.670 --> 00:37:20.070
+Dima Gusakov | Lido: That's the first thing. The second thing here is that, well, I mean, how would it work? I'm not an expert here to speak about how would it work from the security standpoint, that you had a Validator that was not participating, and then it immediately participates as soon as the late registration is submitted.
+
+290
+00:37:20.150 --> 00:37:24.829
+Dima Gusakov | Lido: So, from the protocol perspective, I don't see, like, if we are doing it to…
+
+291
+00:37:24.960 --> 00:37:31.979
+Dima Gusakov | Lido: speed up. Izar, I don't see how Lido can realistically support that without breaking all of the stuff.
+
+292
+00:37:32.630 --> 00:37:37.240
+Dima Gusakov | Lido: Delaying deposit contract is probably not the end of the world.
+
+293
+00:37:37.740 --> 00:37:43.369
+Dima Gusakov | Lido: Unless it's delayed, like, 3 months or so. So, if we are talking
+
+294
+00:37:43.550 --> 00:37:47.109
+Dima Gusakov | Lido: having Izar, and then, like, in a month or two.
+
+295
+00:37:47.650 --> 00:37:53.529
+Dima Gusakov | Lido: Enabling deposit contract, but in a way that really works with all of this,
+
+296
+00:37:53.710 --> 00:38:06.440
+Dima Gusakov | Lido: like, deposit front run mitigations and stuff like that, I would rather vote for that, but definitely will not vote for the slate registrations, because, I mean, it breaks too much of a stuff, and the work on the
+
+297
+00:38:06.870 --> 00:38:20.909
+Dima Gusakov | Lido: I mean, in our side, on protocol, on centralized exchanges, I can bet they have their own systems that might not be as solid as ours, but still, that assume that if the validator is exited, it's over.
+
+298
+00:38:21.080 --> 00:38:36.139
+Dima Gusakov | Lido: So, I would rather maybe wait, like, for a week or two if we don't see major registrations, but on the Lido side, we are doing the best we can to allow operators to register as fast as possible, and on the curated side, which is 90% of Lido.
+
+299
+00:38:36.500 --> 00:38:46.690
+Dima Gusakov | Lido: We can almost certainly… we can be almost certain that all of them will either have registrations, or we will try to rotate them
+
+300
+00:38:46.950 --> 00:38:49.279
+Dima Gusakov | Lido: Before the fact, before the fork.
+
+301
+00:38:50.470 --> 00:38:55.759
+Dima Gusakov | Lido: So I'm against the slate registrations, because it's… it will be terrible to support on the protocol side.
+
+302
+00:39:00.860 --> 00:39:01.739
+Justin Traglia: I trust you.
+
+303
+00:39:02.930 --> 00:39:18.249
+Francesco D'Amato: yeah, sorry, I was, like, to another point, just, I think you might have seen an earlier version of this, but, there's no reviving a validator in place, like, the Validator stays exited, and then there's a new validator that ends up getting the balance, so it basically is treated just like a…
+
+304
+00:39:18.520 --> 00:39:31.599
+Francesco D'Amato: as if it was a new deposit. I mean, it literally kind of works through a new deposit. But that said, I mean, I don't know, I… I'm not 100% convinced myself this is the right route. There's a lot of considerations that are
+
+305
+00:39:31.710 --> 00:39:35.730
+Francesco D'Amato: Not just protocol-related, but also, yeah, around the consumers of this.
+
+306
+00:39:35.910 --> 00:39:48.120
+Francesco D'Amato: I don't know by when we need to make decisions. I think maybe that would be the first question, like, when do we want to have Pictor out here? And then, I don't know, we can figure out
+
+307
+00:39:48.290 --> 00:39:50.530
+Francesco D'Amato: What are all of the considerations?
+
+308
+00:39:52.510 --> 00:40:01.110
+Dima Gusakov | Lido: Well, if there's a new validator, the situation is even worse, because we never assume that the validator can appear outside. Like, I mean, it's an edge case of someone crazy…
+
+309
+00:40:01.110 --> 00:40:04.400
+Francesco D'Amato: But if it doesn't appear, like, you would send a registration, like, it's something.
+
+310
+00:40:04.400 --> 00:40:16.900
+Dima Gusakov | Lido: Yeah, yeah, yeah, yeah, yeah, I understand, but this path does not exist, and this path should be implemented, right? So right now, the only way for the validator to appear, there are only two ways. It's either deposited by the protocol, or someone have donated.
+
+311
+00:40:17.260 --> 00:40:30.189
+Dima Gusakov | Lido: funds to the protocol, and this is how the Validator can appear without, it passing through the protocol. So, at a scale, I mean, this system also requires support and handling.
+
+312
+00:40:35.980 --> 00:40:40.590
+Potuz: What I'm hearing from Lido is that it seems that there is…
+
+313
+00:40:40.730 --> 00:40:46.059
+Potuz: We… the deeper problem here is that we might break
+
+314
+00:40:46.290 --> 00:40:50.419
+Potuz: The commitment of what does the pre-registration even mean?
+
+315
+00:40:50.580 --> 00:40:59.000
+Potuz: So we've already agreed that pre-registration should mean something by the time that we deploy the contract, and that meeting should be frozen.
+
+316
+00:40:59.120 --> 00:41:07.910
+Potuz: So, regardless… regarding Francesco's question, I think we need a decision on this by the time that the registration contract is deployed.
+
+317
+00:41:08.390 --> 00:41:14.469
+Potuz: Because the semantics of that PQ registration would change according to what we decide here.
+
+318
+00:41:15.240 --> 00:41:27.749
+Dima Gusakov | Lido: I would say we need this decision faster, because if by the time the contract is deployed, you want Lido to support it, we… you should keep in mind that we need to do some work around it, right? So, we are doing this work right now, and well, I mean.
+
+319
+00:41:27.970 --> 00:41:28.600
+Potuz: Well, no, you don't.
+
+320
+00:41:28.600 --> 00:41:29.040
+Dima Gusakov | Lido: Yes, we…
+
+321
+00:41:29.040 --> 00:41:32.159
+Potuz: Support this… oh, yeah, you need to support either way, yeah, that's right.
+
+322
+00:41:32.160 --> 00:41:32.940
+Dima Gusakov | Lido: Sure.
+
+323
+00:41:42.800 --> 00:41:47.439
+Kevaundray Wedderburn: So what's stopping us from making a decision today? Is it just that,
+
+324
+00:41:48.360 --> 00:41:53.349
+Kevaundray Wedderburn: people aren't accustomed to the problem, and we just need more time to think about it.
+
+325
+00:41:53.350 --> 00:41:56.550
+ethDreamer (Mark): I mean, the only thing that would really sway this
+
+326
+00:41:57.260 --> 00:42:09.170
+ethDreamer (Mark): definitively, it would be more opinions from more operators, right? Like, this is not really a core dev opinion to a certain extent. Like, it's how fast can the community get into the pre-registration?
+
+327
+00:42:09.860 --> 00:42:19.209
+ethDreamer (Mark): And, like, what kind of Validator set are we looking at post the ISAR fork? Because that determines how badly we need people to do this roundabout way of
+
+328
+00:42:19.530 --> 00:42:23.460
+ethDreamer (Mark): Getting back in versus waiting for the deposit.
+
+329
+00:42:24.320 --> 00:42:36.999
+Potuz: But Mark, it seems to me that the problem is even worse. Like, what I'm interpreting from what Jim is saying is that even people that don't expect to even use this system, they need to account for the fact that the system would exist.
+
+330
+00:42:37.580 --> 00:42:38.210
+Potuz: And…
+
+331
+00:42:38.210 --> 00:42:38.610
+ethDreamer (Mark): Yeah.
+
+332
+00:42:38.610 --> 00:42:40.420
+Potuz: And… and this is a problem.
+
+333
+00:42:48.880 --> 00:42:55.059
+ethDreamer (Mark): Yeah, I'm… So there's that, yeah. So you're saying that… so…
+
+334
+00:42:56.470 --> 00:43:01.499
+ethDreamer (Mark): having pre-registrations could actually delay Lido.
+
+335
+00:43:02.010 --> 00:43:03.070
+ethDreamer (Mark): Potentially.
+
+336
+00:43:03.870 --> 00:43:11.130
+ethDreamer (Mark): Is that what we're saying? Like, it could delay your ability, because you had previously said if we get the contract out by, like, the 8th, then maybe you could…
+
+337
+00:43:11.530 --> 00:43:13.579
+ethDreamer (Mark): do something by the mid-20s, I think.
+
+338
+00:43:13.760 --> 00:43:14.710
+ethDreamer (Mark): But that…
+
+339
+00:43:14.710 --> 00:43:15.429
+Dima Gusakov | Lido: Huge changes.
+
+340
+00:43:15.430 --> 00:43:16.250
+ethDreamer (Mark): complicated.
+
+341
+00:43:16.250 --> 00:43:25.019
+Dima Gusakov | Lido: if you change the… how the Validator lifecycle works, we will have to support that. And I, like, right now, it's too…
+
+342
+00:43:25.210 --> 00:43:37.520
+Dima Gusakov | Lido: like, too limited time window for me to even figure out. I can clearly see the things that will break, and I can… but I cannot see how we will fix them. For sure, we will find a way, but it will take time.
+
+343
+00:43:37.630 --> 00:43:49.839
+Dima Gusakov | Lido: So, the best way right now is to have the registration contract as soon as possible, and we are, like, in touch with Potus and trying to time all of our steps so that by January 20th.
+
+344
+00:43:50.010 --> 00:43:56.890
+Dima Gusakov | Lido: By the moment the audits are finalized for the contract, Lido operators, like, within a few days, will be able to start registering.
+
+345
+00:43:56.910 --> 00:44:11.209
+Dima Gusakov | Lido: that's the best thing we can do. The more stuff you put into this mechanism, the more work we need to do either now or later, and it's… I mean, we need to do the whole analysis. So, it's not as easy as it sounds, unfortunately.
+
+346
+00:44:22.670 --> 00:44:24.389
+ethDreamer (Mark): You can go, Francesco.
+
+347
+00:44:24.810 --> 00:44:32.340
+Francesco D'Amato: Yeah, I just wanted to ask, like, I think when Potuz says the deposit contract is the way to go, like, from, like, private conversation, I think
+
+348
+00:44:32.390 --> 00:44:47.249
+Francesco D'Amato: his understanding is, like, this does not include the registry. I'm not sure if this opinion is shared by people that are working on the deposit contract, so, can maybe Kev or, like, whoever is here that is working on the ignacio, like, can someone
+
+349
+00:44:47.250 --> 00:44:54.520
+Francesco D'Amato: give an update on, like, what is the thinking there, on, like, whether the registry is part… yeah, the HESA registry, like, whether that's part of that.
+
+350
+00:44:54.520 --> 00:45:04.999
+Francesco D'Amato: Or, like, I mean, yeah, basically, I guess, like, how would this look? Are we gonna do the pre-filling? Yeah, has there been any update on thinking?
+
+351
+00:45:12.370 --> 00:45:28.970
+Kevaundray Wedderburn: Yeah, so just to clarify, we have this front-running issue, which 8205 was solving, by essentially just having the CL check, if somebody's already registered, let's say, some Validator credentials.
+
+352
+00:45:28.970 --> 00:45:32.799
+Kevaundray Wedderburn: This is mostly an issue for…
+
+353
+00:45:32.830 --> 00:45:35.740
+Kevaundray Wedderburn: let's say, folks like Lido.
+
+354
+00:45:35.790 --> 00:45:41.060
+Kevaundray Wedderburn: And with the new, deposit contract, we've essentially moved it to the EL.
+
+355
+00:45:41.550 --> 00:45:56.329
+Kevaundray Wedderburn: And what this means concretely is that the EL now needs to store the state of every validator that has registered, so you need to store their public keys, and then there's some mechanism to say, this Validator is registered.
+
+356
+00:45:57.410 --> 00:46:08.010
+Kevaundray Wedderburn: And they've deposited, so if someone else tries to sort of redeposit, you would essentially revert or whatever, I can't remember what the contract is doing.
+
+357
+00:46:08.270 --> 00:46:12.039
+Kevaundray Wedderburn: So the EL essentially needs a registry of all validators.
+
+358
+00:46:13.230 --> 00:46:28.310
+Kevaundray Wedderburn: we have it as a separate contract right now. We could do 8205, but I think some people don't want to do it. I think we're leaning towards having the EL version, although maybe Francesco can potentially,
+
+359
+00:46:28.600 --> 00:46:32.250
+Kevaundray Wedderburn: update me there, but I think we've always moved towards the EL version.
+
+360
+00:46:32.890 --> 00:46:34.180
+Kevaundray Wedderburn: Or Ignacio.
+
+361
+00:46:36.150 --> 00:46:40.070
+ethDreamer (Mark): Yeah, the EL is clearly, like, if we can make it work, it's clearly the…
+
+362
+00:46:40.220 --> 00:46:41.389
+ethDreamer (Mark): The place to put it.
+
+363
+00:46:41.780 --> 00:46:47.009
+ethDreamer (Mark): The whole problem is that we're gonna have validators entering through…
+
+364
+00:46:47.370 --> 00:46:54.280
+ethDreamer (Mark): First, the original deposit contract, then through a pre-registration, and then finally through the deposit contract that can build the registry.
+
+365
+00:46:54.610 --> 00:46:57.789
+ethDreamer (Mark): So, syncing those is… The whole thing, but…
+
+366
+00:46:58.900 --> 00:47:03.129
+Kevaundray Wedderburn: I'm not sure if the EL is the right place, to put it.
+
+367
+00:47:03.570 --> 00:47:07.659
+Kevaundray Wedderburn: But, yeah, I don't know if there's a battle we're fighting right now.
+
+368
+00:47:08.480 --> 00:47:16.190
+Dima Gusakov | Lido: Yeah, like, but if we agree that we do not delay… deliver a deposit contract, at I-Star.
+
+369
+00:47:16.790 --> 00:47:33.770
+Dima Gusakov | Lido: that would mean that any time after I-Star, we can do, like, a small fork that will add this deposit contract, and at this fork, we can actually populate the… all of the stuff that we need, or, like, in between the forks, or something like that. The problem with this…
+
+370
+00:47:34.410 --> 00:47:48.149
+ethDreamer (Mark): We're proposing that, it's just not even a fork, we're proposing that we have the execution layer operations ready in Izar, and then later the deployment of the contract happens. So, basically, like, as soon as the contract is live.
+
+371
+00:47:49.620 --> 00:47:51.220
+ethDreamer (Mark): You know, you can deposit.
+
+372
+00:47:53.410 --> 00:48:17.220
+Dima Gusakov | Lido: Yeah, okay, but I mean, the only problem that I see now is how to populate this registry, and if, again, if the deposit contract goes live sometime after Izar, at Izar, what we can have is we can have this registry, very simple thing. Then we can populate it if we cannot do it in a single block then, like, over a period of time. And once the registry is populated, provided that no new validator can join.
+
+373
+00:48:17.220 --> 00:48:19.120
+Dima Gusakov | Lido: It means that it will be full.
+
+374
+00:48:19.200 --> 00:48:27.899
+Dima Gusakov | Lido: And once it's full, we can activate or, like, add or deploy deposit contract that will rely on this registry as soon as this registry is full.
+
+375
+00:48:27.900 --> 00:48:33.000
+ethDreamer (Mark): we could take advantage of the fact the Validator set will be fixed for a period of time. Correct.
+
+376
+00:48:33.000 --> 00:48:33.889
+Dima Gusakov | Lido: Exactly right.
+
+377
+00:48:33.890 --> 00:48:36.589
+ethDreamer (Mark): populate the registry. Yeah, that makes sense to me, too.
+
+378
+00:48:37.490 --> 00:48:39.720
+ethDreamer (Mark): This seems like a solvable problem.
+
+379
+00:48:40.310 --> 00:48:53.719
+Dima Gusakov | Lido: Yeah, like, I would rather eat living the fact that we will leave without deposit contract, like, for a month or two, but at the end of the day, we will have the contract that would completely solve the issues, we'll have the EL registry.
+
+380
+00:48:53.720 --> 00:49:05.239
+Dima Gusakov | Lido: And so on. So it's not a big deal to live for a while without deposit contract. The thing is that, in the long term, having a full-featured EL contract with a full-featured EL registry is the key.
+
+381
+00:49:06.560 --> 00:49:12.920
+ethDreamer (Mark): Yeah, and that would make it much easier from a protocol perspective, because then we don't have this hack where we…
+
+382
+00:49:13.300 --> 00:49:15.100
+ethDreamer (Mark): Where we're supporting…
+
+383
+00:49:15.250 --> 00:49:21.239
+ethDreamer (Mark): Pre-registrations after the fork, but only for this limited time that they're exited but not gone, and…
+
+384
+00:49:21.970 --> 00:49:25.090
+ethDreamer (Mark): Yeah, it seems to set up everything better for the longer term.
+
+385
+00:49:27.800 --> 00:49:36.729
+Kevaundray Wedderburn: Wait, isn't the edge case here that, some non-negligible amount of validators do not pre,
+
+386
+00:49:37.220 --> 00:49:39.100
+Kevaundray Wedderburn: due to PQ registration.
+
+387
+00:49:39.100 --> 00:49:46.000
+ethDreamer (Mark): Yeah, the edge case that we're worried about is not enough people register in time for the Izar fork.
+
+388
+00:49:46.780 --> 00:49:53.319
+ethDreamer (Mark): But I… like, I think we just won't launch the fork.
+
+389
+00:49:53.690 --> 00:49:58.449
+ethDreamer (Mark): Until we have the minimum. And then, it may be true that
+
+390
+00:49:59.500 --> 00:50:03.359
+ethDreamer (Mark): That, okay, we could have more than the minimum faster.
+
+391
+00:50:03.650 --> 00:50:08.730
+ethDreamer (Mark): if we support this kind of roundabout hack thing, but I think it's just as true that…
+
+392
+00:50:09.880 --> 00:50:19.029
+ethDreamer (Mark): based on what Dima is saying, like, first of all, we'll have, like, a more messy protocol, but it could even delay Lido themselves, which would, like, result in us having…
+
+393
+00:50:19.670 --> 00:50:25.509
+ethDreamer (Mark): less validators at the actual transition, even if… even if Lido can make up for it by doing it later.
+
+394
+00:50:31.680 --> 00:50:33.290
+Justin Traglia: Otis, you're gonna go first.
+
+395
+00:50:34.740 --> 00:50:45.710
+Potuz: Oh, I just wanted to add this clarification that already Francesco said, when… I want to get out completely this registry of finalized valid deposits.
+
+396
+00:50:45.830 --> 00:51:02.090
+Potuz: even if we do it, like, I mean, I don't want to have it in HEZ, and if we deploy it after Izar, then I also don't want to have it at deployment time. That'll be putting that registry in the hot path. If it's easy to do, if it's cheap to do, okay, let's do it.
+
+397
+00:51:02.090 --> 00:51:12.739
+Potuz: But, if it's any sort of complexity, I would just remove… completely remove this, because it's not about front-running protection, and it can be added later. I think Barnabe said the same thing.
+
+398
+00:51:12.740 --> 00:51:24.629
+Potuz: this can always be added later, and pools can be able to deal with this offline, off-chain, while the contract is ready. I understand that long-term, we might want to have it.
+
+399
+00:51:24.720 --> 00:51:28.220
+Potuz: But it's not strictly needed for front-running protection.
+
+400
+00:51:36.750 --> 00:51:42.239
+Justin Traglia: I was just gonna double-check that we're keeping, builder deposits and top-ups, too, correct?
+
+401
+00:51:42.730 --> 00:51:48.860
+Justin Traglia: And that they won't be included in this, like, registry or whatever we're planning. I just don't know how that works.
+
+402
+00:51:50.100 --> 00:51:53.350
+ethDreamer (Mark): The builder top-ups would… if we did this.
+
+403
+00:51:53.760 --> 00:51:58.090
+ethDreamer (Mark): re-registration hack. My understanding is that those get disabled?
+
+404
+00:51:59.610 --> 00:52:00.290
+ethDreamer (Mark): Maybe…
+
+405
+00:52:00.290 --> 00:52:08.639
+Potuz: We were thinking of using the same. We were thinking of using the same legacy contracts without proof of possession to do top-ups.
+
+406
+00:52:09.190 --> 00:52:12.720
+Potuz: For builders. But that's sort of like an orthogonal discussion to this one.
+
+407
+00:52:16.820 --> 00:52:21.410
+Justin Traglia: I mean, yeah, sure, top-up only is… top-up only is fine, I guess.
+
+408
+00:52:23.960 --> 00:52:27.070
+Potuz: I think we should keep the requests.
+
+409
+00:52:27.850 --> 00:52:35.779
+Potuz: And keep everything on the EL side as well. And if we have the contract ready by ISAR, great, and if we don't, we just ship it later.
+
+410
+00:52:36.400 --> 00:52:41.450
+Potuz: But just the request for both builders and proposers, and validators, we just have it.
+
+411
+00:52:48.330 --> 00:52:53.450
+Justin Traglia: I do think that you guys are underestimating, like, how…
+
+412
+00:52:53.860 --> 00:52:59.000
+Justin Traglia: Slow or bad it'll be if, like, 50% of the current stake is exited and has to go through the
+
+413
+00:52:59.390 --> 00:53:00.990
+Justin Traglia: deposit.
+
+414
+00:53:02.610 --> 00:53:03.570
+Potuz: But it seems even worse.
+
+415
+00:53:04.040 --> 00:53:08.470
+Potuz: If the stakers are telling us that they can't use it, Also, I'd like…
+
+416
+00:53:08.470 --> 00:53:08.989
+Justin Traglia: to get going.
+
+417
+00:53:08.990 --> 00:53:19.569
+Potuz: information from Lido that… that their statement is true, it would be good, Dima, if you… if you confirm that even if you're not going to be using the mechanism, it will still delay Lido.
+
+418
+00:53:21.320 --> 00:53:24.559
+Dima Gusakov | Lido: Yes, if you will allow validators to…
+
+419
+00:53:24.830 --> 00:53:30.950
+Dima Gusakov | Lido: Like, to… to move from exited back to… to whatever, to a new Validator, something like that.
+
+420
+00:53:31.170 --> 00:53:34.649
+Dima Gusakov | Lido: Well, at least we will have to handle it on our side.
+
+421
+00:53:34.650 --> 00:53:39.269
+Potuz: I can imagine that that's the case, but please review the PR and check if it's really going to delay you.
+
+422
+00:53:41.290 --> 00:53:55.539
+Dima Gusakov | Lido: Yeah, okay. But, I mean, if we will not be able to use it, then it would be a pretty strange decision, right? So you will introduce something that would explicitly not include Lido, which, I mean…
+
+423
+00:53:55.750 --> 00:53:56.819
+Dima Gusakov | Lido: Thank you.
+
+424
+00:54:00.810 --> 00:54:01.420
+Justin Traglia: Mark.
+
+425
+00:54:01.420 --> 00:54:04.880
+ethDreamer (Mark): Just would like to ask a stupid question here,
+
+426
+00:54:05.170 --> 00:54:08.089
+ethDreamer (Mark): My understanding is that the whole deposit churn…
+
+427
+00:54:08.690 --> 00:54:12.910
+ethDreamer (Mark): And, like, the whole week's subjectivity… issue.
+
+428
+00:54:14.110 --> 00:54:22.630
+ethDreamer (Mark): We're already breaking that right at the Izar fork, because we're accelerating all consolidations and stuff,
+
+429
+00:54:23.380 --> 00:54:25.090
+ethDreamer (Mark): Could we accelerate?
+
+430
+00:54:26.460 --> 00:54:36.159
+ethDreamer (Mark): like, this is… this, I guess, is for weak sensitivity security for new syncing nodes, essentially, and long-range attacks, if my understanding is correct. And we've already…
+
+431
+00:54:36.700 --> 00:54:42.070
+ethDreamer (Mark): Decided that we're going to…
+
+432
+00:54:42.910 --> 00:54:47.230
+ethDreamer (Mark): Except some… some breakage there. I don't know. Can we… can we…
+
+433
+00:54:47.570 --> 00:54:52.799
+ethDreamer (Mark): Accept that a little longer, so that we could maybe lessen the time to get back in the…
+
+434
+00:54:53.420 --> 00:54:57.980
+ethDreamer (Mark): And a deposit Or is that just unacceptable?
+
+435
+00:55:01.780 --> 00:55:06.350
+Justin Traglia: I mean, I'd prefer not to change the train limits just for simplicity, as it's just one…
+
+436
+00:55:07.050 --> 00:55:10.450
+Justin Traglia: more thing to think about. I would support
+
+437
+00:55:11.230 --> 00:55:18.520
+Justin Traglia: Getting rid of the unregistered withdrawal delay thing that we have of, like, 70 days, like Potus just alluded to.
+
+438
+00:55:19.140 --> 00:55:20.200
+Justin Traglia: Just,
+
+439
+00:55:20.450 --> 00:55:30.309
+Justin Traglia: exit them and their withdrawal will, like, 256… 256 epochs later or something. That way, if there is a deposit contract, they could start queuing up immediately.
+
+440
+00:55:34.370 --> 00:55:36.330
+ethDreamer (Mark): Yeah, I think definitely if we…
+
+441
+00:55:37.080 --> 00:55:40.089
+ethDreamer (Mark): The best reason to have that delay…
+
+442
+00:55:40.530 --> 00:55:43.339
+ethDreamer (Mark): My understanding is, is, is for this.
+
+443
+00:55:44.920 --> 00:55:47.589
+ethDreamer (Mark): Roundabout way of getting back into the registry.
+
+444
+00:55:47.930 --> 00:55:54.130
+ethDreamer (Mark): I don't know why we would have that delay if that… if that method doesn't exist, unless there's other reasons behind it.
+
+445
+00:55:55.040 --> 00:55:59.749
+Justin Traglia: I mean, the original intention of it was to allow us to do social slashing, if…
+
+446
+00:56:00.040 --> 00:56:03.809
+Justin Traglia: A large part of the unregistered set does something bad.
+
+447
+00:56:09.980 --> 00:56:14.509
+Justin Traglia: But, we have to make sacrifices, and some… I want to simplify as much as possible.
+
+448
+00:56:17.750 --> 00:56:23.560
+Mikhail Kalinin: Yeah, for whatever reason, we want to have, to keep this social slashing thing, we could…
+
+449
+00:56:23.770 --> 00:56:30.819
+Mikhail Kalinin: Reset the delay to a usual delay once we finalize after the fork, but this comes at the cost of
+
+450
+00:56:31.310 --> 00:56:36.370
+Mikhail Kalinin: yet another routine in the process e-book, or something like that. I will just share that DV.
+
+451
+00:56:36.930 --> 00:56:44.360
+Mikhail Kalinin: The fork EPOC is finalized, and reset the delay of all Validators that has exited… have exited at the fork.
+
+452
+00:56:45.060 --> 00:56:49.949
+Mikhail Kalinin: But I don't know if we want to keep the social slashing thing, it's a different question.
+
+453
+00:56:53.240 --> 00:56:56.850
+Justin Traglia: Given our current timelines, I don't think it really… matters.
+
+454
+00:57:00.570 --> 00:57:05.149
+ethDreamer (Mark): I mean, just to lay out the pros and cons here, it seems like
+
+455
+00:57:07.350 --> 00:57:09.240
+ethDreamer (Mark): On the one hand, we have this…
+
+456
+00:57:09.460 --> 00:57:13.689
+ethDreamer (Mark): wait, I don't know what to call this. Reregistration, or registrations after the fork.
+
+457
+00:57:13.960 --> 00:57:15.689
+Justin Traglia: Which seems…
+
+458
+00:57:15.750 --> 00:57:26.849
+ethDreamer (Mark): Late registration, thank you, yeah. That would enable operators that miss the deadline to get back in without having to redeposit, and it removes,
+
+459
+00:57:27.210 --> 00:57:35.690
+ethDreamer (Mark): Deploying the deposit contract from… The, sort of, critical path on getting validators back in.
+
+460
+00:57:35.880 --> 00:57:43.350
+ethDreamer (Mark): On the con side, it blocks us from… Freezing pre-registrations early.
+
+461
+00:57:43.710 --> 00:57:44.570
+ethDreamer (Mark): It.
+
+462
+00:57:44.970 --> 00:57:49.299
+ethDreamer (Mark): Could delay Lido more.
+
+463
+00:57:49.700 --> 00:57:56.710
+ethDreamer (Mark): And it's a bit of… and it's, like, a hack that… W- It's a hack that only…
+
+464
+00:57:57.700 --> 00:58:03.190
+ethDreamer (Mark): It works for… my understanding is just the validators that
+
+465
+00:58:04.190 --> 00:58:10.910
+ethDreamer (Mark): are in that delay, haven't withdrawn yet, and have the chance to get back in. And then after that, it won't work.
+
+466
+00:58:11.170 --> 00:58:12.879
+ethDreamer (Mark): Is my understanding.
+
+467
+00:58:13.840 --> 00:58:18.029
+ethDreamer (Mark): I guess there's another… there's another question, which is…
+
+468
+00:58:18.430 --> 00:58:25.610
+ethDreamer (Mark): Greg, is the decision on whether or not to enable the deposit contract operation in the CL…
+
+469
+00:58:25.730 --> 00:58:29.119
+ethDreamer (Mark): Is that orthogonal to whether or not we have late registrations?
+
+470
+00:58:31.440 --> 00:58:35.340
+Potuz: Can you… can you add… can you describe the question? I didn't understand it.
+
+471
+00:58:35.340 --> 00:58:40.629
+ethDreamer (Mark): So, in principle, like, one of the things we're considering here in Izar is…
+
+472
+00:58:40.760 --> 00:58:45.630
+ethDreamer (Mark): like, we finalized the API for the deposit contract.
+
+473
+00:58:45.920 --> 00:58:55.470
+ethDreamer (Mark): And then we have the execution layer operations defined in ISR and have the Consensus layer ready to process those, even if the contract isn't launched.
+
+474
+00:58:55.840 --> 00:59:03.040
+ethDreamer (Mark): And then, all it's waiting on is the launch of the contract, and as soon as that's launched, the Consensus layer can just go ahead and process them without the need of an extra fork.
+
+475
+00:59:03.240 --> 00:59:11.120
+ethDreamer (Mark): My… what I'm saying is that, in theory, we can do that workflow whether we allow late registrations or not.
+
+476
+00:59:11.900 --> 00:59:13.130
+Potuz: Yes, correct.
+
+477
+00:59:13.650 --> 00:59:16.150
+Potuz: That's what Kev was asking in the chat.
+
+478
+00:59:17.260 --> 00:59:17.950
+ethDreamer (Mark): Okay.
+
+479
+00:59:19.050 --> 00:59:27.149
+ethDreamer (Mark): I definitely think that's more critical that we do that if we don't allow late registrations, but apparently… but yeah.
+
+480
+00:59:27.780 --> 00:59:31.949
+ethDreamer (Mark): That is maybe a decision we could make today, to go with that path.
+
+481
+00:59:32.470 --> 00:59:36.569
+ethDreamer (Mark): But that puts freezing that API on the critical path to launching Izar.
+
+482
+00:59:37.740 --> 00:59:45.379
+Justin Traglia: If… if you guys are confident that you can get the new deposit contract with or without a registry, and
+
+483
+00:59:45.590 --> 00:59:46.590
+Justin Traglia: Everything that needs.
+
+484
+00:59:46.590 --> 00:59:47.560
+ethDreamer (Mark): just the API.
+
+485
+00:59:47.560 --> 00:59:48.230
+Justin Traglia: that.
+
+486
+00:59:48.230 --> 00:59:50.959
+ethDreamer (Mark): Just the API, like, is…
+
+487
+00:59:50.960 --> 00:59:59.170
+Potuz: what's the form of the request, and then the handler. And I think these are trivial changes, and it's incredibly unlikely that's the change.
+
+488
+00:59:59.810 --> 01:00:10.529
+Potuz: And we only need that ready by Izar, like, speccing. It doesn't really need to be ready now, we can just freeze it while we're doing changes to either.
+
+489
+01:00:12.810 --> 01:00:23.179
+Justin Traglia: I was trying to say that if you guys are confident in that, I'm not gonna push back against it, and I will… I can, like, retract my support for late registrations, since that sounds semi-complicated now.
+
+490
+01:00:38.800 --> 01:00:45.749
+Potuz: Francesco, can you ask your question? Because I… yeah, Francesco is asking the same, you're asking the same, and I still don't understand the point.
+
+491
+01:00:53.650 --> 01:01:07.479
+ignacio: Right, I think that the question, hopefully the mic works. I think that the question is that if the new deposit contract churn limit can really digest all the people that might want to get in again after they were exited.
+
+492
+01:01:08.270 --> 01:01:09.310
+ignacio: Or not.
+
+493
+01:01:09.510 --> 01:01:17.140
+ignacio: I think that's the main… reason why we wanted late per registration, because it has a higher EQ
+
+494
+01:01:17.280 --> 01:01:18.850
+ignacio: Great, right?
+
+495
+01:01:19.880 --> 01:01:25.760
+ignacio: At least this was my understanding of the logic between labor registrations versus the new deposit contract.
+
+496
+01:01:27.560 --> 01:01:44.379
+Kevaundray Wedderburn: I guess you're saying that if a validator has been exited, it's much quicker for them to enter again via the late registration mechanism, or the PQ registration contract, versus the deposit contract, because that has a churn limit.
+
+497
+01:01:44.760 --> 01:01:47.640
+Kevaundray Wedderburn: Is that… Is that…
+
+498
+01:01:47.640 --> 01:01:57.119
+ignacio: Yeah, I mean, that's my understanding on the tension between the both approaches, but I might be wrong. This was just my interpretation.
+
+499
+01:01:57.470 --> 01:01:57.990
+ignacio: Yes.
+
+500
+01:01:58.200 --> 01:02:06.229
+ethDreamer (Mark): The… the deposit contract? The original deposit con… are we contrasting the original deposit contract versus the PQ deposit contract?
+
+501
+01:02:06.660 --> 01:02:12.940
+Kevaundray Wedderburn: No, the P2 registration contract versus the new deposit contract.
+
+502
+01:02:14.580 --> 01:02:19.369
+ethDreamer (Mark): So we're contrasting the late registrations versus new deposit contract, still.
+
+503
+01:02:20.380 --> 01:02:21.150
+ethDreamer (Mark): I see.
+
+504
+01:02:31.180 --> 01:02:44.359
+Potuz: It's hard to make a decision on this, because it's based on information that we don't have, and it's hard to gauge, right? We don't know how many validators would be in that situation, that they couldn't register on time.
+
+505
+01:02:44.700 --> 01:02:47.390
+Potuz: And they want to keep validating after the fork.
+
+506
+01:02:54.710 --> 01:02:56.369
+Justin Traglia: Yeah, I agree, it's tough.
+
+507
+01:02:56.620 --> 01:03:00.550
+Fredrik: I think that people would not be able to do it in time.
+
+508
+01:03:00.710 --> 01:03:02.740
+Fredrik: Is it mainly that there would be…
+
+509
+01:03:03.840 --> 01:03:08.329
+Fredrik: Not have access to the keys, or… Like, what is the…
+
+510
+01:03:09.490 --> 01:03:12.379
+Fredrik: Reasoning that they wouldn't do it in time?
+
+511
+01:03:12.790 --> 01:03:13.760
+Fredrik: In general.
+
+512
+01:03:18.860 --> 01:03:26.949
+Justin Traglia: Yeah, I think it's, just time to generate the keys and the VRF tree and… touch everything,
+
+513
+01:03:27.210 --> 01:03:33.730
+Justin Traglia: Yeah, I mean, I believe the request limits will allow everyone to register within time if they needed to.
+
+514
+01:03:34.110 --> 01:03:36.600
+Justin Traglia: I think it's, like, 512 target.
+
+515
+01:03:37.970 --> 01:03:40.040
+Justin Traglia: Per payload.
+
+516
+01:03:40.770 --> 01:03:43.889
+Justin Traglia: Then maybe the gas limit is the limit?
+
+517
+01:03:44.180 --> 01:03:47.990
+Justin Traglia: I mean, either way, like, it's gonna be at least, like, 200 or so.
+
+518
+01:03:48.150 --> 01:03:49.450
+Justin Traglia: Per payload.
+
+519
+01:03:50.460 --> 01:03:51.679
+Justin Traglia: Ignacio?
+
+520
+01:03:53.010 --> 01:04:05.989
+ignacio: I have a question regarding maybe for the people that are doing outreach, with big operators, or something like that. Like, do we have a sense of how fast they will do pre-registrations?
+
+521
+01:04:06.150 --> 01:04:13.740
+ignacio: I mean, I was assuming that most of them will be fine with it, before the I-Star, fork?
+
+522
+01:04:17.100 --> 01:04:25.389
+ignacio: I know we can already have strong commitments, but we should have, like, at least an idea of how fast operators can redo registrations.
+
+523
+01:04:25.960 --> 01:04:30.320
+ignacio: As people that have been talking with them already have some notion about that?
+
+524
+01:04:35.150 --> 01:04:40.499
+Fredrik: I'll talk to anyone specific about this, but, like, in general, I would say… It's about…
+
+525
+01:04:42.200 --> 01:04:44.970
+Fredrik: The level of confidence that they do have.
+
+526
+01:04:45.330 --> 01:04:50.240
+Fredrik: If we… Work to come out with tooling.
+
+527
+01:04:50.610 --> 01:04:56.620
+Fredrik: Like, the day before the deadline, and, you know, telling everyone, you need to do this now, now, now.
+
+528
+01:04:56.890 --> 01:05:00.800
+Fredrik: That's gonna not go out… go very well, I think.
+
+529
+01:05:01.040 --> 01:05:07.210
+Fredrik: But if we do have enough time for them to look at it, do a documentation.
+
+530
+01:05:07.450 --> 01:05:12.359
+Fredrik: Give them time to do internal review on the tooling.
+
+531
+01:05:12.470 --> 01:05:15.420
+Fredrik: I mean, I would be…
+
+532
+01:05:17.270 --> 01:05:22.049
+Fredrik: there is surprise, I guess, and also there are…
+
+533
+01:05:22.320 --> 01:05:27.229
+Fredrik: Some of the bigger ones are working on their own tooling for this.
+
+534
+01:05:27.800 --> 01:05:34.979
+Fredrik: So I think… I'm a large staking relative point of view.
+
+535
+01:05:36.080 --> 01:05:39.969
+Fredrik: I mean, it's in their… it's definitely in their interest to do this.
+
+536
+01:05:40.610 --> 01:05:46.860
+Fredrik: So I would be very surprised if they didn't. I think for me, the main concern would maybe be
+
+537
+01:05:47.470 --> 01:05:53.190
+Fredrik: Homestakers, like… small dapp node.
+
+538
+01:05:53.730 --> 01:05:58.469
+Fredrik: Operators, like… They might not…
+
+539
+01:05:59.800 --> 01:06:06.389
+Fredrik: fully understand this is something that they need to do, but we should do extensive outreach
+
+540
+01:06:07.240 --> 01:06:12.149
+Fredrik: On this, obviously. But yeah, I don't… like, for the larger ones.
+
+541
+01:06:13.550 --> 01:06:21.430
+Fredrik: as long as we have somewhat of a reasonable timeline for them, so that A they are prepared, they know about this.
+
+542
+01:06:22.460 --> 01:06:33.340
+Fredrik: I think it's… Going to be pretty fine, based on past… Experience working on… Let's see,
+
+543
+01:06:36.430 --> 01:06:41.860
+Fredrik: Like, needing to patch quickly and those kind of things, which they have been generally very good at.
+
+544
+01:06:46.190 --> 01:06:47.050
+Justin Traglia: I've been.
+
+545
+01:06:48.570 --> 01:06:50.110
+Ben Edgington: I think Dima was first.
+
+546
+01:06:50.880 --> 01:06:52.189
+Justin Traglia: Sorry, Dima?
+
+547
+01:06:52.640 --> 01:06:59.229
+Dima Gusakov | Lido: Yeah, so it… like, the registration itself is basically nothing, and we should not…
+
+548
+01:06:59.530 --> 01:07:03.619
+Dima Gusakov | Lido: even consider this as a blocker. What is a blocker is…
+
+549
+01:07:03.890 --> 01:07:08.930
+Dima Gusakov | Lido: as Kevin is mentioning in the chat, is how long would it take to generate keys
+
+550
+01:07:09.300 --> 01:07:16.710
+Dima Gusakov | Lido: And, is the key generation process safe? Because you all might remember the thing that popped out
+
+551
+01:07:17.060 --> 01:07:22.890
+Dima Gusakov | Lido: during DAFCON in Thailand, and there was a bug in ETeposit CLI,
+
+552
+01:07:23.060 --> 01:07:28.890
+Dima Gusakov | Lido: I'm not quite sure about the details, but basically the key generation wasn't safe.
+
+553
+01:07:29.060 --> 01:07:32.109
+Dima Gusakov | Lido: the key stores were not safe, so if…
+
+554
+01:07:32.390 --> 01:07:41.180
+Dima Gusakov | Lido: And it would raise additional concerns on, like, whether the keys that are generated are first generated in time, and second are generated in a safe way.
+
+555
+01:07:41.590 --> 01:07:43.910
+Dima Gusakov | Lido: And that's the main problem here, so…
+
+556
+01:07:44.630 --> 01:07:57.409
+Dima Gusakov | Lido: the… I do think that we also need to focus on key generation tooling, on having it, if not audited well, then thoroughly reviewed, AI reviewed, and stuff like that, and that accounts for the fact on how much time would it take
+
+557
+01:07:57.410 --> 01:08:08.089
+Dima Gusakov | Lido: node operators to actually generate keys. And yes, for… given Kev's comment in the… in the chat, I do think that the majority of solo stakers would just quit, because, I mean.
+
+558
+01:08:08.090 --> 01:08:16.149
+Dima Gusakov | Lido: Even I, myself, I don't have, like, 50, 90 to generate my wonderful 20 keys that I'm currently running in CSF.
+
+559
+01:08:22.020 --> 01:08:26.179
+ethDreamer (Mark): Timed it with a 5070 Ti yesterday and got 10 minutes.
+
+560
+01:08:27.090 --> 01:08:29.180
+ethDreamer (Mark): Just in case you need another benchmark.
+
+561
+01:08:35.899 --> 01:08:51.309
+Ben Edgington: Yeah, I… I don't know whether this is being discussed elsewhere, so there seems to be a lot of shared context I'm missing. I thought I was across all of the things, but apparently not. Late registrations are registrations after the eyes are fork for people who are catching up.
+
+562
+01:08:51.539 --> 01:09:01.679
+Ben Edgington: Right, if I'm understanding correctly. Which means that Izar is no longer PQ safe, because anyone who can break BLS keys can register.
+
+563
+01:09:01.809 --> 01:09:05.529
+Ben Edgington: So, why wouldn't we just delay Izar in that case?
+
+564
+01:09:05.749 --> 01:09:13.989
+Ben Edgington: It seems to be more or less equivalent. I mean, either Izar is PQ-safe completely, or it isn't. No, but the registration?
+
+565
+01:09:14.260 --> 01:09:16.160
+Potuz: sent by an ACDXA execution address.
+
+566
+01:09:16.160 --> 01:09:16.709
+ethDreamer (Mark): Yes, yeah.
+
+567
+01:09:17.229 --> 01:09:17.960
+Ben Edgington: Okay.
+
+568
+01:09:17.960 --> 01:09:18.719
+ethDreamer (Mark): it, you know.
+
+569
+01:09:18.729 --> 01:09:19.299
+Ben Edgington: Excellent.
+
+570
+01:09:19.999 --> 01:09:30.749
+Ben Edgington: I'm still thinking, 0x00 keys. Okay, so that's out of it. Okay, got it. I still strongly favor simplicity.
+
+571
+01:09:30.919 --> 01:09:35.569
+Ben Edgington: At this point, and it sounds complex,
+
+572
+01:09:35.879 --> 01:09:39.359
+Ben Edgington: So, you know, there are all sorts of trade-offs around…
+
+573
+01:09:39.949 --> 01:09:42.819
+Ben Edgington: People getting done in time, but…
+
+574
+01:09:43.789 --> 01:09:49.689
+Ben Edgington: I… safe, safe is good, safe and simple is good, would be my guiding principle here.
+
+575
+01:09:53.020 --> 01:09:54.730
+Justin Traglia: I agree. I, I…
+
+576
+01:09:54.980 --> 01:10:02.050
+Justin Traglia: from what I've heard in the past 20 minutes, it sounds like late registrations are complex, and that we should not do them. Is that the…
+
+577
+01:10:03.410 --> 01:10:05.180
+Justin Traglia: Is that kind of what you're saying, Ben?
+
+578
+01:10:06.730 --> 01:10:23.869
+Ben Edgington: That's my instinct. I seem to, you know, I haven't fully understood the whole picture, I think, but my instincts, PM instincts, are saying, you know, keep it simple, keep it simple, and see how registrations go, and if we are concerned about the
+
+579
+01:10:24.230 --> 01:10:37.019
+Ben Edgington: the diversity or level of registrations at some point, we can do something drastic, like, you know, delay a couple of weeks, or take some risk management step, or something, but at this stage, I think
+
+580
+01:10:37.280 --> 01:10:39.869
+Ben Edgington: We're almost sort of planning,
+
+581
+01:10:40.050 --> 01:10:44.590
+Ben Edgington: Planning to fail in the registration process, Which seems to be…
+
+582
+01:10:44.920 --> 01:10:48.239
+Ben Edgington: We don't know we're gonna need it yet, so let's… let's Yanni it.
+
+583
+01:10:54.540 --> 01:11:03.320
+Justin Traglia: Okay, who is championing… championing the, new registration contract stuff? Is that Ignacio and POTUS at this point?
+
+584
+01:11:04.900 --> 01:11:09.049
+Potuz: the registration contract, I think, is, Tao, Tao Lepton.
+
+585
+01:11:10.400 --> 01:11:11.110
+Justin Traglia: Okay.
+
+586
+01:11:11.500 --> 01:11:14.720
+Justin Traglia: Oh, I mean… What about on a CL layer?
+
+587
+01:11:15.180 --> 01:11:17.529
+Justin Traglia: Or, sorry, on the Consensus layer, like…
+
+588
+01:11:17.530 --> 01:11:27.560
+Potuz: Consensus layer, it's just that the requests are trivially handled. I think the code that you removed, I think, was fine. We can review it, we can just open it as a PR now.
+
+589
+01:11:28.100 --> 01:11:29.290
+Potuz: The same death.
+
+590
+01:11:30.370 --> 01:11:39.550
+ethDreamer (Mark): Are we… are we discussing the preregistrations? Because I don't think that changes the… that changes only, quote, on the CL, if I understand right. That doesn't change the contract, or it doesn't.
+
+591
+01:11:39.550 --> 01:11:42.560
+Potuz: This is not pre-registration, this is the new deposits.
+
+592
+01:11:42.560 --> 01:11:47.530
+ethDreamer (Mark): Okay, oh, you're asking who's championing the new deposit contract, Justin? Because you said pre-registration.
+
+593
+01:11:48.030 --> 01:11:51.259
+Justin Traglia: Oh, I'm sorry, I meant the new deposit contract. My bad.
+
+594
+01:11:51.820 --> 01:11:57.620
+ethDreamer (Mark): I was actually gonna open a PR to try to… m- like…
+
+595
+01:11:58.270 --> 01:11:58.980
+Potuz: Francesco deer.
+
+596
+01:11:58.980 --> 01:12:00.899
+ethDreamer (Mark): Execution request, but if he already did it…
+
+597
+01:12:01.370 --> 01:12:11.499
+Potuz: Yeah, so the request, it's trivial to add. So the code that was removed was… was the… had the request for… with the classical pub key.
+
+598
+01:12:12.620 --> 01:12:14.120
+Potuz: Is that the statement?
+
+599
+01:12:17.580 --> 01:12:18.909
+Justin Traglia: I mean, I don't recall.
+
+600
+01:12:19.450 --> 01:12:28.640
+Potuz: I thought it was… I thought we moved this. We had… we had a branch, which was the… the PQ Gaspar branch, that had the request, and they were already the correct requests.
+
+601
+01:12:29.550 --> 01:12:32.699
+Justin Traglia: I mean, I don't think that we've removed any requests.
+
+602
+01:12:33.240 --> 01:12:34.120
+Justin Traglia: Right now.
+
+603
+01:12:34.460 --> 01:12:36.280
+Justin Traglia: So, whatever's in Izar.
+
+604
+01:12:36.510 --> 01:12:37.920
+Justin Traglia: I don't know, we haven't removed it.
+
+605
+01:12:37.920 --> 01:12:41.540
+ethDreamer (Mark): But I can make a period of Izar to do this if we want.
+
+606
+01:12:43.630 --> 01:12:45.179
+ethDreamer (Mark): Okay, I'll do that.
+
+607
+01:12:45.580 --> 01:12:52.650
+Francesco D'Amato: I mean, what I meant is, like, these were the requests for, like, the VRF route is packed into a signature, like, just reusing the old contract.
+
+608
+01:12:52.940 --> 01:12:58.469
+Francesco D'Amato: I don't think… was there ever handling of, like, what the actual request should look like from the new contract?
+
+609
+01:13:06.410 --> 01:13:07.090
+Justin Traglia: No.
+
+610
+01:13:09.390 --> 01:13:10.870
+Justin Traglia: What you're saying is correct.
+
+611
+01:13:17.200 --> 01:13:29.379
+Kevaundray Wedderburn: But Potus, why does the new deposit contract need to be ready before I-Star? Couldn't you just have another fork after I-Star that adds it in with the request?
+
+612
+01:13:29.980 --> 01:13:32.679
+Potuz: Oh, so we… we want to have…
+
+613
+01:13:33.300 --> 01:13:37.910
+Potuz: Outside of the happy path, but we keep the option to actually deploy it.
+
+614
+01:13:38.690 --> 01:13:53.009
+Potuz: Like, it doesn't… it doesn't make any sense to me to, like, have a full… a full-blown fork that would require both layers to be in sync to deploy this thing, when the only thing that we need is the EL to start sending the requests.
+
+615
+01:13:54.800 --> 01:13:55.759
+Kevaundray Wedderburn: Right, so that would be it.
+
+616
+01:13:55.760 --> 01:13:59.459
+Potuz: So, which is what Mark wrote, plus the custom sweep.
+
+617
+01:14:01.490 --> 01:14:11.669
+Kevaundray Wedderburn: Okay, so the reason to put it in, to do it before I-Star is such that when we want to deploy the deposit contract, it only requires an EL fork, another EL plus CL.
+
+618
+01:14:12.180 --> 01:14:16.139
+ethDreamer (Mark): I… it may not even… does it even require any EL work?
+
+619
+01:14:16.140 --> 01:14:27.990
+Potuz: It requires a fork on the EL to… because we can't really, like, say what the address will be. Like, if we could compute the address of the contract before, we wouldn't even need a fork on the EL.
+
+620
+01:14:28.480 --> 01:14:33.140
+ethDreamer (Mark): Okay, but… so then we just need the ISAR fork of the EL.
+
+621
+01:14:33.270 --> 01:14:40.009
+ethDreamer (Mark): to have empty… Like, just always empty objects for this… for this request.
+
+622
+01:14:40.430 --> 01:14:43.510
+Potuz: Yeah, we add a check that, is zero.
+
+623
+01:14:43.770 --> 01:14:48.419
+Potuz: And then, yeah, then it's going to be a fork on the CL side as well. Shit.
+
+624
+01:14:49.720 --> 01:14:52.009
+ethDreamer (Mark): Well, we can just not make it…
+
+625
+01:14:52.010 --> 01:14:52.969
+Potuz: to see how we.
+
+626
+01:14:52.970 --> 01:14:53.629
+ethDreamer (Mark): Yeah, we don't have to…
+
+627
+01:14:53.630 --> 01:14:58.039
+Potuz: on the CL, but then the EL would have this as a consensus-breaking change.
+
+628
+01:15:01.730 --> 01:15:06.409
+ethDreamer (Mark): What I'm saying is, like, the EL initially
+
+629
+01:15:06.630 --> 01:15:11.959
+ethDreamer (Mark): Like, the consensus layer has the machinery, but the array is always empty.
+
+630
+01:15:14.190 --> 01:15:18.299
+Potuz: Yeah, but then… Then the EL needs to enforce that that array is empty.
+
+631
+01:15:19.230 --> 01:15:20.800
+ethDreamer (Mark): The EL can enforce that.
+
+632
+01:15:21.340 --> 01:15:22.919
+ethDreamer (Mark): Does the CL need to?
+
+633
+01:15:25.360 --> 01:15:26.919
+Potuz: No, no, the CL doesn't need to.
+
+634
+01:15:27.170 --> 01:15:32.540
+ethDreamer (Mark): Yeah, so then it's not a CL fork, it's… yeah, we just… Whenever we launch the…
+
+635
+01:15:35.490 --> 01:15:48.350
+ethDreamer (Mark): Unless… unless… are we… I mean, are we… we should back up and just ask, like, are we buying anything here by… well, we are. We're buying all the fork boilerplate machinery for adding a small execution request by bundling this with Azar.
+
+636
+01:15:49.550 --> 01:15:53.720
+ethDreamer (Mark): So, like… Yeah.
+
+637
+01:15:54.150 --> 01:15:58.429
+ethDreamer (Mark): putting this into the… into Izar saves us from an entire, like…
+
+638
+01:15:59.060 --> 01:16:04.020
+ethDreamer (Mark): CL fork, which is a lot of machinery for just adding a small thing. Like, it's…
+
+639
+01:16:04.550 --> 01:16:08.150
+ethDreamer (Mark): It's kind of the equivalent of if we had… put…
+
+640
+01:16:08.710 --> 01:16:15.640
+ethDreamer (Mark): Heze, this has a changes for the… Just the PQ…
+
+641
+01:16:16.260 --> 01:16:18.900
+ethDreamer (Mark): pre-registrations, if we had put that into Glamsterdam.
+
+642
+01:16:23.750 --> 01:16:32.309
+Kevaundray Wedderburn: Yeah, okay, so it's just an EL fork, and that's what we save. I'm…
+
+643
+01:16:34.340 --> 01:16:42.969
+Kevaundray Wedderburn: Yeah, I'm not sure it's, like, worth it to then freeze the contract so much in advance, unless it's, like, completely done from an interface perspective.
+
+644
+01:16:45.650 --> 01:16:47.480
+ethDreamer (Mark): It doesn't need to be…
+
+645
+01:16:48.340 --> 01:16:53.970
+ethDreamer (Mark): all that needs to be done is what gets passed on over to the CO.
+
+646
+01:16:56.630 --> 01:17:01.170
+Kevaundray Wedderburn: Oh yeah, that's what I meant by interface,
+
+647
+01:17:01.170 --> 01:17:05.129
+ethDreamer (Mark): I guess not necessarily the interface between the, like.
+
+648
+01:17:05.750 --> 01:17:10.230
+ethDreamer (Mark): on the EL, like, between the key, like, actual depositors.
+
+649
+01:17:15.040 --> 01:17:20.500
+Kevaundray Wedderburn: Yeah, I guess an alternative path here is to just have the CL and EL fork and potentially just
+
+650
+01:17:20.660 --> 01:17:28.729
+Kevaundray Wedderburn: maybe it is bike shedding, but put the simple DA solution into the second fork as well, such that there is something
+
+651
+01:17:28.910 --> 01:17:33.699
+Kevaundray Wedderburn: In there, apart from just depositing the deposit… Just adding the deposit contract?
+
+652
+01:17:44.780 --> 01:17:46.729
+ethDreamer (Mark): I'm not across that to know how…
+
+653
+01:17:47.080 --> 01:17:49.979
+ethDreamer (Mark): You know, the problem with small forks is that
+
+654
+01:17:50.710 --> 01:17:53.890
+ethDreamer (Mark): They become not small, but by that exact mechanism.
+
+655
+01:17:54.200 --> 01:17:56.890
+ethDreamer (Mark): But…
+
+656
+01:18:01.010 --> 01:18:05.760
+ethDreamer (Mark): Like, why do we suspect that it's… an issue to…
+
+657
+01:18:07.220 --> 01:18:13.190
+ethDreamer (Mark): what are the different… are there even different proposals for what would be sent to the CL, based on these designs?
+
+658
+01:18:13.930 --> 01:18:21.590
+ethDreamer (Mark): The only thing I could think of is whether we handle the top-ups on… the EL versus the CL.
+
+659
+01:18:22.520 --> 01:18:25.269
+ethDreamer (Mark): And I guess, does that decision change what the interface?
+
+660
+01:18:25.800 --> 01:18:28.480
+ethDreamer (Mark): to… for what is going to the CL looks like.
+
+661
+01:18:30.000 --> 01:18:35.000
+ethDreamer (Mark): And I mean, frankly, if we do do top-ups on the CL, We're not doing…
+
+662
+01:18:35.280 --> 01:18:41.130
+ethDreamer (Mark): we're not gonna handle that in Izar. There's just no way we could, like, we shouldn't.
+
+663
+01:18:42.360 --> 01:18:45.490
+ethDreamer (Mark): Make all that Consensus layer machinery dependent on this.
+
+664
+01:18:46.060 --> 01:18:51.160
+ethDreamer (Mark): So, either way… Whoa.
+
+665
+01:18:56.430 --> 01:18:58.069
+ethDreamer (Mark): And potentially, like.
+
+666
+01:19:01.870 --> 01:19:03.450
+ethDreamer (Mark): Yeah, so I think…
+
+667
+01:19:07.380 --> 01:19:09.659
+ethDreamer (Mark): I don't know, maybe people hate this idea, but…
+
+668
+01:19:11.630 --> 01:19:21.040
+ethDreamer (Mark): like, if it were only frozen on the CL, as what we plan to do, and then we… and then later we end up changing the deposit contract, then…
+
+669
+01:19:21.990 --> 01:19:24.390
+ethDreamer (Mark): There's just machinery that's unused.
+
+670
+01:19:24.910 --> 01:19:29.919
+ethDreamer (Mark): And just gets reworked before the next fork anyway, since it was never even used.
+
+671
+01:19:30.690 --> 01:19:38.140
+ethDreamer (Mark): So, like, it's freely changeable. It's mutable code until it's used, until the contract is launched, until the EL fork happens.
+
+672
+01:19:50.590 --> 01:19:51.950
+ethDreamer (Mark): If that makes sense.
+
+673
+01:19:53.110 --> 01:19:55.779
+ethDreamer (Mark): Like, let's like, let's say we freeze the…
+
+674
+01:19:56.750 --> 01:20:01.119
+ethDreamer (Mark): what the EL request looks like today, we put that into Izar.
+
+675
+01:20:01.700 --> 01:20:06.779
+ethDreamer (Mark): We put all the machinery for handling it, and then later we decide we want different machinery.
+
+676
+01:20:08.040 --> 01:20:13.620
+ethDreamer (Mark): Then that code can get changed Either way.
+
+677
+01:20:14.270 --> 01:20:21.189
+ethDreamer (Mark): Without any kind of, like, forking or anything, because it would need to be coordinated with, like, if…
+
+678
+01:20:22.740 --> 01:20:28.990
+ethDreamer (Mark): we either can decouple it from an EL fork and let the EL fork on their own schedule and already be prepared on the CL,
+
+679
+01:20:29.250 --> 01:20:30.240
+ethDreamer (Mark): Or…
+
+680
+01:20:30.680 --> 01:20:37.130
+ethDreamer (Mark): If it gets changed later, then we're gonna have to coordinate the forks anyway, and the code will get rewritten according to that fork.
+
+681
+01:20:42.560 --> 01:20:44.370
+ethDreamer (Mark): I hope that's clear. I don't know.
+
+682
+01:20:46.150 --> 01:20:47.490
+ethDreamer (Mark): Just sticking out loud.
+
+683
+01:20:54.190 --> 01:21:01.499
+Justin Traglia: I'm not sure if we should rush into a… an API for this, like… I don't know.
+
+684
+01:21:02.570 --> 01:21:06.240
+Justin Traglia: Just something about, like, doing this in, like, 2 weeks sounds rushed.
+
+685
+01:21:09.010 --> 01:21:10.670
+Justin Traglia: Wait, hang on.
+
+686
+01:21:11.980 --> 01:21:15.030
+Justin Traglia: Any other comments on this from client Devs or anything?
+
+687
+01:21:22.460 --> 01:21:30.970
+ethDreamer (Mark): I guess my only comment is that I think… If we're not doing… Late registrations.
+
+688
+01:21:31.760 --> 01:21:39.790
+ethDreamer (Mark): then… It is probably important that we get The deposit contract.
+
+689
+01:21:41.410 --> 01:21:43.820
+ethDreamer (Mark): Not super long after.
+
+690
+01:21:44.850 --> 01:21:48.660
+ethDreamer (Mark): The fork, the Izar fork, and that…
+
+691
+01:21:50.050 --> 01:21:55.230
+ethDreamer (Mark): Decoupling these things, or, like, freezing that interface is a way of doing that faster.
+
+692
+01:21:58.920 --> 01:22:02.620
+ethDreamer (Mark): I agree with Potus that the request type is trivial. I can't think of, like…
+
+693
+01:22:02.740 --> 01:22:06.830
+ethDreamer (Mark): Maybe before we make this decision, we will look and see.
+
+694
+01:22:07.960 --> 01:22:08.850
+ethDreamer (Mark): But…
+
+695
+01:22:11.530 --> 01:22:20.779
+ethDreamer (Mark): I guess we should quantify if there are even any other options based on the available ways that we could code the PQ deposit contract.
+
+696
+01:22:21.200 --> 01:22:28.140
+ethDreamer (Mark): does that even change what the request type is, based on what we're debating? Because if that doesn't change the request type, then we should just freeze it.
+
+697
+01:22:30.820 --> 01:22:36.489
+Justin Traglia: So, POTUS, for the request type, I mean, do we still want withdrawal credentials, for example, or should we have.
+
+698
+01:22:36.490 --> 01:22:38.040
+Potuz: No, just the execution request.
+
+699
+01:22:38.040 --> 01:22:38.410
+Justin Traglia: interest.
+
+700
+01:22:38.410 --> 01:22:39.839
+Potuz: the execution address.
+
+701
+01:22:41.270 --> 01:22:46.670
+Justin Traglia: What about version? How… well, I guess you would have no way of specifying what version the Validator should be.
+
+702
+01:22:46.670 --> 01:22:48.700
+Potuz: Yeah, that's not part of the deposit.
+
+703
+01:22:50.740 --> 01:22:54.720
+Justin Traglia: Okay, so if we introduce a new validator type in the future, how do you…
+
+704
+01:22:55.440 --> 01:22:58.840
+Justin Traglia: Oh, like, you would have to create it from version 0 and then upgrade?
+
+705
+01:23:00.540 --> 01:23:06.510
+Potuz: No, so the handler can handle the versions. It doesn't need to come from information in the deposit.
+
+706
+01:23:07.970 --> 01:23:10.869
+ethDreamer (Mark): Yeah, but the question he's asking is how, like…
+
+707
+01:23:11.970 --> 01:23:16.829
+ethDreamer (Mark): The handler is presumably initiated by some other execution layer operation, then?
+
+708
+01:23:18.850 --> 01:23:27.169
+Potuz: Who knows? It could be a fork. Like, every Validator after the I fork, after the J fork becomes a version 2, who knows?
+
+709
+01:23:27.510 --> 01:23:28.310
+ethDreamer (Mark): Sure.
+
+710
+01:23:29.290 --> 01:23:36.040
+Justin Traglia: Okay, so there's also going to be a, like, maximum effective balance, or, like, sweep threshold field.
+
+711
+01:23:37.380 --> 01:23:38.060
+Potuz: Yes?
+
+712
+01:23:40.220 --> 01:23:47.990
+ethDreamer (Mark): Yeah, that makes sense, that it wouldn't be coupled to the deposit. The only way I can see it being coupled to the deposit is a new address type.
+
+713
+01:23:48.760 --> 01:23:49.450
+ethDreamer (Mark): Watch.
+
+714
+01:23:49.450 --> 01:23:55.149
+Justin Traglia: why aren't these maybe two requests instead of… sorry, two request types instead of one request type? Like, why don't we have…
+
+715
+01:23:55.970 --> 01:24:01.140
+Justin Traglia: deposit request and top-up request, for example. Like, why do you have to re…
+
+716
+01:24:01.890 --> 01:24:08.629
+Justin Traglia: submit a VRF route, and a maximum effective balance, and whatnot for a top-up.
+
+717
+01:24:08.630 --> 01:24:22.930
+Potuz: You don't need to submit a… we use the same old type of contract that we already have. We don't need to complicate it. You can send a zero address, a zero signature for a top-up, and it's not checked.
+
+718
+01:24:24.520 --> 01:24:30.279
+Justin Traglia: I mean, I agree with you. I mean, that's how we've done things before, but… Whatever. Yeah.
+
+719
+01:24:35.690 --> 01:24:36.510
+Justin Traglia: Okay.
+
+720
+01:24:36.680 --> 01:24:41.739
+Justin Traglia: I will let you guys handle that part of it. Please submit a PR for the…
+
+721
+01:24:42.150 --> 01:24:50.060
+Justin Traglia: Consensus- consensus layer, like, request structures, please. Is it…
+
+722
+01:24:50.220 --> 01:24:53.790
+Justin Traglia: Is it fair to say that late registrations is not going to be a thing?
+
+723
+01:24:55.650 --> 01:24:59.180
+Justin Traglia: Maybe a question for Francesco and Ben and Potus.
+
+724
+01:24:59.180 --> 01:25:00.919
+ethDreamer (Mark): It's leaning that way.
+
+725
+01:25:02.630 --> 01:25:07.019
+ethDreamer (Mark): I would say it's leaning that way. The only thing that I can think of that would change, like.
+
+726
+01:25:07.460 --> 01:25:14.840
+ethDreamer (Mark): is we need to hear from Coinbase, and we need to hear from other… Node operators, like, on…
+
+727
+01:25:15.160 --> 01:25:17.280
+ethDreamer (Mark): Whether they really want this.
+
+728
+01:25:18.400 --> 01:25:23.470
+ethDreamer (Mark): Because I think that it is fundamentally more of, like, a how ready will…
+
+729
+01:25:24.280 --> 01:25:28.709
+ethDreamer (Mark): will the operators be? Because the only edge case that we're…
+
+730
+01:25:29.120 --> 01:25:37.399
+ethDreamer (Mark): We… where we would really wish that we had the late registrations, as if we just don't have nearly enough operators ready by the time we want to fork.
+
+731
+01:25:39.370 --> 01:25:46.299
+Ben Edgington: And there's this kind of disincentive if we… if we tell them, oh, okay, if you miss a deadline, it doesn't really matter, you can just catch up later.
+
+732
+01:25:46.480 --> 01:25:51.120
+Ben Edgington: That will, you know, perhaps not focus minds as much as we would like.
+
+733
+01:25:52.680 --> 01:25:57.669
+Barnabé Monnot: But you don't have rewards all the time after Izar that you're not pre-registered, right?
+
+734
+01:25:57.800 --> 01:26:02.300
+Ben Edgington: Yeah, I mean, under the circumstances, that's something of a… probably not…
+
+735
+01:26:02.660 --> 01:26:09.410
+Ben Edgington: Not the most important consideration to some of the operators, but yeah, agreed, there is a small disincentive.
+
+736
+01:26:14.470 --> 01:26:21.959
+Justin Traglia: mark, I don't think we should call it sweep threshold, honestly. Like, it's the max effective balance, right?
+
+737
+01:26:23.800 --> 01:26:24.540
+Justin Traglia: And I.
+
+738
+01:26:24.540 --> 01:26:25.590
+ethDreamer (Mark): Call it whatever we want.
+
+739
+01:26:26.460 --> 01:26:31.390
+Justin Traglia: Not a UN16, personally, just because it makes things simpler not having to convert.
+
+740
+01:26:31.740 --> 01:26:32.739
+Justin Traglia: To and fro.
+
+741
+01:26:38.250 --> 01:26:41.379
+ethDreamer (Mark): I'll make the PR with those changes then.
+
+742
+01:26:42.860 --> 01:26:44.050
+Justin Traglia: Sorry, Tima.
+
+743
+01:26:48.750 --> 01:26:52.000
+Justin Traglia: Potus is saying that isTopUp is not needed also.
+
+744
+01:26:54.370 --> 01:26:56.160
+Justin Traglia: Yeah, I think I agree with that, too.
+
+745
+01:26:56.910 --> 01:27:02.180
+ethDreamer (Mark): Yeah, yeah, so… Yeah, that makes sense.
+
+746
+01:27:06.220 --> 01:27:09.290
+Justin Traglia: Okay, it sounds like we're on the same page right now.
+
+747
+01:27:09.470 --> 01:27:10.520
+Justin Traglia: For today.
+
+748
+01:27:11.500 --> 01:27:14.520
+Justin Traglia: Is there any other… are there any other comments on this?
+
+749
+01:27:26.180 --> 01:27:30.189
+Justin Traglia: Okay, we're already, like, 25 minutes over, but,
+
+750
+01:27:31.790 --> 01:27:35.079
+Justin Traglia: I think we should end the call, if you guys are fine with that.
+
+751
+01:27:40.850 --> 01:27:45.420
+Justin Traglia: Okay, I'll talk to you all tomorrow at ACDE. Bye, everyone.
+
+752
+01:27:46.390 --> 01:27:47.650
+Potuz: Bye-bye, everyone.
+
+753
+01:27:47.650 --> 01:27:48.350
+Kevaundray Wedderburn: Bye.
+
