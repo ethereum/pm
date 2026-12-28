@@ -1,0 +1,478 @@
+00:04:18	Sawa meeting - Shirasawa's Bot - transcribing:	Grok Bot has joined the meeting and is taking notes
+
+If you feel uncomfortable with me staying here, you can call my name and ask me to leave.
+00:04:58	jochem-brouwer:	gm folks happy holidays
+00:05:11	Antoine James:	Reacted to "gm folks happy holidays" with 🎉
+00:05:12	Pooja R.:	Reacted to "gm folks happy holidays" with 🎉
+00:05:41	Kalo | Obol:	Reacted to "gm folks happy holid..." with 🎉
+00:05:54	Ansgar Dietrichs:	last ACDT of the year
+00:06:05	terence:	Gm
+00:06:12	spencer:	Reacted to "last ACDT of the y..." with 💙
+00:06:28	jochem-brouwer:	Heeft gereageerd op "last ACDT of the y..." met 💙
+00:06:46	Mislav Javor:	Reacted to "last ACDT of the y..." with 💙
+00:07:11	danceratopz:	📋 ACDT 109 Agenda: https://github.com/ethereum/pm/issues/2354
+00:07:35	Marius Van Der Wijden (M):	Tomorrow same time as now?
+00:07:42	Ansgar Dietrichs:	Replying to "Tomorrow same time a..."
+
+yes
+00:07:55	danceratopz:	📅 Upcoming calls
+ACDE 252, tomorrow Tue 14:00 UTC: https://github.com/ethereum/pm/issues/2353
+PQ-CL Breakout 12, Tue Jan 5: https://github.com/ethereum/pm/issues/2352
+PQ-EL Breakout 2, Tue Jan 5: TBD
+ACDC 195, Thu Jan 7: https://github.com/ethereum/pm/issues/2358
+00:08:23	danceratopz:	⚠️ EIP-8560 (disable attester slashings) activates on mainnet Jan 7, 06:27:35 UTC (epoch 501,248)
+https://github.com/ethereum/EIPs/pull/13022
+00:10:16	Julie B.:	Incentives to run multiple nodes and double sign
+00:10:25	Julie B.:	Are there unintended consequences?
+00:10:32	Luca | Vero:	Replying to "Are there unintended..."
+
+Proposer slashings are still enabled so you don’t want to run keys in two places
+00:10:54	Ansgar Dietrichs:	right, this suspends automatic slashing
+00:10:54	Parithosh Jayanthi:	Also the feature automatically re-enables on izar right?
+00:11:01	Dustin:	yes
+00:11:11	Potuz:	Replying to "Also the feature aut..."
+
+Not clear IMO
+00:11:12	cayman:	Reacted to "Also the feature aut..." with 👍
+00:11:19	Potuz:	Replying to "Also the feature aut..."
+
+Probably better to keep them disabled for a while
+00:11:22	Dustin:	well, 8560 says it does
+00:11:23	Kalo | Obol:	Reacted to "right, this suspends..." with 👍
+00:11:23	cayman:	Replying to "Also the feature aut..."
+
+lodestar is configured that way
+00:11:27	Potuz:	Replying to "Also the feature aut..."
+
+Or at least work out correlation penalties
+00:11:35	Justin Traglia:	Replying to "Also the feature a..."
+
+Right now, that is the plan.
+00:11:40	Justin Traglia:	Replying to "Also the feature a..."
+
+But it may change.
+00:11:45	Julie B.:	will be interesting to watch how operators behave
+00:11:47	Ansgar Dietrichs:	Replying to "Also the feature aut..."
+
+we could have Izar releases come with a time for re-enabling baked in, even if it’s not right at the fork boundary
+00:11:58	Ansgar Dietrichs:	Replying to "Also the feature aut..."
+
+as in, re-enable a month later or so
+00:12:01	Dustin:	right now consensus-specs says it auto-re-enables in Izar. what might happen in future, who can say
+00:12:05	Francesco D'Amato:	Replying to "Also the feature aut..."
+
+Can discuss later but I think depending on the timelines we should probably not re-enable immediately at Izar
+00:12:32	Toni Wahrstaetter:	Replying to "will be interesting to watch how operators behave"
+
+wouldn't expect changes. You can be slashed after it's enabled again
+00:12:40	Potuz:	Reacted to "Can discuss later but I think depending on the timelines we should probably not re-enable immediately at Izar" with 👍
+00:12:50	Kevaundray Wedderburn:	Was there an announcement?
+00:13:02	Julie B.:	Replying to "will be interestin..."
+
+per the EIP you wont be autoslashed for BLS keys ever
+00:13:25	jochem-brouwer:	Do we have a PR to update meta EIP?
+00:13:36	danceratopz:	Replying to "Do we have a PR to u..."
+
+  - Meta EIP update pending: [EIPs#12986](https://github.com/ethereum/EIPs/pull/12986).
+00:15:17	Julie B.:	(Apologies for the audio I'm in the middle of Chaos Communication Congress)
+00:15:24	jochem-brouwer:	Antwoord verzenden naar "Do we have a PR to..."
+
+@Ansgar Dietrichs  could you approve if ok? https://github.com/ethereum/EIPs/pull/12986
+00:16:30	danceratopz:	Reacted to "(Apologies for the a..." with 👍
+00:17:58	Etan (Nimbus):	is there any downside in combining it into one fork? 
+i.e., hegota upgrading both CL and EL?
+00:18:15	Will Corcoran:	Replying to "is there any downsid..."
+
+This will be discussed next
+00:18:24	danceratopz:	Reacted to "This will be discuss..." with 👍
+00:18:32	Etan (Nimbus):	Replying to "is there any downsid..."
+
+ok. with an Engine API bump, you don't need an extra fork for pre-registrations
+00:18:47	Ansgar Dietrichs:	Replying to "is there any downsid..."
+
+the EL the cost / benefit calculus is very different imo, getting a proper solution for accounts in place is worth staying on Q1 timeline
+00:21:07	danceratopz:	EIP-8483: Post-Quantum Material Registration
+https://eips.ethereum.org/EIPS/eip-8483
+00:24:02	Francesco D'Amato:	Reacted to "the EL the cost / benefit calculus is very different imo, getting a proper solution for accounts in place is worth staying on Q1 timeline" with 👍
+00:24:29	Francesco D'Amato:	Replying to "will be interesting ..."
+
+Autoslashed doesn’t mean you won’t be slashed
+00:25:19	Kevaundray Wedderburn:	(Frames will not be in Hegota, but it still ships at the same time)
+00:25:21	marc | wolovim:	Clear timelines laid out tmrw 🤞
+00:25:23	ethDreamer (Mark):	Frames are on the same timeline though
+00:25:29	vitalik:	Frames are an EL concept, so if we want to say where they are, it would be "Bangkok", right?
+00:25:32	Marius Van Der Wijden (M):	Reacted to "Frames are on the same timeline though" with 👍
+00:25:46	Will Corcoran:	Bikeshedders unite ✊
+00:25:46	jochem-brouwer:	Can we make meta eips for this to make it clear? It is not clear to me now what it meant by the fork names
+00:25:50	Toni Wahrstaetter:	Replying to "Frames are an EL concept, so if we want to say where they are, it would be "Bangkok", right?"
+
+Bosphorus is also in the race
+00:25:52	Caspar Schwarz-Schilling:	Replying to "Bikeshedders unite ✊"
+
+“let’s do that bikeshedding tomorrow”
+00:25:58	Caspar Schwarz-Schilling:	Reacted to "Bikeshedders unite ✊" with 😂
+00:26:00	vitalik:	Reacted to "Bosphorus is also ..." with 👍
+00:26:06	Parithosh Jayanthi:	Reacted to "Bikeshedders unite ✊" with 😂
+00:26:08	Etan (Nimbus):	Reacted to "Bikeshedders unite ✊" with 😂
+00:26:14	Mislav Javor:	Reacted to "Bikeshedders unite ..." with 😂
+00:26:19	jasperghost:	Reacted to "Bikeshedders unite ✊" with 😂
+00:26:20	Ansgar Dietrichs:	lol if this was confusing ask your AI agent after the call to summarize all of this from the forkcast transcript :-)
+00:26:26	Kalo | Obol:	Reacted to "Bikeshedders unite ✊" with 😂
+00:26:41	Potuz:	Not even Claude understands what the hell is going on
+00:26:45	Kevaundray Wedderburn:	Reacted to "Not even Claude understands what the hell is going on" with 😂
+00:26:46	jasperghost:	Reacted to "Not even Claude understands what the hell is going on" with 😂
+00:26:48	jochem-brouwer:	Heeft gereageerd op "Not even Claude un..." met 😂
+00:26:52	Ansgar Dietrichs:	Replying to "Can we make meta eip..."
+
+will look into that!
+00:26:53	milos | enso.build:	Reacted to "Not even Claude un..." with 😂
+00:26:55	cayman:	Reacted to "Not even Claude unde..." with 😂
+00:26:56	jochem-brouwer:	Heeft gereageerd op "will look into tha..." met ❤️
+00:27:06	marc | wolovim:	Reacted to "Not even Claude understands what the hell is going on" with 👾
+00:27:09	danceratopz:	Reacted to "Not even Claude unde..." with 😂
+00:27:26	marc | wolovim:	Reacted to "lol if this was confusing ask your AI agent after the call to summarize all of this from the forkcast transcript :-)" with 🚢
+00:27:27	Dima Gusakov | Lido:	We need time for the Operators to Register
+00:27:30	Etan (Nimbus):	why does pre-registration need a fork?
+can't we just load the same data via a new engine API?
+00:27:38	Parithosh Jayanthi:	Reacted to "Not even Claude understands what the hell is going on" with 😂
+00:27:45	Dima Gusakov | Lido:	Registration contract will go live on EL before Hegota
+00:28:03	ignacio:	8483 deployment of contracts doen't need a fork. What needs a fork (H*) is EL start dequeuing and sending to CL.
+00:28:10	Mario Vega:	Reacted to "8483 deployment of contract doen't need a fork. What needs a fork (H*) is EL start dequeuing and sending to CL." with 👍
+00:28:16	Potuz:	I think there’s no world in which Hegota is not just PQ-regs
+00:28:31	jasperghost:	Reacted to "I think there’s no world in which Hegota is not just PQ-regs" with 👀
+00:28:38	Ansgar Dietrichs:	Replying to "Registration contrac..."
+
+yes so there are three steps:
+contract live (no fork)
+messages passed to CL and processed there (Heze / Hegota)
+pqai CL fork (Izar)
+00:28:51	Parithosh Jayanthi:	Its a mini fork
+00:29:02	Kalo | Obol:	Reacted to "Not even Claude unde..." with 👾
+00:29:06	spencer:	My understanding is this atm
+H* - CL pre reg
+I* - CL PQ Orbit
+Next fork Frames/EL (new name?)
+00:29:13	Parithosh Jayanthi:	Reacted to "My understanding is this atm
+H* - CL pre reg
+I* - CL PQ Orbit
+Next fork Frames/EL (new name?)" with 👍
+00:29:15	Mario Vega:	Reacted to "My understanding is this atm
+H* - CL pre reg
+I* - CL PQ Orbit
+Next fork Frames/EL (new name?)" with 👍
+00:29:25	Ansgar Dietrichs:	Reacted to "My understanding is this atm
+H* - CL pre reg
+I* - CL PQ Orbit
+Next fork Frames/EL (new name?)" with 👍
+00:29:30	Ansgar Dietrichs:	Replying to "My understanding is ..."
+
+this looks right to me
+00:29:32	danceratopz:	🧪 hegota-devnet-1 (frames testing, current spec)
+Spec: https://notes.ethereum.org/@ethpandaops/hegota-devnet-1
+EL tests: https://github.com/ethereum/execution-specs/releases/tag/tests-hegota-devnet%40v1.0.0
+Hive: https://hive.ethpandaops.io/#/group/hegota
+CL specs: https://github.com/ethereum/consensus-specs/releases/tag/v1.7.3
+00:29:38	Barnabé Monnot:	Reacted to "My understanding is this atm
+H* - CL pre reg
+I* - CL PQ Orbit
+Next fork Frames/EL (new name?)" with 👍
+00:29:38	Kalo | Obol:	Replying to "Its a mini fork"
+
+a dessert fork 🙂?
+00:29:53	Stefano De Angelis:	Reacted to "My understanding is this atm
+H* - CL pre reg
+I* - CL PQ Orbit
+Next fork Frames/EL (new name?)" with 👍
+00:30:05	Ansgar Dietrichs:	we are just farming hard forks at this rate, 2027 might have record for most hard forks in a year by end of Q1
+00:30:13	jochem-brouwer:	Heeft gereageerd op "we are just farmin..." met 🚀
+00:30:14	danceratopz:	Reacted to "we are just farming ..." with 😂
+00:30:14	jasperghost:	Reacted to "we are just farming hard forks at this rate, 2027 might have record for most hard forks in a year by end of Q1" with 🚀
+00:30:16	Kalo | Obol:	Reacted to "we are just farming ..." with 🚀
+00:30:17	Kalo | Obol:	Reacted to "we are just farming ..." with 😂
+00:30:18	jasperghost:	Reacted to "we are just farming hard forks at this rate, 2027 might have record for most hard forks in a year by end of Q1" with ❤️
+00:30:20	Mario Vega:	Reacted to "we are just farming hard forks at this rate, 2027 might have record for most hard forks in a year by end of Q1" with 🚀
+00:30:21	spencer:	Replying to "we are just farmin..."
+
+wow 4 forks a year
+00:30:22	jochem-brouwer:	Antwoord verzenden naar "we are just farmin..."
+
+we run out of star letters soon
+00:30:23	matus:	Reacted to "we are just farming hard forks at this rate, 2027 might have record for most hard forks in a year by end of Q1" with 😂
+00:30:29	jochem-brouwer:	Antwoord verzenden naar "we are just farmin..."
+
+what we do after z*?
+00:30:34	spencer:	Reacted to "Screenshot2026_12_..." with 😂
+00:30:34	Mario Vega:	Reacted to "Screenshot2026_12_28_152603.jpg" with 😂
+00:30:36	danceratopz:	🪐 Izar devnets
+orb-devnet-1 (networking data, about a week): https://notes.ethereum.org/@ethpandaops/orb-devnet-1
+izar-devnet-0 (PQ pre-registrations and full transition): waiting for a spec freeze
+00:30:45	jasperghost:	Reacted to "Screenshot2026_12_28_152603.jpg" with 😂
+00:31:01	Parithosh Jayanthi:	Reacted to "Screenshot2026_12_28_152603.jpg" with 😂
+00:31:06	Toni Wahrstaetter:	Replying to "we are just farming hard forks at this rate, 2027 might have record for most hard forks in a year by end of Q1"
+
+we'll soon have to do 4 devcons per year
+00:31:10	Parithosh Jayanthi:	Replying to "we are just farming ..."
+
+@spencer 4 forks in jan I thought
+00:31:19	Parithosh Jayanthi:	Reacted to "we are just farming hard forks at this rate, 2027 might have record for most hard forks in a year by end of Q1" with 🚀
+00:31:21	Justin Traglia:	Replying to "we are just farmin..."
+
+after z* we'll pick a new naming scheme
+00:31:24	spencer:	Reacted to "@spencer 4 forks i..." with 😂
+00:31:27	Kalo | Obol:	Reacted to "@spencer 4 forks in ..." with 💀
+00:31:53	danceratopz:	🚪 CL breakout Zoom (EL breakout stays in this room): https://ethereumfoundation.zoom.us/j/89441658268?pwd=yjqf4TheEb1R7ZSuesCdOAy5tdyVk7.1
+
+🔧 CL topics: Izar upgrade
+Upgrade epoch duties: https://github.com/ethereum/consensus-specs/issues/6106
+Late registrations: https://github.com/ethereum/consensus-specs/pull/6104
+00:32:01	Kevaundray Wedderburn:	My thinking is that we have:
+
+Fusaka soft fork: Disable slashing
+Glamsterdam: Has not changed
+Heze/Hegota: 8483, 8015, 8365
+IzarA: PQ Orbit
+IzarB: Deposit contract + DA
+Bogota: Frames
+00:32:08	Ansgar Dietrichs:	maybe one more comment, but I will repeat on ACD tomorrow: I would just ask anyone with L1 infra exposure to be ready for a faster fork pace in general, with all these small forks coming up
+00:32:10	Parithosh Jayanthi:	Replying to "we are just farming ..."
+
+AA, AB,AC..
+00:32:15	spencer:	Reacted to "My thinking is tha..." with ❤️
+00:32:23	Redwan (EEA):	Very Helpfull update thank you !
+00:32:34	spencer:	Replying to "My thinking is tha..."
+
+I like keeping Bogota as the EL fork name tbh
+00:33:10	Ansgar Dietrichs:	Replying to "My thinking is that ..."
+
+@spencer but Heze does need this one EL EIP, so then that would get the Bogota name normally
+00:33:14	soispoke:	Répondre à "My thinking is tha..."
+
+Heze/Hegota -> Heze then
+00:33:20	Mario Vega:	Reacted to "Heze/Hegota -> Heze then" with 👍
+00:33:29	Ansgar Dietrichs:	Replying to "My thinking is that ..."
+
+unless we give it some out-of-turn EL name and keep Bogota for the frames fork?
+00:33:31	Marius Van Der Wijden (M):	I would prefer to move to bangkok as the frames fork
+00:33:55	Ansgar Dietrichs:	Replying to "My thinking is that ..."
+
+if Heze was purely CL I would agree to just use the CL name
+00:34:02	Marius Van Der Wijden (M):	We need to name the fork on the el side regardless of whether its a big or a small fork
+00:34:02	danceratopz:	Reacted to "maybe one more comme..." with ➕
+00:34:04	Mario Vega:	Reacted to "My thinking is that we have:
+
+Fusaka soft fork: Disable slashing
+Glamsterdam: Has not changed
+Heze/Hegota: 8483, 8015, 8365
+IzarA: PQ Orbit
+IzarB: Deposit contract + DA
+Bogota: Frames" with ❤️
+00:34:11	Ansgar Dietrichs:	Replying to "My thinking is that ..."
+
+we can call it
+
+Heplaceholder
+00:34:47	Dmitrii Shmatko:	Could you repeat cl link please
+00:35:00	marc | wolovim:	Replying to "Could you repeat cl ..."
+
+🚪 CL breakout Zoom (EL breakout stays in this room): https://ethereumfoundation.zoom.us/j/89441658268?pwd=yjqf4TheEb1R7ZSuesCdOAy5tdyVk7.1
+00:35:03	Dmitrii Shmatko:	Reacted to "🚪 CL breakout Zoom (EL breakout stays in this room): https://ethereumfoundation.zoom.us/j/89441658268?pwd=yjqf4TheEb1R7ZSuesCdOAy5tdyVk7.1" with ❤️
+00:35:44	Etan (Nimbus):	ssz context: https://github.com/ethereum/pm/issues/2353#issuecomment-8135787912
+00:35:48	spencer:	Reacted to "we can call it
+
+He..." with 😂
+00:36:24	jochem-brouwer:	Can we define spec freeze? I believe we have many details in frames what we need to tune
+00:36:38	Ansgar Dietrichs:	Replying to "Can we define spec f..."
+
+yes exactly
+00:36:42	lightclient:	yeah we can freeze and drop keystore :)
+00:36:49	jochem-brouwer:	Heeft gereageerd op "yes exactly" met 👍
+00:37:00	lightclient:	chop chop!
+00:37:23	Mislav Javor:	Reacted to "yeah we can freeze..." with 🥲
+00:37:33	danceratopz:	Replying to "ssz context: https:/..."
+
+🌳 EL: tree hashes Q&A (decision tomorrow at ACDE)
+Etan's resources and open questions: https://github.com/ethereum/pm/issues/2353#issuecomment-8135787912
+EIP PR: https://github.com/ethereum/EIPs/pull/12845
+00:37:35	danceratopz:	🌳 EL: tree hashes Q&A (decision tomorrow at ACDE)
+Etan's resources and open questions: https://github.com/ethereum/pm/issues/2353#issuecomment-8135787912
+EIP PR: https://github.com/ethereum/EIPs/pull/12845
+00:38:09	spencer:	Reacted to "yeah we can freeze..." with 🥲
+00:39:22	Toni Wahrstaetter:	this is for the case where the frame has no sender?
+00:39:36	Etan (Nimbus):	Replying to "this is for the case..."
+
+it's for the target being empty
+00:39:41	pk910:	optionals in SSZ are lists with a limit of 1?
+00:40:25	jochem-brouwer:	Antwoord verzenden naar "this is for the ca..."
+
+framer.target = bytes0 maps to tx.sender
+
+maybe we should explicitly map this because now there are two choices which have same behavior
+00:40:35	lightclient:	it’s probably okay to always put to explicit target
+00:40:44	lightclient:	sigs are 7kb now, some redundant info is okay
+00:41:00	jochem-brouwer:	Antwoord verzenden naar "it’s probably oka..."
+
+we can solve/compress this on network layer i guess
+00:41:07	lightclient:	Reacted to "we can solve/compress this on network layer i guess" with ❤️
+00:42:04	Marius Van Der Wijden (M):	Perfect score
+00:42:29	Marius Van Der Wijden (M):	Replying to "Perfect score" 
+
+ 5/7
+00:42:51	jochem-brouwer:	Antwoord verzenden naar "it’s probably oka..."
+
+i think we should maybe just not allow the empty one because this also does not allow for txs which look different but do the same. would simplify spec with costs of extra stuff on networking side. if it makes the ssz spec easier i think we should do it
+00:43:05	Etan (Nimbus):	Replying to "it’s probably okay t..."
+
+yeah that's how I did it in the PR. just require it to be present
+00:43:12	jochem-brouwer:	Heeft gereageerd op "yeah that's how I ..." met 👍
+00:43:24	jochem-brouwer:	Antwoord verzenden naar "it’s probably oka..."
+
+@lightclient could you maybe draft this pr?
+00:44:58	Etan (Nimbus):	https://ethereum-magicians.org/t/ssz-shake256-320-merkleization/30554/6?u=etan-status 
+perf measurements by metamask
+00:45:32	Ansgar Dietrichs:	I can relay
+00:45:36	Etan (Nimbus):	Reacted to "I can relay" with ❤️
+00:45:44	Suyash | Trezor:	SSZ could slow us down a bit. But as said, not a major blocker.
+00:45:50	Etan (Nimbus):	Reacted to "SSZ could slow us down a bit. But as said, not a major blocker." with 🎉
+00:45:55	jochem-brouwer:	Heeft gereageerd op "SSZ could slow us ..." met 🎉
+00:45:59	skas:	Reacted to "SSZ could slow us ..." with 🎉
+00:46:01	Guru:	Reacted to "SSZ could slow us down a bit. But as said, not a major blocker." with 🎉
+00:46:04	matus:	Reacted to "SSZ could slow us down a bit. But as said, not a major blocker." with 🎉
+00:46:38	danceratopz:	🧭 EL: Frame transactions: spec considerations and risks (Jochem)
+https://github.com/ethereum/pm/issues/2354#issuecomment-8151853208
+00:47:20	danceratopz:	Replying to "🧭 EL: Frame transac..."
+
+This rolls into the next agenda item...
+
+💥 EL: SELFDESTRUCT for hegota-devnet-2
+EIP-4758 (in devnet-1): https://eips.ethereum.org/EIPS/eip-4758
+Alternative, keep tx.sender only: https://github.com/ethereum/EIPs/pull/13016
+00:47:46	jochem-brouwer:	https://gist.github.com/jochem-brouwer/5fd49c3acc2303dd6d6fd02a10e48320
+00:47:55	Nico:	gm gm
+00:48:00	Nico:	Is devnet 1 up ?
+00:51:53	danceratopz:	Replying to "Is devnet 1 up ?"
+
+i believe so, but only just... no links up yet.
+00:55:24	milos | enso.build:	connection is bad, not sure if i dropped some part
+00:55:44	danceratopz:	Replying to "connection is bad, n..."
+
+it was loud and clear, thanks!
+00:55:47	Ansgar Dietrichs:	I think it’s genuinely tricky:
+on one hand breaking some existing systems (likely all can be rescued, but imposing extra effort)
+on the other hand keeping the frames fork as simple as possible to minimize surface for fork delays (that could endanger all users, delaying their ability to move to pqai ready accounts)
+00:56:06	jochem-brouwer:	https://gist.github.com/jochem-brouwer/e0e5bd0a23b48b72f1414cfe82b5e782#7-ephemeral-accounts-and-tcreate
+00:56:19	Ansgar Dietrichs:	Replying to "I think it’s genuine..."
+
+ideally we find a solution that meets both requirements. if not possible, I do think we need to prioritize frames timelines unfortunately
+00:56:23	jochem-brouwer:	https://github.com/ethereum/EIPs/pull/13016
+00:56:47	Nico:	Reacted to "i believe so, but ..." with 👀
+00:57:47	spencer:	Reacted to "ideally we find a ..." with 👍
+00:59:13	Ansgar Dietrichs:	wait if they are upgradable it is still breaking, no? just fixable
+00:59:19	milos | enso.build:	yeah
+00:59:23	frangio:	Reacted to "wait if they are u..." with 👍
+00:59:26	milos | enso.build:	not aware if all are upgradable
+00:59:28	Ansgar Dietrichs:	Replying to "wait if they are upg..."
+
+we can’t call something not breaking just because it can be fixed
+01:00:00	jochem-brouwer:	https://github.com/ethereum/EIPs/pull/12981
+01:00:19	milos | enso.build:	generally speaking is also not only a cost issue, not paying for the state if not used is a core feature of the use case. You can design a fully custodial solution for deposit addresses and have 0 cost. You can't do the same in a permissionless way without tcreate
+01:00:27	milos | enso.build:	now tho we are just talking about the contracts breaking
+01:00:49	spencer:	Replying to "https://github.com..."
+
+would like this in devnet 2
+01:01:31	jochem-brouwer:	https://gist.github.com/jochem-brouwer/ff7eb6f4a3c57805404491ab851d05c0
+01:02:42	jochem-brouwer:	https://eips.ethereum.org/EIPS/eip-1153
+01:02:57	Toni Wahrstaetter:	Could we instead consider introducing FSTORE (tstore across frames) later?
+01:03:03	Mario Vega:	Reacted to "Could we instead consider introducing FSTORE (tstore across frames) later?" with 👍
+01:03:50	frangio:	we are changing tstore semantics in a meaningful way. it is not fixed by adding a new opcode
+01:06:40	jochem-brouwer:	https://github.com/OpenZeppelin/openzeppelin-contracts/blob/2b7bc6f0a0e919d94291716647d6df32204ed40e/contracts/utils/ReentrancyGuard.sol#L105
+01:07:15	frangio:	i want to comment on ben's point. this has been known forever , the solidity compiler warns about this every time you use transient storage! devs already know and clear transient storage
+01:07:33	Mario Vega:	Reacted to "i want to comment on ben's point. this has been known forever , the solidity compiler warns about this every time you use transient storage! devs already know and clear transient storage" with 👀
+01:08:52	milos | enso.build:	Reacted to "i want to comment ..." with 💯
+01:09:13	jochem-brouwer:	https://eips.ethereum.org/EIPS/eip-1153
+> This proposal introduces transient storage opcodes, which manipulate state that behaves identically to storage, except that transient storage is discarded after every transaction,
+01:10:03	jochem-brouwer:	https://github.com/ethereum/EIPs/pull/13054
+01:10:17	vitalik:	block builder batching is very bulletproof if you're a staker with 1/7200 of total stake and you just wait a day
+01:10:36	Ansgar Dietrichs:	I think one can’t really do multi-tx flashloans, even if builder batches them. onchain systems don’t have guarantees for that
+01:11:49	milos | enso.build:	or weiroll
+01:11:54	Mislav Javor:	Ideally batching acts identical to common 4337 implementations since those have most real world testing
+01:12:08	milos | enso.build:	would be nice at some point to have native weiroll into frames
+01:12:11	Mislav Javor:	Replying to "Ideally batching a..."
+
+and there transient storage persists
+01:12:17	Toni Wahrstaetter:	Replying to "Ideally batching acts identical to common 4337 implementations since those have most real world testing"
+
+why if we now have frames and can improve things?
+01:12:24	Ben Adams:	Replying to "Ideally batching acts identical to common 4337 implementations since those have most real world testing"
+
+and it bleeds between users
+01:12:29	milos | enso.build:	@lightclient cant hear you - audio broken
+01:12:41	Mislav Javor:	Replying to "would be nice at s..."
+
+extending something like this https://ethereum-magicians.org/t/erc-8211-smart-batching/28135
+01:12:43	Ben Adams:	Replying to "Ideally batching acts identical to common 4337 implementations since those have most real world testing"
+
+is that not unexpected?
+01:12:50	jochem-brouwer:	micdao
+01:13:08	milos | enso.build:	extending something like this https://ethereum-magicians.org/t/erc-8211-smart-batching/28135
+yeah this needs some fixes
+01:13:17	jochem-brouwer:	i cant understand
+01:14:51	frangio:	i don't understand why we would go with the risky option that breaks users expectations when we should be focused on pqai, with otherwise as little disruption as possible
+01:15:06	Mislav Javor:	Replying to "Ideally batching a..."
+
+it is unexpected, yes. i am just counting on lindyness due to shipping speed concerns. 
+
+but yeah clearing between frames is a better solution.
+
+not sure how morpho can solve it though
+01:15:12	jochem-brouwer:	https://ethereum-magicians.org/t/eip-8141-frame-transaction/27617/237?u=jochem-brouwer
+01:15:50	Mislav Javor:	Replying to "i don't understand..."
+
++1 on this
+01:16:11	Mislav Javor:	Replying to "i don't understand..."
+
+we have lindyness on the 4337-esque behavior for account level batching and can reason about it being good/correct
+01:16:20	frangio:	Reacted to "we have lindyness on the 4337-esque behavior for account level batching and can reason about it being good/correct" with 👍
+01:16:36	Alex Forshtat:	Reacted to "we have lindyness on the 4337-esque behavior for account level batching and can reason about it being good/correct" with 👍
+01:18:58	jochem-brouwer:	my proposal is this https://github.com/ethereum/EIPs/pull/13054
+01:20:26	milos | enso.build:	prob good to re-discuss with all the feedbacks collected by labs and ef tomorrow?
+01:20:42	danceratopz:	Reacted to "prob good to re-disc..." with 👍
+01:21:01	jochem-brouwer:	https://github.com/ethereum/EIPs/pull/12981
+01:21:23	jochem-brouwer:	https://github.com/ethereum/execution-specs/pull/4226
+01:21:24	danceratopz:	⛽ EL: frame gas for hegota-devnet-2
+Reservoir gas: https://github.com/ethereum/EIPs/pull/12981
+Intrinsic cost 12,000 to 9,000: https://github.com/ethereum/execution-specs/pull/4226
+01:25:57	danceratopz:	🔑 EL: default account keys in the Keystore, for hegota-devnet-2?
+https://github.com/ethereum/EIPs/pull/13025 (alternative to https://github.com/ethereum/EIPs/pull/13003)
+01:28:46	Nico:	meta comment but it's becoming a bit hard / boring to read walls of claude on every single PR we do
+01:29:22	spencer:	Replying to "meta comment but i..."
+
+in the EIPs repo?
+01:30:01	vitalik:	I also like ecrecover becomes vouch more and more
+01:30:14	frangio:	Reacted to "I also like ecrecover becomes vouch more and more" with 💯
+01:30:19	Guru:	Reacted to "I also like ecrecover becomes vouch more and more" with 💯
+01:30:25	vitalik:	Another reason why is that it works well with other things soon to come eg. EIP-8288 leanPCS based signatures/proofs
+01:30:30	Mislav Javor:	https://eips.sh/eip/8571
+01:31:10	Nico:	Replying to "meta comment but i..."
+
+Yeah I feel like they are following us everywhere 😅. The forums the repos etc.
+01:31:28	Nico:	Replying to "meta comment but i..."
+
+It's not always bad but some of it is really not bringing much value
+01:31:34	Nico:	Replying to "meta comment but i..."
+
+sometimes a bit out of topic etc.
+01:31:48	danceratopz:	https://github.com/ethereum/EIPs/pull/13025
+01:31:53	Nico:	Replying to "meta comment but i..."
+
+Not sure we should do anything just now but maybe something we want to keep an eye on
+01:32:23	vitalik:	Yay, reducing the number of classes of entities!
+01:32:29	danceratopz:	This one from Derek? Update EIP-8141: make verifiers composable and callable
+https://github.com/ethereum/EIPs/pull/13055
+01:33:59	frangio:	Replying to "Yay, reducing the number of classes of entities!"
+
+in this direction i am wondering why not make verifiers just precompiles, im not convinced by the rationale to not make them callable
+01:35:55	jochem-brouwer:	my feeling is we should try to support stateful verification, or at least keep it open. at least not block it
+01:39:00	Nico:	Would be good yes
+01:39:11	marc | wolovim:	Scheduled; haven’t discussed it yet afaik
+01:40:14	Nico:	Thanks Dan!
+01:40:22	Mislav Javor:	cya all

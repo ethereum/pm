@@ -1,0 +1,431 @@
+00:00:26	Justin Traglia:	Gm
+00:00:33	jasperghost:	Gm
+00:00:38	ethDreamer (Mark):	你好
+00:00:41	cayman:	gm
+00:00:56	cayman:	Reacted to "你好" with 👀
+00:01:13	Parithosh Jayanthi:	https://github.com/ethereum/consensus-specs/issues/6106
+00:02:32	Mikhail Kalinin:	what options do we have here? having a two-step fork? missing an epoch worth of duties? having to deal with dependent_root broken?
+00:02:53	Dima Gusakov | Lido:	I’m late again
+00:02:56	Dima Gusakov | Lido:	Sorry
+00:03:19	Parithosh Jayanthi:	Reacted to "I’m late again" with ❤️
+00:06:18	Dustin:	yes I'm in the call
+00:07:28	Kevaundray Wedderburn:	This was changed
+00:09:01	Nico Flaig:	lodestar does that and it works fine. it's hacky of course
+00:12:10	Potuz:	Yeah we should probably default to not produce blocks for a couple of slots
+00:12:16	Potuz:	Ah jinx
+00:14:12	Dustin:	it doens't matter what "most reorgs" need
+00:14:18	Dustin:	it matters what clients have to plan/test
+00:14:21	Dustin:	implement/design/etc
+00:14:34	ethDreamer (Mark):	You know how space shuttles lose communication upon re-entry and everyone just has to wait and hope? That’s what a planned period of no blocks after the fork transition will feel like
+00:15:07	Potuz:	Reacted to "You know how space shuttles lose communication upon re-entry and everyone just has to wait and hope? That’s what a planned period of no blocks after the fork transition will feel like" with 😂
+00:15:44	Potuz:	I think we’re acknowledging the risk, the issue is that the solutions are not nice
+00:15:46	Lion dapplion:	I’m leaning now towards absorbing the complexity in the client and deal with it
+00:15:56	Mikhail Kalinin:	Reacted to "I’m leaning now towards absorbing the complexity in the client and deal with it" with 👍
+00:16:13	Lion dapplion:	But please let’s add tests, @Justin Traglia
+00:16:15	cayman:	Reacted to "I’m leaning now towa..." with 👍
+00:16:21	Francesco D'Amato:	Reacted to "But please let’s add tests, @Justin Traglia" with 😄
+00:16:44	Justin Traglia:	Reacted to "But please let’s ..." with 😅
+00:16:49	Justin Traglia:	Reacted to "I’m leaning now t..." with 👍
+00:17:04	Lion dapplion:	Provide an alternative here @Justin Traglia  https://github.com/ethereum/consensus-specs/pull/6113#discussion_r5074382496
+00:17:26	Francesco D'Amato:	Q: do people see this decision (handle this at the spec or implementation level) as intrinsically tied to doing late registrations or not?
+00:17:37	Justin Traglia:	I don't want to handle this in the spec lol
+00:17:42	Potuz:	It is tied to that @Francesco D'Amato
+00:17:59	Potuz:	Ah no this particular cache is not
+00:18:08	Lion dapplion:	No spec change, no spec tests = fun testing @Parithosh Jayanthi
+00:18:39	Parithosh Jayanthi:	Reacted to "No spec change, no spec tests = fun testing @Parithosh Jayanthi" with 🫡
+00:21:48	Justin Traglia:	After this topic, there's a PR from NC for Heze that we should talk about:
+* https://github.com/ethereum/consensus-specs/pull/6107
+And a few small changes to Izar from dapplion:
+* https://github.com/ethereum/consensus-specs/pull/6116
+* https://github.com/ethereum/consensus-specs/pull/6111
+* https://github.com/ethereum/consensus-specs/pull/6109
+00:22:35	Justin Traglia:	Yeah table for berlin
+00:23:36	Potuz:	Is anyone really opposed to doing it on clients
+00:24:09	terence:	I don’t think anyone is, and I think most client already have the caches implemented
+00:25:03	Parithosh Jayanthi:	https://github.com/ethereum/consensus-specs/pull/6104
+00:25:14	Mikhail Kalinin:	Reacted to "https://github.com/ethereum/consensus-specs/pull/6104" with 👍
+00:27:24	Kevaundray Wedderburn:	Deposits and late registrations don’t seem like they perfectly overlap, since late registrations are for exited validators
+00:27:34	Francesco D'Amato:	Replying to "Deposits and late re..."
+
+Yeah but we pretty much only care about those
+00:27:45	Francesco D'Amato:	Replying to "Deposits and late re..."
+
+It’s really irrelevant whether new stake can come in immediately or not
+00:28:33	Kevaundray Wedderburn:	Replying to "Deposits and late re..."
+
+Irrelevant in what sense?
+00:28:45	Francesco D'Amato:	Replying to "Deposits and late re..."
+
+Not critical
+00:29:09	Kevaundray Wedderburn:	Replying to "Deposits and late re..."
+
+Right, though why are exited validators automatically critical?
+00:29:25	Parithosh Jayanthi:	Send 1 ETH get 2 pqETH back
+00:29:26	Justin Traglia:	I would prefer no registration cutoff
+00:29:49	Francesco D'Amato:	Replying to "Deposits and late re..."
+
+It’s not 100% critical but if we’re going to have timelines that basically don’t allow a large portion of stake to come in immediately, it seems somewhat important to let them come back quickly
+00:29:53	Francesco D'Amato:	Replying to "Deposits and late re..."
+
+Or they might just never
+00:30:08	Mikhail Kalinin:	Reacted to "It’s not 100% critical but if we’re going to have timelines that basically don’t allow a large portion of stake to come in immediately, it seems somewhat important to let them come back quickly" with 👍
+00:30:10	Barnabé Monnot:	Reacted to "It’s not 100% critical but if we’re going to have timelines that basically don’t allow a large portion of stake to come in immediately, it seems somewhat important to let them come back quickly" with 👍
+00:30:14	Francesco D'Amato:	With or without builder withdrawal refunds?
+00:30:24	Francesco D'Amato:	Replying to "With or without buil..."
+
+(If the former, I need to update the PR)
+00:30:30	Justin Traglia:	Replying to "With or without bu..."
+
+I would say without refunds for now
+00:30:33	Potuz:	That was sooo before people decided that they didn’t want to wait for the deposit contract
+00:30:42	Francesco D'Amato:	Replying to "With or without buil..."
+
+👍
+00:30:51	Kevaundray Wedderburn:	Replying to "Deposits and late re..."
+
+Okay makes sense, so it’s precautionary.
+
+Won’t late registrations allow them to return immediately whereas with the deposit contract, they would go through the churn queue?
+00:31:34	Francesco D'Amato:	Replying to "Deposits and late re..."
+
+We could (with a bit of work) remove the deposit churn
+00:31:41	terence:	Builder top up / deposit is a different consensus spec PR right?
+00:31:45	Mikhail Kalinin:	we can stop updating PQ regs in advance to Izar istead of a cutoff, just discard those that are attempting to do an update, but that’s a mini-fork anyway
+00:32:04	Francesco D'Amato:	(Basically looks like only applying it to top-ups, which can go to the core, but not to new deposits, which cannot directly go to the core, and instead have to go through the core churn even after being deposited)
+00:32:26	terence:	We can benchmark that number as well
+00:33:10	Parithosh Jayanthi:	@Kevaundray Wedderburn ?
+00:34:23	Potuz:	Dima’s here, would Lido for example be even able to use that late registration mechanism? The Vals would be on different indices
+00:34:28	ignacio:	What's the rationale of doing I* if not enough operators did preregistrations?
+00:34:31	Potuz:	Or would you guys exit them anyway and redeposit
+00:34:37	Francesco D'Amato:	Replying to "What's the rationale..."
+
+What is "enough"?
+00:34:49	Francesco D'Amato:	Replying to "What's the rationale..."
+
+The rationale is we want to move away from BLS
+00:35:22	ignacio:	Replying to "What's the rationa..."
+
+If only 1 operator did a preregistration, clearly isn't enough since we'd exit 99% of the rest.
+00:35:48	Francesco D'Amato:	Replying to "What's the rationale..."
+
+We are quite sure we can get a large portion of the stake to register quite quickly
+00:35:56	ignacio:	Replying to "What's the rationa..."
+
+So why we need late preregistrations?
+00:36:00	Potuz:	Reacted to "We are quite sure we can get a large portion of the stake to register quite quickly" with 👍
+00:36:05	Francesco D'Amato:	Replying to "What's the rationale..."
+
+Because large portion is very different from all
+00:36:32	Francesco D'Amato:	Replying to "What's the rationale..."
+
+We might still have millions of ETH, maybe > 10M even, not registered in time
+00:37:01	terence:	Sorry guys have to jump to another call
+00:37:07	Francesco D'Amato:	To be clear there’s no reviving
+00:37:09	Francesco D'Amato:	It’s a new validator
+00:37:13	Francesco D'Amato:	Basically treat it as a new deposit
+00:37:13	Mikhail Kalinin:	Reacted to "It’s a new validator" with 👍
+00:37:16	Justin Traglia:	Reacted to "It’s a new valida..." with 👍
+00:37:29	ignacio:	Replying to "What's the rationa..."
+
+What is the amount of staked ETH done preregistrations for I* to be safe? As in, when does make sense to do I* and decide to a priori exit all the non-preregistered ones?
+00:37:37	Kevaundray Wedderburn:	I think there’s nothing wrong with doing both @Potuz right?
+
+Since we will eventually need the deposit contract anyways
+00:37:38	Justin Traglia:	Yeah francesco's version of this idea is better than my old one which you might have reviewed
+00:37:50	ignacio:	Replying to "What's the rationa..."
+
+I mean: do we care about a specific number to schedule I* ?
+00:38:30	Francesco D'Amato:	Replying to "What's the rationale..."
+
+I think it’s fine even if we have just 10M ETH at the end of the day, but we can very likely have much more
+00:38:45	Potuz:	We can do both @Kevaundray Wedderburn but all of the request stuff was removed from the spec already.
+00:38:59	Kevaundray Wedderburn:	Reacted to "We can do both @Kevaundray Wedderburn but all of the request stuff was removed from the spec already." with 👍
+00:40:09	Potuz:	I’d say we want Izar ready by the 15th
+00:40:30	Potuz:	Strike this comment, nvm
+00:41:21	Kevaundray Wedderburn:	@Dima Gusakov | Lido you said its fine if we don’t have deposits initially? (If so, for how long)
+00:41:59	Dima Gusakov | Lido:	Replying to "@Dima Gusakov | Lido..."
+
+Like a month or so should be fine
+00:42:09	Dima Gusakov | Lido:	Replying to "@Dima Gusakov | Lido..."
+
+Not ideal, but not the end of the world
+00:42:16	Mikhail Kalinin:	Reacted to "Like a month or so should be fine" with 👍
+00:42:23	Kevaundray Wedderburn:	Replying to "@Dima Gusakov | Lido..."
+
+Can you say why?
+00:42:24	Francesco D'Amato:	Yeah at the end of the day there are protocol considerations, but mostly this feature exists to get the stake back in
+00:42:36	Kevaundray Wedderburn:	Replying to "@Dima Gusakov | Lido..."
+
+ie why not three months for example
+00:42:46	Barnabé Monnot:	it would be good to have expectations for the izar fork date to have good signal from operators however
+00:42:55	Dima Gusakov | Lido:	Replying to "@Dima Gusakov | Lido..."
+
+Why not longer? We will not be able to allocate new stake and stake that had exited
+00:43:15	Kevaundray Wedderburn:	You mean late registrations?
+00:43:40	Potuz:	I think I’m more convinced that the deposit contract is the way to go
+00:43:51	Francesco D'Amato:	If we do the deposit contract route, we need to make sure the deposit churn increase thing works
+00:43:53	Kevaundray Wedderburn:	Replying to "I think I’m more con..."
+
+checks if PR was merged
+00:44:01	Potuz:	Replying to "I think I’m more con..."
+
+lol
+00:44:13	Potuz:	Reacted to "If we do the deposit contract route, we need to make sure the deposit churn increase thing works" with 👍
+00:44:29	Dima Gusakov | Lido:	Replying to "@Dima Gusakov | Lido..."
+
+Hence, loss in APR. Hence, leverage staking issue. And much more
+00:44:32	Justin Traglia:	Replying to "I think I’m more ..."
+
+Definitely don't feel comfortable merging anything right now
+00:44:41	Potuz:	Can we get Lido to review
+00:44:43	Barnabé Monnot:	Reacted to "Hence, loss in APR. Hence, leverage staking issue. And much more" with 👍
+00:44:47	Mikhail Kalinin:	Replying to "If we do the deposit..."
+
+can’t we remove the activation churn from deposit processing?
+00:44:50	Potuz:	I mean the Heze registry
+00:45:01	ethDreamer (Mark):	Replying to "I think I’m more con..."
+
+I’m definitely leaning more towards deposit contract
+00:45:13	Dima Gusakov | Lido:	We can populate registry after Izar
+00:45:22	Dima Gusakov | Lido:	If we deliver this contract later
+00:45:23	Potuz:	Reacted to "We can populate registry after Izar" with 👍
+00:45:28	Potuz:	yes
+00:45:33	Potuz:	Thank you for understanding 🙂
+00:45:52	Mikhail Kalinin:	Replying to "If we do the deposit..."
+
+also, we will have to reduce the withdrawal delay that is set at the fork to release the stake earlier
+00:45:53	Francesco D'Amato:	Replying to "If we do the deposit..."
+
+No because of top-ups
+00:46:12	Francesco D'Amato:	Replying to "If we do the deposit..."
+
+We have to keep it for top-ups
+00:46:16	Mikhail Kalinin:	Replying to "If we do the deposit..."
+
+I see, when you top-up a core val
+00:46:17	Dima Gusakov | Lido:	Reacted to "Thank you for understanding 🙂" with 🙏
+00:46:24	Mikhail Kalinin:	Reacted to "We have to keep it for top-ups" with 👍
+00:46:29	Francesco D'Amato:	Replying to "If we do the deposit..."
+
+(Still doable I think but it was a bit more complicated than I thought because of this)
+00:46:33	ethDreamer (Mark):	Reacted to "We can populate registry after Izar" with 👍
+00:46:48	Mikhail Kalinin:	Replying to "If we do the deposit..."
+
+maybe new val creation can bypass it?
+00:47:46	Potuz:	Or we can never populate it and let pools deal with it
+00:48:00	Potuz:	But populate from the deployment on
+00:48:07	Barnabé Monnot:	does anything extra need to be built on the infra layer for the registry? or does lido already have in place frontrunning protection measures that they can keep for longer
+
+because the registry can also go live outside of the critical path and be populated from a later fork too
+00:49:33	Potuz:	Replying to "does anything extra ..."
+
+I would take the finalized registry completely outside of the hot path and even the medium term path
+00:50:12	jasperghost:	It’s going to be challenging to get all of rocket pools nodes registered, tho we are a small % of stake.
+00:50:12	Potuz:	We need anyway confirmation very early as soon as deploying the contract
+00:50:41	ignacio:	I believe if not enough people do not do preregistrations before I*; what is the point of launching I*? 
+(I might be missing something)
+00:50:47	Francesco D'Amato:	Well I don’t think we can commit to not launching the fork based on how much stake has registered. If we have to fork and there’s stake that misses it, we and they have to deal with not being part of the validator set for however long it takes
+00:50:57	Justin Traglia:	Replying to "Well I don’t thin..."
+
+Yeah agreed.
+00:51:01	Mikhail Kalinin:	Replying to "Well I don’t think w..."
+
++1
+00:51:13	Francesco D'Amato:	Replying to "I believe if not eno..."
+
+It makes the CL safe
+00:51:28	Francesco D'Amato:	Replying to "I believe if not eno..."
+
+Having X Millions of ETH is way less important than cryptographic safety
+00:51:29	Dima Gusakov | Lido:	Replying to "Well I don’t think w..."
+
+Tough, but fair
+00:53:55	Fredrik:	Reacted to "Well I don’t think we can commit to not launching the fork based on how much stake has registered. If we have to fork and there’s stake that misses it, we and they have to deal with not being part of the validator set for however long it takes" with ➕
+00:54:22	ignacio:	Replying to "I believe if not e..."
+
+It is not only about X, no? Who is X? If only operator A has preregister, then we havce 1 entity in Core attestor and can do whatever it wants?
+00:54:24	Luca | Vero:	Reacted to "Well I don’t think we can commit to not launching the fork based on how much stake has registered. If we have to fork and there’s stake that misses it, we and they have to deal with not being part of the validator set for however long it takes" with 👍
+00:54:38	ignacio:	Replying to "I believe if not e..."
+
+WOuld be ideal if we have better define what is this minimum X nubmer and shape maybe?
+00:54:39	Potuz:	We can immediately exit and withdraw validators and bite that bullet
+00:54:47	ignacio:	Replying to "I believe if not e..."
+
+Or we only care about the number and nothing else?
+00:55:28	ignacio:	Replying to "I believe if not e..."
+
+I beleive we need to know more about operators commitment reg readiness and outreach work to understand where are we getting into
+00:56:16	Kevaundray Wedderburn:	We would tell new nodes to always sync from a recent finalised checkpoint in that case then (which I think most already do?)
+00:56:28	Kevaundray Wedderburn:	Replying to "We would tell new no..."
+
+For long range attacks
+00:59:39	ignacio:	Repeating Francesco question: Is the rate of processing in the new deposit contract enough to digest all the people that want to get in?
+
+I think that's hte main tension between late preregistrations and the new deposit contract?
+01:00:59	terence:	Is there a PR to review for the  request type? And the api? For the CL side
+01:03:55	Francesco D'Amato:	The worry around registering in time is mostly about operators with complicated infra I believe (like onchain staking pools but not only)
+01:04:01	Potuz:	Replying to "Is there a PR to rev..."
+
+It was already merged
+01:04:04	Potuz:	Replying to "Is there a PR to rev..."
+
+And removed
+01:04:09	Kevaundray Wedderburn:	Reacted to "The worry around registering in time is mostly about operators with complicated infra I believe (like onchain staking pools but not only)" with 👍
+01:04:40	Justin Traglia:	100 requests per payload * 7200 slots per day would be enough to register everyone in a single day...
+01:04:54	Justin Traglia:	Reacted to "The worry around r..." with 👍
+01:04:56	terence:	Replying to "Is there a PR to rev..."
+
+Ah ok so we just need to revert the removed PR and hopefully no conflict
+01:05:40	Barnabé Monnot:	some operators can move at their own speed, some are blocked by their clients’ speed
+
+some operators have constraints from onchain or offchain infra
+
+it is always difficult to ask “how fast can you be ready” vs “can you be ready by X”
+01:06:08	Justin Traglia:	Reacted to "some operators can..." with 👍
+01:06:10	Ladislaus:	Reacted to "some operators can move at their own speed, some are blocked by their clients’ speed
+
+some operators have constraints from onchain or offchain infra
+
+it is always difficult to ask “how fast can you be ready” vs “can you be ready by X”" with 👆
+01:06:17	Kevaundray Wedderburn:	I think it also depends on their hardware. On a AMD Ryzen 9 7950X3D , XMSS keygen will take about 3 hours, 5 minutes on a rtx 5090.
+
+This assumes no pruning.
+
+For entities with 100s of validators, I think they would need to be cognisant of this
+01:06:48	Parithosh Jayanthi:	Yeah might be some opsec reasons to not use a hosted 5090 they rent for a bit
+01:06:51	jasperghost:	A month usually gets a majority of rocket pool nodes to update important client updates and similar
+01:07:03	Kevaundray Wedderburn:	Reacted to "Yeah might be some opsec reasons to not use a hosted 5090 they rent for a bit" with 👍
+01:07:20	Francesco D'Amato:	Reacted to "some operators can move at their own speed, some are blocked by their clients’ speed
+
+some operators have constraints from onchain or offchain infra
+
+it is always difficult to ask “how fast can you be ready” vs “can you be ready by X”" with 👍
+01:07:44	ethDreamer (Mark):	I raised this this morning as a key issue
+01:07:53	Ladislaus:	the registration *is* a blocker if as an operator you do not have access to the withdrawal credentials; this affects a significant amount of stake
+01:07:57	ignacio:	What does launching I* as fast as possible help with this risk?
+01:08:20	ethDreamer (Mark):	Replying to "I raised this this m..."
+
+I see two repos
+https://github.com/ethereum/eth-xmss-vrf 
+
+https://github.com/ethstaker/ethstaker-deposit-cli
+01:09:18	Barnabé Monnot:	you do not preregister using bls keys
+01:09:29	Potuz:	That was my mistake as well in a call Ben
+01:09:56	ignacio:	I think is still relevant in I* who has registered. IF only 1 operator did, are we fine with activating I*?
+01:09:59	Potuz:	Lol, there’s nothing safe about these forks 😄
+01:10:13	jasperghost:	Reacted to "Lol, there’s nothing safe about these forks 😄" with 😂
+01:10:49	Potuz:	@Francesco D'Amato if we now go with a cuttoff, can the attesting set be completely frozen at F-2?
+01:11:03	Kalo | Obol:	Reacted to "Lol, there’s nothing..." with 👍
+01:11:10	Ben Edgington:	Reacted to "That was my mistake as well in a call Ben" with 🤝
+01:11:14	ignacio:	Me and Tau yes (EL contract)
+01:11:21	Kevaundray Wedderburn:	PQ registration?
+01:11:23	terence:	CL is simple right?
+01:11:32	Barnabé Monnot:	Replying to "I think is still rel..."
+
+feels a bit like a strawman because even in the worse scenarios we would expect more than one operator to preregister (and more than one)
+
+this is the case as long as preregistration contract ships asap (jan 7th?)
+01:11:38	Francesco D'Amato:	The code that was removed was for deposits from the old contract, not the new contract
+01:11:49	Mikhail Kalinin:	Replying to "@Francesco D'Amato i..."
+
+are you thinking about making this in the spec?
+01:13:11	ethDreamer (Mark):	Was looking at something like this for the EL operation
+01:13:12	ethDreamer (Mark):	class ValidatorPQDepositRequest(Container):
+    pubkey: XMSSPubkey
+    vrf_root: VRFRoot
+    withdrawal_credentials: Bytes32
+    amount: Gwei
+    is_topup: Boolean
+01:13:25	Potuz:	The sweep
+01:13:26	Justin Traglia:	Replying to "class ValidatorPQD..."
+
+Let's not put PQ in the name
+01:13:43	ethDreamer (Mark):	Replying to "class ValidatorPQDep..."
+
+Sure.. this is just very first pass
+01:14:05	Mikhail Kalinin:	Replying to "class ValidatorPQDep..."
+
+where to put the sweep threshold? withdrawal creds?
+01:14:29	Justin Traglia:	Replying to "class ValidatorPQD..."
+
+I suppose the sweep threshold would be stored as a Uint16 in the withdrawal creds.
+01:15:09	Kevaundray Wedderburn:	We need a fork on the EL to activate the contract requests
+01:15:21	Justin Traglia:	Reacted to "We need a fork on ..." with 👍
+01:15:35	Francesco D'Amato:	Replying to "@Francesco D'Amato i..."
+
+How would it work in the spec? You’d compute and write in state the attesting sets one epoch before the Izar fork?
+01:15:54	Potuz:	Replying to "@Francesco D'Amato i..."
+
+No no, I don’t want to put it in the spec
+01:16:04	Mikhail Kalinin:	Replying to "class ValidatorPQDep..."
+
+i believe we should decided on a validator structure on CL, if we want sweep_threshold to be a separate field there then probably a new deposit contract should also reflect that
+01:16:17	Justin Traglia:	Reacted to "i believe we shoul..." with ➕
+01:16:24	Potuz:	Replying to "@Francesco D'Amato i..."
+
+The issue is that if clients can use dependent root as an invariant now because of this, then perhaps it’s worth keeping the cuttof
+01:16:31	Potuz:	Replying to "@Francesco D'Amato i..."
+
+If we don’t go  with late registrations
+01:16:32	Mikhail Kalinin:	Replying to "@Francesco D'Amato i..."
+
+i was going to say that on the spec level it isn’t going to work
+01:17:18	Potuz:	Replying to "@Francesco D'Amato i..."
+
+No I don’t want to put it in the spec, question is if it now becomes true that the whole attesting set is frozen at F-2,e even though it’s not computed and not stored in the state
+01:17:54	Francesco D'Amato:	Replying to "@Francesco D'Amato i..."
+
+I am not sure what it can look like, because the attesting set for the first epoch of Izar does need to be written in state, and would then need to be consistent with this set frozen at F-2
+01:18:03	Francesco D'Amato:	Replying to "@Francesco D'Amato i..."
+
+So we’d need to be able to compute the F-2 set at F
+01:18:23	ignacio:	Replying to "I think is still r..."
+
+strawman in which sense? if preregistrations work as expected, we wouldn't have all this discussion about late preregistrations and etc no?
+01:19:01	Kevaundray Wedderburn:	I’m not sure, just trying to think about whether we need to freeze deposits before I* and what are the tradeoffs
+01:19:43	Potuz:	Replying to "@Francesco D'Amato i..."
+
+I think I’m not being clear myself.  Let me phrase this formally. 
+
+Given two branches that fork off from a point >  F-2 across the fork but have the same dependent root at F-2, will they have the same attesting set at F?
+01:20:10	Potuz:	Replying to "@Francesco D'Amato i..."
+
+Regardless of how we compute or store it, I mean with the current spec.
+01:20:13	Francesco D'Amato:	Replying to "@Francesco D'Amato i..."
+
+Not today, e.g. balances can be different, who’s active can be different
+01:20:29	Barnabé Monnot:	Replying to "I think is still rel..."
+
+how well preregistrations work depends on when Izar is shipping, so there is some reflexivity here
+01:20:42	Potuz:	Replying to "@Francesco D'Amato i..."
+
+With the cutoff as well?
+01:21:20	ignacio:	Replying to "I think is still r..."
+
+If hte narrative is that you can preregister after I*, clearly people might just wait and do it after too.
+01:21:58	Potuz:	The request type is trivial
+01:22:04	Potuz:	There’s no contention at all
+01:22:35	Francesco D'Amato:	Oh what about changing the validator record or not?
+01:22:38	Barnabé Monnot:	Replying to "I think is still rel..."
+
+you do not get rewards for the time between i* and your late preregistrations
+01:23:00	ignacio:	Not to re-ask again: but is the deposit churn limit be enough to really digest all the people that might want to re-entery?
+
+If the answer is "no", is the deposit contract really solving what we want?
+01:24:53	Potuz:	Replying to "Oh what about changi..."
+
+We should
+01:24:56	Francesco D'Amato:	There’s ways for this to work in reasonable timelines
+01:25:07	terence:	That will be in the next orbit devnet? The request type
+01:25:16	ignacio:	Reacted to "There’s ways for ..." with 👍
+01:26:11	ethDreamer (Mark):	class ValidatorDepositRequest(Container):
+    pubkey: XMSSPubkey
+    vrf_root: VRFRoot
+    execution_address: ExecutionAddress
+    sweep_threshold: Uint16
+    amount: Gwei
+    is_topup: Boolean
+01:26:41	Dima Gusakov | Lido:	Justin keeps killing my branding!
+01:26:46	Potuz:	is_topup is not needed also
+01:26:54	ethDreamer (Mark):	Reacted to "is_topup is not needed also" with 👍
+01:27:23	Kevaundray Wedderburn:	It would be good to chat async about the registry
