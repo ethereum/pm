@@ -1,0 +1,140 @@
+{
+  "meeting": "ACDE #252 - December 29, 2026",
+  "highlights": {
+    "fork_status_and_schedule": [
+      {
+        "timestamp": "00:03:38",
+        "highlight": "EIP-8560 attester slashing pause soft fork pulled forward to Jan 7 (from Jan 26 Glamsterdam date); client releases in progress"
+      },
+      {
+        "timestamp": "00:16:45",
+        "highlight": "CL-first fork order adopted: Heze (CL + small EL companion with EIP-8483 only) ships ~Jan 27; Izar (PQ orbit, CL-only) targets end-Jan/early-Feb; Bogot\u00e1 (frame transactions) stays end-Q1/early-Q2"
+      },
+      {
+        "timestamp": "01:03:57",
+        "highlight": "Naming: Bogot\u00e1 retained for the frames fork; Heze used for both CL and the EL companion fork (EIP-8483 only)"
+      }
+    ],
+    "pq_migration_staker_readiness": [
+      {
+        "timestamp": "00:23:52",
+        "highlight": "Vitalik: cube-root attacks on secp256k1 and significantly worse on pairing-based curves (BLS); motivates CL-first acceleration"
+      },
+      {
+        "timestamp": "00:28:06",
+        "highlight": "Validators not registered by Izar activation will be exited; re-entry possible once PQ deposit contract ships with Bogot\u00e1"
+      },
+      {
+        "timestamp": "01:01:23",
+        "highlight": "XMSS key generation is non-trivial: ~3 hours on a NUC, ~4-5 min with a GPU; operators should consolidate validators to one XMSS key to reduce keygen cost"
+      },
+      {
+        "timestamp": "00:33:01",
+        "highlight": "Lido: mid-February is realistic minimum for operator readiness; end-of-January Izar activation would risk stuck/exited stake across major protocols"
+      }
+    ],
+    "bogota_frame_transactions": [
+      {
+        "timestamp": "01:10:09",
+        "highlight": "Spec freeze target: 2 weeks (by Jan 16-18 interop); major feature decisions must close today, fine-tuning continues"
+      },
+      {
+        "timestamp": "01:18:56",
+        "highlight": "SELFDESTRUCT: EIP-4758 full removal dropped; PR-13016 adopted \u2014 tx.sender is never self-destructed (nonce bumped instead); all other self-destruct behavior preserved"
+      },
+      {
+        "timestamp": "01:28:51",
+        "highlight": "SSZ tree hashes for frame transaction signing/TX hash accepted; encoding unchanged; 5 of 7 EL clients have implementations; Besu and Reth outstanding"
+      }
+    ],
+    "pq_accounts_keystore": [
+      {
+        "timestamp": "00:57:22",
+        "highlight": "ERC-8517 (PQ key derivation from mnemonic) and ERC-8519 (PQ encrypted keystore v5) need immediate finalization; tools depend on them"
+      },
+      {
+        "timestamp": "01:30:03",
+        "highlight": "EIP-8585 / EIP-8586 (default account alternatives from Monolith/CatLabs) introduced; discussion deferred to PQ-EL breakout Jan 5"
+      }
+    ],
+    "organizational": [
+      {
+        "timestamp": "00:04:16",
+        "highlight": "Ben: accelerated fork governance bypassed normal process; commits to transparency; client releases serve as implicit ratification"
+      },
+      {
+        "timestamp": "00:12:46",
+        "highlight": "Post-PQAI-safety default reverts to normal cadence; any further acceleration requires a fresh explicit decision"
+      },
+      {
+        "timestamp": "01:29:41",
+        "highlight": "Next week's PQ-EL breakout (Jan 5) reframed as EL PQ accounts-focused; additional design calls: cross-chain key interop today (post-call), keystore tomorrow"
+      },
+      {
+        "timestamp": "01:44:48",
+        "highlight": "EIP champions outside PQ scope: expect March before fork scoping reopens for broader proposals"
+      }
+    ]
+  },
+  "action_items": [
+    {
+      "timestamp": "00:57:22",
+      "action": "Finalize ERC-8517 and ERC-8519 immediately; tooling is blocked on them",
+      "owner": "EF / relevant ERC authors"
+    },
+    {
+      "timestamp": "01:25:50",
+      "action": "Besu and Reth: implement SSZ tree hash for frame transactions (now decided)",
+      "owner": "Besu, Reth"
+    },
+    {
+      "timestamp": "01:13:50",
+      "action": "Merge PR-13016 (tx.sender SELFDESTRUCT carve-out) into Bogot\u00e1 spec",
+      "owner": "EL spec / client teams"
+    }
+  ],
+  "decisions": [
+    {
+      "timestamp": "00:03:38",
+      "decision": "EIP-8560 attester slashing pause activated Jan 7 (ratified by client releases)"
+    },
+    {
+      "timestamp": "00:19:05",
+      "decision": "EIP-8483 moved out of Bogot\u00e1 into a separate earlier EL fork (Heze EL companion)"
+    },
+    {
+      "timestamp": "01:03:57",
+      "decision": "Fork naming: Heze for the Jan 27 CL+EL companion fork; Bogot\u00e1 for the frame transactions fork"
+    },
+    {
+      "timestamp": "01:18:56",
+      "decision": "SELFDESTRUCT: EIP-4758 dropped; PR-13016 adopted \u2014 tx.sender address never deleted, nonce bumped instead"
+    },
+    {
+      "timestamp": "01:28:51",
+      "decision": "SSZ tree hashing for frame transaction signing hash and TX hash included in Bogot\u00e1; encoding stays RLP"
+    }
+  ],
+  "targets": [
+    {
+      "timestamp": "00:03:38",
+      "target": "EIP-8560 soft fork (attester slashing pause) \u2014 Jan 7, 2027"
+    },
+    {
+      "timestamp": "00:13:42",
+      "target": "Glamsterdam mainnet \u2014 Jan 26, 2027"
+    },
+    {
+      "timestamp": "00:24:18",
+      "target": "Heze (Sepolia/Hoodi testnets ~Jan 17-18, mainnet ~Jan 27, 2027)"
+    },
+    {
+      "timestamp": "00:25:09",
+      "target": "Izar (PQ orbit, CL-only) \u2014 end of Jan / early Feb 2027"
+    },
+    {
+      "timestamp": "01:06:38",
+      "target": "Bogot\u00e1 spec freeze \u2014 Jan 16-18, 2027 (interop deadline)"
+    }
+  ]
+}
