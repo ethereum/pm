@@ -1,0 +1,113 @@
+{
+  "meeting": "Keystore Breakout #1 - December 30, 2026",
+  "highlights": {
+    "keystore_design": [
+      {
+        "timestamp": "00:12:10",
+        "highlight": "EIP-8571 minimal Keystore: shared contract with ID, 12-byte config, and authenticator pointer per key row"
+      },
+      {
+        "timestamp": "00:14:02",
+        "highlight": "Strong bias toward shared Keystore over per-account storage; Mislav wants to close that debate"
+      },
+      {
+        "timestamp": "00:40:16",
+        "highlight": "12 config bytes left intentionally undefined; compound authenticators parse them, avoiding N\u00d7M authenticator explosion"
+      },
+      {
+        "timestamp": "00:53:10",
+        "highlight": "Mempool: prefer ERC-7562 associated storage rules over a Keystore-specific exemption for broader authenticator flexibility"
+      }
+    ],
+    "eip_vs_erc": [
+      {
+        "timestamp": "00:14:33",
+        "highlight": "Mislav favors EIP (system contract); others argue Keystore touches no protocol rules and should be an ERC with EIP-8141 referencing it"
+      },
+      {
+        "timestamp": "00:44:29",
+        "highlight": "Chat consensus: Keystore is technically an ERC; EIP-8141 default account is what mandates its deployment"
+      }
+    ],
+    "authenticator_verifier_relationship": [
+      {
+        "timestamp": "00:25:53",
+        "highlight": "Authenticator wraps one or more verifiers and adds composable logic (multisig, threshold); verifier is more constrained"
+      },
+      {
+        "timestamp": "00:28:21",
+        "highlight": "lightclient: no need for separate EVM authenticate path\u2014add proof frames to eth_call/eth_simulate instead"
+      },
+      {
+        "timestamp": "00:37:08",
+        "highlight": "Ernesto: authenticator-defined ID risks inconsistency; proposes ID fixed by EIP as hash(verifier, key) for determinism"
+      }
+    ],
+    "simplified_keystore_alternative": [
+      {
+        "timestamp": "00:19:46",
+        "highlight": "Jan Camenisch proposes replacing Keystore with a single on-chain key hash; all policy logic lives in verifier contracts"
+      },
+      {
+        "timestamp": "00:24:19",
+        "highlight": "Kassandra: single-hash approach is functionally similar to Keystore ID\u2192authenticator mapping; Keystore adds portability and discoverability"
+      }
+    ],
+    "account_bootstrapping_portability": [
+      {
+        "timestamp": "01:10:12",
+        "highlight": "Kassandra proposes standardized init pipeline: always deploy default account first with simple key, then rotate\u2014enables key-based account discovery across chains"
+      },
+      {
+        "timestamp": "01:12:49",
+        "highlight": "Universal factory (EIP-7997) could deploy default account on frames chains and 4337 account on non-frames chains at same address"
+      }
+    ],
+    "open_keystore_items": [
+      {
+        "timestamp": "01:22:50",
+        "highlight": "Remaining open items: mempool rules, optional atomic remove+add, optional proof-of-possession, single vs dual authenticate interface"
+      }
+    ]
+  },
+  "action_items": [
+    {
+      "timestamp": "00:23:44",
+      "action": "Jan Camenisch to prepare slides comparing single-hash vs full Keystore approaches for next breakout",
+      "owner": "Jan Camenisch"
+    },
+    {
+      "timestamp": "01:10:12",
+      "action": "Kassandra to write up standardized account initialization pipeline and universal factory workflow",
+      "owner": "Kassandra"
+    },
+    {
+      "timestamp": "01:26:06",
+      "action": "Artem Martiukhin to follow up on associated storage mempool rules in Ethereum Magicians thread",
+      "owner": "Artem Martiukhin"
+    }
+  ],
+  "decisions": [
+    {
+      "timestamp": "00:14:02",
+      "decision": "Shared Keystore preferred over per-account storage; debate considered closed"
+    },
+    {
+      "timestamp": "00:35:38",
+      "decision": "Key-in-place mutation removed; delete+add required to preserve ID\u2192key invariant"
+    },
+    {
+      "timestamp": "00:36:29",
+      "decision": "setDelegate removed from Keystore spec; belongs in a separate standard"
+    },
+    {
+      "timestamp": "01:15:04",
+      "decision": "Keystore should not become a DSL for complex account policies (Vitalik); policy logic belongs in authenticators or separate ERCs"
+    },
+    {
+      "timestamp": "01:18:05",
+      "decision": "Provably non-upgradeable accounts are niche; handle via a separate ERC-standardized account, not the default account"
+    }
+  ],
+  "targets": []
+}

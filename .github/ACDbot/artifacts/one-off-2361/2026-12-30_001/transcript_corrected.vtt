@@ -1,0 +1,2078 @@
+WEBVTT
+
+1
+00:08:13.150 --> 00:08:14.770
+Mislav Javor | Ethlabs: Hello, everyone.
+
+2
+00:08:21.460 --> 00:08:22.140
+ivo Georgiev @ ambire: Bye.
+
+3
+00:08:27.230 --> 00:08:32.440
+Mislav Javor | Ethlabs: We'll wait for, like, 4… 3-4 minutes more, just for people who
+
+4
+00:08:32.880 --> 00:08:43.539
+Mislav Javor | Ethlabs: might be a bit delayed, and then I'll start with a short presentation, and then we can open all the discussions on the Keystore, and the default account, and everything.
+
+5
+00:08:43.820 --> 00:08:51.580
+Mislav Javor | Ethlabs: Hopefully there is… As much of us as possible, so we can have a broad consensus around this.
+
+6
+00:08:59.630 --> 00:09:01.060
+Toni Wahrstätter: Hello, everyone.
+
+7
+00:09:03.810 --> 00:09:04.869
+Nico: GM, GM?
+
+8
+00:09:42.910 --> 00:09:51.519
+Mislav Javor | Ethlabs: just for those who just joined, we'll be waiting for, 2 or 3 more minutes, and then I'll start with a short presentation.
+
+9
+00:09:51.670 --> 00:09:59.460
+Mislav Javor | Ethlabs: And then everyone's invited to add their own ideas and proposals and critiques and everything else.
+
+10
+00:10:00.840 --> 00:10:06.360
+Mislav Javor | Ethlabs: By the way, Zoom is telling me that I have low bandwidth, so if at any point my…
+
+11
+00:10:07.230 --> 00:10:11.280
+Mislav Javor | Ethlabs: audio or presentation starts to lag, please,
+
+12
+00:10:11.390 --> 00:10:13.500
+Mislav Javor | Ethlabs: Please let me know, immediately.
+
+13
+00:11:13.110 --> 00:11:18.220
+Mislav Javor | Ethlabs: Okay, I'll start, now…
+
+14
+00:11:18.750 --> 00:11:31.209
+Mislav Javor | Ethlabs: quickly, and yeah, if other people join in, we'll fill in the context when they join. First of all, thank you everyone very much for joining. I think this is a…
+
+15
+00:11:31.390 --> 00:11:37.420
+Mislav Javor | Ethlabs: important topic that we need to kind of gain a consensus around. There have been quite a few…
+
+16
+00:11:37.540 --> 00:11:49.529
+Mislav Javor | Ethlabs: open questions, some of them have been mentioned in the Ethereum Magicians, some of them have been made as PRs to the EIP of the Keystore, some of them in the Signal group, some people reached out to me in,
+
+17
+00:11:49.660 --> 00:11:56.249
+Mislav Javor | Ethlabs: in DMs, and I'm sure that there are some people who haven't interacted yet who would love to
+
+18
+00:11:56.720 --> 00:12:00.959
+Mislav Javor | Ethlabs: Love to do so. Just a question, can you folks see my screen?
+
+19
+00:12:04.680 --> 00:12:09.859
+Mislav Javor | Ethlabs: Alright, I'll take the thumbs up as a yes. So, okay.
+
+20
+00:12:10.130 --> 00:12:34.119
+Mislav Javor | Ethlabs: just to get started, so we have a sort of shared context. The discussion here is around EIP8571 Keystore, and, you know, pros and cons, what things we did well, what things we could do differently. What is the idea is that one, shared contract holds the keys for all the accounts on Ethereum. The reasons for this are that we gain account portability.
+
+21
+00:12:34.120 --> 00:12:39.060
+Mislav Javor | Ethlabs: Theoretically, even for, like, L2s, which was a discussion that we had yesterday, they could
+
+22
+00:12:39.060 --> 00:12:44.669
+Mislav Javor | Ethlabs: Copy this contract and ingest the keys, and we also set a strong…
+
+23
+00:12:44.960 --> 00:12:57.680
+Mislav Javor | Ethlabs: precedent, or strong preference, or a shelling point, however you want to call it, around how the accounts should work on Ethereum. But we are keeping it very non-committal, so the idea is that we shouldn't
+
+24
+00:12:58.020 --> 00:13:00.480
+Mislav Javor | Ethlabs: Sacrifice generality
+
+25
+00:13:00.480 --> 00:13:18.650
+Mislav Javor | Ethlabs: to gain standardization, and so this is the reason why EIP8571 is called the minimal ethereum Keystore. It's not a full Keystore, it's not an opinionated account model. It's heavily inspired by EIP8130, but it reduces the scope so that it becomes just a very
+
+26
+00:13:18.650 --> 00:13:24.880
+Mislav Javor | Ethlabs: general purpose, key store, model. So, simply thing, it has an ID.
+
+27
+00:13:25.450 --> 00:13:44.220
+Mislav Javor | Ethlabs: for every single key. It has a configuration, which is sort of a to-be-defined set of 12 bytes that will define, you know, certain things that we can't think of today, and it has an authenticator that basically says, hey, here is the smart contract that's gonna tell you whether or not
+
+28
+00:13:44.320 --> 00:14:02.840
+Mislav Javor | Ethlabs: this key has properly signed this transaction. And the authenticator is a very, very, very general interface. It doesn't make any assumptions on how this should work, which we'll see later in the presentation. So, one of the first open questions that we might be discussing later is.
+
+29
+00:14:02.960 --> 00:14:13.540
+Mislav Javor | Ethlabs: Should the keys live in the shared key store or account storage? I think right now there is a very big bias towards the shared key store. I would like to close this chapter. I think…
+
+30
+00:14:13.840 --> 00:14:30.900
+Mislav Javor | Ethlabs: we don't really have any specific pros to keep it in the storage, which, like, are much, much bigger than the Keystore. There might be, like, architectural preferences that people have, but we are on a very tight schedule, and personally, we can have this for discussion. I would love to
+
+31
+00:14:30.900 --> 00:14:37.079
+Mislav Javor | Ethlabs: Just close this part of the discussion and talk that we will be working With a shared Keystore.
+
+32
+00:14:37.120 --> 00:14:54.710
+Mislav Javor | Ethlabs: One of the other things that was mentioned by Joav, by Vitalik, by others in some of the chats, has been that it might not need be an EIP, it might just be an ERC, just a standard that, you know, we heavily endorse.
+
+33
+00:14:55.070 --> 00:14:59.299
+Mislav Javor | Ethlabs: Personal opinion, again, I'm much more in favor of having it as an EIP.
+
+34
+00:14:59.810 --> 00:15:17.249
+Mislav Javor | Ethlabs: just because we are then setting, like, a system contract, a default account that points to the EIP, and we are setting a very, very strong signal that, hey, this is the way accounts work. And I know some people are afraid that, you know, we will be locking out certain innovation and use cases.
+
+35
+00:15:17.250 --> 00:15:26.090
+Mislav Javor | Ethlabs: I can assure you that the Keystore is written in such a way that this will not happen. So, it is a fully general account system. You can express
+
+36
+00:15:26.140 --> 00:15:43.580
+Mislav Javor | Ethlabs: basically any account model that has been envisioned so far, including future-facing things like ePBS, 8288 aggregation, the privacy PR or EIP that has been proposed by Nico and Vitalik, all of these things.
+
+37
+00:15:43.710 --> 00:15:53.029
+Mislav Javor | Ethlabs: are compatible with the Keystore as it stands now. Not only that, all of these things can be mixed and matched, right? So you can…
+
+38
+00:15:53.110 --> 00:16:00.170
+Mislav Javor | Ethlabs: have one privacy authenticator combined with one multi-sig authenticator combined with one Lean Sphinx authenticator.
+
+39
+00:16:00.170 --> 00:16:16.980
+Mislav Javor | Ethlabs: So you are really working with a general system here. This is why I'm strongly in favor of having it as an EIP, but of course, there have been critiques on why this shouldn't be done, and this was, like, brought up yesterday by Vitalik, is that we are adding call data.
+
+40
+00:16:17.330 --> 00:16:36.899
+Mislav Javor | Ethlabs: to every single transaction. So I've done a little bit of benchmarking, well, not me, Claude did a little bit of benchmarking, and right now, we will be adding a deeply insignificant amount of call data, right? 0.5 or 0.9% to most of the transactions, or even less.
+
+41
+00:16:36.900 --> 00:16:48.609
+Mislav Javor | Ethlabs: But after aggregation, the fixed 63 bytes will be somewhat significant. I still don't think it's the end of the world, personally, but yeah, we will be adding, like.
+
+42
+00:16:49.800 --> 00:16:57.660
+Mislav Javor | Ethlabs: 27% to 11% of call data. But this is not something that we actually have to live with.
+
+43
+00:16:58.070 --> 00:17:06.060
+Mislav Javor | Ethlabs: Authenticators are very generic, so we don't have to write an authenticator where the public key is sent in the data.
+
+44
+00:17:06.190 --> 00:17:10.309
+Mislav Javor | Ethlabs: We can store the public key in storage.
+
+45
+00:17:10.540 --> 00:17:29.270
+Mislav Javor | Ethlabs: Or, theoretically, in the future, we could also make opcode that allows account code to introspect proof frames. This was proposed in some points, so there are many ways that we could sort this out in the future.
+
+46
+00:17:29.550 --> 00:17:34.059
+Mislav Javor | Ethlabs: while also getting all the benefits of the Keystore today. So this is the first, maybe.
+
+47
+00:17:34.650 --> 00:17:41.890
+Mislav Javor | Ethlabs: a contentious topic that I would like to now pause a little bit and have people voice out if they have some opinions on this.
+
+48
+00:17:47.540 --> 00:17:50.620
+frangio: Does this require a new opcode, or…
+
+49
+00:17:51.400 --> 00:17:56.009
+frangio: Is it, implementable with TX param already.
+
+50
+00:17:57.690 --> 00:18:01.820
+Mislav Javor | Ethlabs: The introspection of the proof frame.
+
+51
+00:18:02.950 --> 00:18:03.710
+frangio: Yes.
+
+52
+00:18:04.440 --> 00:18:12.120
+Mislav Javor | Ethlabs: I think there are ways now to introspect the proof frame, which are not super elegant. You can do…
+
+53
+00:18:12.430 --> 00:18:23.849
+Mislav Javor | Ethlabs: Actually, I don't know. I don't know, like, enough. I didn't do, like, a deep enough analysis, because this just came up yesterday, so I was doing, like, a little bit of a vibe-coded analysis.
+
+54
+00:18:24.320 --> 00:18:30.639
+Mislav Javor | Ethlabs: But yes, you are able to introspect, but I think proof frames you cannot introspect at this point.
+
+55
+00:18:30.910 --> 00:18:32.390
+Mislav Javor | Ethlabs: Tony?
+
+56
+00:18:35.470 --> 00:18:41.489
+Toni Wahrstätter: Yeah, I think you can't introspect those, because, of course, we want to keep them aggregatable, so at least the signature must be
+
+57
+00:18:41.910 --> 00:18:50.980
+Toni Wahrstätter: non-introspectable, but I'm wondering, like, if every verifier would take, a 32-byte key,
+
+58
+00:18:51.260 --> 00:18:56.419
+Toni Wahrstätter: independent of, how long the public keys are, for example, with SL,
+
+59
+00:18:57.010 --> 00:19:11.889
+Toni Wahrstätter: With, MLDSA, we would hash the key. We would probably do the same with all the other verifiers, so, it should just be fine if we… I don't… what I'm saying, I'm not concerned about this additional data. It feels like we…
+
+60
+00:19:12.730 --> 00:19:16.639
+Toni Wahrstätter: We can find other ways around to not provide the public key twice.
+
+61
+00:19:17.620 --> 00:19:29.459
+Mislav Javor | Ethlabs: Yes, the trivial way is to just store it in storage. Like, you can have it stored, and then the… it's not in the cold data, it just gets read every time from storage.
+
+62
+00:19:29.570 --> 00:19:37.869
+Mislav Javor | Ethlabs: But then, again, like, it's in storage, and it's provided in the proof frame. But the good thing about the authenticator model as it stands now is that…
+
+63
+00:19:38.310 --> 00:19:42.849
+Mislav Javor | Ethlabs: it allows us to think in the future. We don't have to commit now to anything specific.
+
+64
+00:19:43.870 --> 00:19:44.710
+Mislav Javor | Ethlabs: Jan?
+
+65
+00:19:46.480 --> 00:19:55.849
+Jan Camenisch: Yeah, I joined a little bit late, but I guess two things I would want to point out. The first one is.
+
+66
+00:19:55.890 --> 00:20:08.339
+Jan Camenisch: like, I mean, like, we… like, Kusal and I talked a lot to Chris about Keystore and all of that, and of course, we are a fan of that, but then, now with SRAM Transaction sort of came to the conclusion that actually.
+
+67
+00:20:08.380 --> 00:20:16.539
+Jan Camenisch: all that you really need is, like, a hash of some public key that you store somewhere. I mean, you could just store it as the account if you want.
+
+68
+00:20:16.600 --> 00:20:30.079
+Jan Camenisch: And because, like, frame transactions sort of have a lot of power, because you can provide a lot of cryptographic in, like, proofs or signatures in various proof frames.
+
+69
+00:20:30.080 --> 00:20:49.450
+Jan Camenisch: And then you can have, like, a very, like, powerful verifier mechanisms. Yeah, and so then the Keystore essentially just becomes very simple, just a single public key, that's it, and all the rest is dealt with verifiers that can have very, very simple verifiers, it's just plain signature, it could be a threshold verifier.
+
+70
+00:20:49.670 --> 00:21:01.149
+Jan Camenisch: So I just, like, would want to consider that, whether we want to go really, really simple, just to a single key that is stored, and all the rest is different pieces of code.
+
+71
+00:21:02.160 --> 00:21:04.250
+Mislav Javor | Ethlabs: So your proposal here is that
+
+72
+00:21:04.370 --> 00:21:10.509
+Mislav Javor | Ethlabs: The accounts, by default, do not use the Keystore, they just have a single
+
+73
+00:21:10.690 --> 00:21:14.159
+Mislav Javor | Ethlabs: Key, like we had with the set key proposal, or something of the sort.
+
+74
+00:21:14.160 --> 00:21:23.830
+Jan Camenisch: Yeah, exactly, because that sort of allows you to essentially store everything in that hash. In some sense, you know, you can compress the whole key storing that hash.
+
+75
+00:21:23.860 --> 00:21:41.099
+Jan Camenisch: And then your verifier has all the logic that you want, right? If you want to have, like, I don't know, a temporary key, that's your verifier. If you want to have all of that, it can all be encoded in the verifier. So it's, like, a very minimal change, and it would also just allow, you know, like, a single post-quantum…
+
+76
+00:21:41.140 --> 00:21:52.639
+Jan Camenisch: signer that, like, a lot of people would love to see, right? So it addresses both this, but also gives you the power that, you know, like, the Keystore can provide as well.
+
+77
+00:21:53.770 --> 00:22:01.530
+Mislav Javor | Ethlabs: That's… yeah, I don't have a full comment on it, it doesn't sound like a bad idea, for sure.
+
+78
+00:22:01.700 --> 00:22:07.769
+Mislav Javor | Ethlabs: And one of the benefits here is that we would be saving on the call data, correct?
+
+79
+00:22:08.780 --> 00:22:25.289
+Jan Camenisch: Yeah, exactly. But I guess it depends, right? I mean, if you say that you have, like, a threshold key, right? The hash of your… that you store would be, like, you know, like a threshold, I don't know, like, even a more complex structure with AND and ORS of keys.
+
+80
+00:22:25.290 --> 00:22:38.700
+Jan Camenisch: Of course, that information you would then have to transmit in the transaction, so you would have, like, more transaction data, but you store on-chain because you only have to store, like, a single hash. So, of course, there's a trade-off here, right? But,
+
+81
+00:22:38.700 --> 00:22:57.699
+Jan Camenisch: I think also, given the timeline we are, if you can only, you know, agree to just store a single hash with the account, that's the simple thing, and all the rest would then be verifiers, contracts that you can change and adapt, everybody could have their own verifiers if they want to, if it would be.
+
+82
+00:22:57.700 --> 00:22:58.020
+Mislav Javor | Ethlabs: I was…
+
+83
+00:22:58.020 --> 00:22:59.560
+Jan Camenisch: Two standard ones, right?
+
+84
+00:23:00.010 --> 00:23:17.129
+Mislav Javor | Ethlabs: I was also thinking that this is one of the approaches. I was also thinking we could go the other way around, where the case that you are looking for becomes a special case of the Keystore. So, because I understand what you are trying to achieve, and I think it's a valuable goal to strive for. I just think there are, kind of.
+
+85
+00:23:17.520 --> 00:23:33.880
+Mislav Javor | Ethlabs: alternate avenues to get there. But yeah, definitely something that we can hash out until the next break… breakout. That's a generic wallet account breakout, next week, because this is a more Keystore-specific breakout. It doesn't…
+
+86
+00:23:34.020 --> 00:23:44.180
+Mislav Javor | Ethlabs: necessarily say whether we get the Keystore or not. It's like, if we get the Keystore, how would it look? So, I'll definitely take it into account, and we can set it for the agenda for now.
+
+87
+00:23:44.180 --> 00:23:55.559
+Jan Camenisch: Yeah, let's do that, and I'm happy to, you know, like, make a slide or two about, like, the pros and cons of each approaches. Of course, at the end of the day, like, you will have, if you want to have, like.
+
+88
+00:23:55.560 --> 00:24:11.170
+Jan Camenisch: you know, some flexibility in the key store. There is complexity logic somewhere, one way or the other, and I guess the question is, like, where, you know, what is simpler, what is less code that you have to deal with, right?
+
+89
+00:24:11.650 --> 00:24:19.140
+Mislav Javor | Ethlabs: Understood, understood. Thank you, thank you very much. I don't know who was first, Cassandra or frangio, but let's go with Cassandra, maybe.
+
+90
+00:24:19.750 --> 00:24:23.999
+Kassandra: Yeah, it's just a really quick, response to some of that. I think…
+
+91
+00:24:24.190 --> 00:24:43.950
+Kassandra: the first thing that I see as a positive about the Keystore, or that would be a question for this alternate version we just heard about, would be portability, right? So, like, how, when you rotate accounts, how does that… does everyone need to store this same, you know, hashed key in the same…
+
+92
+00:24:44.010 --> 00:25:03.439
+Kassandra: location, or, like, when you rotate the account implementation, how do you make sure that, you can preserve those same keys, and the key store makes that quite simple and trivial. Everybody knows that they point to this third-party contract. And then the other is just a note that, I mean, I think it's quite… what you say about a hash…
+
+93
+00:25:03.610 --> 00:25:20.799
+Kassandra: like, there's just a hash of a public key, or of whatever it is. It's pretty similar to the ID field inside the Keystore, and the ID maps to an authenticator, roughly the same as a verifier. So, you have a very similar 32-byte hashing matching to a authenticator, it's just happening in a third-party contract.
+
+94
+00:25:20.800 --> 00:25:31.999
+Kassandra: And the third-party contract maybe makes the, fact of, like, everybody… different account implementations all agreeing on how we check for that hash and how it maps to a verifier very trivial.
+
+95
+00:25:34.100 --> 00:25:35.250
+Mislav Javor | Ethlabs: Yep, frangio?
+
+96
+00:25:36.700 --> 00:25:42.530
+frangio: Yeah, apologies if this is a basic question, but can you explain just a little bit
+
+97
+00:25:43.040 --> 00:25:47.400
+frangio: The relation between authenticators and verifiers.
+
+98
+00:25:48.930 --> 00:25:52.169
+frangio: IDs, and maybe public keys.
+
+99
+00:25:53.350 --> 00:26:08.250
+Mislav Javor | Ethlabs: Yes, so, the, the verifier basically is part of… I mean, the protocol verifier, right? So, specifically, we have different things that are called verifiers, but here, specifically, I'm talking about frame Transaction Protocol verifiers.
+
+100
+00:26:08.250 --> 00:26:15.380
+Mislav Javor | Ethlabs: They are there to enable, you know, signature aggregation, and it has claim, and to do all of these things.
+
+101
+00:26:15.510 --> 00:26:30.619
+Mislav Javor | Ethlabs: Authenticators are just a level of indirection that goes further than that, which theoretically enable you to build, like, a multi-sig threshold signer that wraps multiple verifiers. For example, you know, you say… you submit 3 or 4
+
+102
+00:26:30.620 --> 00:26:44.600
+Mislav Javor | Ethlabs: proof frames with the frame transaction, and then the authenticator checks that, like, those 3 were enough to sign a 305 multisig, or there was some type of combination of logic that enabled you to
+
+103
+00:26:44.620 --> 00:26:54.360
+Mislav Javor | Ethlabs: approve a transaction. So, Authenticator is more programmable, I would say, than a verifier. Verifier is quite contained in what it can do right now, so…
+
+104
+00:26:54.480 --> 00:27:00.319
+Mislav Javor | Ethlabs: That's the first part, and then the second part is the relationship between the ID and the public key.
+
+105
+00:27:00.390 --> 00:27:18.579
+Mislav Javor | Ethlabs: they are, in theory, not… they don't have to be related, but in practice, they will almost always be related. The idea is that the ID is a hash of the public key, or the ID is a truncated public key, or the ID,
+
+106
+00:27:19.380 --> 00:27:31.650
+Mislav Javor | Ethlabs: Yes, Kassandra, what you mentioned in the messages is correct. Authenticator wraps verifiers one or more, and it theoretically adds more additional logic between just… beyond just wrapping them.
+
+107
+00:27:31.740 --> 00:27:44.269
+Mislav Javor | Ethlabs: And the ID, yes, in a threshold signing scheme, the ID might be a hash of the keys, plus a hash of some metadata that explains the threshold
+
+108
+00:27:44.490 --> 00:28:01.070
+Mislav Javor | Ethlabs: signing, and so basically every authenticator defines how its own ID is calculated. And this is… this also creates this generality, where you can have different types of expressiveness, all point to a single ID that can be added to a row.
+
+109
+00:28:02.590 --> 00:28:04.470
+Mislav Javor | Ethlabs: Does that answer the…
+
+110
+00:28:04.640 --> 00:28:09.310
+frangio: Yeah, yeah, yeah, that's super helpful. Just one more follow-up.
+
+111
+00:28:09.600 --> 00:28:13.800
+frangio: is, if I understand 8141 correctly.
+
+112
+00:28:13.970 --> 00:28:21.210
+frangio: There can also be, kind of, non-protocol verifiers, right? Like, contract verifiers. Is that right?
+
+113
+00:28:21.960 --> 00:28:29.859
+Mislav Javor | Ethlabs: Yes, that is correct, and the authenticator can wrap those as well. Not only can it wrap them, the assumption is that it does wrap them.
+
+114
+00:28:29.860 --> 00:28:47.399
+Mislav Javor | Ethlabs: for basically every single type of scheme, it accepts that there might be a protocol verifier and an EVM implementation of that verifier. The reasoning for that being off-chain messages. So if you go into the authenticator interface, you will see this is one of the key differences between 8130.
+
+115
+00:28:47.420 --> 00:28:52.190
+Mislav Javor | Ethlabs: Is that it has an authenticate and authenticate Transaction interfaces.
+
+116
+00:28:52.260 --> 00:29:06.620
+Mislav Javor | Ethlabs: Authenticate Transaction essentially consumes the hasClaim from, frames, and, you know, it works on aggregated signatures and everything, whereas the authenticate, it takes a hash, and basically, it just,
+
+117
+00:29:07.560 --> 00:29:11.389
+Mislav Javor | Ethlabs: triggers some EVM code to tell you whether it's good or not.
+
+118
+00:29:11.830 --> 00:29:24.209
+lightclient: I don't understand why we need this path, though. Like, ETH call, ETH simulate, like, these things should just be supporting the path claim. Like, we should just be able to pass this into the RPC.
+
+119
+00:29:24.800 --> 00:29:29.930
+lightclient: I don't really see a time where you would want to actually run the EVM code for these.
+
+120
+00:29:30.810 --> 00:29:37.300
+Mislav Javor | Ethlabs: Well, the idea is that sometimes you… you don't have a protocol verifier or, like, an…
+
+121
+00:29:39.160 --> 00:29:44.890
+Mislav Javor | Ethlabs: Right, you would just have a pure EVM implementation of some type of Yeah, and then…
+
+122
+00:29:44.890 --> 00:29:45.660
+lightclient: Friend.
+
+123
+00:29:46.140 --> 00:29:49.640
+lightclient: So, like, it doesn't need an extra… pathway.
+
+124
+00:29:50.910 --> 00:29:58.090
+Mislav Javor | Ethlabs: Fair enough. I also thought about this, and I think that's a fair critique. This was just a simpler path that they just…
+
+125
+00:29:58.250 --> 00:30:03.920
+Mislav Javor | Ethlabs: didn't require, modifying things to consume has claim on different,
+
+126
+00:30:04.040 --> 00:30:05.839
+Mislav Javor | Ethlabs: Different parts of the stack, but…
+
+127
+00:30:06.010 --> 00:30:10.909
+Mislav Javor | Ethlabs: if we can do it, why not? Like, it would simplify the interface,
+
+128
+00:30:11.060 --> 00:30:19.180
+Mislav Javor | Ethlabs: Right now, I think this gives a little bit more generality, but it might be going overly general. No strong opinion on my end.
+
+129
+00:30:19.620 --> 00:30:35.889
+Derek Chiang | Ethlabs: My understanding, is that, like, the Keystore was originally designed to work on even non-firms' chains, right? And assuming that that's still, like, a design goal, then I suppose, like, one of the benefits of the authenticator
+
+130
+00:30:35.890 --> 00:30:47.759
+Derek Chiang | Ethlabs: offering both branches, right? You know, like, one with, like, the EVM version of the verifier, and one with the in-protocol version, is that it would also work on non-firms chains, right? You know, because on non-firms chains, you cannot
+
+131
+00:30:47.870 --> 00:31:02.019
+Derek Chiang | Ethlabs: use, like, the ETH cores with frame transactions to do the off-chain signatures. But, yeah, I think it'll be good to clarify whether that's still a goal. Correct. Like, do we still expect to deploy the Keystore as, like, a EVM contract on non-Frame chains?
+
+132
+00:31:03.730 --> 00:31:17.160
+Mislav Javor | Ethlabs: Yeah, I mean, it's an EVM contract, I think, either way. I mean, this was one of the questions that Alex asked, would it be a precompile or no? Unfortunately, I forgot to put that one in the slides, but we can discuss it.
+
+133
+00:31:17.230 --> 00:31:32.069
+Mislav Javor | Ethlabs: the design goal for Authenticate was 1271 and, non-frames execution. Yes, those were the two core design goals, so that it can respond to 1271 requests, and that it can execute where frames are not available, but…
+
+134
+00:31:32.260 --> 00:31:37.889
+Mislav Javor | Ethlabs: I still think it's a small overhead, where we… It can always, like, the…
+
+135
+00:31:38.140 --> 00:31:45.470
+Mislav Javor | Ethlabs: the authenticate transaction can wrap the authenticate. If they are the same, it can just call it. And it's a very small…
+
+136
+00:31:45.870 --> 00:31:54.349
+Mislav Javor | Ethlabs: complexity overhead, which also buys a little bit of generality, so I think it's… but not a hard opinion at this point, so…
+
+137
+00:31:54.880 --> 00:31:59.429
+Mislav Javor | Ethlabs: Jan, do you have… you have a hand up, sorry.
+
+138
+00:31:59.640 --> 00:32:01.220
+Jan Camenisch: Yes.
+
+139
+00:32:01.460 --> 00:32:13.939
+Jan Camenisch: I just wanted to comment on the, you know, the portability of accounts across chains, and I guess Chris is also on the call here. We had, like, a lot of discussions back and forth about this, and…
+
+140
+00:32:14.090 --> 00:32:32.689
+Jan Camenisch: I think, at least I came to the conclusion, I mean, portability, like, really makes life much, much harder, and in practice, your wallet probably is gonna, like, change the keys in different places anyhow, and if you then get sent some tokens to some chain that you've never interacted with.
+
+141
+00:32:32.810 --> 00:32:38.839
+Jan Camenisch: That's probably not, you know, like, not a use case we should care about too much.
+
+142
+00:32:38.990 --> 00:32:55.290
+Jan Camenisch: On the other hand, if you have portability, right, and then you update it your EQs on some chain, not on the other, some chains get broken, it becomes, like, very unclear what the security properties even would be. So my advice here would be, like, not.
+
+143
+00:32:55.290 --> 00:33:02.060
+Jan Camenisch: Care about that, and just, you know, like, put it on the wallets, that the wallets would have to manage those keys, and that's it.
+
+144
+00:33:02.580 --> 00:33:09.100
+Mislav Javor | Ethlabs: I think on the portability side, it was not about necessarily cross-chain. We call that more interoperability.
+
+145
+00:33:09.220 --> 00:33:19.439
+Mislav Javor | Ethlabs: It was more on, like, a single wallet, not using a proprietary standard that then cannot be imported into another wallet, and that you.
+
+146
+00:33:19.440 --> 00:33:25.359
+Jan Camenisch: Sorry, I misunderstood. That makes perfect sense. We should not… you know, you want to change wallets, of course.
+
+147
+00:33:25.610 --> 00:33:42.479
+Mislav Javor | Ethlabs: Yes, and the idea is that with the Keystore design and the event emit logs and everything, you are able to use pure on-chain data without relying on any third-party provider, as long as you have access to a full node. You should be able to get everything you need to reconstruct your account.
+
+148
+00:33:42.480 --> 00:33:52.149
+Mislav Javor | Ethlabs: simply by having a private key. You don't need any other piece of information. You find your private key, and you know
+
+149
+00:33:52.200 --> 00:34:03.030
+Mislav Javor | Ethlabs: every single account on-chain that is controlled by that private key. And this, this, this retains, like, a very important invariant, I think, that people are used to at this point, and that I think it's a very…
+
+150
+00:34:03.170 --> 00:34:05.270
+Mislav Javor | Ethlabs: important part of Ethereum, so…
+
+151
+00:34:05.610 --> 00:34:20.380
+Mislav Javor | Ethlabs: Moving on, we're having, like, a few small changes. I don't think we need to linger too much on this. They were brought up in the, in the Ethereum Magicians, posts, is,
+
+152
+00:34:20.730 --> 00:34:26.310
+Mislav Javor | Ethlabs: the ideas, that Ernesto mentioned is that we are…
+
+153
+00:34:26.480 --> 00:34:42.540
+Mislav Javor | Ethlabs: with differing authenticators, if I understand it fully correctly, I haven't, like, completely analyzed it, is that with differing authenticators, you might end up with a different ID that represents the same key, and that might not be good for certain cases.
+
+154
+00:34:42.570 --> 00:34:51.139
+Mislav Javor | Ethlabs: Then there was also a property where there was a desire to have an atomic way to replace a key.
+
+155
+00:34:51.280 --> 00:34:59.459
+Mislav Javor | Ethlabs: This is… this is being, I think, discussed. It introduces very little complexity, but also it might be useless, because you could still
+
+156
+00:34:59.930 --> 00:35:12.570
+Mislav Javor | Ethlabs: like, format a frame transaction that does it anyways. So is there value to having, like, a special, replace and add function, in the Keystore itself? It's an open discussion in Magicians.
+
+157
+00:35:12.730 --> 00:35:29.339
+Mislav Javor | Ethlabs: Changing a key in place was requested because of, storage costs, that are… basically, if you have rotatable one-time keys, the idea was that you might just want to override, override the key, place, but…
+
+158
+00:35:29.450 --> 00:35:33.050
+Mislav Javor | Ethlabs: We concluded that it would be better to delete
+
+159
+00:35:33.230 --> 00:35:38.569
+Mislav Javor | Ethlabs: The row and write a new one, even though there is a bit of a cost, gas-wise, to doing it.
+
+160
+00:35:38.630 --> 00:35:50.349
+Mislav Javor | Ethlabs: Just because it retains certain important invariants of the discoverability and portability, where, like, an ID is specifically tied to the keys that represent that specific
+
+161
+00:35:50.350 --> 00:36:00.170
+Mislav Javor | Ethlabs: row, and if you could change a key while retaining the same ID, you would lose that invariant, and I think the current
+
+162
+00:36:00.180 --> 00:36:16.580
+Mislav Javor | Ethlabs: vibe is that that wouldn't be the best thing to happen. I wouldn't go too much into these right now. I think the best place for these is to engage in the Ethereum magicians. Anyone who has, like, a specific opinion, I think it's not fixed in place.
+
+163
+00:36:16.580 --> 00:36:29.020
+Mislav Javor | Ethlabs: And we can work from there. And, lightclient requested removing said delegate from the standard. That was basically something that I put in, which
+
+164
+00:36:29.190 --> 00:36:33.619
+Mislav Javor | Ethlabs: Told accounts how they should allow
+
+165
+00:36:33.700 --> 00:36:49.409
+Mislav Javor | Ethlabs: migration with Keystore-compatible accounts. I still think we should have it as a standard, but it might not belong in the Keystore, and I agree with Matt there that it doesn't belong in the Keystore. It's a separate standard that
+
+166
+00:36:49.530 --> 00:36:52.020
+Mislav Javor | Ethlabs: concerns that specific, thing.
+
+167
+00:36:53.940 --> 00:36:59.669
+Mislav Javor | Ethlabs: And yeah, so this is, this is what, ernesto proposed. I'm not sure, Ernesto, are you in the…
+
+168
+00:37:02.220 --> 00:37:03.349
+ernesto: Yes, I'm around.
+
+169
+00:37:03.810 --> 00:37:07.390
+Mislav Javor | Ethlabs: Could you comment on this, proposal from you?
+
+170
+00:37:08.720 --> 00:37:23.480
+ernesto: Yeah, so basically my concern is that different verifiers or authenticators can return a different ID. If I remember correctly, the way the EIP is defined is that the authenticator returns an ID, so my concern is just that the ID
+
+171
+00:37:23.480 --> 00:37:31.890
+ernesto: it should be ideally defined by the EIP itself, and I'm proposing this structure because this is something we have been using at OpenSpline contracts, but
+
+172
+00:37:32.090 --> 00:37:40.950
+ernesto: you know, I'm biased for that. But that is basically the idea, just to make sure that authenticators return a consistent ID, and that's it.
+
+173
+00:37:41.650 --> 00:37:47.240
+Mislav Javor | Ethlabs: Okay, so not necessarily even this specific thing, although you are biased to it, just some way for…
+
+174
+00:37:47.390 --> 00:37:54.530
+Mislav Javor | Ethlabs: more consistent or completely consistent ID that defines certain keys, or certain
+
+175
+00:37:54.730 --> 00:37:57.130
+Mislav Javor | Ethlabs: Setups, or something like that.
+
+176
+00:37:57.500 --> 00:38:12.769
+ernesto: Yes, as long as we come up with a definition of what the IDE is and how it is constructed, I think that it's okay. This particular construction is something we have been using in open discipline contracts, so this is why I'm proposing it, but I'm open to something different.
+
+177
+00:38:14.160 --> 00:38:18.830
+Mislav Javor | Ethlabs: Sounds good. Thank you very much, and I appreciate the… the… the addition.
+
+178
+00:38:19.090 --> 00:38:20.210
+ernesto: Yep, thank you.
+
+179
+00:38:20.510 --> 00:38:22.969
+Mislav Javor | Ethlabs: Alright, so now something that's been, Toni?
+
+180
+00:38:23.840 --> 00:38:33.450
+Toni Wahrstätter: Yeah, just a quick question to that earlier slide. If we now take the ID as the verifier and the key, and let's say I have…
+
+181
+00:38:34.720 --> 00:38:36.650
+Toni Wahrstätter: A multi-sector, would that…
+
+182
+00:38:37.540 --> 00:38:47.940
+Toni Wahrstätter: Let me think that through, because if without the authenticator, this means I cannot use, for example, Lean Sphinx with two different authenticators. And I'm wondering, is there a use case where I want
+
+183
+00:38:48.180 --> 00:38:54.959
+Toni Wahrstätter: two different authenticators that both use the same verifier, which is, for example, the protocol verifier leans things.
+
+184
+00:39:00.270 --> 00:39:03.249
+Mislav Javor | Ethlabs: Yeah, I think theoretically, if they are identical.
+
+185
+00:39:03.500 --> 00:39:05.670
+Mislav Javor | Ethlabs: They might return the same ID,
+
+186
+00:39:06.080 --> 00:39:13.520
+Mislav Javor | Ethlabs: But yeah, they might be, like, a version 2. They use the same keys, they wrap the same verifier, but this is a new version that has a different code.
+
+187
+00:39:13.650 --> 00:39:18.070
+Mislav Javor | Ethlabs: we might… there might be a desire that it actually does return a different ID.
+
+188
+00:39:20.460 --> 00:39:26.200
+Toni Wahrstätter: Yeah, I will, I will look into that more, would be great, yeah, if someone can post a PR or something.
+
+189
+00:39:27.780 --> 00:39:34.929
+Mislav Javor | Ethlabs: Sounds good. Thank you, Toni. Alright, so now, one of the next parts about the,
+
+190
+00:39:35.240 --> 00:39:53.699
+Mislav Javor | Ethlabs: about the extensibility or generality that was brought up. I think this was brought up, a lot by Jov in the signal chat, which was basically that a lot of, like, really good, really, important innovations in the account abstraction space.
+
+191
+00:39:53.700 --> 00:39:59.439
+Mislav Javor | Ethlabs: Came from use cases that were not imagined when the account abstraction standard was being proposed.
+
+192
+00:39:59.450 --> 00:40:16.309
+Mislav Javor | Ethlabs: And this is just explaining how does the Keystore approach these things. So basically, the Keystore approaches these things by having 12 free bytes that can represent some type of metadata to a certain type of authenticator. So this is…
+
+193
+00:40:16.310 --> 00:40:37.919
+Mislav Javor | Ethlabs: intentionally put out of the EIP, because we discussed it on a previous call last week, or two weeks ago, or last week, I think, where we said, look, this introduces additional complexity, let's just call it, it's 12 free bytes, and then in the future, we will say how those bytes represent metadata for something that I called, at that point, like, a
+
+194
+00:40:37.920 --> 00:40:43.940
+Mislav Javor | Ethlabs: Compound Authenticator, which is basically, like, an authenticator that knows
+
+195
+00:40:44.100 --> 00:40:47.460
+Mislav Javor | Ethlabs: How to read this metadata for itself.
+
+196
+00:40:47.490 --> 00:41:01.939
+Mislav Javor | Ethlabs: And it's a specific pointer, it's a 20-byte pointer, the authenticator, so anyone can build any type of authenticator in the future that's going to return… that's going to know how to read these 12 bytes in the way that makes sense for that authenticator.
+
+197
+00:41:01.940 --> 00:41:09.100
+Mislav Javor | Ethlabs: And because it's a different authenticator, it will return a different ID, so it will never clash with
+
+198
+00:41:09.140 --> 00:41:15.840
+Mislav Javor | Ethlabs: Previously used 12 bytes that represent something else to some other authenticator.
+
+199
+00:41:15.920 --> 00:41:20.429
+Mislav Javor | Ethlabs: Why I think this is a good solution is because we get this…
+
+200
+00:41:20.800 --> 00:41:37.469
+Mislav Javor | Ethlabs: in Keystore metadata generality, and we're, like, using 32 bytes anyway, and we didn't need those 12 bytes for something else. So, we're sort of getting this metadata place for free, and there is a fully general way to express arbitrary logic.
+
+201
+00:41:37.530 --> 00:41:45.459
+Mislav Javor | Ethlabs: that doesn't result in, like… one of the problems that we wanted to solve was, like, N times M, like, problem for authenticators, where
+
+202
+00:41:45.460 --> 00:41:59.819
+Mislav Javor | Ethlabs: theoretically, you might have a session key authenticator, and then you would have to have, like, a lean sphinx session key authenticator, a ePBS session key authenticator, Multisig session key authenticator. This approach of compound authenticators,
+
+203
+00:41:59.850 --> 00:42:03.490
+Mislav Javor | Ethlabs: converts it into an N plus M, which is like a normal way where
+
+204
+00:42:03.610 --> 00:42:12.609
+Mislav Javor | Ethlabs: Any type of compound authenticator can point to any type of scheme in the background, and then parse the 12 bytes in a way that's understandable to it.
+
+205
+00:42:12.830 --> 00:42:15.250
+Mislav Javor | Ethlabs: So I'm wondering…
+
+206
+00:42:15.890 --> 00:42:31.529
+Mislav Javor | Ethlabs: because I saw, maybe from Ryan, some critiques on the 12 bytes, or others, if anyone has, like, the… a problem or doesn't like the fact that we have 12 bytes that don't mean anything at the current design, this would be a good time to discuss it.
+
+207
+00:42:35.180 --> 00:42:40.199
+ryanmcpeck: No, I think that's… that's originally how I had it scratched up in my thinking.
+
+208
+00:42:41.160 --> 00:42:44.030
+ryanmcpeck: Right here. Bye.
+
+209
+00:42:44.030 --> 00:43:03.600
+ryanmcpeck: is, like, keep it… keep it kind of free for now, but then having some sort of, like, ERC or standard for the authenticator to parse that config. We would just need something… it kind of eliminates the purpose… like, I like it where it's gen… general and ambiguous, it opens up the design space a bunch, I love that stuff.
+
+210
+00:43:03.650 --> 00:43:12.760
+ryanmcpeck: But it kind of, like, the point of a Keystore is, like, a truth, right? So it's like, if not everyone is parsing that stuff the same, or telling
+
+211
+00:43:12.970 --> 00:43:14.080
+ryanmcpeck: telling…
+
+212
+00:43:14.380 --> 00:43:25.829
+ryanmcpeck: someone how to parse the config? Like, what does the config mean? You know? So, yeah, some sort of, like, standard to go down that route makes a lot of sense.
+
+213
+00:43:25.960 --> 00:43:29.390
+lightclient: I mean, we can do a standard, but we can't enforce the standard.
+
+214
+00:43:29.570 --> 00:43:30.380
+lightclient: You know?
+
+215
+00:43:31.020 --> 00:43:42.889
+ryanmcpeck: Yeah, it's more, like, standard that wallets can go to. Like, wallets will agree on, that it's like, yeah, this config means this, you know?
+
+216
+00:43:43.350 --> 00:43:47.540
+lightclient: I was just gonna say, like, for the Keystore, we don't have to use the Keystore.
+
+217
+00:43:47.680 --> 00:43:52.160
+lightclient: Like, if other wallets in the future want to do something different, they can…
+
+218
+00:43:52.320 --> 00:43:57.700
+lightclient: build whatever system they do that they want to do. So, to me, that's, like, one thing that really shifted my
+
+219
+00:43:58.060 --> 00:44:01.280
+lightclient: supports to the Keystore. Even if we make it default.
+
+220
+00:44:01.980 --> 00:44:08.929
+lightclient: another role when they can come in and innovate and do something different, and their users can benefit from it, and we can potentially migrate to Keystore to that in the future.
+
+221
+00:44:09.370 --> 00:44:21.979
+ryanmcpeck: Which I think that's the superpower, right? Like, that's the same as the default account that I'm reading it in frames, is like, you don't have to use that, but you could, you know? And I think that's how the Keystore should be as well.
+
+222
+00:44:22.520 --> 00:44:29.960
+Mislav Javor | Ethlabs: I think the idea here is that, to Ryan's point, we want to make the Keystore alluring enough, we want to make it attractive enough.
+
+223
+00:44:30.160 --> 00:44:37.750
+Mislav Javor | Ethlabs: that people don't want to do this thing, Matt, that you just mentioned. Basically, the idea is that the…
+
+224
+00:44:38.880 --> 00:44:54.649
+Mislav Javor | Ethlabs: Keystore has enough generality that, you know, an innovative account developer might just say, hey, these 12 bytes are enough for me, and the compound authenticator I can build, while I'm still using the Keystore. And the reason for this is, like, the reasoning is
+
+225
+00:44:54.830 --> 00:45:02.350
+Mislav Javor | Ethlabs: that you will not have just the session key on your account. You will have multiple keys, and the important thing is that the admin key
+
+226
+00:45:02.510 --> 00:45:09.340
+Mislav Javor | Ethlabs: is fully compatible across all wallets. That's the most important thing. And theoretically, if a wallet sees, like, an…
+
+227
+00:45:09.880 --> 00:45:12.769
+Mislav Javor | Ethlabs: Session key that it doesn't know how to parse.
+
+228
+00:45:13.140 --> 00:45:28.560
+Mislav Javor | Ethlabs: that's fine, because it can use the admin key that it knows how to parse to remove the session key, or to remove the limited key. Now, to Ryan's point, it would be even better if people worked on a common standard that this parsing is…
+
+229
+00:45:29.430 --> 00:45:33.350
+Mislav Javor | Ethlabs: standardized, but that, I think, really, truly belongs in an ERC.
+
+230
+00:45:35.310 --> 00:45:44.209
+lightclient: Yeah, I mean, I'm with you on that. I'm just saying that it is another option for people who are complaining, saying the Keystore, we can't imagine what we might want in the future.
+
+231
+00:45:45.060 --> 00:45:51.769
+lightclient: I think, generally, that we can support it in the Keystore. I'd be surprised if we can't support it in the Keystore, but there is always this escape
+
+232
+00:45:52.210 --> 00:45:54.069
+lightclient: They can do anything that they want.
+
+233
+00:45:54.940 --> 00:45:55.500
+Mislav Javor | Ethlabs: Yes.
+
+234
+00:45:57.250 --> 00:46:00.499
+Mislav Javor | Ethlabs: Yeah, I agree. But, but just, I just wanted to…
+
+235
+00:46:00.770 --> 00:46:08.799
+Mislav Javor | Ethlabs: fill the context a little bit more, why there are these 12 empty bytes, and why, Ryan, I think you are correct, we should have the ERCs
+
+236
+00:46:08.800 --> 00:46:11.170
+Mislav Javor | Ethlabs: That understand how to parse these things.
+
+237
+00:46:11.170 --> 00:46:31.309
+Mislav Javor | Ethlabs: Because at the end of the day, we want to build a rich ecosystem of innovation around the Keystore. And that still retains the Keystore as the core way of using Ethereum accounts, but also has the session keys, limits, other things that we can't even think of today, like privacy and stuff, stuff of that sort. Chris?
+
+238
+00:46:33.030 --> 00:46:36.739
+Chris - Base: Yeah, just to add a little more, context here, so, like.
+
+239
+00:46:36.870 --> 00:46:40.700
+Chris - Base: 8130 had, a general,
+
+240
+00:46:40.940 --> 00:46:53.749
+Chris - Base: like, you know, it just started with Authenticator, and then, you know, had 12 bytes to add, and that's kind of where… the original idea was, okay, I'll put… like, everything just goes into the ID, like, of the…
+
+241
+00:46:55.310 --> 00:47:02.959
+Chris - Base: of the key. So, that was kind of where it went, and then I started to, you know, we should have 12 bytes, so I put, like, the things that I thought would be…
+
+242
+00:47:02.970 --> 00:47:19.190
+Chris - Base: I'm just trying to provide some additional context, not, you know, arguing for anything. I think having it general is fine, but expiry and, like, the flags, I think, like, you know, expiry to me was something that, like, made sense that a key store may… we may want… want to understand, because…
+
+243
+00:47:19.190 --> 00:47:23.890
+Chris - Base: You know, how long a key is valid seems to be, like, a use case that would…
+
+244
+00:47:23.890 --> 00:47:32.930
+Chris - Base: Be, you know, useful always, and it's not really, like, overly… Yeah, it's not…
+
+245
+00:47:32.930 --> 00:47:34.520
+lightclient: You're an authenticator now, right?
+
+246
+00:47:35.300 --> 00:47:35.760
+Chris - Base: Pardon me?
+
+247
+00:47:35.760 --> 00:47:38.379
+lightclient: proposal? You would do it with an authenticator in this proposal?
+
+248
+00:47:39.380 --> 00:47:49.680
+Chris - Base: Right, right, yeah, I'm just… just wanted to add a little more, context to why, like, 8130 kind of ended up with expiryan flags as its, things, but, like, yeah, just…
+
+249
+00:47:49.680 --> 00:48:03.719
+Chris - Base: just to add, expiry's the only one that I really thought was, like, something that we should keep. I think having admin be, you know, all zeros is great, and I think, like, for those that didn't read 8130, like, the flags really ended up just having, it was, like, admin…
+
+250
+00:48:03.750 --> 00:48:12.050
+Chris - Base: operator, which is, like, you can't change the Keystore, but you can act on the account, and then payer was, like, another one. But I think we should… we can drop those, but yeah, that's it.
+
+251
+00:48:12.860 --> 00:48:24.460
+Mislav Javor | Ethlabs: If we had more time, I think it would be good to maybe embed something, but yeah, with the timelines we're in, I think 12 being general, and we don't know what it's gonna be, is a good strategy.
+
+252
+00:48:24.830 --> 00:48:43.400
+Mislav Javor | Ethlabs: Time-wise, and engineering complexity-wise, and it gives us a bit more breathing room. Like, in 3 months, you know, we might have a workshop where we decide, hey, let's make a first ERC for the parsing of the 12 bytes, and then, you know, we're in a group, we're thinking about what the best way to do it is. I think it's a good middle ground.
+
+253
+00:48:48.000 --> 00:48:48.950
+Mislav Javor | Ethlabs: Alright.
+
+254
+00:48:50.530 --> 00:48:52.090
+Mislav Javor | Ethlabs: So, moving on…
+
+255
+00:48:52.450 --> 00:49:04.059
+Mislav Javor | Ethlabs: There was, 6 points brought up for the security of the accounts. Some of those are… none of those are basically
+
+256
+00:49:04.540 --> 00:49:18.230
+Mislav Javor | Ethlabs: bad, or something that breaks the standard. They've just been brought up, basically, as things that we should put in the ERC, and I think I'll be approving the changes to the EIP that mention those.
+
+257
+00:49:18.230 --> 00:49:28.210
+Mislav Javor | Ethlabs: Basically, one of those has been brought up in the discussion here now as well, is that rows are per chain, and you might end up in a…
+
+258
+00:49:28.210 --> 00:49:31.070
+Mislav Javor | Ethlabs: Synchronization problem across multiple chains.
+
+259
+00:49:31.140 --> 00:49:40.219
+Mislav Javor | Ethlabs: Particularly, there is one problem that has plagued AA ever since it began in multi-chain environments, is that once you start rotating the keys.
+
+260
+00:49:40.750 --> 00:49:45.310
+Mislav Javor | Ethlabs: It's very hard to reconstruct the account on the destination chain.
+
+261
+00:49:46.180 --> 00:50:02.120
+Mislav Javor | Ethlabs: on the same address, because theoretically, you would still need to deploy it with the same keys, but if you lost those keys, you couldn't do it. I just think the complexity explosion that comes from trying to make all of these things work all the time across all the chains.
+
+262
+00:50:02.310 --> 00:50:09.669
+Mislav Javor | Ethlabs: It's just something that usually was the bane of countertraction standards, and for these timelines that we're in, we should
+
+263
+00:50:09.880 --> 00:50:14.199
+Mislav Javor | Ethlabs: avoid it, if any way possible. On that point, we are not
+
+264
+00:50:15.020 --> 00:50:28.540
+Mislav Javor | Ethlabs: we are not ignoring the case. Daniel, I think, is in the chat, but we had a breakout yesterday on the cross-chain stuff, and there is now even, like, ideas that we're discussing where
+
+265
+00:50:28.570 --> 00:50:47.930
+Mislav Javor | Ethlabs: L2s might just consume the L1 key store, they might just copy it to their own state, and all the updates might happen just on the L1. So there is a design space that we can explore to make this problem better, but yeah, just wanted to bring this up.
+
+266
+00:50:47.950 --> 00:50:51.660
+Mislav Javor | Ethlabs: Authenticators being trusted, yeah, this is just something…
+
+267
+00:50:51.910 --> 00:51:02.370
+Mislav Javor | Ethlabs: It's the base of the standard. And then there is this, like, testing a new key first. This is something that's been brought up a few times. The key store currently doesn't enforce
+
+268
+00:51:02.650 --> 00:51:11.850
+Mislav Javor | Ethlabs: a proof of possession. There was, not even a PR, there was an implementation that I had locally that… that did do it, that enforced proof of possession
+
+269
+00:51:12.240 --> 00:51:21.649
+Mislav Javor | Ethlabs: on a key change. I don't think it's good, because sometimes people want to add a key that they don't want to assign a proof of possession. They know that they possess it, they have…
+
+270
+00:51:21.830 --> 00:51:28.050
+Mislav Javor | Ethlabs: they have their own, you know, internal trust. Theoretically, we can add it as an optional standard.
+
+271
+00:51:28.320 --> 00:51:29.670
+Mislav Javor | Ethlabs: But it can use…
+
+272
+00:51:30.390 --> 00:51:42.300
+Mislav Javor | Ethlabs: doesn't have to be in the Keystore, it can use some other mechanisms of the frames. I think by the end of this week, I'll also make a PR, and others who are interested in that can make a PR to the EIP or to the default account.
+
+273
+00:51:45.090 --> 00:51:54.610
+Mislav Javor | Ethlabs: Ryan, I don't think there's a restriction. In the EIP, at least, it's… there are just a restriction that you can't remove the last key without adding a new one.
+
+274
+00:51:55.810 --> 00:51:57.100
+ryanmcpeck: Okay, good.
+
+275
+00:51:57.290 --> 00:51:58.960
+Mislav Javor | Ethlabs: Would you like to have that restriction, or no?
+
+276
+00:51:58.960 --> 00:52:01.800
+ryanmcpeck: No, no, I was just making sure it's not there.
+
+277
+00:52:02.570 --> 00:52:20.330
+Mislav Javor | Ethlabs: Zeros, being able to hide a valid signature, that's kind of a case where you run out of gas, and then the authenticator returns zero, or somebody sends garbage data, it returns zero. This is more for off-chain tooling, it doesn't necessarily… has much to do with the protocol itself.
+
+278
+00:52:20.410 --> 00:52:31.389
+Mislav Javor | Ethlabs: It says that, hey, if you get all zeros for some action, or like an offchain signature, don't… it doesn't necessarily mean that the signature was invalid. It might have been, like, an attack that somebody tried to
+
+279
+00:52:31.390 --> 00:52:41.910
+Mislav Javor | Ethlabs: cheat you, so you shouldn't, I don't know, release funds, or do something off-chain that, that you accounted on doing. Well, you couldn't even release funds, it's more of a…
+
+280
+00:52:41.910 --> 00:52:49.999
+Mislav Javor | Ethlabs: some negative thing happened, it's a false negative, right? So it's not a false positive. So even the… even the… the…
+
+281
+00:52:51.070 --> 00:52:57.790
+Mislav Javor | Ethlabs: Fallout surface is not huge, for this, but it's just, like, a consideration that, that we can do, and…
+
+282
+00:52:58.000 --> 00:53:10.580
+Mislav Javor | Ethlabs: Yeah, there was also this idea that may an authenticator read storage. This is basically a subset of the problem, that we don't really want to just give an exemption to the key store in the mempool.
+
+283
+00:53:10.610 --> 00:53:26.620
+Mislav Javor | Ethlabs: We want to do something more generic, which is the associated storage rule in the mempool, which was ERC7562, and now there's a new EIP being developed by some of the EF folks around applying it to frames.
+
+284
+00:53:26.670 --> 00:53:31.640
+Mislav Javor | Ethlabs: But the idea is that if you can read storage slots, which are…
+
+285
+00:53:32.150 --> 00:53:42.100
+Mislav Javor | Ethlabs: keyed by your account somewhere in the Czak, then you are safe from mass… mass denial-of-service attacks.
+
+286
+00:53:42.260 --> 00:53:50.940
+Mislav Javor | Ethlabs: which are the biggest problem of, of key stores. So, I would strongly advise that whatever Keystore policy we…
+
+287
+00:53:51.220 --> 00:54:07.860
+Mislav Javor | Ethlabs: get. It's not a generic exclude the key store from the ban. It's a more general, hey, use the associated storage rules, because in that case, we allow much more interesting cases to appear in the…
+
+288
+00:54:08.320 --> 00:54:26.130
+Mislav Javor | Ethlabs: in the authenticators, where they are able to access, for example, token balances, stored keys in some account storage, like, it's a much bigger space of what the… what the authenticators can do, and it's a reasonably sensible rule, and I think it's a…
+
+289
+00:54:26.220 --> 00:54:32.309
+Mislav Javor | Ethlabs: it's in the spirit of Ethereum to build general rules instead of having exemptions.
+
+290
+00:54:32.800 --> 00:54:37.580
+Mislav Javor | Ethlabs: as far as I can say… as far as I can tell, in my head, it doesn't hurt.
+
+291
+00:54:38.100 --> 00:54:45.669
+Mislav Javor | Ethlabs: portability, like, it doesn't hurt the things that we wanted to get from the Keystore by having this rule more generally. It doesn't hurt standardization.
+
+292
+00:54:46.080 --> 00:54:49.990
+Mislav Javor | Ethlabs: And yeah, there was also,
+
+293
+00:54:50.720 --> 00:54:56.960
+Mislav Javor | Ethlabs: Basically, this sort of multiple proposals on how the verifiers can look.
+
+294
+00:54:56.970 --> 00:55:12.579
+Mislav Javor | Ethlabs: It's… these are just, like, the table of what each one does. The 8141 is the protocol verifier, but there is also a standard ERC7913 verifier standard, and they differ in certain meaningful ways.
+
+295
+00:55:12.580 --> 00:55:26.449
+Mislav Javor | Ethlabs: Protocol verifier cannot read state, it cannot work without frames, whereas Authenticator and the 7913 can. And the difference in design is that the authenticator basically returns to you the ID saying, hey.
+
+296
+00:55:26.450 --> 00:55:30.800
+Mislav Javor | Ethlabs: This was the key that signed, and then you can use it for certain
+
+297
+00:55:30.930 --> 00:55:37.640
+Mislav Javor | Ethlabs: composable things like multisigs or other things, which… which… which might be useful.
+
+298
+00:55:37.840 --> 00:55:45.529
+Mislav Javor | Ethlabs: But yeah, I don't have, like, a super strong opinion, like, the authenticator has to be this specific way, it just seems like one of the…
+
+299
+00:55:45.730 --> 00:55:53.629
+Mislav Javor | Ethlabs: one of the designs that is reasonable, and I think we could go with it, because it ties in nicely with the Keystore as it's designed now.
+
+300
+00:55:56.080 --> 00:56:03.730
+Mislav Javor | Ethlabs: Alright, so, and then a big, question around the Keystore, and but more pertaining to the default account is…
+
+301
+00:56:03.920 --> 00:56:10.590
+Mislav Javor | Ethlabs: How does it answer to ERC 1271? Basically, one of the ideas is that
+
+302
+00:56:11.150 --> 00:56:23.150
+Mislav Javor | Ethlabs: it responds with X code size 0, so that it doesn't respond to 1271, but you can use, like, the methods of EOAs to get the signature validated. The other one is that
+
+303
+00:56:23.650 --> 00:56:28.399
+Mislav Javor | Ethlabs: The account, default account itself, is going to implement certain
+
+304
+00:56:29.050 --> 00:56:46.650
+Mislav Javor | Ethlabs: hooks or ERCs that respond to certain contracts, one of them being 1271, the others being, like, on NFT received, and all of these things that many contracts depend on. I think this is a topic beyond the Keystore itself.
+
+305
+00:56:46.690 --> 00:56:55.480
+Mislav Javor | Ethlabs: One of the ideas that… why is it here, then, is that I had, like, an idea that the Keystore itself might be allowing users to register these extensions.
+
+306
+00:56:55.530 --> 00:57:14.840
+Mislav Javor | Ethlabs: Then the user might say, hey, my account should respond to this, this, this, and that, and it should do it in this specific way. Then the default account could delegate call into those trusted contracts that the user has added. But yeah, maybe that's not a good solution, just saying that there is some…
+
+307
+00:57:15.120 --> 00:57:18.209
+Mislav Javor | Ethlabs: There is potentially some design space that merges this
+
+308
+00:57:18.370 --> 00:57:21.210
+Mislav Javor | Ethlabs: This problem with the Keystore itself.
+
+309
+00:57:21.450 --> 00:57:30.660
+Mislav Javor | Ethlabs: And, Ryan asked, basically, before, could Geter permissions use it?
+
+310
+00:57:31.160 --> 00:57:32.080
+Mislav Javor | Ethlabs: I think…
+
+311
+00:57:32.350 --> 00:57:42.119
+Mislav Javor | Ethlabs: there, isn't something like execute from Executor, so that's something that we might discuss, but there is an option.
+
+312
+00:57:42.350 --> 00:57:47.790
+Mislav Javor | Ethlabs: Like, did we do it probably with a custom authenticator and some way that the account
+
+313
+00:57:48.000 --> 00:57:50.000
+Mislav Javor | Ethlabs: Default account extends itself.
+
+314
+00:57:50.240 --> 00:57:53.660
+Mislav Javor | Ethlabs: But I think the core question is the Keystore itself.
+
+315
+00:57:53.940 --> 00:57:55.410
+Mislav Javor | Ethlabs: allows for…
+
+316
+00:57:55.550 --> 00:58:13.290
+Mislav Javor | Ethlabs: delegator-like things, which are, like, session keys and, you know, Agentic keys and automation and all of these things, via the 12 bytes and the compound authenticators, it would allow for those cases.
+
+317
+00:58:13.370 --> 00:58:16.370
+Mislav Javor | Ethlabs: But, Ryan, maybe you want to fill in a bit more?
+
+318
+00:58:16.370 --> 00:58:24.800
+ryanmcpeck: Yeah, I don't know if this is the place of the Keystore, honestly, like, as long as the isvalidSignature works, and then the account can just get…
+
+319
+00:58:24.800 --> 00:58:38.580
+ryanmcpeck: and authenticate that, yes, this is a valid signature, then the… our delegation framework, our Geter permissions, should work with that. The execute from executor needs to be on the account, so…
+
+320
+00:58:38.580 --> 00:58:50.879
+ryanmcpeck: Under the current design, maybe that's something that gets updated as well, as we're looking to make, like, a V2 of this permission system. So, I, I think still this would be outside the Keystore. So, the Keystore should just work.
+
+321
+00:58:51.030 --> 00:58:53.860
+ryanmcpeck: With it. I'm not seeing a problem on the Keystore level.
+
+322
+00:58:54.340 --> 00:59:07.029
+Mislav Javor | Ethlabs: Keystore could theoretically have, just to put it, like, to put the delegator stuff into the public mempool, or I don't know that you're not going generally through the public mempool, but to enable these types of cases in the public mempool.
+
+323
+00:59:07.410 --> 00:59:10.210
+Mislav Javor | Ethlabs: Would require that the delegator key
+
+324
+00:59:10.530 --> 00:59:18.000
+Mislav Javor | Ethlabs: is part of the rows within the Keystore, so that you can Control the account on behalf.
+
+325
+00:59:18.280 --> 00:59:23.560
+Mislav Javor | Ethlabs: Like, somebody else can control it on behalf of the Keystore, and then even the delegation rules.
+
+326
+00:59:23.690 --> 00:59:25.710
+Mislav Javor | Ethlabs: Could be in the authenticator.
+
+327
+00:59:26.410 --> 00:59:32.800
+Mislav Javor | Ethlabs: As long as they are under associated storage rules, And then… a delegator like…
+
+328
+00:59:33.220 --> 00:59:40.349
+Mislav Javor | Ethlabs: behavior could be done purely through the Keystore and frames and all of that, with the default account, am I correct?
+
+329
+00:59:40.350 --> 00:59:54.599
+ryanmcpeck: Okay, wait, maybe I'm missing something, just to clarify, like, so with the current thinking of, the Keystore, you can't make, like, the rows on the Keystore have to be aligned with the sender?
+
+330
+00:59:55.170 --> 00:59:56.399
+ryanmcpeck: Of the frame?
+
+331
+01:00:02.390 --> 01:00:16.499
+ryanmcpeck: Meaning, like, let me clarify, so, like, can… if you have sender of the frame X, and then it can call the key store on… for a row, for account, you know, Y, for account Z, for account…
+
+332
+01:00:16.960 --> 01:00:17.670
+ryanmcpeck: Ayy.
+
+333
+01:00:17.670 --> 01:00:19.779
+Mislav Javor | Ethlabs: Yeah, if you, if you allow me.
+
+334
+01:00:19.960 --> 01:00:27.800
+Mislav Javor | Ethlabs: If you write an authenticator that checks with some external contract, whether it's allowed to do an action, then you could have
+
+335
+01:00:28.000 --> 01:00:30.180
+Mislav Javor | Ethlabs: One contract control another.
+
+336
+01:00:30.530 --> 01:00:31.999
+ryanmcpeck: Okay. Gen 4.
+
+337
+01:00:32.420 --> 01:00:35.120
+Mislav Javor | Ethlabs: Yeah, as long as it's within the associated storage.
+
+338
+01:00:35.310 --> 01:00:46.490
+Mislav Javor | Ethlabs: mempool rules, or it goes through an alternate mempool. And that's why I think a delegator-like thing could be built through the Keystore and the authenticator and the mempool and the frames directly.
+
+339
+01:00:48.180 --> 01:00:49.910
+Mislav Javor | Ethlabs: Kassandra?
+
+340
+01:00:49.910 --> 01:01:05.209
+Kassandra: Yeah, I think you basically said a lot of what I was about to respond to this, but just wanted to mention that, yeah, I think the question is, for sure, if you just change the logic of the account to have a function like execute from executor.
+
+341
+01:01:05.470 --> 01:01:09.649
+Kassandra: Then yeah, this is orthogonal to the Keystore. The question is, could you just…
+
+342
+01:01:09.650 --> 01:01:27.399
+Kassandra: use the plain default account, and somehow pack all of the execute… from executor delegation-like functionality into some Keystore authenticator. And I see, to me, that seems completely plausible. And even this thing about it acting like a session key, as Mislav says, maybe you can just pack
+
+343
+01:01:27.730 --> 01:01:38.849
+Kassandra: that itself into the way that the authenticat… since it's arbitrary logic in there with this asterisk of mempool rules and associated storage,
+
+344
+01:01:38.980 --> 01:01:52.080
+Kassandra: right, you could check that you're only calling, you know, only doing certain actions, and then you only respond that this row, you know, this ID authenticated validly with the Keystore.
+
+345
+01:01:52.100 --> 01:01:53.050
+Mislav Javor | Ethlabs: Yes.
+
+346
+01:01:53.220 --> 01:02:04.779
+Kassandra: if it calls those things, and thus all the delegate… all this execute from executor-like functionality would have to change its interface, but you could just use the default account and just have a fancy authenticator. I think this is what's, like…
+
+347
+01:02:05.160 --> 01:02:07.050
+Kassandra: Yes, correct line of thinking.
+
+348
+01:02:07.610 --> 01:02:14.229
+Mislav Javor | Ethlabs: And that was also the reasoning behind these generic authenticators and the empty 12 bytes, is that you might want to enable
+
+349
+01:02:14.390 --> 01:02:23.589
+Mislav Javor | Ethlabs: a huge swath of use cases that never have to delegate away from the default account. They just basically have a new authenticator. I think…
+
+350
+01:02:24.080 --> 01:02:43.949
+Kassandra: My view is basically anything that you want to do with the account that's about authentication is this… can this be done only? Like, it doesn't have anything to do with something beyond authentication should be possible with just, you know, innovation on some authenticator smart contract.
+
+351
+01:02:44.730 --> 01:02:45.330
+Mislav Javor | Ethlabs: Correct.
+
+352
+01:02:45.460 --> 01:02:46.650
+Mislav Javor | Ethlabs: Yes.
+
+353
+01:02:46.780 --> 01:03:01.969
+Mislav Javor | Ethlabs: All right, thank you, everyone, and yeah, these are… these are the questions, just a wrap-up. I will just leave… took a bit longer to go through all of this, I hope… hope you folks don't mind, but we did have a productive discussion. Open…
+
+354
+01:03:02.050 --> 01:03:06.810
+Mislav Javor | Ethlabs: Question time, anyone who has anything to add, ask.
+
+355
+01:03:07.160 --> 01:03:07.990
+Mislav Javor | Ethlabs: Please do.
+
+356
+01:03:16.540 --> 01:03:17.530
+Mislav Javor | Ethlabs: Kassandra?
+
+357
+01:03:17.890 --> 01:03:23.190
+Kassandra: Yeah, I have one question still, or I wanted to return a tiny bit to this, like…
+
+358
+01:03:23.810 --> 01:03:31.109
+Kassandra: This off-chain signing… Related topic that seemed a little bit open,
+
+359
+01:03:31.510 --> 01:03:36.519
+Kassandra: to me, I guess I don't know if I fully understood why you need these…
+
+360
+01:03:36.760 --> 01:03:47.559
+Kassandra: why the two methods are needed, or if it's needed at all, or, like, what exactly the problem being solved is. I think I misunderstood before, but, like, basically, if you want to simulate an offchain
+
+361
+01:03:47.970 --> 01:03:54.840
+Kassandra: signature… you should be able to do that, and if you're on Ethereum mainnet that supports frames.
+
+362
+01:03:54.980 --> 01:04:02.849
+Kassandra: It should, perfectly… like, you should just simulate the whole transaction with all the frames, and so you don't need this other,
+
+363
+01:04:03.400 --> 01:04:05.619
+Kassandra: This other branch and other path.
+
+364
+01:04:06.080 --> 01:04:14.199
+Kassandra: I mean, just… On a different chain that doesn't support frames, you would just have authenticator with a different logic, that this is… like…
+
+365
+01:04:14.200 --> 01:04:21.690
+Mislav Javor | Ethlabs: Yeah, the idea was that the off-chain, at least in the design, I mean, things are changing, and you know, we are…
+
+366
+01:04:21.730 --> 01:04:32.099
+Mislav Javor | Ethlabs: discussing now, even changing, like, how ETHC call works and all of that, but the idea was that you would not have hasClaim consumable, it would just be, like, a hash.
+
+367
+01:04:32.100 --> 01:04:44.199
+Mislav Javor | Ethlabs: that you have signed over, that you would have to verify with an EVM code. But… and the authenticate transaction consumes the has claim, whereas the authenticate just consumes the signature, and it doesn't,
+
+368
+01:04:44.220 --> 01:04:49.589
+Mislav Javor | Ethlabs: Doesn't depend on the signature aggregation and all of these things, or whatever's gonna come with frames.
+
+369
+01:04:49.800 --> 01:04:59.279
+Kassandra: So basically, it was assuming that, that, you couldn't do full simulation, like, simulation of, for instance, a has claim part of a frame transaction.
+
+370
+01:04:59.280 --> 01:05:14.769
+Mislav Javor | Ethlabs: Yeah, there would maybe be use cases where you couldn't rely on hasClaim, you would have to do, like, a manual signature verification, and to keep the key store generic, and in the earlier case, supporting stuff like 4337, and chains that have differing transports.
+
+371
+01:05:14.770 --> 01:05:21.370
+Mislav Javor | Ethlabs: It seemed like a very small complexity addition that, you know, opened up the space quite a bit.
+
+372
+01:05:21.880 --> 01:05:22.910
+Mislav Javor | Ethlabs: Dirk?
+
+373
+01:05:23.110 --> 01:05:33.629
+Derek Chiang | Ethlabs: Oh, yeah, I just wanted to maybe ask Kassandra, so, you know, just to clarify a little bit. So, yeah, like, I think, Kassandra, you're definitely right that, if we only want to support, like, frames chains, we don't… we just need the one cop.
+
+374
+01:05:33.730 --> 01:05:51.589
+Derek Chiang | Ethlabs: But when you say that, like, on the non-firm's trends, we can just use different authenticator logic, what do you mean by that? Like, I think, like, do you mean that we use a different authenticator altogether? Because then that would result in different addresses for the account, right? Because the account's addresses would be tied to the, authenticators, right?
+
+375
+01:05:51.910 --> 01:05:53.079
+Kassandra: Right, and the…
+
+376
+01:05:53.850 --> 01:05:59.679
+Kassandra: Is there any way to get, even if their logic differs, to get the same, to…
+
+377
+01:06:00.030 --> 01:06:08.839
+Kassandra: to do some sort of, you know, trick during the creation so that you could get the same address, even though the actual authenticated logic differs? If so, then I would say that's…
+
+378
+01:06:10.370 --> 01:06:28.850
+Kassandra: your answer. If not, then I could understand why you'd want to, like, have maybe some sort of fallback, but I still wouldn't understand why there are two different methods, right? I would just think this, like, authenticate Transaction method would have this, like, try-catch or something. So that's, like, the part I didn't get, I guess.
+
+379
+01:06:28.850 --> 01:06:46.370
+Derek Chiang | Ethlabs: Are you proposing, which I think is, like, actually might be a good idea, like, basically, like, are you proposing that at the Keystore level, we just have, like, one branch, just authenticate? But then, like, on, like, non-framed chains with the… so essentially we use, like, the boost loader mechanism, right? You know, we deploy the accounts.
+
+380
+01:06:46.800 --> 01:06:59.940
+Derek Chiang | Ethlabs: with some bootloading Engine code, and then… but then we load, like, a different authenticator on non-firm's chance, and then load, like, another, you know, different authenticator on Firm's chance. Is that kind of what you have… what, like, what you have in mind?
+
+381
+01:06:59.940 --> 01:07:13.009
+Kassandra: Yeah, potentially, right? Yeah, one way could be that just when you deploy the account, you use the same authenticator, because that's, but then you can rotate to it, right? You can easily rotate your keys, even in the same transaction.
+
+382
+01:07:13.010 --> 01:07:13.710
+Derek Chiang | Ethlabs: Hmm.
+
+383
+01:07:14.160 --> 01:07:14.570
+Derek Chiang | Ethlabs: Yo.
+
+384
+01:07:14.570 --> 01:07:16.610
+Kassandra: Would be one way, yeah, but…
+
+385
+01:07:16.910 --> 01:07:22.219
+Derek Chiang | Ethlabs: Oh, sorry, I was just gonna say, yeah, like, I guess another way to do it would be, like, you can deploy the account so that, like, yes.
+
+386
+01:07:22.320 --> 01:07:34.119
+Derek Chiang | Ethlabs: two rows, right? You know, so, like, one's, like, the authenticator for friends, and another is, like, authenticated for, like, the EVM path. So then, like, because the Keystore rows are essentially 1 of N, right? So as long as any of the rows…
+
+387
+01:07:34.300 --> 01:07:46.460
+Derek Chiang | Ethlabs: like, if you… as long as you satisfy any of the roles, you can send a transaction, right? You know, so… so then, like, the account address will be derived from the two different authenticators, so that's how you get the same address across trans. Would that also work?
+
+388
+01:07:47.710 --> 01:07:49.120
+Kassandra: I think so.
+
+389
+01:07:49.530 --> 01:07:57.450
+Mislav Javor | Ethlabs: Yeah, and we can also think about cases where certain chains might all have frames, but they might have different types of protocol verifiers, and
+
+390
+01:07:57.660 --> 01:08:02.629
+Mislav Javor | Ethlabs: Yeah. But yeah, it's just, it's not something that's,
+
+391
+01:08:02.960 --> 01:08:12.770
+Mislav Javor | Ethlabs: the only way to… before… because the initial version that I shipped didn't have authenticate and authenticate transaction, it had the exact, like, if-else clause.
+
+392
+01:08:12.770 --> 01:08:23.829
+Mislav Javor | Ethlabs: and then it would try to use hasClaim, and if hasClaim failed, basically, then it would say, oh, I'm not on a frames chain, I'm on a different chain, and I should now use the…
+
+393
+01:08:23.830 --> 01:08:30.470
+Mislav Javor | Ethlabs: you know, EVM implementation, etc. This was just sort of one architecture to achieve it.
+
+394
+01:08:36.450 --> 01:08:51.359
+Kassandra: Yeah, I guess I would support, like, sticking with a single method no matter what, even if the implementations in order to get matching addresses for some reason were more complex, like, the actual interface is simple, and there's just simply some single authentication method or something like that.
+
+395
+01:08:51.720 --> 01:09:00.530
+Mislav Javor | Ethlabs: Sure, I'm not necessarily against it at all, so… Alright, any additional questions?
+
+396
+01:09:08.290 --> 01:09:09.850
+Mislav Javor | Ethlabs: Suyash?
+
+397
+01:09:10.189 --> 01:09:12.119
+Suyash Shandilya: Yeah, hi, can you hear me?
+
+398
+01:09:12.670 --> 01:09:13.420
+Mislav Javor | Ethlabs: Yes.
+
+399
+01:09:13.930 --> 01:09:27.040
+Suyash Shandilya: Perfect. I wanted to ask, specifically, is there any, key generation, ERC, like SIT28, etc, binded with the key stores that, like, what about the key generation, or will this be discussed in the next week's breakout?
+
+400
+01:09:27.149 --> 01:09:27.890
+Suyash Shandilya: Like.
+
+401
+01:09:27.890 --> 01:09:31.430
+Mislav Javor | Ethlabs: The Keystore doesn't care, as long as…
+
+402
+01:09:31.640 --> 01:09:37.460
+Mislav Javor | Ethlabs: You know, you get a private key, how it was generated, it's… it's… the Keystore is agnostic to it.
+
+403
+01:09:38.100 --> 01:09:38.770
+Suyash Shandilya: Okay.
+
+404
+01:09:38.899 --> 01:09:39.990
+Suyash Shandilya: Alright, thanks.
+
+405
+01:09:40.540 --> 01:09:49.230
+Toni Wahrstätter: There is… Vitalik just had a tweet today, I saw, where he describes, like, how we use init code for the initial address derivation.
+
+406
+01:09:50.080 --> 01:09:52.250
+Toni Wahrstätter: I can, I can drop it in.
+
+407
+01:09:54.500 --> 01:09:55.240
+Suyash Shandilya: Thanks.
+
+408
+01:10:08.300 --> 01:10:12.680
+Mislav Javor | Ethlabs: Going once… Kassandra?
+
+409
+01:10:12.680 --> 01:10:27.939
+Kassandra: Well, I mean, I don't have to, I could definitely keep going. I guess this, like, other topic that is important to me, that I've been thinking about today, is around… is similar to this init code question, which is trying to get
+
+410
+01:10:27.940 --> 01:10:35.500
+Kassandra: Something that I've been thinking about in this, lean account repo is trying to find a way to get some, stable
+
+411
+01:10:35.660 --> 01:10:47.509
+Kassandra: Yeah, bootloader or bootstrapping mechanism, so you can get a stable address, on all chains, or no matter what kind of… what flavor of a smart account you wanted to use, or what sort of thing
+
+412
+01:10:47.620 --> 01:10:57.189
+Kassandra: what sort of transport the different chains support, if it's… you can only use 4 through 7, or whether you can have frame transactions. And, like…
+
+413
+01:10:57.190 --> 01:10:58.920
+Kassandra: Also, one…
+
+414
+01:10:58.920 --> 01:11:22.349
+Kassandra: motivation for this as well is that if I just have keys, can I figure out if there are smart accounts out there that are derived from those keys, and that those keys either just initialized these accounts and no longer work there, but at least I can find the accounts, or even more, those keys can operate those accounts still, and then I know those funds are there. And, I find this difficult if everybody's
+
+415
+01:11:22.750 --> 01:11:27.810
+Kassandra: deploying smart accounts through different factories with different init codes.
+
+416
+01:11:28.200 --> 01:11:35.640
+Kassandra: It would be nice if you don't need this metadata in order to sort of find your existing accounts on different chains.
+
+417
+01:11:36.000 --> 01:11:46.249
+Kassandra: given the same initial keys. And one tweak that I realized is we're sort of swapping… even if you could do this, you swap out,
+
+418
+01:11:46.570 --> 01:11:58.810
+Kassandra: this init code and, like, factory that you used for deployment, with now these authenticat- like, these authenticator addresses, and sort of, like, these…
+
+419
+01:11:59.140 --> 01:12:11.259
+Kassandra: becomes the new thing that you need to be able to track to know, sort of like, okay, given these keys, what's… what would I expect are sort of the, default…
+
+420
+01:12:11.260 --> 01:12:34.419
+Kassandra: signing and, like, key slash authenticator that was used to bootstrap an account here. And so it made me think that, potentially, like, one awesome world I could see is where every time… let's just imagine just on mainnet, where you have frame transactions, no matter what sort of smart account you wanted to deploy, you always deploy a default account first.
+
+421
+01:12:34.430 --> 01:12:52.470
+Kassandra: also with just a Lean Sphinx key and classic authenticator first, even if inside that transaction, you would then rotate the keys and rotate the, like, rotate to a multisig and rotate the implementation to something else. And so.
+
+422
+01:12:52.520 --> 01:13:01.420
+Kassandra: If things worked in this way, then every single time you had some keys, and you loaded them into a fresh wallet, we would be able to find at least
+
+423
+01:13:01.420 --> 01:13:25.869
+Kassandra: those, like, the deployed addresses. We might not be able to operate all of them if they switch to a multisig, and then you just have one of the keys. But, like, I would see this as a very useful standardization for, just sort of the kind of initializing of your account path. So instead of starting on some other implementation that would give you a different address, just always start with the default account, and then
+
+424
+01:13:25.870 --> 01:13:30.210
+Kassandra: delegate from there, and always start with a simple, sort of…
+
+425
+01:13:30.440 --> 01:13:38.300
+Kassandra: Key or row in the key store initially, and rotate from there, just to make, this sort of discovery really easy.
+
+426
+01:13:38.630 --> 01:13:39.340
+Kassandra: I know…
+
+427
+01:13:39.340 --> 01:13:40.130
+Mislav Javor | Ethlabs: I agree.
+
+428
+01:13:41.020 --> 01:13:48.179
+Mislav Javor | Ethlabs: No, but I agree, it's a very important question, and I think one of the things that I've been thinking through months ago was.
+
+429
+01:13:48.380 --> 01:14:01.410
+Mislav Javor | Ethlabs: theoretically, you could have, like, a deployment slash recovery seed phrase, and then you could have a, you know, seed phrase that you use to operate the account. And the idea behind that was, I think it was even embedded in the…
+
+430
+01:14:01.700 --> 01:14:18.090
+Mislav Javor | Ethlabs: in the design that Chris proposed with 8130, which it had, like, basically admin keys and operator keys, and you could have a recovery key. There's, like, a special key that might have deployed the account, and it can recover it, and you can discover it on all the accounts, but you basically never use it for day-to-day operations, right? So it kind of…
+
+431
+01:14:18.360 --> 01:14:25.459
+Mislav Javor | Ethlabs: creates this separation of concerns. I think the Keystore, in and of itself, dropped all of those ideas because of
+
+432
+01:14:25.950 --> 01:14:32.020
+Mislav Javor | Ethlabs: time constraints. We wanted to get something, you know, simple, quick, general, but it's a good
+
+433
+01:14:32.290 --> 01:14:35.669
+Mislav Javor | Ethlabs: Maybe it deserves, like, an ERC of its own.
+
+434
+01:14:36.010 --> 01:14:38.080
+Mislav Javor | Ethlabs: To… to… to address it.
+
+435
+01:14:39.190 --> 01:15:01.610
+Kassandra: Yeah, I think you're already in just a pretty good place if we just standardize just, like, the initialization pipeline, even if those keys, sometimes you keep using them, sometimes they get rotated. Like, there might be even more ways to standardize further things, but if we could standardize that initialization pipeline, and then if further we could just use a factory like this universal factory I was… that… that…
+
+436
+01:15:01.680 --> 01:15:07.629
+Kassandra: deploys either a default account or some 4337 account on a non-frames chain.
+
+437
+01:15:07.750 --> 01:15:18.410
+Kassandra: then we already have, like, a huge amount covered, in my opinion. So on those non-frames chains, you would just have, like, a very similar idea, where you'd deploy some de facto first
+
+438
+01:15:18.850 --> 01:15:43.540
+Kassandra: 4337 account, and then you could rotate from there, and rotate keys from there, etc. All the same ideas, just without frame transactions. And now you could have the exact same address. You can use that trick so that you can have the same address where you deploy a default account on a frames chain, and a 4337 account on a non-frames chain, and they have the same, they both have the same address, because you used the same initial keys, the same authenticator.
+
+439
+01:15:43.750 --> 01:15:45.949
+Kassandra: And you went through this same factory.
+
+440
+01:15:47.130 --> 01:15:54.439
+Mislav Javor | Ethlabs: Yeah, I think… I think that's, that's… that's reasonable, and… but it is outside of the Keystore. It's… it's like a… just defining the factory.
+
+441
+01:15:54.660 --> 01:15:59.170
+Mislav Javor | Ethlabs: That will deploy the accounts, and… Having it standardized.
+
+442
+01:16:10.230 --> 01:16:12.419
+Mislav Javor | Ethlabs: Alright, there's a discussion in the chat.
+
+443
+01:16:13.640 --> 01:16:26.760
+Mislav Javor | Ethlabs: Noah, I think there was a small discussion around this, like, maybe having a ability for the key… for you to say in the key store, when writing a row, or something, when initializing the first row, saying, hey, this…
+
+444
+01:16:27.360 --> 01:16:34.639
+Mislav Javor | Ethlabs: you know, metadata that says the account should not allow delegations to other accounts. This is gonna be just an…
+
+445
+01:16:35.050 --> 01:16:42.000
+Mislav Javor | Ethlabs: EOA-like account that can only ever be a default account. I think it was never seriously considered.
+
+446
+01:16:42.580 --> 01:16:44.080
+Mislav Javor | Ethlabs: Because then…
+
+447
+01:16:44.600 --> 01:16:50.209
+Mislav Javor | Ethlabs: Protocol would have, like, a deeper introspection of the Keystore, and it didn't seem super elegant, but…
+
+448
+01:16:50.570 --> 01:16:59.319
+Mislav Javor | Ethlabs: I think it's something that can be discussed if it's a huge requirement, because I saw some people, I think it was Mira from Circle, that mentioned that they would like
+
+449
+01:16:59.570 --> 01:17:14.289
+Mislav Javor | Ethlabs: accounts where they can reason about the fact that they cannot be upgraded or delegated, or nothing else can be done to them. And I think it also ties into the proposal from some of the Monad folk, where it was like, hey, you know, let's just have this…
+
+450
+01:17:14.930 --> 01:17:24.500
+Mislav Javor | Ethlabs: Default account that, like, doesn't, it just… it's, like, very fixed in space, but theirs was a bit different, separating verification and execution, etc.
+
+451
+01:17:25.340 --> 01:17:29.920
+Mislav Javor | Ethlabs: And, we should…
+
+452
+01:17:30.380 --> 01:17:37.390
+Mislav Javor | Ethlabs: we shouldn't turn the Keystore into a full-on DSL. Yeah, I guess there is somewhat broad agreement on that. I don't know if…
+
+453
+01:17:38.240 --> 01:17:39.570
+Mislav Javor | Ethlabs: If we should,
+
+454
+01:17:40.070 --> 01:17:52.119
+Mislav Javor | Ethlabs: expand, but yeah, if upgrade keys are separate from the primary usage key, we can define that later, in the sense of, maybe we define, like 8130 did, that some bytes
+
+455
+01:17:52.220 --> 01:17:56.720
+Mislav Javor | Ethlabs: You know, some specific authenticator that's not allowed to…
+
+456
+01:17:57.060 --> 01:18:00.680
+Mislav Javor | Ethlabs: Change the keys in some way, can exist,
+
+457
+01:18:01.090 --> 01:18:07.899
+Mislav Javor | Ethlabs: But it was… it was also removed for complexity's sake, and the Keystore was reduced to a pure pointer.
+
+458
+01:18:17.990 --> 01:18:23.980
+Mislav Javor | Ethlabs: Vitalik, I'm not sure I'm following on the last point, non-inch.
+
+459
+01:18:23.980 --> 01:18:25.910
+vitalik: Yeah, I was,
+
+460
+01:18:25.970 --> 01:18:32.660
+vitalik: I was just, going back to that point where, like, some people want accounts that…
+
+461
+01:18:32.660 --> 01:18:46.220
+vitalik: provably can't be upgraded. Like, my point is basically that that feels like something that's more niche than, than accounts that can be upgraded, and so it, at least to me, feels…
+
+462
+01:18:46.250 --> 01:18:47.080
+vitalik: like…
+
+463
+01:18:47.220 --> 01:18:55.909
+vitalik: this sort of thing that probably, like, should not be a default account, but seems, like, reasonable to have some separate, sort of, like, ERC standard account for it.
+
+464
+01:18:57.080 --> 01:19:01.420
+Mislav Javor | Ethlabs: Yeah, so it could be just a contract that adheres to that.
+
+465
+01:19:02.380 --> 01:19:03.230
+Mislav Javor | Ethlabs: Alright?
+
+466
+01:19:03.470 --> 01:19:05.550
+Mislav Javor | Ethlabs: Noah…
+
+467
+01:19:09.520 --> 01:19:17.780
+Mislav Javor | Ethlabs: What is the concern on the application level development, if you might want to, speak, potentially.
+
+468
+01:19:18.660 --> 01:19:27.279
+Noah Litvin: Yeah, yeah, I'm just saying that, like, I get the not wanting to be opinionated when it can be avoided, but,
+
+469
+01:19:27.410 --> 01:19:40.049
+Noah Litvin: I think it would benefit Ethereum to be opinionated about things like security policies and session keys and this sort of seemingly higher level
+
+470
+01:19:40.420 --> 01:19:50.930
+Noah Litvin: Account sort of product design considerations. And, like, if it's… technically, you can't interrupt the network by putting whatever you want in your…
+
+471
+01:19:50.950 --> 01:19:52.530
+Noah Litvin: 12 bytes of…
+
+472
+01:19:52.550 --> 01:20:12.300
+Noah Litvin: Keystore metadata or whatever, that's fine. But if, yeah, call it an ERC, whatever, but if everyone got together, I feel like, or like, sort of this group that has the political sway and the rough consensus-building capacity around some of these higher-level things that have UI implications in the wallet,
+
+473
+01:20:12.410 --> 01:20:19.699
+Noah Litvin: everyone… everyone would be better off, instead of saying, oh, well, you know, we can cleanly make this work by not making calls on XYZ.
+
+474
+01:20:20.640 --> 01:20:26.710
+Mislav Javor | Ethlabs: Yep, I agree. And I think the authenticator model is good as a shelling point around this.
+
+475
+01:20:26.830 --> 01:20:41.090
+Mislav Javor | Ethlabs: Because, theoretically, we as a group can come together and not just build an ERC standard, we can build a canonical session key authenticator. It's not enshrined, the protocol doesn't treat it as a special one, but it's, you know, this is the one, right, that…
+
+476
+01:20:41.090 --> 01:20:53.720
+Mislav Javor | Ethlabs: people stand behind it, wallets, maybe, you know, Ethereum core devs, or it's been, like, deeply formally verified. The good thing about it not being an ERC, but it being actually an authenticator.
+
+477
+01:20:53.840 --> 01:21:01.430
+Mislav Javor | Ethlabs: is that it's actual code. It's fully deployed, it's on-chain, it's on some address, you can simply consume it passively without actually
+
+478
+01:21:01.720 --> 01:21:05.900
+Mislav Javor | Ethlabs: working on your own implementation. But yeah, I think it's…
+
+479
+01:21:06.450 --> 01:21:12.380
+Mislav Javor | Ethlabs: some of these considerations have also moved around due to time constraints, and I think there is also
+
+480
+01:21:12.630 --> 01:21:24.189
+Mislav Javor | Ethlabs: for good reason. There is political sway in Ethereum that goes both ways. Some people are, like, for deep enshrinement, some people are for, you know, full-on generality, and I think
+
+481
+01:21:24.310 --> 01:21:33.200
+Mislav Javor | Ethlabs: the Keystore was kind of designed in a way that it meets everyone in the middle, and, you know, for the default cases, like, you know, a single Lean Sphinx key.
+
+482
+01:21:33.300 --> 01:21:38.580
+Mislav Javor | Ethlabs: We can assume that everyone using the default account and the Keystore is gonna have that one almost identical.
+
+483
+01:21:38.610 --> 01:21:54.470
+Mislav Javor | Ethlabs: And so most of the users are just gonna go through a single, simple flow, that, you know, is just identical everywhere. For, like, maybe a multisig, you know, theoretically, like, SAFE comes up with an authenticator that gets, like, broadly adopted, or…
+
+484
+01:21:54.470 --> 01:21:59.720
+Mislav Javor | Ethlabs: You know, somehow, like, a lot of users get pushed into these same paths.
+
+485
+01:21:59.740 --> 01:22:02.020
+Mislav Javor | Ethlabs: Just for the reason that it's not
+
+486
+01:22:02.330 --> 01:22:11.910
+Mislav Javor | Ethlabs: defining an interface, it's defining actual code that can be added to the account through a standardized interface of the Keystore. And that's why I think it's a good
+
+487
+01:22:12.120 --> 01:22:16.079
+Mislav Javor | Ethlabs: It strikes a good middle ground between generality and standardization.
+
+488
+01:22:27.420 --> 01:22:31.089
+Mislav Javor | Ethlabs: Right? Still open for more questions, opinions.
+
+489
+01:22:39.640 --> 01:22:41.010
+Mislav Javor | Ethlabs: Be going once…
+
+490
+01:22:43.330 --> 01:22:51.640
+Mislav Javor | Ethlabs: So Toni's asked what's left to freeze. I think mempool rules need to be defined before we can… we can say…
+
+491
+01:22:51.840 --> 01:22:59.829
+Mislav Javor | Ethlabs: how certain authenticators are gonna look. You know, we need to know, are we working under exemption mempool rules, or associated storage mempool rules?
+
+492
+01:23:00.070 --> 01:23:09.930
+Mislav Javor | Ethlabs: As for the Keystore itself, there's very few open questions. Like, theoretically, adding, like, an atomic remove plus add key, adding…
+
+493
+01:23:10.070 --> 01:23:17.670
+Mislav Javor | Ethlabs: An optional proof of possession, Forcing function.
+
+494
+01:23:18.180 --> 01:23:25.180
+Mislav Javor | Ethlabs: And what Kassandra mentioned around having maybe a single authenticator interface instead of authenticate Transaction Authenticate.
+
+495
+01:23:25.610 --> 01:23:33.729
+Mislav Javor | Ethlabs: maybe one or two others that don't come to mind off the top of my head, but not a lot. That's… I think that's the current state of art.
+
+496
+01:23:47.800 --> 01:23:50.290
+Mislav Javor | Ethlabs: Yeah, for your point, Noah, I think…
+
+497
+01:23:50.420 --> 01:23:53.380
+Mislav Javor | Ethlabs: as an ERC, nothing's preventing us to…
+
+498
+01:23:53.970 --> 01:23:59.389
+Mislav Javor | Ethlabs: Yeah, say, look, these 12 bytes, this is how they're parsed, this is how policies are set, etc.
+
+499
+01:23:59.580 --> 01:24:04.529
+Mislav Javor | Ethlabs: I think… Experience tells us that, like, a lot of people will follow it.
+
+500
+01:24:05.330 --> 01:24:08.500
+Mislav Javor | Ethlabs: But,
+
+501
+01:24:09.900 --> 01:24:18.529
+Mislav Javor | Ethlabs: Yeah, I think for that reason, the ERC has enough. Like, whatever was standardized through an ERC in the ERC world generally was followed.
+
+502
+01:24:19.060 --> 01:24:24.480
+Mislav Javor | Ethlabs: The problem was mostly in the communication between applications and wallets.
+
+503
+01:24:24.610 --> 01:24:29.689
+Mislav Javor | Ethlabs: That if you couldn't count on enough users having it, you just didn't implement it.
+
+504
+01:24:29.860 --> 01:24:42.519
+Mislav Javor | Ethlabs: But now, for, like, 90% of AA use cases, which are, like, gasless, and batching, and key rotation, and all of those, we will have a very deeply embedded, enshrined, and standardized interface.
+
+505
+01:24:42.630 --> 01:24:46.149
+Mislav Javor | Ethlabs: Whereas for some of these new cases, they will have to gain
+
+506
+01:24:46.820 --> 01:24:51.039
+Mislav Javor | Ethlabs: Through social mechanisms or some other mechanisms, they will have to gain
+
+507
+01:24:51.400 --> 01:24:56.850
+Mislav Javor | Ethlabs: you know, adoption and relevancy and all of that, and I agree that, like, a group of
+
+508
+01:24:57.180 --> 01:25:01.539
+Mislav Javor | Ethlabs: People with a certain political sway might be a positive way to approach it.
+
+509
+01:25:12.490 --> 01:25:18.250
+Mislav Javor | Ethlabs: Yeah, and I agree with Cassandra that it's probably all Starks in the end, but we have to do something until…
+
+510
+01:25:18.540 --> 01:25:21.419
+Mislav Javor | Ethlabs: the start utopia, comes to our door.
+
+511
+01:25:29.830 --> 01:25:34.439
+Mislav Javor | Ethlabs: Alright… Again… Growing once…
+
+512
+01:25:38.610 --> 01:25:39.900
+Mislav Javor | Ethlabs: Going twice…
+
+513
+01:25:43.390 --> 01:25:47.109
+Mislav Javor | Ethlabs: Thank you, everyone. I really appreciate the time, and I think we had a really…
+
+514
+01:25:47.530 --> 01:25:54.479
+Mislav Javor | Ethlabs: really productive call, and happy holidays and Happy New Year to everyone. See you in 2020.
+
+515
+01:25:54.850 --> 01:25:55.710
+Mislav Javor | Ethlabs: 7.
+
+516
+01:25:56.880 --> 01:25:59.189
+Toni Wahrstätter: Likewise. Thanks, everyone.
+
+517
+01:25:59.510 --> 01:26:00.460
+Toni Wahrstätter: Bye-bye.
+
+518
+01:26:00.460 --> 01:26:01.210
+Kevaundray Wedderburn: Dude.
+
+519
+01:26:01.820 --> 01:26:02.460
+Kassandra: Bye.
+

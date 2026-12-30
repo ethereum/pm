@@ -1,0 +1,293 @@
+00:11:17	frangio:	gm
+00:16:45	ryanmcpeck:	The design of the keystore seems aligned with how was thinking about it. https://hackmd.io/@McOso/SkIEV6ZbXl  but if we keep the 12byte config ambiguous we run into the problem where the logic of what that config means to the account or something else. I guess there could be follow up ERCs to define those config bits
+00:24:10	Artem Martiukhin:	Data point for both options -  key hash in the account's own storage 70,722 gas, key in the authenticator's storage through the reference Keystore 83,800. The second one reads the authenticator's slot in validation, so it needs the associated storage rule in the mempool.
+00:24:30	Toni Wahrstätter:	I'm not sure we should reopen that topic too much at this point in time.
+00:26:26	Derek Chiang | Ethlabs:	Replying to "I'm not sure we shou..."
+
+Which topic were u referring to?
+00:27:15	Kassandra:	“Authenticator wraps verifier(s) with the specific authenticator interface” no?
+00:28:49	Suyash Shandilya:	Reacted to "“Authenticator wraps..." with 👍🏻
+00:29:02	Nico:	https://github.com/ethereum/evm-pq-verifiers#on-ethereum-mainnet
+00:29:16	Nico:	new repo with the smart contracts verifiers
+00:32:22	frangio:	Replying to "https://github.com..."
+
+are there fv plans for these?
+00:33:49	Kassandra:	So @lightclient how does it work when simulating an offchain sig if EVM path doesn’t exist (since the HASCLAIM won’t be there but sig is valid)
+00:34:59	frangio:	Replying to "So @lightclient ho..."
+
+we need to make it so hasclaim would be there no?
+00:35:38	frangio:	Replying to "So @lightclient ho..."
+
+ie, add proof frames to eth_call / eth_simulate
+00:36:44	Kassandra:	Replying to "So @lightclient how ..."
+
+ok so basically when you simulate you simulate the whole frame stack including the proof Frame and then HASCLAIM would return true during simulation
+00:37:03	frangio:	Reacted to "ok so basically wh..." with 👍
+00:37:04	Didier Le Floch:	Reacted to "ie, add proof frames to eth_call / eth_simulate" with ➕
+00:37:33	Derek Chiang | Ethlabs:	Reacted to "ok so basically when you simulate you simulate the whole frame stack including the proof Frame and then HASCLAIM would return true during simulation" with 👍
+00:38:38	Derek Chiang | Ethlabs:	Replying to "So @lightclient how ..."
+
+The question is what happens on non-Frames chains; so if we want the keystore/authenticators to work on non-Frames chains, we’d still need the EVM path
+00:38:42	Artem Martiukhin:	On one-time keys agreed that no change in place needed. Delete + add costs 189,000 gas per tx, but keeping the row and the key in the authenticator's own slot gets it to 83,800 with the Keystore unchanged. That path only needs the associated storage read in validation.
+00:39:59	Toni Wahrstätter:	Is there a pr for the id change?
+00:40:18	Kassandra:	Replying to "So @lightclient how ..."
+
+one stupid option: on non-frames chains you’d just use a diff authenticator logic
+00:40:18	Jan Camenisch:	I’d add domain separation, eg, keccak256(MAGIC || verifier || key)[12:]
+00:42:43	ryanmcpeck:	Replying to "The design of the ke..."
+
+here
+00:42:51	Artem Martiukhin:	One thing on fixed id = hash(verifier, key). for a key that changes every tx it means a new id and a new row every time. Can authenticators still pick their own id?
+00:42:59	Nico:	Replying to "https://github.com..."
+
+Yep we will FV most of these. For sure we will FV SLH-DSA-128s and ML-DSA-65 and ML-DSA-87
+00:43:13	Kassandra:	Replying to "Is there a pr for th..."
+
+agree with you about sticking with binding id to authenticator rather than verifier
+
+just seems like the most direct / objective option ?
+00:44:29	Noah Litvin:	Replying to "So @lightclient ho..."
+
+Is this relevant to protocol-level offchain signature verification like https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/cryptography/SignatureChecker.sol#L32 ? Do we end up with different code on L2s to accomplish this? (Fine if it's already namespaced to ECDSA?)
+00:45:00	ernesto:	Replying to "One thing on fixed i..."
+
+The rule fixes the id as a function of what the scheme calls its key, not of each one-time leaf. For a rolling scheme the key is whatever stays stable: the chain's commitment or root
+00:45:04	Kassandra:	Yeah for this reason is why keystore is technically an ERC imho. It doesn’t seem to come to bear yet on any protocol rules. So it’s an ERC
+
+You can still get massive buy-in defacto standard for an ERC e.g. ERC-20
+00:45:08	ernesto:	Reacted to "Yeah for this reason is why keystore is technically an ERC imho. It doesn’t seem to come to bear yet on any protocol rules. So it’s an ERC
+
+You can still get massive buy-in defacto standard for an ERC e.g. ERC-20" with 👍
+00:45:11	Noah Litvin:	Reacted to "Yeah for this reas..." with 👍
+00:45:22	skas:	Reacted to "Yeah for this reas..." with 👍
+00:45:27	Artem Martiukhin:	Replying to "Is there a pr for the id change?"
+
++1, that also keeps a stable id possible for keys that rotate
+00:46:26	Derek Chiang | Ethlabs:	Replying to "Yeah for this reason..."
+
+But technically it has to be a EIP because the default account literally depends on it, right?
+00:46:41	Artem Martiukhin:	Reacted to "The rule fixes the id as a function of what the scheme calls its key, not of each one-time leaf. For a rolling scheme the key is whatever stays stable: the chain's commitment or root" with 👍
+00:47:12	ryanmcpeck:	Replying to "Yeah for this reason..."
+
+Ohhh really? @lightclient is this true?
+00:47:23	frangio:	Replying to "https://github.com..."
+
+curious what evm semantics you use for this. have we converged on EthLib?
+00:47:50	Mislav Javor | Ethlabs:	Replying to "Yeah for this reas..."
+
+Yes it has to be an EIP to be in the default account. System contract I think
+00:48:37	Kassandra:	Whoops - wrong thread
+00:49:03	Kassandra:	Replying to "Yeah for this reason..."
+
+Right but maybe that’s just part of 8141 EIP. That it uses X keystore contract (an ERC)
+00:49:39	ernesto:	Reacted to "Right but maybe that’s just part of 8141 EIP. That it uses X keystore contract (an ERC)" with 👍
+00:49:44	Kassandra:	Replying to "Yeah for this reason..."
+
+But if there are other details to make keystore contract “a first class citizen” that effect protocol rules then makes sense as an EIP
+00:50:13	ivo @ ambire:	so cross-chain sync is a nightmare for real users, can vouch to that
+00:50:22	Derek Chiang | Ethlabs:	Replying to "Yeah for this reason..."
+
+I guess it’s a EIP in the sense that it has to be deployed by the protocol as part of deploying Frame transactions; it’s not optional
+00:50:23	accountless:	Reacted to "so cross-chain sync is a nightmare for real users, can vouch to that" with 👍
+00:50:26	frangio:	Replying to "so cross-chain syn..."
+
+what's ambire's solution today?
+00:50:26	Didier Le Floch:	Reacted to "so cross-chain sync is a nightmare for real users, can vouch to that" with ➕
+00:50:30	Kassandra:	Reacted to "I guess it’s a EIP in the sense that it has to be deployed by the protocol as part of deploying Frame transactions; it’s not optional" with 👍
+00:50:33	Taek Lee:	Reacted to "so cross-chain sync is a nightmare for real users, can vouch to that" with 👍
+00:51:41	ryanmcpeck:	Is there any sort of restriction of calling the keystore multiple times in a single tx?
+00:51:53	ernesto:	Replying to "So @lightclient how ..."
+
+SignatureChecker branches on code length. No code goes to ecrecover, code goes to 1271. The default account has code, so it takes the 1271 path, the same on L1 and L2. Nothing chain-specific is needed as long as the account implements 1271.
+00:51:54	Noah Litvin:	Replying to "Yeah for this reas..."
+
+If it's an EIP, everyone will feel more guilty making it opinionated lol
+00:52:10	Kassandra:	Reacted to "If it's an EIP, everyone will feel more guilty making it opinionated lol" with 😂
+00:52:23	ernesto:	Replying to "So @lightclient how ..."
+
+imo, the problem is what 1271 can check. A claim only exists inside the transaction that carries its proof frame. Adding proof frames to eth_call fixes that on Frames chains, but then checking a signature means building a frame transaction around it, and non-Frames chains still need the EVM path.
+00:52:27	Derek Chiang | Ethlabs:	Replying to "Yeah for this reason..."
+
+Is that a feature or a bug? 😂
+00:52:32	Lumi | Offchain Labs:	We are still considering the design space of pushing L1 keystore state to L2 vs having a replayable transaction in either the defaultAccount or authenticator, happy to discuss with other L2s and wallets
+00:52:40	Artem Martiukhin:	An addition on per-chain rows - for one-time keys the same key on two chains isn't only a sync problem, it's key reuse, since the chain id makes it two different messages. we hit this in ERC-8593 yesterday and now derive keys per chain. can send a line for 13039 if useful
+00:53:33	Noah Litvin:	Replying to "Yeah for this reas..."
+
+A bug!!! Be opinionated and make it really good and exciting!
+00:54:01	Noah Litvin:	Replying to "Yeah for this reas..."
+
+Everyone should want to have an ethereum account, with a great set of features and security best practices
+00:54:14	ernesto:	Replying to "so cross-chain sync ..."
+
+Curious on your thoughts about https://eips.ethereum.org/EIPS/eip-7964. I concede it doesn’t solve cross-chain sync but I believe it’s a primitive worth looking at
+00:54:43	frangio:	i never understood how this is implemented. node has to keep a table of hash preimages and look up on sload/sstore during mempool execution?
+00:55:26	Taek Lee:	Replying to "i never understood h..."
+
+Afaik, nodes need to do the simulation and see if the tx violates the rule or not
+00:55:26	Lumi | Offchain Labs:	Replying to "so cross-chain sync is a nightmare for real users, can vouch to that"
+
+Can you elaborate on what you mean by “for real users”
+00:57:34	Artem Martiukhin:	No global table. in 4337 bundlers the tracer just records keccak inputs seen during that validation, and a slot counts as the account's if it is keccak(account || x) plus a small offset. +1 to the general rule instead of a Keystore exemption, that's all my authenticator needs
+00:58:02	frangio:	Reacted to "No global table. i..." with 👍
+01:00:04	Nico:	Replying to "Yeah for this reas..."
+
+Hmmm having to deploy a contract doesn't make it an EIP
+01:00:07	Nico:	Replying to "Yeah for this reas..."
+
+This is an ERC
+01:00:57	Nico:	many similar cases in the past. Most recent one would be private AA. It is also somewhat of a register / keystore for policies
+01:01:00	Nico:	Replying to "Yeah for this reas..."
+
+and it's an ERC
+01:01:07	Noah Litvin:	For an immutable protocol that needs to verify offchain signatures, currently relies on ECDSA recover, is the idea this would be replaced with a keystore contract integration?
+01:01:10	Nico:	Reacted to "Right but maybe th..." with 👍
+01:01:34	Suyash Shandilya:	Reacted to "If it's an EIP, ever..." with 😂
+01:01:55	frangio:	Replying to "For an immutable p..."
+
+no, you'd need to go through the account. most likely call 1271 isValidSignature on it
+01:02:06	ernesto:	Reacted to "no, you'd need to go through the account. most likely call 1271 isValidSignature on it" with 👍
+01:02:24	Nico:	Reacted to "no, you'd need to ..." with 👍
+01:02:25	ivo @ ambire:	what's ambire's solution today?
+no solution - we just ship immutable accounts. Before 7702 we gave everyone an EOA-like (auth-wise) smart acc, after 7702 this was redundant. Now we support Safes too, for which people are used to the complexity. But when mutable accs were default, it was a horror show despite our best UX efforts. But then again that was the L2 boom. So main problem was people starting to use new L2s with already rotated keys - they get the default on that new chain
+01:02:28	ernesto:	Reacted to "no, you'd need to go through the account. most likely call 1271 isValidSignature on it" with ➕
+01:02:31	Noah Litvin:	I see default account has `isValidSignature`?
+01:02:55	frangio:	Replying to "For an immutable p..."
+
+yes it will have it (needed for backward compat)
+01:02:55	Derek Chiang | Ethlabs:	Replying to "Yeah for this reason..."
+
+@Nico but it has to be deployed by the protocol, because the default account depends on it; it’s not optional
+01:03:05	frangio:	Replying to "For an immutable p..."
+
+ecrecover will also work through vouching
+01:03:15	Noah Litvin:	Replying to "For an immutable p..."
+
+This is another point IMO towards not allowing account implementations to change
+01:03:35	Suyash Shandilya:	Does this bind with any key generation specification like SLIP=0028?
+01:03:41	Noah Litvin:	Replying to "For an immutable p..."
+
+If you want to do something fancy, just deploy it as a smart account and use your 'ethereum/default account' as a signer on it
+01:03:58	ivo @ ambire:	Can you elaborate on what you mean by “for real users”
+few years ago ambire was a web-based wallet designed for a wider userbase. Users who are already used to stuff like Safe (1) are already fully painfully aware state is per chain (2) do not need to transact that frequently.
+
+But when you ship it in a form that resembles a very simple account, the moment you change the password (it was what rotated a key for us), then we had to make people replay those txns for new L2s
+01:04:48	ivo @ ambire:	to put it succinctly, nobody so far has successfully shipped a wallet where key rotation is a regular occurance or is considered mundane. Safe does not count.
+01:04:56	accountless:	Reacted to "to put it succinctly, nobody so far has successfully shipped a wallet where key rotation is a regular occurance or is considered mundane. Safe does not count." with 👍
+01:05:00	ernesto:	Reacted to "to put it succinctly, nobody so far has successfully shipped a wallet where key rotation is a regular occurance or is considered mundane. Safe does not count." with 👍
+01:05:10	Noah Litvin:	Replying to "For an immutable p..."
+
+e.g. "isValidSignature" can't be assumed to be callable at `msg.sender`
+01:05:20	Artem Martiukhin:	is there a link to the new EIP that applies the associated storage rules to frames?
+01:05:24	ivo @ ambire:	I don't believe this is a problem as it stands, simply because almost nobody finds a reason to use a brand new L2 every two days.
+01:06:09	ivo @ ambire:	and ofc going forward the keystore could be made "canonical" (same concept as l1read)
+01:06:11	Suyash Shandilya:	Reacted to "I don't believe this..." with 😄
+01:06:44	frangio:	the authenticator itself could have a fallback path for other chains like people have done with p256
+01:07:28	Chris - Base:	Reacted to "the authenticator ..." with 👍
+01:07:33	Nico:	Replying to "Yeah for this reas..."
+
+Hmm I don't get why ? What binds the default account to a sys contract that has to be deployed by the protocol ?
+01:07:45	Nico:	Replying to "Yeah for this reas..."
+
+I do agree that we need strong signal on the deployment that's for sure
+01:08:08	Nico:	Replying to "Yeah for this reas..."
+
+but maybe I'm missing something and it *has* to be a sys contract ?
+01:10:15	Toni Wahrstätter:	https://x.com/VitalikButerin/status/2138304053960679587?s=19
+01:10:39	Nico:	Replying to "Does this bind wit..."
+
+no
+01:11:15	Nico:	Replying to "Does this bind wit..."
+
+We will be using SLIP 010 with leanSPHINCS because SLIP 028 unfortunately doesn't exist in existing firmwares
+01:11:18	Cantillon (Kirk):	Reacted to "to put it succinctly, nobody so far has successfully shipped a wallet where key rotation is a regular occurance or is considered mundane. Safe does not count." with 👍
+01:11:57	Nico:	Replying to "Does this bind wit..."
+
+And it is unclear that it will get traction (so far bitcoin and Zcash are not going in that direction). Zcash does use a SLIP 10 custom label and custom paths too
+01:12:05	Cantillon (Kirk):	Reacted to "I don't believe this is a problem as it stands, simply because almost nobody finds a reason to use a brand new L2 every two days." with 👍
+01:12:48	frangio:	i think for factory we can assume 7997
+01:12:49	ryanmcpeck:	Yes. Default account first and then upgrade
+01:13:22	ryanmcpeck:	Replying to "Yes. Default account..."
+
+So wallets can either check is this an ecdsa started account then upgraded via 7702 or a pq default account
+01:13:25	ernesto:	Reacted to "i think for factory we can assume 7997" with ➕
+01:13:51	Derek Chiang | Ethlabs:	Reacted to "i think for factory we can assume 7997" with ➕
+01:14:10	vitalik:	Reacted to "i think for factor..." with ➕
+01:14:24	Noah Litvin:	I assume we're past this, but was it ever considered to make the "default" account unchangable? If you want a custom account implementation, you just deploy it to a different address and your default account owns it?
+01:15:04	vitalik:	I don't think we should turn the keystore into a full-on DSL for complex account policies
+01:15:35	Taek Lee:	Reacted to "I don't think we should turn the keystore into a full-on DSL for complex account policies" with 👍
+01:15:49	Toni Wahrstätter:	Reacted to "I don't think we should turn the keystore into a full-on DSL for complex account policies" with 👍
+01:15:50	vitalik:	if upgrade keys are separate from the primary usage key, then imo fine to just store them in storage or anywhere else, use the primary usage key to verify the upgrade tx if that's what you have to do to pass mempool rules
+01:16:02	ryanmcpeck:	Replying to "I don't think we sho..."
+
+Agree. My feeling this would be external. For ex Gator permissions would be external to the keystore. Keystore just needs to validate if it is a correct sig
+01:16:08	Kassandra:	Reacted to "if upgrade keys are separate from the primary usage key, then imo fine to just store them in storage or anywhere else, use the primary usage key to verify the upgrade tx if that's what you have to do to pass mempool rules" with 👀
+01:16:13	Derek Chiang | Ethlabs:	@Kassandra would be great to see this idea written down; sounds compelling but a bit unsure how it works
+01:16:26	Didier Le Floch:	Reacted to "I don't think we should turn the keystore into a full-on DSL for complex account policies" with 👍
+01:16:48	Suyash Shandilya:	Reacted to "I don't think we sho..." with 👍
+01:17:08	Didier Le Floch:	Reacted to "Yes. Default account first and then upgrade" with ➕
+01:17:09	ryanmcpeck:	Replying to "@Kassandra would be ..."
+
+Yeah I would like that too
+01:17:41	Derek Chiang | Ethlabs:	So on the point of reducing the authenticators from 2 authenticate functions to 1 (while keeping the same account address across chains), basically we have three ways right?
+
+Initialize the account with two authenticators, one for Frames one for EVM
+
+Initialize the account with the bootloader, which loads the Frame authenticator on Frames chains and the EVM authenticator on non-Frames chains
+
+Initialize the account with one authenticator which internally branches, so it calls HASCLAIM on frames chains and the EVM path on non-Frames chains
+01:18:03	Cantillon (Kirk):	Reacted to "I don't think we should turn the keystore into a full-on DSL for complex account policies" with 👍
+01:18:05	vitalik:	provably un-upgradeable accounts seems like a more niche need than the reverse; so make a non-enshrined but ERC-standardized account code for that?
+01:18:13	Kassandra:	Replying to "@Kassandra would be ..."
+
+Yes can write it down more in depth. But this impl already goes in that direction https://github.com/kassandraoftroy/lean-account/blob/main/src/UniversalAccountFactory.sol
+01:18:51	ryanmcpeck:	Replying to "So on the point of r..."
+
+Init with the default account right? And that same init would be possible on non frames chains as well
+01:18:51	Noah Litvin:	I completely understand not wanting to be opinionated when it can be avoided. I'm just coming from the perspective of an application layer dev. Call it an "ERC" or something but building consensus about a good higher-level policy and then consider if you can build it cleanly with what's being discussed here.
+01:19:14	Derek Chiang | Ethlabs:	Replying to "@Kassandra would be ..."
+
+If I heard your idea correctly u were proposing enshrining the bootloading logic into the default account itself?
+01:19:15	Kassandra:	Replying to "@Kassandra would be ..."
+
+^ The trick for matching init code even though on one chain you have LeanAccount4337  (initially) or Default Account on frames chain
+01:19:54	Cantillon (Kirk):	Reacted to "Everyone should want to have an ethereum account, with a great set of features and security best practices" with 👍
+01:19:54	Kassandra:	Replying to "@Kassandra would be ..."
+
+But yeah I can elaborate the exact workflow I would envision standardized on top of this code
+01:20:22	ryanmcpeck:	Replying to "@Kassandra would be ..."
+
+I feel like this is the general direction we want to go down
+01:21:06	Derek Chiang | Ethlabs:	Reacted to "I feel like this is the general direction we want to go down" with ❤️
+01:21:13	Derek Chiang | Ethlabs:	Reacted to "But yeah I can elaborate the exact workflow I would envision standardized on top of this code" with ❤️
+01:21:14	Kassandra:	Reacted to "I feel like this is the general direction we want to go down" with ❤️
+01:21:25	vitalik:	I believe there's already quite a few ERCs that just point to specific already-deployed addresses!
+01:22:41	Toni Wahrstätter:	What's left to freeze it?
+01:22:50	Derek Chiang | Ethlabs:	Replying to "So on the point of r..."
+
+We may be talking about different things; I was going back to the thread where we were talking about whether we could make it so that an authenticator doesn’t have to both wrap the protocol verifier and an EVM implementation of the verifier, under two different  authenticate()  functions
+01:23:36	Noah Litvin:	Even if it's not baked into the protocol, I'm just saying I'd love to see what this group would come up with for a "full-on DSL for complex account policies" and an accompying UI (I understand limited time, etc.) to inform this/default account decisions.
+01:23:37	ryanmcpeck:	Replying to "So on the point of r..."
+
+Ohh sorry, I was reading this as Kassandras point of boot loader topic
+01:23:51	Derek Chiang | Ethlabs:	Reacted to "Ohh sorry, I was reading this as Kassandras point of boot loader topic" with 👍
+01:24:04	Kassandra:	I think account policy endgame looks like STARK aggregation stuff (see vitalik’s recent thread)
+01:24:24	ryanmcpeck:	Replying to "Even if it's not bak..."
+
+I think a Gator Authenticator could be super powerful
+01:24:31	Taek Lee:	Reacted to "I think a Gator Authenticator could be super powerful" with 👍
+01:24:55	ryanmcpeck:	Replying to "Even if it's not bak..."
+
+Current form of gator policies is on the account, fyi https://github.com/MetaMask/delegation-framework
+01:25:41	marc | wolovim:	Call will be up on youtube and forkcast later today. Happy new year all 🥂
+01:25:43	ryanmcpeck:	Thanks all!
+01:25:45	Chris - Base:	Have to run - Thanks Mislav and everyone, happy new year and looking forward to working together in the new year!
+01:25:47	ryanmcpeck:	Happy new year
+01:25:51	Noah Litvin:	ty
+01:25:54	Cantillon (Kirk):	Replying to "Even if it's not baked into the protocol, I'm just saying I'd love to see what this group would come up with for a "full-on DSL for complex account policies" and an accompying UI (I understand limited time, etc.) to inform this/default account decisions."
+
+Thank you everyone for your diligent work on this matter!
+01:25:54	Kassandra:	Happy New Year!
+01:25:55	Derek Chiang | Ethlabs:	Happy new year!
+01:25:56	Artem Martiukhin:	Thanks!
+01:26:06	Artem Martiukhin:	will follow up in the magicians thread
+01:26:10	ivo @ ambire:	bye everyone, happy new year!
