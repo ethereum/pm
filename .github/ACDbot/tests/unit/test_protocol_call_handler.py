@@ -460,6 +460,33 @@ bi-weekly
             self.assertIn("April 24, 2026, 14:00 UTC", result)
             self.assertIn("2026-04-24T14:00:00Z", result)
 
+    def test_generate_comprehensive_resource_comment_includes_forkcast_url(self):
+        """Test that a recorded Forkcast URL is kept when the comment is regenerated."""
+        forkcast_url = "https://forkcast.org/calls/acdt/105/"
+        occurrence = {
+            "issue_number": 123,
+            "issue_title": "Test Protocol Call",
+            "start_time": "2025-04-24T14:00:00Z",
+            "duration": 60,
+            "discourse_topic_id": "12345",
+        }
+        call_data = {
+            "issue_number": 123,
+            "issue_title": "Test Protocol Call",
+            "issue_url": "https://github.com/ethereum/pm/issues/123",
+        }
+        mock_mapping_data = {"test-series": {"meeting_id": None, "calendar_event_id": None}}
+
+        for extra, expected in (({}, False), ({"forkcast_url": forkcast_url}, True)):
+            mock_occurrence_data = {"call_series": "test-series", "occurrence": {**occurrence, **extra}}
+            with unittest.mock.patch.object(self.handler.mapping_manager, 'find_occurrence', return_value=mock_occurrence_data), \
+                 unittest.mock.patch.object(self.handler.mapping_manager, 'load_mapping', return_value=mock_mapping_data):
+                result = self.handler._generate_comprehensive_resource_comment(call_data)
+
+            self.assertIsNotNone(result)
+            line = f"✅ **Forkcast**: [Recording & Summary]({forkcast_url})"
+            self.assertEqual(line in result, expected)
+
     def test_generate_comprehensive_resource_comment_valid_date(self):
         """Test that properly parsed dates don't trigger error messages."""
         # Mock occurrence data with properly parsed date (ends with 'Z')

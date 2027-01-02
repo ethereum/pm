@@ -1646,6 +1646,12 @@ The bot will automatically process your issue once you've selected a valid call 
                 if stream_url:
                     comment_lines.append(f"✅ **YouTube Live**: [Watch Live]({stream_url})")
 
+            # Forkcast page - recorded by post_forkcast_links.py once it is live
+            forkcast_url = occurrence.get('forkcast_url')
+            if forkcast_url:
+                from modules.forkcast import render_resource_comment_line
+                comment_lines.append(render_resource_comment_line(forkcast_url))
+
             return "\n".join(comment_lines)
 
         except Exception as e:
