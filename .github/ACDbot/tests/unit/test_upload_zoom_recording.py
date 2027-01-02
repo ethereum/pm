@@ -460,3 +460,48 @@ def test_batch_retries_recent_breakouts_when_parent_uploads_are_processed(monkey
             {"error_collector": [], "min_duration": 15},
         ),
     ]
+
+
+def test_upload_without_issue_number_targets_latest_past_occurrence(monkeypatch):
+    upload_zoom_recording = load_upload_module()
+    now = datetime.now(timezone.utc)
+    past = {
+        "issue_number": 2150,
+        "issue_title": "All Core Devs - Execution (ACDE) #200",
+        "start_time": (now - timedelta(days=1)).isoformat(),
+        "duration": 60,
+        "skip_youtube_upload": False,
+    }
+    future = {
+        "issue_number": 2151,
+        "issue_title": "All Core Devs - Execution (ACDE) #201",
+        "start_time": (now + timedelta(days=6)).isoformat(),
+        "duration": 60,
+        "skip_youtube_upload": False,
+    }
+    mapping = {
+        "acde": {
+            "call_series": "acde",
+            "meeting_id": "88269836469",
+            "occurrences": [past, future],
+        }
+    }
+    target_start_times = []
+
+    def fake_find_best_youtube_recording(*args, **kwargs):
+        target_start_times.append(kwargs["target_start_time"])
+        return None
+
+    monkeypatch.setattr(upload_zoom_recording, "get_authenticated_service", lambda: object())
+    monkeypatch.setattr(upload_zoom_recording, "load_meeting_topic_mapping", lambda: mapping)
+    monkeypatch.setattr(upload_zoom_recording, "save_meeting_topic_mapping", lambda value: None)
+    monkeypatch.setattr(
+        upload_zoom_recording,
+        "find_best_youtube_recording",
+        fake_find_best_youtube_recording,
+    )
+
+    assert upload_zoom_recording.upload_recording("88269836469") is None
+    assert target_start_times == [past["start_time"]]
+    assert past["upload_attempt_count"] == 1
+    assert "upload_attempt_count" not in future
